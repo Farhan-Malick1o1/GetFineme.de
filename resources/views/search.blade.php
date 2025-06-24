@@ -530,7 +530,7 @@
                             $displayCount = $totalCount > 0 ? $totalCount : rand(40, 300);
                         @endphp --}}
 
-                            <a class="text-dark" href="#">{{ $totalCount }} Dienstleister gefunden</a>
+                            <a class="text-dark" href="#"><span id="totalCount"></span> Dienstleister gefunden</a>
                         </span>
                     </div>
                     @php
@@ -1235,6 +1235,7 @@
 
                 if (response.data) {
                     $('.totalItem').text(response.data.total);
+                    $('#totalCount').text(response.data.total);
                     total_page = response.data.total_page;
                     $('.loading').hide();
 
@@ -1242,10 +1243,12 @@
                         $('#noResultDiv').html('');
                         $('#resultDiv').html('');
                         $('#resultDiv').html(response.data.html);
+
                     } else {
                         $('#resultDiv').html('');
                         $('#noResultDiv').html('');
                         $('#noResultDiv').html(response.data.html);
+
                     }
 
                     // Pass paginated data to the map
