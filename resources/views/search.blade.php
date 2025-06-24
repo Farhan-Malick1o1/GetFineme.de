@@ -643,7 +643,7 @@
                                                 @php
                                                     $categorySlug = Str::slug($Nearby_city->category_name);
                                                     $cityEncoded = urlencode(Str::lower($Nearby_city->city)); // lowercase for URL
-                                                    switch (strtolower($localeCode)) {
+                                                    switch (strtolower($Nearby_city->country_code)) {
                                                         case 'de':
                                                             $localeCode = 'de-DE';
                                                             break;
@@ -660,7 +660,7 @@
                                                             $localeCode = 'fr-CH';
                                                             break;
                                                         default:
-                                                            $localeCode = Str::lower($localeCode); // fallback
+                                                            $localeCode = Str::lower($Nearby_city->country_code); // fallback
                                                     }
                                                 @endphp
                                                 <li>

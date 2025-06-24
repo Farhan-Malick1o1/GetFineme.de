@@ -111,15 +111,18 @@
             text-align: left;
             color: #000;
         }
-.tag {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: grey !important;
-}
-.tag:hover{
-    color: white !important;
-}
+
+        .tag {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: grey !important;
+        }
+
+        .tag:hover {
+            color: white !important;
+        }
+
         /* Styling for the text with background image */
         .highlighted-text {
             position: relative;
@@ -294,7 +297,7 @@
     <div class="container mt-5 mb-5">
         <div class="row">
             <div class="col-lg-7">
-                  <h2 class="bannerText">
+                <h2 class="bannerText">
                     {{ __('Dein Beauty-Termin') }}<br>
                     <span class="dash">–</span> {{ __('Wann und wo es dir passt!') }}
                 </h2>
@@ -303,36 +306,36 @@
 
 
                     <br>
-                  
-             
 
-                        <form method="post" id="searchForm" action="#" autocomplete="off" class="">
-                            @csrf
-                            <div class="custom-input-group">
-                                <!-- Topic Search Input -->
-                                <input type="text" name="topic" id="searchTopic" class="form-control"
-                                    placeholder="Suche Kategorie: z.B. Friseure" aria-label="Search" value="">
-                                <input type="hidden" name="category_id" id="category_id">
 
-                                <!-- Location Input with Icon -->
-                                <div class="second-input-group">
-                                    <span class="input-icon">
-                                        <i class="fas fa-map-marker-alt"></i>
-                                    </span>
-                                    <input type="text" name="location" class="form-control"
-                                        placeholder="{{ __('Adresse z.B. Oldenburg') }}" aria-label="Location"
-                                        id="SearchGoogleLocation">
-                                    <input type="hidden" name="latitude" id="lat" />
-                                    <input type="hidden" name="longitude" id="long" />
-                                    <input type="hidden" name="city" id="city" />
-                                    <input type="hidden" name="country_code" id="country_code" />
-                                    <input type="hidden" name="country_name" id="country_name" />
-                                </div>
-                                <div class="third-input-group">
-                                    <span class="input-icon">
-                                        <i class="fas fa-map-marker-alt langMark"></i>
-                                    </span>
-                                    {{-- <select id="langSelect" class="form-control">
+
+                    <form method="post" id="searchForm" action="#" autocomplete="off" class="">
+                        @csrf
+                        <div class="custom-input-group">
+                            <!-- Topic Search Input -->
+                            <input type="text" name="topic" id="searchTopic" class="form-control"
+                                placeholder="Suche Kategorie: z.B. Friseure" aria-label="Search" value="">
+                            <input type="hidden" name="category_id" id="category_id">
+
+                            <!-- Location Input with Icon -->
+                            <div class="second-input-group">
+                                <span class="input-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </span>
+                                <input type="text" name="location" class="form-control"
+                                    placeholder="{{ __('Adresse z.B. Oldenburg') }}" aria-label="Location"
+                                    id="SearchGoogleLocation">
+                                <input type="hidden" name="latitude" id="lat" />
+                                <input type="hidden" name="longitude" id="long" />
+                                <input type="hidden" name="city" id="city" />
+                                <input type="hidden" name="country_code" id="country_code" />
+                                <input type="hidden" name="country_name" id="country_name" />
+                            </div>
+                            <div class="third-input-group">
+                                <span class="input-icon">
+                                    <i class="fas fa-map-marker-alt langMark"></i>
+                                </span>
+                                {{-- <select id="langSelect" class="form-control">
                                     <option disabled {{ old('langSelect') ? '' : 'selected' }} value="">
                                         {{ __('Wähle') }}</option>
                                     @foreach ($language as $lang)
@@ -341,103 +344,113 @@
                                         </option>
                                     @endforeach
                                 </select> --}}
-                                </div>
-                                <style>
-                                
-                                    /* .custom-input-group {
-                                        width: fit-content;
-                                    } */
+                            </div>
+                            <style>
+                                /* .custom-input-group {
+                                            width: fit-content;
+                                        } */
 
-                                    #langSelect {
-                                        border: none;
-                                        /* padding-bottom : 14px; */
+                                #langSelect {
+                                    border: none;
+                                    /* padding-bottom : 14px; */
+                                }
+
+                                .langMark {
+                                    display: none;
+                                }
+
+                                @media (max-width: 768px) {
+                                    .third-input-group {
+                                        border: 1px solid #ccc;
+                                    }
+
+                                    .custom-input-group {
+                                        width: 100%
                                     }
 
                                     .langMark {
-                                        display: none;
+                                        margin-top: 60px;
                                     }
 
-                                    @media (max-width: 768px) {
-                                        .third-input-group {
-                                            border: 1px solid #ccc;
-                                        }
-
-                                        .custom-input-group {
-                                            width: 100%
-                                        }
-
-                                        .langMark {
-                                            margin-top: 60px;
-                                        }
-
-                                        #langSelect {
-                                            margin-left: 18px;
-                                        }
+                                    #langSelect {
+                                        margin-left: 18px;
                                     }
-                                </style>
-                                <!-- Search Button -->
-                                <div class="justify-content-end">
-                                    <button type="submit" class="btn custom-button submitBtn">Suchen</button>
-                                </div>
+                                }
+                            </style>
+                            <!-- Search Button -->
+                            <div class="justify-content-end">
+                                <button type="submit" class="btn custom-button submitBtn">Suchen</button>
+                            </div>
 
-                                <!-- Category List (if applicable) -->
-                                <div class="topic-list" style="">
-                                    <strong>@lang('Recent Search')</strong>
+                            <!-- Category List (if applicable) -->
+                            <div class="topic-list" style="">
+                                <strong>@lang('Recent Search')</strong>
+
+                                <ul class="p-0">
+                                    {{-- @foreach ($categories as $category[4])
+                                            <li data-id="{{ $category[4]->id }}" data-name="{{ $category[4]->name }}">
+                                                {{ $category[4]->name }} <i class="far fa-circle float-end"></i>
+                                            </li>
+                                        @endforeach --}}
                                     @php
-                                        // dd($categories);
+                                        $allowedCategories = ['Barbier', 'Friseure', 'Mobiler Frisuer'];
                                     @endphp
-                                    <ul class="p-0">
-                                        @foreach ($categories as $category)
+
+                                    @foreach ($categories as $category)
+                                        @if (in_array($category->name, $allowedCategories))
                                             <li data-id="{{ $category->id }}" data-name="{{ $category->name }}">
                                                 {{ $category->name }} <i class="far fa-circle float-end"></i>
                                             </li>
-                                        @endforeach
-                                    </ul>
-                                </div>
-                            </div>
-                            <style>
-                                @media (max-width: 576px) {
-                                    .bannerText{
-                                        font-size:32px !important;
-                                    }
-                                }
-                                .topic-list{
-                                    font-size:15px;
-                                }
-                            </style>
-                            <!-- Static Popular Categories -->
-                            <br>
-                            <div class="tag-container">
-                                <div class="mt-1 pop">Popular</div>
-                                @php
-                                    // Swap the first and second categories
-                                    $temp = $categories[0];
-                                    $categories[0] = $categories[5];
-                                    $categories[5] = $temp;
-                                @endphp
+                                        @endif
+                                    @endforeach
 
-                                {{-- @foreach ($categories as $category)
+                                </ul>
+                            </div>
+                        </div>
+                        <style>
+                            @media (max-width: 576px) {
+                                .bannerText {
+                                    font-size: 32px !important;
+                                }
+                            }
+
+                            .topic-list {
+                                font-size: 15px;
+                            }
+                        </style>
+                        <!-- Static Popular Categories -->
+                        <br>
+                        <div class="tag-container">
+                            <div class="mt-1 pop">Popular</div>
+                            @php
+                                // Swap the first and second categories
+                                $temp = $categories[0];
+                                $categories[0] = $categories[5];
+                                $categories[5] = $temp;
+                            @endphp
+
+                            {{-- @foreach ($categories as $category)
                                 <div class="tag" data-id="{{ $category->id }}" data-name="{{ $category->name }}">
                                     {{ $category->name }}
                                 </div>
                             @endforeach --}}
-                                @foreach ($categories as $category)
-                                    @php
-                                        $translated = $category->translations[$currentLocale] ?? null;
-                                        $translatedName = $translated['name'] ?? $category->name;
-                                        $translatedSlug = $translated['slug'] ?? $category->cat_slug;
-                                    @endphp
-                                    <div class="tag" data-id="{{ $category->id }}"
-                                        data-name="{{ strtolower($translatedName) }}" data-slug="{{ $translatedSlug }}">
-                                        {{ $translatedName }}
-                                    </div>
-                                    {{-- <script>
+                            @foreach ($categories as $category)
+                                @php
+                                    $translated = $category->translations[$currentLocale] ?? null;
+                                    $translatedName = $translated['name'] ?? $category->name;
+                                    $translatedSlug = $translated['slug'] ?? $category->cat_slug;
+                                @endphp
+                                <div class="tag" data-id="{{ $category->id }}"
+                                    data-name="{{ strtolower($translatedName) }}" data-slug="{{ $translatedSlug }}">
+                                    {{ $translatedName }}
+                                </div>
+                                {{-- <script>
                                     console.log('Category ID:', {{ $category->id }} + ' - Name:', '{{ $translatedName }}' + ' - Slug:', '{{ $translatedSlug }}');
                                 </script> --}}
-                                @endforeach
-                            </div>
-                        </form>
-                 
+                            @endforeach
+                        </div>
+                    </form>
+
 
                     <script>
                         const categoryTranslations = {!! json_encode(
@@ -466,9 +479,11 @@
         <div class="row">
             <div class="col-lg-9">
                 <p class="bannerText2 ">Entwickelt in Europa, Deutschland<img
-                        src="{{ asset('frontend/header/germany.png') }}" width="46px" alt=""> {{ __('und von Kunden
-                    geliebt ❤️ Weltweit von über
-                    10000 Beauty-Salons und mobilen Beauty Dienstleistern vertraut.' ) }}</p>
+                        src="{{ asset('frontend/header/germany.png') }}" width="46px" alt="">
+                    {{ __('und von Kunden
+                                        geliebt ❤️ Weltweit von über
+                                        10000 Beauty-Salons und mobilen Beauty Dienstleistern vertraut.') }}
+                </p>
                 <br>
 
             </div>
@@ -511,7 +526,7 @@
                         </div>
                         <div class="feature-title ">
                             {{ __('Wähle deinen Standort') }}
-                            
+
                         </div>
                         <div class="feature-description ">
                             {{ __('Gib deinen Standort ein und entdecke Beauty-Services in deiner Nähe.') }}
@@ -530,7 +545,7 @@
                         </div>
                         <div class="feature-description ">
                             {{ __('Finde deinen Beauty-Profi – mobil oder im Salon – ganz nach deinen Wünschen.') }}
-                            
+
 
                         </div>
                     </div>
@@ -545,7 +560,7 @@
                         </div>
                         <div class="feature-description ">
                             {{ __('Buche jetzt. Bezahle online oder vor Ort und genieße deinen persönlichen Beauty-Termin.') }}
-                            
+
                         </div>
                     </div>
                 </div>
@@ -560,7 +575,7 @@
                 <div class="col-12 col-md-8 offset-md-2">
 
                     <span class="Cate-text ">{{ __('Welche Dienstleistungen möchtest du') }}<span
-                            class="highlighted-textBuchen Cate-text ">{{__('buchen')}}</span> ?
+                            class="highlighted-textBuchen Cate-text ">{{ __('buchen') }}</span> ?
                     </span>
                 </div>
             </div>
@@ -672,7 +687,7 @@
             </div>
             <div class="row justify-content-center mb-4">
                 <div class="col-md-9">
-                    <h2 class="section-title-uber">{{__('Was Kunden Über Uns Sagen')}}</h2>
+                    <h2 class="section-title-uber">{{ __('Was Kunden Über Uns Sagen') }}</h2>
                 </div>
             </div>
         </div>
@@ -1278,8 +1293,8 @@
                         <div class="custom-col mb-3">
                             <a href="{{ url('de-DE/mobiler-friseur/bremen') }}" style="text-decoration:none"
                                 class=" text-dark custom-card d-flex flex-row">
-                                <img src="{{ asset('frontend/header/country/Bremen.svg') }}" class="custom-card-img-left"
-                                    alt="Bremen">
+                                <img src="{{ asset('frontend/header/country/Bremen.svg') }}"
+                                    class="custom-card-img-left" alt="Bremen">
                                 <div class="custom-card-body text-start">
                                     <h5 class="custom-card-title">Bremen</h5>
                                     {{-- <p class="custom-card-text">239 Dienstleister</p> --}}
@@ -1828,7 +1843,7 @@
             // const selectedLocale = document.getElementById('langSelect').value;
             // const selectedLocale = document.getElementById('langSelect').value || 'de-DE';
             // const selectedLocale = document.getElementById('langSelect').value;
-             const selectedCountryCode = document.getElementById('country_code').value.toLowerCase();
+            const selectedCountryCode = document.getElementById('country_code').value.toLowerCase();
 
             switch (selectedCountryCode) {
                 case 'de':
@@ -1852,37 +1867,37 @@
 
 
 
-let catSlug = catInput;
+            let catSlug = catInput;
 
-        // Static manual translation for friseure and barbier
-        if (catInput === 'friseure') {
-            switch (selectedLocale) {
-                case 'de-DE':
-                case 'de-AT':
-                    catSlug = 'friseur';
-                    break;
-                case 'nl-NL':
-                    catSlug = 'kapper';
-                    break;
-                case 'de-CH':
-                case 'fr-CH':
-                    catSlug = 'coiffeur';
-                    break;
-                default:
-                    catSlug = 'friseur';
+            // Static manual translation for friseure and barbier
+            if (catInput === 'friseure') {
+                switch (selectedLocale) {
+                    case 'de-DE':
+                    case 'de-AT':
+                        catSlug = 'friseur';
+                        break;
+                    case 'nl-NL':
+                        catSlug = 'kapper';
+                        break;
+                    case 'de-CH':
+                    case 'fr-CH':
+                        catSlug = 'coiffeur';
+                        break;
+                    default:
+                        catSlug = 'friseur';
+                }
+            } else if (catInput === 'barbier') {
+                catSlug = 'barbier'; // same in all locales
+            } else {
+                // fallback: convert spaces to dash
+                catSlug = catInput.replace(/\s+/g, '-');
             }
-        } else if (catInput === 'barbier') {
-            catSlug = 'barbier'; // same in all locales
-        } else {
-            // fallback: convert spaces to dash
-            catSlug = catInput.replace(/\s+/g, '-');
-        }
 
-        const finalUrl =
-        `/${selectedLocale}/${encodeURIComponent(catSlug)}/${encodeURIComponent(cityInput)}`; window.location.href =
-        finalUrl;
+            const finalUrl =
+                `/${selectedLocale}/${encodeURIComponent(catSlug)}/${encodeURIComponent(cityInput)}`;
+            window.location.href =
+                finalUrl;
         });
-
     </script>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.9.6/lottie.min.js" type="text/javascript"></script>

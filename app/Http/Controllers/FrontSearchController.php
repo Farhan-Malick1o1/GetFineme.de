@@ -290,7 +290,7 @@ class FrontSearchController extends Controller
 
                 $step = 0.1;
 
-                try {
+                   try {
                     for ($latOffset = -1; $latOffset <= 1; $latOffset += $step) {
                         for ($longOffset = -1; $longOffset <= 1; $longOffset += $step) {
                             $newLat = $lat + $latOffset;
@@ -324,9 +324,16 @@ class FrontSearchController extends Controller
                                     })
                                     ->first();
 
-                                if ($city && !$cityName->contains($city)) {
-                                    $cityName->push($city);
-                                }
+                                // if ($city && !$cityName->contains($city)) {
+                                //     $cityName->push($city);
+                                // }
+                                 if ($city && !$cityName->contains(fn($item) => $item['city'] === $city)) {
+
+                                      $cityName->push([
+                                            'city' => $city,
+                                             'country_code' => $resultCountryCode,
+                                               ]);
+                                                 }
                             }
 
                             if ($cityName->count() >= $maxCities) break 2;
@@ -339,9 +346,13 @@ class FrontSearchController extends Controller
 
             // Final nearby cities list
             if ($cityName->isNotEmpty()) {
-                $nearbyCities = $cityName->map(function ($city) use ($normalized_cat_slug) {
-                    return (object)[
-                        'city' => $city,
+                // $nearbyCities = $cityName->map(function ($city) use ($normalized_cat_slug) {
+                //     return (object)[
+                //         'city' => $city,
+                 $nearbyCities = $cityName->map(function ($entry) use ($normalized_cat_slug) {
+        return (object)[
+            'city' => $entry['city'],
+            'country_code' => $entry['country_code'],
                         'category_name' => $normalized_cat_slug,
                     ];
                 });

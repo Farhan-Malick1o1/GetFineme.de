@@ -47,7 +47,7 @@ class FrontendController extends Controller
         // $language_id = Language::where('code', $local)->first()->id;
         $langu = Language::where('code', $local)->first();
         $language_id = $langu ? $langu->id : 1; // fallback to 1 or default
-        
+
         // dd( $language_id);
         $hero_section = ThemeManagement::where('slug', 'hero-section')->where('language', $language_id)->first();
 
@@ -63,7 +63,7 @@ class FrontendController extends Controller
 
         $benifit_section = Benifit::where('language', $language_id)->get();
         $categories = \DB::table('partner_categories')->orderBy('name', 'asc')->where('status', 1)->get();
-        
+
         /*return view('index_new', compact([
             'hero_section', 'app_section', 'partner_section', 'booking_section', 'benifit_section', 'categories',
         ]));*/
@@ -113,7 +113,7 @@ class FrontendController extends Controller
         })
         ->select('users.mobile', 'partners.user_id') // Select the mobile number and user ID
         ->first();
-    
+
 
       $partners =  Partner::where('slug', $username);
         //   dd($partners);
@@ -125,7 +125,7 @@ class FrontendController extends Controller
        //   Partner::find($partner->id)->update(['slug' => Helper::usernameGenerate($partner->shop_name)]);
       }
       $partner = $partners->first();
-       
+
 
         if (isset($partner->user_id)) {
             $user = User::with('partner_info', 'address')->where('id', $partner->user_id)->first();
@@ -229,19 +229,19 @@ class FrontendController extends Controller
                 $cat_id = null;
                 $getSeoData = null;
                 $getSeoCityData = null;
-        
+
                 // Kategorie- und Stadt-SEO-Daten abrufen
                 if ($categoryname !== null && $categoryname !== "all") {
                     $searchCategory = ($categoryname == "mobiler-friseur" || $categoryname == "Mobiler Friseur") ? "Mobiler Friseur" : Str::ucfirst($categoryname);
                     $partner_category = PartnerCategory::where('name', $searchCategory)->first();
-        
+
                     if ($partner_category) {
                         $cat_id = $partner_category->id;
                     }
                 }
                 $categories = \DB::table('partner_categories')->orderBy('name', 'asc')->where('status', 1)->get();
                 // dd($categories);
-                
+
                 return view('shop_view', [
                     'product_categories' => $product_categories,
                     'Cat' => $Cat,
@@ -264,7 +264,7 @@ class FrontendController extends Controller
                     'today_shop_schedule' => $today_shop_schedule,
                     'favourite' => $favourite
                 ]);
-                
+
         }
     }
     // public function shop_view( Request $request , $username, $categoryname = null, $cityname = null)
@@ -282,7 +282,7 @@ class FrontendController extends Controller
     //     })
     //     ->select('users.mobile', 'partners.user_id') // Select the mobile number and user ID
     //     ->first();
-    
+
 
     //   $partners =  Partner::where('slug', $username);
     //     //   dd($partners);
@@ -294,7 +294,7 @@ class FrontendController extends Controller
     //    //   Partner::find($partner->id)->update(['slug' => Helper::usernameGenerate($partner->shop_name)]);
     //   }
     //   $partner = $partners->first();
-       
+
 
     //     if (isset($partner->user_id)) {
     //         $user = User::with('partner_info', 'address')->where('id', $partner->user_id)->first();
@@ -404,19 +404,19 @@ class FrontendController extends Controller
     //             $cat_id = null;
     //             $getSeoData = null;
     //             $getSeoCityData = null;
-        
+
     //             // Kategorie- und Stadt-SEO-Daten abrufen
     //             if ($categoryname !== null && $categoryname !== "all") {
     //                 $searchCategory = ($categoryname == "mobiler-friseur" || $categoryname == "Mobiler Friseur") ? "Mobiler Friseur" : Str::ucfirst($categoryname);
     //                 $partner_category = PartnerCategory::where('name', $searchCategory)->first();
-        
+
     //                 if ($partner_category) {
     //                     $cat_id = $partner_category->id;
     //                 }
     //             }
     //             $categories = \DB::table('partner_categories')->orderBy('name', 'asc')->where('status', 1)->get();
     //             // dd($categories);
-                
+
     //             return view('shop_view', [
     //                 'parent_cats' => $parent_cats,
     //                 'sub_cats' => $sub_cats,
@@ -440,7 +440,7 @@ class FrontendController extends Controller
     //                 'today_shop_schedule' => $today_shop_schedule,
     //                 'favourite' => $favourite
     //             ]);
-                
+
     //     }
     // }
     public function filterServices(Request $request, $username)
@@ -479,8 +479,8 @@ class FrontendController extends Controller
         //     $nearbyPartners = DB::table('seo_non_register_partners')
         //         ->select('seo_non_register_partners.*', DB::raw("
         //             (6371 * acos(
-        //                 cos(radians(?)) * cos(radians(latitude)) * 
-        //                 cos(radians(longitude) - radians(?)) + 
+        //                 cos(radians(?)) * cos(radians(latitude)) *
+        //                 cos(radians(longitude) - radians(?)) +
         //                 sin(radians(?)) * sin(radians(latitude))
         //             )) AS distance
         //         "))
@@ -534,8 +534,8 @@ if ($partner && $partner->latitude && $partner->longitude) {
     $nearbyPartners = DB::table('seo_non_register_partners')
         ->select('seo_non_register_partners.*', DB::raw("
             (6371 * acos(
-                cos(radians(?)) * cos(radians(latitude)) * 
-                cos(radians(longitude) - radians(?)) + 
+                cos(radians(?)) * cos(radians(latitude)) *
+                cos(radians(longitude) - radians(?)) +
                 sin(radians(?)) * sin(radians(latitude))
             )) AS distance
         "))
@@ -723,7 +723,7 @@ if ($partner && $partner->latitude && $partner->longitude) {
 
     public function getPartnerServicesAjax(Request $request)
     {
-        
+
         $items = Product::where('user_id', $request->user_id)
         ->where('status', 'active')
         ->when($request->p_cat != 'all', function ($query) use ($request) {
@@ -743,7 +743,7 @@ if ($partner && $partner->latitude && $partner->longitude) {
             $query->where('category_id', $request->category_id);
         })
         ->paginate($request->per_page);
-    
+
         // Log fetched items in JSON format
         // Log::info('Fetched Items: ' . json_encode($items->toArray(), JSON_PRETTY_PRINT));
 
@@ -806,7 +806,7 @@ if ($partner && $partner->latitude && $partner->longitude) {
             $query->where('category_id', $request->category_id);
         })
         ->paginate($request->per_page);
-    
+
         // Log fetched items in JSON format
         // Log::info('Fetched Items: ' . json_encode($items->toArray(), JSON_PRETTY_PRINT));
 
@@ -852,7 +852,7 @@ if ($partner && $partner->latitude && $partner->longitude) {
     //getSubCategory
     public function getSubCategory($parent_id)
     {
-        
+
         if (isset($parent_id) && $parent_id != 'undefined') {
 
             $sub_cats = Category::where('name', $parent_id)->where('status', 1)->orderBy('order_sub', 'asc')->get();
@@ -863,7 +863,7 @@ if ($partner && $partner->latitude && $partner->longitude) {
     }
 
 
-   
+
     // public function getPartnerServicesAjax(Request $request)
     // {
     //     // Log initial request data
@@ -873,7 +873,7 @@ if ($partner && $partner->latitude && $partner->longitude) {
     //         'category_id' => $request->category_id,
     //         'per_page' => $request->per_page
     //     ]);
-    
+
     //     // Retrieve products based on user and category filters
     //     $items = Product::where('user_id', $request->user_id)
     //         ->where('status', 'active')
@@ -884,38 +884,38 @@ if ($partner && $partner->latitude && $partner->longitude) {
     //             $query->where('sub_cat', $request->category_id);
     //         })
     //         ->paginate($request->per_page);
-    
+
     //     Log::info('Fetched Items', ['items' => $items->toArray()]);
-    
+
     //     // Load cart items if the user is logged in or from the session
     //     $cart_item_ids = [];
     //     $cart_items = [];
-    
+
     //     if (Auth::check()) {
     //         $cart = Cart::where('user_id', Auth::id())->first();
     //         $cart_items = $cart ? json_decode($cart->cart_items, true) : [];
     //     } elseif (session()->has('cart_items')) {
     //         $cart_items = json_decode(session('cart_items'), true);
     //     }
-    
+
     //     Log::info('Cart Items Retrieved', ['cart_items' => $cart_items]);
-    
+
     //     foreach ($cart_items as $cart_item) {
     //         $cart_item_ids[] = $cart_item['product_id'];
     //     }
-    
+
     //     // Render the view for the services
     //     $view = view('includes.shop-service-item-single', [
     //         'items' => $items,
     //         'cart_item_ids' => $cart_item_ids,
     //     ])->render();
-    
+
     //     Log::info('View Rendered', [
     //         'total_items' => $items->total(),
     //         'total_pages' => $items->lastPage(),
     //         'html_length' => strlen($view)
     //     ]);
-    
+
     //     // Return the response with HTML and pagination details
     //     return response([
     //         'html' => $view,
@@ -923,7 +923,7 @@ if ($partner && $partner->latitude && $partner->longitude) {
     //         'total_page' => $items->lastPage(),
     //     ]);
     // }
-    
+
 
 
 
@@ -1751,7 +1751,7 @@ if ($partner && $partner->latitude && $partner->longitude) {
     ]);
 
     $data = $request->except(['_token']);
-    
+
     Contact::create($data);
 
     try {
@@ -1763,7 +1763,7 @@ if ($partner && $partner->latitude && $partner->longitude) {
     return redirect()->back()->with('success', __("Vielen Dank für Ihre Nachricht. Wir werden Sie bald kontaktieren."));
 }
 
-    
+
 
     //get dynamic page
     public function getPage($slug)
@@ -1779,7 +1779,7 @@ if ($partner && $partner->latitude && $partner->longitude) {
         return view('page', compact('page'));
     }
 
-   
+
 
     public function is_favourite(Request $request)
     {
@@ -1816,8 +1816,8 @@ if ($partner && $partner->latitude && $partner->longitude) {
     }
 
     // public function send_booking_email_nonpartner(Request $request)
-    // {   
-           
+    // {
+
     //     // dd($request->all());
 
     //     $bookingDate        = Carbon::parse($request->date)->format('Y-m-d');
@@ -1861,7 +1861,7 @@ if ($partner && $partner->latitude && $partner->longitude) {
     //             \Log::error('Error sending email: ' . $e->getMessage());
     //             return redirect()->back()->with('error', __("There was an issue sending your booking request. Please try again later."));
     //         }
-            
+
     //     }
 
     //     return redirect()->back()->with('success', __("Vielen Dank für Ihre Nachricht. Wir werden uns bald bei Ihnen melden"));
@@ -1871,7 +1871,7 @@ if ($partner && $partner->latitude && $partner->longitude) {
     {
         // Log the entire incoming request for debugging purposes
         Log::info('Incoming request data:', $request->all());
-    
+
         // Validate the request
         $validated = $request->validate([
             'name' => 'required|string',
@@ -1883,11 +1883,11 @@ if ($partner && $partner->latitude && $partner->longitude) {
             'address' => 'nullable|string', // Make the address optional
             'email_type' => 'nullable|string',
         ]);
-    
+
         // Parse date and time
         $bookingDate = Carbon::parse($request->date)->format('Y-m-d');
         $bookingTime = Carbon::parse($request->time)->format('H:i');
-    
+
         // Additional data
         $fromEmail = $request->email;
         $fromName = $request->name;
@@ -1896,19 +1896,19 @@ if ($partner && $partner->latitude && $partner->longitude) {
         $address = $request->address ?? 'N/A'; // Default to 'N/A' if address is not provided
         $partner_username = $request->partner_username;
         $email_type = $request->email_type;
-    
+
         // Find the partner
         $partner = SeoNonRegisterPartners::where('username', $partner_username)->first();
         if (!$partner) {
             return redirect()->back()->with('error', 'Partner not found. Please check the username.');
         }
-    
+
         // Get admin info
         $admin = Admin::orderBy('id', 'asc')->first();
         if (!$admin) {
             return redirect()->back()->with('error', 'Admin not found.');
         }
-    
+
         // Combine message
         $msgCombine = "
             <p>Der Kunde möchte mit einem nicht registrierten Partner buchen. Hier sind die Details:</p>
@@ -1922,11 +1922,11 @@ if ($partner && $partner->latitude && $partner->longitude) {
             </ul>
             <p>Mit freundlichen Grüßen,<br>Fineme-Team</p>
         ";
-    
 
-    
+
+
         $heading = "Fineme Non Partner Create Booking " . $bookingDate . " " . $bookingTime;
-    
+
         // Modify message for email type
         if ($email_type) {
             if ($email_type == "update_partner") {
@@ -1939,7 +1939,7 @@ if ($partner && $partner->latitude && $partner->longitude) {
                 $heading = "Der nicht registrierte Partner möchte seine Daten löschen";
             }
         }
-    
+
         // Prepare email data
         $data = [
             'admin' => false,
@@ -1949,22 +1949,22 @@ if ($partner && $partner->latitude && $partner->longitude) {
             'address' => $address, // Add address here
             'link' => url('salon-non-partners/' . $partner->slug),
         ];
-    
+
         // Attempt to send email
         try {
             NotificationMailSend::dispatch($data, 'email_notification', $admin);
             Log::info('Email dispatch successful.');
-    
+
             // Set success message in the session
             session()->flash('success', 'Ihre Buchung war erfolgreich. Sie werden von uns benachrichtigt, sobald der Dienstleister die Buchung bestätigt hat.');
             return redirect()->back();
         } catch (\Exception $e) {
             Log::error('Error sending email: ' . $e->getMessage());
-    
+
             // Set error message in the session
             session()->flash('error', 'Es gab ein Problem beim Senden Ihrer Buchungsanfrage. Bitte versuchen Sie es später erneut.');
             return redirect()->back();
         }
     }
-    
+
 }
