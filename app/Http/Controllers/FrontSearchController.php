@@ -245,7 +245,7 @@ class FrontSearchController extends Controller
         $partnersCount = $partners->count();
         $nonPartnersCount = $nonPartners->count();
 
-        // Largest and nearby Cities FIXED By Farhan 
+        // Largest and nearby Cities FIXED By Farhan
             $largestCities = SeoCategories::where('category_name', $normalized_cat_slug)
             ->orderBy('search_vol', 'asc')
             ->limit(24)
@@ -896,6 +896,7 @@ class FrontSearchController extends Controller
                 $query->where('is_self_service_provider', $is_self_service_provider);
             })
             ->orderBy('distance');
+             $nonRegisterPartners = $nonRegisterPartners->distinct();
             return $nonRegisterPartners;
     }
 
