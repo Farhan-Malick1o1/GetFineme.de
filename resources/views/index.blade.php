@@ -347,8 +347,8 @@
                             </div>
                             <style>
                                 /* .custom-input-group {
-                                            width: fit-content;
-                                        } */
+                                                width: fit-content;
+                                            } */
 
                                 #langSelect {
                                     border: none;
@@ -434,20 +434,25 @@
                                     {{ $category->name }}
                                 </div>
                             @endforeach --}}
+                            @php
+                                $allowedCategories = ['Barbier', 'Friseure', 'Mobiler Friseur'];
+                            @endphp
+
                             @foreach ($categories as $category)
                                 @php
                                     $translated = $category->translations[$currentLocale] ?? null;
                                     $translatedName = $translated['name'] ?? $category->name;
                                     $translatedSlug = $translated['slug'] ?? $category->cat_slug;
                                 @endphp
-                                <div class="tag" data-id="{{ $category->id }}"
-                                    data-name="{{ strtolower($translatedName) }}" data-slug="{{ $translatedSlug }}">
-                                    {{ $translatedName }}
-                                </div>
-                                {{-- <script>
-                                    console.log('Category ID:', {{ $category->id }} + ' - Name:', '{{ $translatedName }}' + ' - Slug:', '{{ $translatedSlug }}');
-                                </script> --}}
+
+                                @if (in_array($translatedName, $allowedCategories))
+                                    <div class="tag" data-id="{{ $category->id }}"
+                                        data-name="{{ strtolower($translatedName) }}" data-slug="{{ $translatedSlug }}">
+                                        {{ $translatedName }}
+                                    </div>
+                                @endif
                             @endforeach
+
                         </div>
                     </form>
 
@@ -481,8 +486,8 @@
                 <p class="bannerText2 ">Entwickelt in Europa, Deutschland<img
                         src="{{ asset('frontend/header/germany.png') }}" width="46px" alt="">
                     {{ __('und von Kunden
-                                        geliebt ❤️ Weltweit von über
-                                        10000 Beauty-Salons und mobilen Beauty Dienstleistern vertraut.') }}
+                                                            geliebt ❤️ Weltweit von über
+                                                            10000 Beauty-Salons und mobilen Beauty Dienstleistern vertraut.') }}
                 </p>
                 <br>
 
@@ -1843,7 +1848,7 @@
             // const selectedLocale = document.getElementById('langSelect').value;
             // const selectedLocale = document.getElementById('langSelect').value || 'de-DE';
             // const selectedLocale = document.getElementById('langSelect').value;
-            const selectedCountryCode = document.getElementById('country_code').value.toLowerCase();
+            const selectedCountryCode = document.getElementById('country_code').value.toLowerCase() || 'de-DE';
 
             switch (selectedCountryCode) {
                 case 'de':
