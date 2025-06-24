@@ -628,7 +628,7 @@
                                         @php
                                             $allowedCategories = ['Barbier', 'Friseure', 'Mobiler Friseur'];
                                         @endphp
-                                        
+
                                         <div class="category-dropdown">
                                             <input type="text" id="categoryInput" autocomplete="off"
                                                 placeholder="Barbier"
@@ -1133,13 +1133,19 @@
                             <div class="col-12 col-sm-4 navbar-light">
                                 <h5 class="text-dark">@lang('Services')</h5>
                                 <ul class="footer-navbar-nav list-unstyled mb-0">
-                                    <li class="mb-3 footer-nav-item">
+                                    {{-- <li class="mb-3 footer-nav-item">
                                         <a class="footer-nav-link" href="#">Nägel</a>
-                                    </li>
+                                    </li> --}}
                                     <li class="mb-3 footer-nav-item">
                                         <a class="footer-nav-link" href="#">Friseure</a>
                                     </li>
+                                      <li class="mb-3 footer-nav-item">
+                                        <a class="footer-nav-link" href="#">Barbier</a>
+                                    </li>
                                     <li class="mb-3 footer-nav-item">
+                                        <a class="footer-nav-link" href="#">Mobiler Friseur</a>
+                                    </li>
+                                    {{-- <li class="mb-3 footer-nav-item">
                                         <a class="footer-nav-link" href="#">Massagen</a>
                                     </li>
                                     <li class="mb-3 footer-nav-item">
@@ -1147,23 +1153,23 @@
                                     </li>
                                     <li class="mb-3 footer-nav-item">
                                         <a class="footer-nav-link" href="#">Fußpflege</a>
-                                    </li>
+                                    </li> --}}
                                 </ul>
-                                <ul class="footer-navbar-nav list-unstyled mb-0">
+                                {{-- <ul class="footer-navbar-nav list-unstyled mb-0"> --}}
 
-                                    <li class="mb-3 footer-nav-item">
+                                    {{-- <li class="mb-3 footer-nav-item">
                                         <a class="footer-nav-link" href="#">Barbier</a>
-                                    </li>
-                                    <li class="mb-3 footer-nav-item">
+                                    </li> --}}
+                                    {{-- <li class="mb-3 footer-nav-item">
                                         <a class="footer-nav-link" href="#">Stylist</a>
                                     </li>
                                     <li class="mb-3 footer-nav-item">
                                         <a class="footer-nav-link" href="#">Hundefriseur</a>
-                                    </li>
-                                    <li class="mb-3 footer-nav-item">
+                                    </li> --}}
+                                    {{-- <li class="mb-3 footer-nav-item">
                                         <a class="footer-nav-link" href="#">Mobiler Friseur</a>
-                                    </li>
-                                </ul>
+                                    </li> --}}
+                                {{-- </ul> --}}
 
                                 {{-- <ul class="footer-navbar-nav list-unstyled mb-0">
                                     @foreach ($services as $service)
@@ -1174,7 +1180,7 @@
                                 </ul> --}}
                             </div>
 
-                            <div class="col-12 col-sm-4 navbar-light">
+                            <div class="col-12 col-sm-4 navbar-light ">
                                 <h5 class="text-dark">@lang('Legal')</h5>
                                 <ul class="footer-navbar-nav list-unstyled mb-0">
                                     <li class="mb-3 footer-nav-item"><a class="footer-nav-link"
@@ -1206,8 +1212,8 @@
                     </div>
                 </div>
             </div>
-            <div class="row text-dark text-center ">
-                <div class="col-12" style="background: #FCFCFC;
+            <div class="row mt-5 text-dark text-center ">
+                <div class="col-12 " style="background: #FCFCFC;
             padding: 20px;">
                     @lang('Copyright ') <?= date('Y') ?> | @lang('All Rights Reserved')
                 </div>

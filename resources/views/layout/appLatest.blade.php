@@ -873,37 +873,43 @@ document.addEventListener("click", function(event) {
                                         @endforeach
                                     </ul> --}}
                                     <ul class="footer-navbar-nav list-unstyled mb-0">
-                                        <li class="mb-3 footer-nav-item">
-                                            <a class="footer-nav-link" href="#">Nägel</a>
-                                        </li>
+                                        <!--<li class="mb-3 footer-nav-item">-->
+                                        <!--    <a class="footer-nav-link" href="#">Nägel</a>-->
+                                        <!--</li>-->
                                         <li class="mb-3 footer-nav-item">
                                             <a class="footer-nav-link" href="#">Friseure</a>
                                         </li>
-                                        <li class="mb-3 footer-nav-item">
-                                            <a class="footer-nav-link" href="#">Massagen</a>
-                                        </li>
-                                        <li class="mb-3 footer-nav-item">
-                                            <a class="footer-nav-link" href="#">Kosmetik</a>
-                                        </li>
-                                        <li class="mb-3 footer-nav-item">
-                                            <a class="footer-nav-link" href="#">Fußpflege</a>
-                                        </li>
-                                    </ul>
-                                    <ul class="footer-navbar-nav list-unstyled mb-0">
-                                        
-                                        <li class="mb-3 footer-nav-item">
+                                         <li class="mb-3 footer-nav-item">
                                             <a class="footer-nav-link" href="#">Barbier</a>
-                                        </li>
-                                        <li class="mb-3 footer-nav-item">
-                                            <a class="footer-nav-link" href="#">Stylist</a>
-                                        </li>
-                                        <li class="mb-3 footer-nav-item">
-                                            <a class="footer-nav-link" href="#">Hundefriseur</a>
                                         </li>
                                         <li class="mb-3 footer-nav-item">
                                             <a class="footer-nav-link" href="#">Mobiler Friseur</a>
                                         </li>
+                                        <!--<li class="mb-3 footer-nav-item">-->
+                                        <!--    <a class="footer-nav-link" href="#">Massagen</a>-->
+                                        <!--</li>-->
+                                        <!--<li class="mb-3 footer-nav-item">-->
+                                        <!--    <a class="footer-nav-link" href="#">Kosmetik</a>-->
+                                        <!--</li>-->
+                                        <!--<li class="mb-3 footer-nav-item">-->
+                                        <!--    <a class="footer-nav-link" href="#">Fußpflege</a>-->
+                                        <!--</li>-->
                                     </ul>
+                                    {{-- <ul class="footer-navbar-nav list-unstyled mb-0"> --}}
+                                        
+                                        {{-- <li class="mb-3 footer-nav-item">
+                                            <a class="footer-nav-link" href="#">Barbier</a>
+                                        </li> --}}
+                                        <!--<li class="mb-3 footer-nav-item">-->
+                                        <!--    <a class="footer-nav-link" href="#">Stylist</a>-->
+                                        <!--</li>-->
+                                        <!--<li class="mb-3 footer-nav-item">-->
+                                        <!--    <a class="footer-nav-link" href="#">Hundefriseur</a>-->
+                                        <!--</li>-->
+                                        {{-- <li class="mb-3 footer-nav-item">
+                                            <a class="footer-nav-link" href="#">Mobiler Friseur</a>
+                                        </li> --}}
+                                    {{-- </ul> --}}
                                 </div>
                             </div>
 
