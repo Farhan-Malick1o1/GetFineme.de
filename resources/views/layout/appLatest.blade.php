@@ -691,40 +691,131 @@ $language_id = $language ? $language->id : 1; // fallback to 1 or default
                                             alt="">
                                     </a>
                                 </div>
-                                 <style>
-#lang_select+.select2-container .select2-selection--single {
-    box-sizing: border-box;
-    cursor: pointer;
-    height: 35px;
-    user-select: none;
-    -webkit-user-select: none;
-    padding: 10px;
-    display: flex !important;
-    align-items: center !important;
-}
- #lang_select+.select2-container--default .select2-selection--single .select2-selection__arrow b {
-    border-color: #888 transparent transparent transparent;
-    border-style: solid;
-    border-width: 5px 4px 0 4px;
-    height: 0;
-    left: 50%;
-    margin-left: -11px;
-    margin-top: 0px;
-    position: absolute;
-    top: 50%;
-    width: 0;
-}
-                        </style>
-
-<div id="lang_select2" class="language-switcher">
-    <select class="language-select" id="lang_select" style="width: 200px;">
-        <option value="{{ url('/change-language/de') }}" {{ app()->getLocale() == 'de' ? 'selected' : '' }}>Deutsch (de-DE)</option>
-        {{-- <option value="{{ url('/change-language/at') }}" {{ app()->getLocale() == 'at' ? 'selected' : '' }}>Deutsch (de-AT)</option>
-        <option value="{{ url('/change-language/ch') }}" {{ app()->getLocale() == 'ch' ? 'selected' : '' }}>Deutsch (de-CH)</option> --}}
-        <option value="{{ url('/change-language/en') }}" {{ app()->getLocale() == 'en' ? 'selected' : '' }}>English (en)</option>
-        <option value="{{ url('/change-language/nl') }}" {{ app()->getLocale() == 'nl' ? 'selected' : '' }}>Nederlands (nl-NL)</option>
+                                {{-- <div id="lang_select2" class="language-switcher">
+    <select class="language-select" id="lang_select" style="width: 250px;">
+        <option data-flag="gb" value="{{ url('/change-language/en') }}" {{ app()->getLocale() == 'en' ? 'selected' : '' }}>English</option>
+        <option data-flag="de" value="{{ url('/change-language/de') }}" {{ app()->getLocale() == 'de' ? 'selected' : '' }}>Deutsch</option>
+        <option data-flag="fr" value="{{ url('/change-language/fr') }}" {{ app()->getLocale() == 'fr' ? 'selected' : '' }}>Français</option>
+        <option data-flag="nl" value="{{ url('/change-language/nl') }}" {{ app()->getLocale() == 'nl' ? 'selected' : '' }}>Nederlands</option>
     </select>
+</div> --}}
+                                <div class="language-switcher-wrapper">
+    <div class="current-language" onclick="toggleLanguageDropdown()">
+        <img src="https://flagcdn.com/24x18/de.png" alt="Deutsch">
+        Deutsch
+        {{-- <span class="arrow"></span> --}}
+    </div>
+
+    <div class="language-dropdown" id="languageDropdown">
+        <div class="language-grid">
+            <a href="{{ url('/change-language/en') }}" {{ app()->getLocale() == 'en' ? 'selected' : '' }}><img src="https://flagcdn.com/24x18/gb.png"> English</a>
+            <a href="{{ url('/change-language/de') }}" {{ app()->getLocale() == 'de' ? 'selected' : '' }}><img src="https://flagcdn.com/24x18/de.png"> Deutsch</a>
+            {{-- <a href="{{ url('/change-language/fr') }}" {{ app()->getLocale() == 'fr' ? 'selected' : '' }}><img src="https://flagcdn.com/24x18/fr.png"> Français</a> --}}
+            <a href="{{ url('/change-language/nl') }}" {{ app()->getLocale() == 'nl' ? 'selected' : '' }}><img src="https://flagcdn.com/24x18/nl.png"> Nederlands</a>
+        </div>
+    </div>
 </div>
+<style>
+    .language-switcher-wrapper {
+    position: relative;
+    display: inline-block;
+    font-family: Arial, sans-serif;
+    z-index: 999;
+}
+
+.current-language {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    background: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    min-width: 130px;
+}
+
+.current-language img {
+    width: 20px;
+    height: auto;
+}
+
+.language-dropdown {
+    display: none;
+    position: absolute;
+    background: #fff;
+    border: 1px solid #ccc;
+    padding: 12px;
+    border-radius: 10px;
+    bottom: 100%;         /* ← Opens upward */
+    left: 0;
+    margin-bottom: 8px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    width: 420px;
+}
+
+
+.language-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.language-grid a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #000;
+    font-size: 13px;
+}
+
+.language-grid img {
+    width: 20px;
+    height: 15px;
+    border-radius: 2px;
+}
+@media (max-width: 768px) {
+    .language-dropdown {
+        width: 90vw;
+        left: -20px; /* Adjust if needed to align under toggle */
+        border-radius: 0 0 10px 10px;
+        padding: 10px;
+    }
+
+    .language-grid {
+        grid-template-columns: repeat(2, 1fr); /* From 4 to 2 */
+        gap: 8px;
+    }
+
+    .language-grid a {
+        font-size: 14px;
+        padding: 4px 0;
+    }
+
+    .current-language {
+        min-width: auto;
+        font-size: 14px;
+    }
+}
+
+</style>
+<script>
+function toggleLanguageDropdown() {
+    const dropdown = document.getElementById('languageDropdown');
+    dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+}
+
+document.addEventListener("click", function(event) {
+    const wrapper = document.querySelector('.language-switcher-wrapper');
+    if (!wrapper.contains(event.target)) {
+        document.getElementById('languageDropdown').style.display = 'none';
+    }
+});
+</script>
+
+
                             @endforeach
                         </div>
                         

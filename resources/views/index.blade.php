@@ -393,7 +393,7 @@
                                             </li>
                                         @endforeach --}}
                                     @php
-                                        $allowedCategories = ['Barbier', 'Friseure', 'Mobiler Frisuer'];
+                                        $allowedCategories = ['Barbier', 'Friseure', 'Mobiler Friseur'];
                                     @endphp
 
                                     @foreach ($categories as $category)

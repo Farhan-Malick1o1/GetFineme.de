@@ -613,7 +613,7 @@
                                     <!-- Was? -->
                                     <div class="search-section">
                                         <label for="was">Was?</label>
-                                        <div class="category-dropdown">
+                                        {{-- <div class="category-dropdown">
                                             <input type="text" id="categoryInput" autocomplete="off"
                                                 placeholder="Barbier"
                                                 value="{{ $categoryname ?? $normalized_cat_slug ?? '' }}">
@@ -624,7 +624,27 @@
                                                     </li>
                                                 @endforeach
                                             </ul>
-                                        </div>
+                                        </div> --}}
+                                        @php
+    $allowedCategories = ['Barbier', 'Friseure', 'Mobiler Friseur'];
+@endphp
+
+<div class="category-dropdown">
+    <input type="text" id="categoryInput" autocomplete="off"
+        placeholder="Barbier"
+        value="{{ $categoryname ?? $normalized_cat_slug ?? '' }}">
+
+    <ul id="categoryList" class="dropdown-menu">
+        @foreach ($categories as $category)
+            @if (in_array($category->name, $allowedCategories))
+                <li data-id="{{ $category->id }}" style="font-weight: 300">
+                    {{ $category->name }}
+                </li>
+            @endif
+        @endforeach
+    </ul>
+</div>
+
                                         <style>
                                             .category-dropdown {
                                                 position: relative;
