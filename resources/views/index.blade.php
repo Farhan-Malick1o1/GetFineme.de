@@ -344,9 +344,9 @@
                                 </div>
                                 <style>
                                 
-                                    .custom-input-group {
+                                    /* .custom-input-group {
                                         width: fit-content;
-                                    }
+                                    } */
 
                                     #langSelect {
                                         border: none;
@@ -552,7 +552,7 @@
             </div>
         </div>
     </div>
-    
+
     {{-- Categories Section --}}
     <div class="container-fluid bg-white conFluid text-center">
         <div class="container conFluid">

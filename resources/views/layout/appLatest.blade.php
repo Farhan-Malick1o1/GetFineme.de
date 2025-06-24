@@ -498,40 +498,7 @@ $language_id = $language ? $language->id : 1; // fallback to 1 or default
                                 }); // Smooth scroll to sign-up section
                             }
                         </script>
-                            <style>
-#lang_select+.select2-container .select2-selection--single {
-    box-sizing: border-box;
-    cursor: pointer;
-    height: 35px;
-    user-select: none;
-    -webkit-user-select: none;
-    padding: 10px;
-    display: flex !important;
-    align-items: center !important;
-}
- #lang_select+.select2-container--default .select2-selection--single .select2-selection__arrow b {
-    border-color: #888 transparent transparent transparent;
-    border-style: solid;
-    border-width: 5px 4px 0 4px;
-    height: 0;
-    left: 50%;
-    margin-left: -11px;
-    margin-top: 0px;
-    position: absolute;
-    top: 50%;
-    width: 0;
-}
-                        </style>
-
-<div id="lang_select2" class="language-switcher">
-    <select class="language-select" id="lang_select" style="width: 200px;">
-        <option value="{{ url('/change-language/de') }}" {{ app()->getLocale() == 'de' ? 'selected' : '' }}>Deutsch (de-DE)</option>
-        <option value="{{ url('/change-language/at') }}" {{ app()->getLocale() == 'at' ? 'selected' : '' }}>Deutsch (de-AT)</option>
-        <option value="{{ url('/change-language/ch') }}" {{ app()->getLocale() == 'ch' ? 'selected' : '' }}>Deutsch (de-CH)</option>
-        <option value="{{ url('/change-language/en') }}" {{ app()->getLocale() == 'en' ? 'selected' : '' }}>English (en)</option>
-        <option value="{{ url('/change-language/nl') }}" {{ app()->getLocale() == 'nl' ? 'selected' : '' }}>Nederlands (nl-NL)</option>
-    </select>
-</div>
+                           
 
 
                         <ul class="navbar-nav ">
@@ -700,6 +667,7 @@ $language_id = $language ? $language->id : 1; // fallback to 1 or default
         <footer class="navColr pt-5 ">
             <div class="container  navColr">
                 <div class="row">
+                    
                     @foreach ($footer_section as $footer_data)
                         <div class="col-md-4 pl-5 pl-lg-0 pl-xl-0 ">
                             <img src="{{ asset(getOption('logo')) }}" alt="" class="img-fluid"
@@ -723,9 +691,45 @@ $language_id = $language ? $language->id : 1; // fallback to 1 or default
                                             alt="">
                                     </a>
                                 </div>
+                                 <style>
+#lang_select+.select2-container .select2-selection--single {
+    box-sizing: border-box;
+    cursor: pointer;
+    height: 35px;
+    user-select: none;
+    -webkit-user-select: none;
+    padding: 10px;
+    display: flex !important;
+    align-items: center !important;
+}
+ #lang_select+.select2-container--default .select2-selection--single .select2-selection__arrow b {
+    border-color: #888 transparent transparent transparent;
+    border-style: solid;
+    border-width: 5px 4px 0 4px;
+    height: 0;
+    left: 50%;
+    margin-left: -11px;
+    margin-top: 0px;
+    position: absolute;
+    top: 50%;
+    width: 0;
+}
+                        </style>
+
+<div id="lang_select2" class="language-switcher">
+    <select class="language-select" id="lang_select" style="width: 200px;">
+        <option value="{{ url('/change-language/de') }}" {{ app()->getLocale() == 'de' ? 'selected' : '' }}>Deutsch (de-DE)</option>
+        {{-- <option value="{{ url('/change-language/at') }}" {{ app()->getLocale() == 'at' ? 'selected' : '' }}>Deutsch (de-AT)</option>
+        <option value="{{ url('/change-language/ch') }}" {{ app()->getLocale() == 'ch' ? 'selected' : '' }}>Deutsch (de-CH)</option> --}}
+        <option value="{{ url('/change-language/en') }}" {{ app()->getLocale() == 'en' ? 'selected' : '' }}>English (en)</option>
+        <option value="{{ url('/change-language/nl') }}" {{ app()->getLocale() == 'nl' ? 'selected' : '' }}>Nederlands (nl-NL)</option>
+    </select>
+</div>
                             @endforeach
                         </div>
+                        
                     @endforeach
+                    
                     <div class="col-md-8 pl-5 pl-lg-0 pl-xl-0 ">
                         <div class="row pt-0 ">
                             <div class="col-12 col-sm-4 navbar-light  ">
