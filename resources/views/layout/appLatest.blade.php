@@ -1,0 +1,1087 @@
+@php
+    $local = \App::getLocale();
+    $language = App\Models\Language::where('code', $local)->first();
+$language_id = $language ? $language->id : 1; // fallback to 1 or default
+
+    // dd( $language_id);
+    $footer_section = App\Models\ThemeManagement::where('slug', 'footer-section')
+        ->where('language', $language_id)
+        ->first();
+        // dd($footer_section);
+    $footer_section = json_decode($footer_section->data);
+    $services = App\Models\PartnerCategory::Where('status', 1)->get('name');
+    $app_section = App\Models\ThemeManagement::where('slug', 'app-section')->where('language', $language_id)->first();
+    $app_section = json_decode($app_section->data);
+
+    $http = isset($_SERVER['HTTPS']) ? 'https://' : 'http://';
+    $domain = $_SERVER['SERVER_NAME'];
+    $url = "$http" . "$domain";
+    $currentUrl = url()->current();
+
+    /*
+    $part=rtrim($_SERVER['SCRIPT_NAME'],basename($_SERVER['SCRIPT_NAME']));
+    $currentUrl2 =  "$http"."$domain"."$part";
+    */
+
+    if (
+        $url == 'http://saloon.fineme.de' ||
+        $url == 'https://saloon.fineme.de' ||
+        $url == 'http://localhost:8000' ||
+        $url == 'http://127.0.0.1'
+    ) {
+        $currentUrl = '';
+    }
+
+@endphp
+
+<!DOCTYPE html>
+<html lang="{{ $local }}">
+
+<head>
+     
+    <meta charset="utf-8">
+    <meta name="title" content="@yield('meta_title', getOption('meta_title', 'Fineme'))">
+    <meta name="title" content="@yield('search_meta_title', getOption('search_meta_title', 'Fineme'))">
+    <meta name="keywords" content="@yield('meta_keywords', getOption('meta_keywords', 'Fineme'))">
+    <meta name="description" content="@yield('meta_description', getOption('meta_description', 'Fineme'))">
+    <link rel="canonical" href="{{ $currentUrl }}" />
+    <meta name="author" content="{{ getOption('site_name', 'Fineme') }}" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="facebook-domain-verification" content="3tdi1rv4k0wcephcreas260bbbu11e" />
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <!-- Title -->
+    <title>@yield('title', getOption('site_name', 'Fineme') . ' - ' . __('Mobiler Beauty Service'))</title>
+
+    <!-- Favicon Icon -->
+    <link rel="shortcut icon" href="{{ asset(App\Models\Setting::getOption('favicon')) }}" />
+
+    <!-- inject css start -->
+
+    <link href="{{ asset('/frontend/css/theme-plugin.css') }}?v={{ getOption('version') }}" rel="stylesheet" />
+    <link href="{{ asset('/frontend/css/theme.min.css') }}?v={{ getOption('version') }}" rel="stylesheet" />
+    <link href="{{ asset('/frontend/css/style.css') }}?v={{ getOption('version') }}" rel="stylesheet" />
+    <link href="{{ asset('/frontend/css/common.css') }}?v={{ getOption('version') }}" rel="stylesheet" />
+    <link href="{{ asset('/frontend/css/slick.css') }}?v={{ getOption('version') }}" rel="stylesheet" />
+    <link href="{{ asset('/frontend/css/slick-theme.css') }}?v={{ getOption('version') }}" rel="stylesheet" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/magnific-popup.min.css"
+        integrity="sha512-+EoPw+Fiwh6eSeRK7zwIKG2MA8i3rV/DGa3tdttQGgWyatG/SkncT53KHQaS5Jh9MNOT3dmFL0FjTY08And/Cw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- inject css end -->
+
+    <!-- Responsive css  -->
+    <link href="{{ asset('/frontend/css/responsive.css') }}?v={{ getOption('version') }}" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ asset('frontend/css/placeholder.css') }}?v={{ getOption('version') }}">
+    <!-- Include the jQuery library -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Include the jQuery Validate script -->
+    <script src="https://ajax.aspnetcdn.com/ajax/jquery.validate/1.11.1/jquery.validate.min.js"></script>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://npmcdn.com/flatpickr/dist/l10n/de.js"></script>
+
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+    <!-- font awesome css  -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+        integrity="sha512-Fo3rlrZj/k7ujTnHg4CGR2D7kSs0v4LLanw2qksYuRlEzO+tcaEPQogQ0KaoGN26/zrn20ImR1DfuLWnOo7aBA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+    <script>
+        (function(w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({
+                'gtm.start': new Date().getTime(),
+                event: 'gtm.js'
+            });
+            var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s),
+                dl = l != 'dataLayer' ? '&l=' + l : '';
+            j.async = true;
+            j.src =
+                'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+            f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-NQ3R69X');
+    </script>
+    <!-- End Google Tag Manager -->
+    <style>
+        .navbar-light .navbar-toggler {
+            border: none !important;
+        }
+
+        /* rabia css */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 105px;
+            right: 25px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+        }
+
+        #whatsappModal .modal-dialog {
+            position: fixed;
+            bottom: -10px;
+            right: 0;
+            margin-right: 20px;
+            margin-bottom: 20px;
+        }
+
+        #whatsappModal .close {
+            height: 30px !important;
+            width: 30px !important;
+            border-radius: 50%;
+            border: 0px !important;
+            background: #000;
+            opacity: 0.7;
+        }
+
+        #whatsappModal .modal-header {
+            background-color: #25d366;
+            border-radius: 30px 30px 0px 0px;
+            color: #fff;
+
+
+        }
+
+        #whatsappModal .modal-content {
+            border-radius: 30px;
+            width: 400px !important;
+            border: none !important;
+
+        }
+
+        .cross {
+            color: #fff !important;
+            font-size: 18px !important;
+        }
+
+        .open-btn {
+            border-radius: 30px;
+            background: #25d366;
+            border: none;
+            padding: 18px 40px 18px 40px !important;
+            font-size: 16px !important;
+        }
+
+        .open-btn:hover {
+            background: #25d366;
+            border: none !important;
+        }
+
+        .chat-bubble {
+            position: relative;
+            background-color: #fff;
+            border-radius: 20px;
+            padding: 10px 20px;
+            margin-left: 10px !important;
+            width: 350px !important;
+            text-align: left;
+            font-family: 'Arial', sans-serif;
+            color: #333;
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .3));
+            transform: translateZ(0);
+        }
+
+        .chat-bubble p {
+            margin: 4px 0;
+        }
+
+        .chat-bubble::before {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: 50%;
+            width: 0;
+            height: 0;
+            border: 20px solid transparent;
+            border-right-color: #FFFFFF;
+            border-left: 0;
+            margin-top: -20px;
+
+        }
+
+        /* Navbar Styling */
+
+
+        .navbar-brand img {
+            height: auto;
+            /* Adjust logo size */
+            width: 120px;
+            /* Adjust width to match the design */
+        }
+
+        .nav-link {
+            color: #333;
+            /* Set the text color for navbar links */
+            font-weight: bold;
+            /* Make the font bold */
+        }
+
+        .nav-link:hover {
+            color: #555;
+            /* Change color on hover */
+        }
+
+        .form-control {
+            border: 2px solid #ccc;
+            /* Add border to the search box */
+        }
+
+        .btn-outline-success {
+            color: #333;
+            /* Button text color */
+            border-color: #ccc;
+            /* Button border color */
+        }
+
+        .btn-outline-success:hover {
+            background-color: #ccc;
+            /* Button hover background color */
+            color: white;
+            /* Button text color when hovered */
+        }
+
+
+
+
+
+
+
+
+
+        /* Base styles for the navbar */
+        .navbar {
+            background-color: #fff;
+            /* Assuming a white background */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            /* Light shadow for depth */
+            border-radius: 10px;
+            /* Rounded corners */
+        }
+
+        .navbar-brand img {
+            max-height: 40px;
+            /* Logo size */
+        }
+
+        .navbar-toggler {
+            border: none;
+            /* Removes border */
+            outline: none;
+            /* Removes outline */
+        }
+
+        .navbar-light .navbar-toggler-icon {
+            background-image: url('data:image/svg+xml;charset=utf8,%3Csvg viewBox=\'0 0 30 30\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath stroke=\'rgba(0, 0, 0, 0.5)\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-miterlimit=\'10\' d=\'M4 7h22M4 15h22M4 23h22\'/%3E%3C/svg%3E');
+            /* Customizing the toggler icon */
+        }
+
+        /* Ensuring the navbar content is aligned properly */
+        .navbar-collapse {
+            justify-content: flex-start;
+            /* Aligns links to the right */
+        }
+
+        /* Styling for nav items on mobile */
+        .navbar-nav {
+            width: 100%;
+        }
+
+        .nav-item {
+            text-align: center;
+            /* Center align the nav links */
+        }
+
+        .nav-link {
+            padding: 8px 12px;
+            font-size: 16px;
+            /* Readable font size */
+        }
+
+        /* Button styles in the navbar */
+        .btn {
+            width: 100%;
+            /* Full width buttons */
+            margin: 4px 0;
+            /* Space between buttons */
+        }
+
+        .site-header {
+            padding: 20px;
+        }
+
+        .page-wrapper {}
+
+        @media (min-width: 992px) {
+            .btn {
+                width: auto;
+                /* Auto width for large screens */
+                margin: 0 10px;
+                /* Space between buttons on large screens */
+            }
+
+            /* Larger screens layout */
+            .navbar-nav {
+                flex-direction: row;
+                justify-content: flex-end;
+                /* Align items to the right on large screens */
+            }
+
+            .nav-item {
+                text-align: left;
+                /* Left align the nav links on large screens */
+            }
+        }
+
+        .page-wrapper {
+            background-color: #F7F7F7;
+
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                background-color: transparent;
+                /* Assuming a white background */
+                box-shadow: 0 0px 0px rgba(0, 0, 0, 0);
+            }
+
+            .page-wrapper {
+                padding: 0;
+            }
+        }
+    </style>
+
+<body>
+
+
+
+    <div class="page-wrapper">
+
+        <!--header start-->
+        {{-- <header class="site-header p-4">
+            <div class="container">
+                <nav class="navbar navbar-expand-lg navbar-light">
+                    
+                    <a class="navbar-brand" href="{{ url('/') }}">
+                        <img src="{{ asset(App\Models\Setting::getOption('logo')) }}" alt="FineMe"
+                            style="height: 40px;">
+                    </a>
+
+                    <button class="navbar-toggler" type="button" data-toggle="collapse"
+                        data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse ml-5" id="navbarSupportedContent">
+                        <ul class="navbar-nav mr-auto">
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ url('/') }}">Startseite</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ url('/faq-contact') }}">Kontakt</a>
+                            </li>
+                            @if (!Auth::check())
+                            <li class="nav-item {{ request()->is('partner/register') ? 'active' : '' }}">
+                                <a href="{{ url('partner/register') }}" class="nav-link"
+                                    style="text-transform: unset">@lang('Become a partner')</a>
+                            </li>
+                        @endif
+                        </ul>
+                        <ul class="navbar-nav mr-auto bg-secondary">
+                        
+                            @if (Auth::check())
+                                <li class="nav-item {{ request()->is('/account-settings') ? 'active' : '' }}">
+                                    <a href="{{ url(Auth::user()->role_name . '/account-settings') }}" class="nav-link"
+                                        style="text-transform: unset">@lang('My Account')</a>
+                                </li>
+                            @endif
+
+                            <li class="nav-item d-flex flex-column w-50 m-auto ">
+
+                                @if (Auth::check())
+                                    <a class="btn  btn-primary  d-sm-block d-lg-none  text-capitalize {{ request()->is('/dashboard') ? 'active' : '' }}"
+                                        href="{{ url(Auth::user()->role_name . '/dashboard') }}">@lang('My Profile')</a>
+                                @else
+                                    <a class="btn  btn-primary mb-3 d-sm-block d-lg-none  text-capitalize {{ request()->is('/login') ? 'active' : '' }}"
+                                        href="{{ url('/login') }}">@lang('login')</a>
+                                    <a class="btn  btn-primary d-sm-block d-lg-none text-capitalize {{ request()->is('/register') ? 'active' : '' }}"
+                                        href="{{ url('/register') }}">@lang('register')</a>
+                                @endif
+
+
+                            </li>
+                            @if (Auth::check())
+                                <a class="btn  btn-primary mr-3 ml-4 d-none  d-lg-block text-capitalize"
+                                    href="{{ url(Auth::user()->role_name . '/dashboard') }}">@lang('My Profile')</a>
+                            @else
+                                <a class="btn  btn-primary mr-3 ml-4 d-none d-lg-block text-capitalize"
+                                    href="{{ url('/login') }}">@lang('login')</a>
+                                <a class="btn  btn-primary  d-none d-lg-block text-capitalize"
+                                    href="{{ url('/register') }}">@lang('register')</a>
+                            @endif
+                        </ul>
+                     
+                    </div>
+                </nav>
+
+            </div>
+        </header> --}}
+
+        <header class="site-header">
+            <div class="container">
+                <nav class="navbar p-2 navbar-expand-lg navbar-light">
+                    <!-- Brand/logo -->
+                    <a class="navbar-brand" href="{{ url('/') }}">
+                        <img src="{{ asset(App\Models\Setting::getOption('logo')) }}" alt="FineMe"
+                            style="height: 40px;">
+                    </a>
+
+                    <!-- Toggler/collapsibe Button -->
+                    <button class="navbar-toggler" type="button" data-toggle="collapse"
+                        data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <!-- Navbar links -->
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav " style="justify-content: center">
+                            <li class="nav-item ">
+                                <a class="nav-link text-dark" href="{{ url('/') }}">Startseite</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" href="{{ url('/faq-contact') }}">Kontakt</a>
+                            </li>
+                           
+                            @if (!Auth::check())
+                                <li class="nav-item {{ request()->is('partner/register') ? 'active' : '' }}">
+                                    <a href="{{ url('partner/register') }}"
+                                        class="nav-link text-dark {{ request()->is('partner/register') ? 'active-link' : '' }}"
+                                        style="text-transform: unset; color: #0000008C;">
+                                        @lang('Become a partner')
+                                    </a>
+                                </li>
+                                <style>
+                                    .active-link {
+                                        color: #ca9e3f !important;
+                                    }
+                                </style>
+                            @endif
+
+                            @if (request()->is('partner/register'))
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" href="#"
+                                        onclick="redirectToPricing()">Preise</a>
+                                </li>
+                            @endif
+                        </ul>
+                        <script>
+                            function redirectToPricing() {
+                                const pricingSection = document.getElementById('pricingSection');
+                                pricingSection.style.display = ''; // Show the sign-up section
+                                window.scrollTo({
+                                    top: pricingSection.offsetTop,
+                                    behavior: 'smooth'
+                                }); // Smooth scroll to sign-up section
+                            }
+                        </script>
+                            <style>
+#lang_select+.select2-container .select2-selection--single {
+    box-sizing: border-box;
+    cursor: pointer;
+    height: 35px;
+    user-select: none;
+    -webkit-user-select: none;
+    padding: 10px;
+    display: flex !important;
+    align-items: center !important;
+}
+ #lang_select+.select2-container--default .select2-selection--single .select2-selection__arrow b {
+    border-color: #888 transparent transparent transparent;
+    border-style: solid;
+    border-width: 5px 4px 0 4px;
+    height: 0;
+    left: 50%;
+    margin-left: -11px;
+    margin-top: 0px;
+    position: absolute;
+    top: 50%;
+    width: 0;
+}
+                        </style>
+
+<div id="lang_select2" class="language-switcher">
+    <select class="language-select" id="lang_select" style="width: 200px;">
+        <option value="{{ url('/change-language/de') }}" {{ app()->getLocale() == 'de' ? 'selected' : '' }}>Deutsch (de-DE)</option>
+        <option value="{{ url('/change-language/at') }}" {{ app()->getLocale() == 'at' ? 'selected' : '' }}>Deutsch (de-AT)</option>
+        <option value="{{ url('/change-language/ch') }}" {{ app()->getLocale() == 'ch' ? 'selected' : '' }}>Deutsch (de-CH)</option>
+        <option value="{{ url('/change-language/en') }}" {{ app()->getLocale() == 'en' ? 'selected' : '' }}>English (en)</option>
+        <option value="{{ url('/change-language/nl') }}" {{ app()->getLocale() == 'nl' ? 'selected' : '' }}>Nederlands (nl-NL)</option>
+    </select>
+</div>
+
+
+                        <ul class="navbar-nav ">
+                            @if (Auth::check())
+                            
+                                {{-- <li class="nav-item ">
+                                    <a href="{{ url(Auth::user()->role_name . '/account-settings') }}"
+                                        class=" btn btn d-sm-block text-capitalize "
+                                        style="text-transform: unset; width: 50%;color:rgba(0, 0, 0, .55)">@lang('My Account')</a>
+                                </li> --}}
+                                {{-- <li class="nav-item w-25">
+
+                                    <a class="nav-link btn btn-primary d-sm-block d-lg-none text-capitalize {{ request()->is('/dashboard') ? 'active' : '' }}"
+                                        href="{{ url(Auth::user()->role_name . '/dashboard') }}">@lang('My Profile')</a>
+                                </li> --}}
+                            @else
+                                <li class="nav-item">
+                                    <a class="nav-link btn btn  mb-3 d-sm-block d-lg-none text-capitalize {{ request()->is('/login') ? 'active' : '' }}"
+                                        href="{{ url('/login') }}">@lang('login')</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a style="border-radius:8px"
+                                        class="nav-link btn btn-primary d-sm-block d-lg-none text-capitalize {{ request()->is('/partner/register') ? 'active' : '' }}"
+                                        href="{{ url('/partner/register') }}">@lang('register')</a>
+                                </li>
+                            @endif
+                            </li>
+                            <div class="collapse navbar-collapse" id="navbarNav">
+                                <ul class="navbar-nav ml-auto align-items-center">
+                                    {{-- Language Dropdown --}}
+                                    {{-- filepath: c:\xampp\htdocs\fineme-webapp-dev\resources\views\layout\appLatest.blade.php --}}
+{{-- filepath: c:\xampp\htdocs\fineme-webapp-dev\resources\views\layout\appLatest.blade.php --}}
+{{-- <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-toggle="dropdown" aria-expanded="false">
+        {{ strtoupper(app()->getLocale()) }}
+    </a>
+    <div class="dropdown-menu" aria-labelledby="languageDropdown">
+        <a class="dropdown-item" href="{{ url('/en') }}">English</a>
+        <a class="dropdown-item" href="{{ url('/de-DE') }}">German (Germany)</a>
+        <a class="dropdown-item" href="{{ url('/de-AT') }}">German (Austria)</a>
+        <a class="dropdown-item" href="{{ url('/nl-NL') }}">Dutch (Netherlands)</a>
+        <a class="dropdown-item" href="{{ url('/de-CH') }}">German (Switzerland)</a>
+    </div>
+</li> --}}
+                                </ul>
+                            </div>
+                            <script>
+                                function changeLanguage(locale) {
+                                    axios.post('/change-language', { locale: locale })
+                                        .then(response => {
+                                            if (response.data.success) {
+                                                location.reload(); // Reload the page to apply the new language
+                                            } else {
+                                                alert(response.data.message);
+                                            }
+                                        })
+                                        .catch(error => {
+                                            console.error('Error changing language:', error);
+                                        });
+                                }
+                            </script>
+                            @if (Auth::check())
+                                <a class="btn btn-primary mr-3  d-lg-block text-capitalize"
+                                    href="{{ url(Auth::user()->role_name . '/dashboard') }}">@lang('My Profile')</a>
+                            @else
+                                <a class="btn btn d-none d-lg-block text-capitalize text-dark"
+                                    style="text-transform: unset;" href="{{ url('/login') }}">@lang('login')</a>
+
+                                <a style="border-radius:8px" class="btn btn-primary d-none d-lg-block text-capitalize"
+                                    href="{{ url('/partner/register') }}">@lang('register')</a>
+                            @endif
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+
+        <!--header end-->
+
+        @yield('content')
+
+        <div class="container-fluid bg-light text-center py-5">
+            <div class="container bg-light text-center">
+                @if (!request()->is('partner/register'))
+                    <!--newsletter start-->
+                    <section class="">
+                        <div class="container">
+                            <div class="row justify-content-center">
+                                <div class="col-12 col-md-6">
+                                    <div class="text-center">
+                                        <h3 class="heading">@lang('Newsletter')</h3>
+                                        <p>@lang('You will be informed by email about exclusive offers and current beauty trends in your area').</p>
+                                        <div class="message pb-2" id="show-news-message"></div>
+
+                                        <!-- Custom form with button inside input field -->
+                                        <form id="newsletter-form" class="group position-relative">
+                                            @csrf
+                                            <input type="email" class="form-control" name="email" id="mc-email"
+                                                placeholder="{{ __('Email Address') }}" required>
+                                            <button type="submit"
+                                                class="btn btn-primary inside-btn">@lang('Subscribe')</button>
+                                        </form>
+
+                                        <div class="help-block with-errors email-error p-3"
+                                            style="position: inherit;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <!--newsletter end-->
+                @endif
+            </div>
+        </div>
+        <style>
+            .group {
+                position: relative;
+                display: flex;
+                align-items: center;
+            }
+
+            #mc-email {
+                width: 100%;
+
+                border-radius: 25px;
+                padding-right: 100px;
+                /* Space for the button, adjust as needed */
+                box-sizing: border-box;
+                /* Ensure padding is included in width */
+            }
+
+            .inside-btn {
+                position: absolute;
+                right: -10px;
+                top: 0;
+                height: 100%;
+                border-radius: 25px;
+                padding: 0 15px;
+                /* Adjust padding to fit the button inside the input */
+                border-top-left-radius: 0;
+                border-bottom-left-radius: 0;
+                white-space: nowrap;
+                /* Prevent button text from breaking into multiple lines */
+            }
+
+            @media (max-width: 576px) {
+
+                /* Adjust for mobile views */
+                #mc-email {
+                    padding-right: 90px;
+                    /* Slightly smaller space for button */
+                }
+
+                .inside-btn {
+                    width: 36%;
+                    top: -4px;
+                    padding: 0 10px;
+                    /* Reduce padding for smaller buttons */
+                    font-size: 14px;
+                    /* Adjust font size for mobile */
+                }
+            }
+        </style>
+
+        <footer class="navColr pt-5 ">
+            <div class="container  navColr">
+                <div class="row">
+                    @foreach ($footer_section as $footer_data)
+                        <div class="col-md-4 pl-5 pl-lg-0 pl-xl-0 ">
+                            <img src="{{ asset(getOption('logo')) }}" alt="" class="img-fluid"
+                                style="height: 50px">
+                            @if (Request::is('/'))
+                                <p class="pt-3 pr-5 text-light">
+                                    FineMe ist Ihr One-Stop-Shop fur alles, was mit Ihrer Pflege zu tun hat
+                                </p>
+                            @endif
+                            @if (Request::is('partner/register'))
+                                <p class="pt-3 pr-5 text-light">FineMe: Dein Beauty-Booster!</p>
+                            @endif
+                            @foreach ($app_section as $app_data)
+                                <div>
+                                    <a href="{{ $app_data->android_app_url }}" target="_blank">
+                                        <img class=" mb-2 mr-1" height="40"
+                                            src="{{ asset('/frontend/apple.svg') }}" alt=""></a>
+
+                                    <a href="{{ $app_data->ios_app_url }}" target="_blank">
+                                        <img class="mb-2" height="40" src="{{ asset('/frontend/google.svg') }}"
+                                            alt="">
+                                    </a>
+                                </div>
+                            @endforeach
+                        </div>
+                    @endforeach
+                    <div class="col-md-8 pl-5 pl-lg-0 pl-xl-0 ">
+                        <div class="row pt-0 ">
+                            <div class="col-12 col-sm-4 navbar-light  ">
+                                <h5 class="text-white">@lang('Pages')</h5>
+                                <ul class="footer-navbar-nav list-unstyled mb-5">
+                                    <li class="mb-3 footer-nav-item">
+                                        <a class="footer-nav-link"
+                                            href="{{ url('/partner-faq-contact') }}">@lang('Partner-FAQs')</a>
+                                    </li>
+                                    <li class="mb-3 footer-nav-item">
+                                        <a class="footer-nav-link"
+                                            href="{{ url('/customer-faq-contact') }}">@lang('Kunden-FAQs')</a>
+                                    </li>
+                                    @if (!Auth::check())
+                                        <li class="mb-3 footer-nav-item">
+                                            <a class="footer-nav-link" style="text-transform: unset;"
+                                                href="{{ url('/partner/register') }}">@lang('Become a partner')</a>
+                                        </li>
+                                    @endif
+                                    <li class="mb-3 footer-nav-item">
+                                        <a class="footer-nav-link" style="text-transform: unset;"
+                                            href="{{ url('/faq-contact') }}">@lang('Contact us')</a>
+                                    </li>
+                                    {{-- <li class="footer-nav-item">
+                                        <a class="footer-nav-link" style="text-transform: unset;"
+                                            href="{{ url('/sitemap.xml') }}">@lang('Sitemap')</a>
+                                    </li> --}}
+                                </ul>
+                            </div>
+
+                            <div class="col-12 col-sm-4 navbar-light ">
+                                <h5 class="text-white">@lang('Services')</h5>
+                                <div class="footer-services-container">
+                                    {{-- <ul class="footer-navbar-nav list-unstyled mb-5">
+                                        @foreach ($services->take(ceil($services->count() / 2)) as $service)
+                                            <!-- First column -->
+                                            <li class="mb-3 footer-nav-item">
+                                                <a class="footer-nav-link"
+                                                    href="#">{{ __($service->name) }}</a>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                    <ul class="footer-navbar-nav list-unstyled mb-5">
+                                        @foreach ($services->slice(ceil($services->count() / 2)) as $service)
+                                            <!-- Second column -->
+                                            <li class="mb-3 footer-nav-item">
+                                                <a class="footer-nav-link"
+                                                    href="#">{{ __($service->name) }}</a>
+                                            </li>
+                                        @endforeach
+                                    </ul> --}}
+                                    <ul class="footer-navbar-nav list-unstyled mb-0">
+                                        <li class="mb-3 footer-nav-item">
+                                            <a class="footer-nav-link" href="#">Nägel</a>
+                                        </li>
+                                        <li class="mb-3 footer-nav-item">
+                                            <a class="footer-nav-link" href="#">Friseure</a>
+                                        </li>
+                                        <li class="mb-3 footer-nav-item">
+                                            <a class="footer-nav-link" href="#">Massagen</a>
+                                        </li>
+                                        <li class="mb-3 footer-nav-item">
+                                            <a class="footer-nav-link" href="#">Kosmetik</a>
+                                        </li>
+                                        <li class="mb-3 footer-nav-item">
+                                            <a class="footer-nav-link" href="#">Fußpflege</a>
+                                        </li>
+                                    </ul>
+                                    <ul class="footer-navbar-nav list-unstyled mb-0">
+                                        
+                                        <li class="mb-3 footer-nav-item">
+                                            <a class="footer-nav-link" href="#">Barbier</a>
+                                        </li>
+                                        <li class="mb-3 footer-nav-item">
+                                            <a class="footer-nav-link" href="#">Stylist</a>
+                                        </li>
+                                        <li class="mb-3 footer-nav-item">
+                                            <a class="footer-nav-link" href="#">Hundefriseur</a>
+                                        </li>
+                                        <li class="mb-3 footer-nav-item">
+                                            <a class="footer-nav-link" href="#">Mobiler Friseur</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-sm-4 navbar-light   ">
+                                <h5 class="text-white">@lang('Legal')</h5>
+                                <ul class="footer-navbar-nav list-unstyled mb-5">
+                                    <li class="mb-3 footer-nav-item"><a class="footer-nav-link"
+                                            href="{{ url('/terms') }}">@lang('Term Of Service')</a>
+                                    </li>
+                                    <li class="mb-3 footer-nav-item"><a class="footer-nav-link"
+                                            href="{{ url('/privacy-policy') }}">@lang('Privacy Policy')</a>
+                                    </li>
+                                    <li class="mb-3 footer-nav-item">
+                                        <a class="footer-nav-link"
+                                            href="{{ url('/imprint') }}">@lang('Imprint')</a>
+                                    </li>
+                                    @if (Request::is('partner/register'))
+                                        <li class="mb-3 footer-nav-item">
+                                            <a class="footer-nav-link"
+                                                href="{{ url('/partner-agb') }}">@lang('Partner AGB')</a>
+                                        </li>
+                                    @else
+                                        <li class="mb-3 footer-nav-item">
+                                            <a class="footer-nav-link"
+                                                href="{{ url('/agb') }}">@lang('AGB')</a>
+                                        </li>
+                                    @endif
+                                </ul>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="row text-white text-center navColr">
+                <div class="col-12" style="
+                padding: 20px;">
+                    @lang('Copyright ') <?= date('Y') ?> | @lang('All Rights Reserved')
+                </div>
+            </div>
+        </footer>
+        <!-- WhatsApp Icon Rabia-->
+        {{-- <a href="#" class="whatsapp-float" data-toggle="modal" data-target="#whatsappModal">
+            <i class="fab fa-whatsapp my-float"
+                style="position: absolute;
+                top: 15px;
+                right: 16px;">
+            </i>
+        </a> --}}
+
+        <!-- WhatsApp Modal Rabia -->
+        {{-- <div class="modal fade" id="whatsappModal" tabindex="-1" role="dialog"
+            aria-labelledby="whatsappModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="whatsappModalLabel"><?php echo app('translator')->get('Write us a message'); ?></h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true" class="cross">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body pt-5 pb-5">
+                        <div class="chat-bubble ">
+                            <p><?php echo app('translator')->get('Hallo'); ?> ðŸ‘‹</p>
+                            <p> <?php echo app('translator')->get('Hello from Hamburg. How can we help you ?'); ?> </p>
+                        </div>
+                        <!-- WhatsApp Modal Rabia end-->
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary open-btn"
+                            onclick="openWhatsAppChat()"><?php echo app('translator')->get('Open chat'); ?></button>
+                    </div>
+                </div>
+            </div>
+        </div> --}}
+        @if (!request()->is('partner/register'))
+            @include('includes.cookie-consent-banner')
+        @endif
+
+        <!--footer end-->
+
+    </div>
+
+
+
+    <script src="{{ asset('/frontend/js/theme-plugin.js') }}?v={{ getOption('version') }}"></script>
+    <script src="{{ asset('/frontend/js/theme-script.js') }}?v={{ getOption('version') }}"></script>
+    <script src="{{ asset('/frontend/js/slick.min.js') }}?v={{ getOption('version') }}"></script>
+    <script src="{{ asset('/frontend/js/script.js') }}?v={{ getOption('version') }}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/jquery.magnific-popup.min.js"
+        integrity="sha512-IsNh5E3eYy3tr/JiX2Yx4vsCujtkhwl7SLqgnwLNgf04Hrt9BT9SXlLlZlWx+OK4ndzAoALhsMNcCmkggjZB1w=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    {{-- axios --}}
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+       <script src='https://www.google.com/recaptcha/api.js'></script>
+
+    @stack('script')
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+    $(document).ready(function() {
+        $('#lang_select').select2();
+
+        $('#lang_select').on('change', function() {
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+    <script type="text/javascript">
+        //newsletter
+
+        $('#newsletter-form').on('submit', function(e) {
+            e.preventDefault()
+            $('#show-news-message').html('')
+            var formData = new FormData(this);
+
+            $.ajax({
+                type: "POST",
+                url: "{{ url('/newsletter') }}",
+                data: formData,
+                cache: false,
+                contentType: false,
+                processData: false,
+                success: function(data) {
+                    if (data.success == false || data.success == "false") {
+                        var arr = Object.keys(data.errors);
+                        var arr_val = Object.values(data.errors);
+                        for (var i = 0; i < arr.length; i++) {
+                            $('.' + arr[i] + '-error').text(arr_val[i][0])
+                        }
+                    } else if (data.error || data.error == 'true') {
+                        var alertBox = '<div class="alert alert-danger" alert-dismissable">' + data
+                            .message + '</div>';
+                        $('#show-news-message').html(alertBox);
+                    } else {
+                        var alertBox = '<div class="alert alert-success" alert-dismissable">' + data
+                            .message + '</div>';
+                        $('#show-news-message').html(alertBox);
+                        $('#newsletter-form')[0].reset()
+                    }
+
+                }
+            });
+
+        })
+    </script>
+
+    <!-- Meta Pixel Code -->
+    <script>
+        ! function(f, b, e, v, n, t, s) {
+            if (f.fbq) return;
+            n = f.fbq = function() {
+                n.callMethod ?
+                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n;
+            n.push = n;
+            n.loaded = !0;
+            n.version = '2.0';
+            n.queue = [];
+            t = b.createElement(e);
+            t.async = !0;
+            t.src = v;
+            s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window, document, 'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '387012469616698');
+        fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+            src="https://www.facebook.com/tr?id=387012469616698&ev=PageView&noscript=1" /></noscript>
+    <!-- End Meta Pixel Code -->
+    @php
+        $host = request()->getHost();
+
+    @endphp
+
+
+    <!-- WhatsApp Modal Rabia -->
+    <script>
+        $(document).ready(function() {
+
+            $('.whatsapp-float').click(function() {
+                $('#whatsappModal').modal('show');
+            });
+        });
+    </script>
+
+    <script>
+        function openWhatsAppChat() {
+            window.open('https://api.whatsapp.com/send?phone=4915906705359&text=Hello', '_blank');
+        }
+    </script>
+    <!-- WhatsApp Modal Rabia end-->
+
+    <script src="{{ asset('js/app.js') }}" defer></script>
+
+    {{-- <script>
+        var Tawk_API = Tawk_API || {},
+            Tawk_LoadStart = new Date();
+    
+        // Create the Tawk.to script element with the new widget ID
+        (function() {
+            var s1 = document.createElement("script"),
+                s0 = document.getElementsByTagName("script")[0];
+            s1.async = true;
+            s1.src = 'https://embed.tawk.to/6408aaa331ebfa0fe7f1698b/1gr0tl4er';
+            s1.charset = 'UTF-8';
+            s1.setAttribute('crossorigin', '*');
+            s0.parentNode.insertBefore(s1, s0);
+        })();
+    
+        // Initialize Tawk_API
+        window.Tawk_API = window.Tawk_API || {};
+        window.Tawk_LoadStart = new Date();
+    
+        // Function to show the widget and set attributes
+        function showTawkWidget() {
+            Tawk_API.setAttributes({
+                name: '{{ @Auth::user()->name }}',
+                email: '{{ @Auth::user()->email }}',
+                phone: '{{ @Auth::user()->mobile }}',
+                hash: '{{ @Auth::user()->email }}',
+            }, function(error) {});
+    
+            Tawk_API.maximize(); // Open the Tawk.to chat widget
+        }
+    
+        // Add click event listener to the button
+        document.querySelector('.tawk-toggle').addEventListener('click', function() {
+            showTawkWidget();
+        });
+    
+        // Hide the widget on load
+        var hideWidgetOnLoad = function() {
+            if (Tawk_API.hideWidget) {
+                Tawk_API.hideWidget(); // Hide the widget initially
+            }
+        };
+    
+        // Set the widget's position using xOffset and yOffset
+        function setPosition(xOffset, yOffset) {
+            if (Tawk_API.setPosition) {
+                Tawk_API.setPosition({
+                    xOffset: xOffset, // Horizontal offset
+                    yOffset: yOffset  // Vertical offset
+                });
+            }
+        }
+    
+        // Ensure the widget is hidden initially and check its visibility
+        var checkWidgetVisibility = function() {
+            if (Tawk_API && typeof Tawk_API.hideWidget === 'function') {
+                hideWidgetOnLoad();
+            } else {
+                setTimeout(checkWidgetVisibility, 100); // Check again after 100ms
+            }
+        };
+    
+        // Call to set the position after widget loads
+        Tawk_API.onLoad = function() {
+            setPosition(20, 50); // Set widget 20px from right and 50px from bottom
+            console.log("Widget loaded and position set");
+        };
+    
+        checkWidgetVisibility();
+    </script> --}}
+    
+</body>
+
+</html>

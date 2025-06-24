@@ -1,0 +1,23 @@
+{
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    90.41251810,
+                    23.74747450
+                ]
+            },
+            "type": "Feature",
+            "properties": {
+                "category": "Hairdressers",
+                "name": "K SALON",
+                "description": "",
+                "address": "Dhaka, Bangladesh",
+                "image": "https:\/\/finemedev.com\/uploads\/cover_photo\/1668242595-44223.png",
+                "id": 1
+            }
+        }
+    ]
+}

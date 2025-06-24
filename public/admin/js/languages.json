@@ -1,0 +1,18 @@
+{
+    "en": {
+        "category_id_required": "Please select a category",
+        "name_required": "Full name is required",
+        "shop_name_required": "Shop name is required",
+        "mobile_required": "Contact phone is required",
+        "shop_description_required": "Describe about your shop here",
+        "address_required": "Address is required"
+    },
+    "de": {
+        "category_id_required": "Bitte wähle eine Kategorie aus",
+        "name_required": "Vollständiger Name ist erforderlich",
+        "shop_name_required": "Shopname ist erforderlich",
+        "mobile_required": "Kontakttelefon ist erforderlich",
+        "shop_description_required": "Beschreibe hier deine Tätigkeit",
+        "address_required": "Adresse ist erforderlich"
+    }
+}

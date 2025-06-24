@@ -1,0 +1,17 @@
+/node_modules
+/public/hot
+/public/storage
+public/uploads
+public/client_secret.json
+/storage/*.key
+/vendor
+.env
+.phpunit.result.cache
+docker-compose.override.yml
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+/.idea
+/.vscode
+/vendor_2.zip

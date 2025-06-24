@@ -1,0 +1,264 @@
+[
+    {
+        "id": "1",
+        "name": "app_url",
+        "value": "http://fineme.test/",
+        "type": "1",
+        "comment": "with last slash",
+        "created_at": "2020-12-16 17:38:07",
+        "updated_at": "2021-07-26 14:49:15"
+    },
+    {
+        "id": "2",
+        "name": "site_name",
+        "value": "Fineme",
+        "type": "1",
+        "comment": "",
+        "created_at": "2020-09-21 09:38:59",
+        "updated_at": "NULL"
+    },
+    {
+        "id": "3",
+        "name": "logo",
+        "value": "uploads/setting_images/logo.png",
+        "type": "1",
+        "comment": "",
+        "created_at": "2020-09-01 21:55:35",
+        "updated_at": "2021-04-07 23:45:09"
+    },
+    {
+        "id": "4",
+        "name": "mail_driver",
+        "value": "smtp",
+        "type": "2",
+        "comment": "",
+        "created_at": "2020-12-18 01:16:39",
+        "updated_at": "2020-12-18 01:16:39"
+    },
+    {
+        "id": "5",
+        "name": "mail_host",
+        "value": "smtp.mailgun.org",
+        "type": "2",
+        "comment": "",
+        "created_at": "2020-12-16 17:38:07",
+        "updated_at": "2021-06-14 20:17:34"
+    },
+    {
+        "id": "6",
+        "name": "mail_port",
+        "value": "587",
+        "type": "2",
+        "comment": "",
+        "created_at": "2020-12-18 01:16:39",
+        "updated_at": "2021-06-14 20:17:34"
+    },
+    {
+        "id": "7",
+        "name": "mail_username",
+        "value": "postmaster@theassignmentguru.org",
+        "type": "2",
+        "comment": "",
+        "created_at": "2020-12-18 02:08:00",
+        "updated_at": "2021-06-14 20:17:34"
+    },
+    {
+        "id": "8",
+        "name": "mail_password",
+        "value": "fb37b3bd537396fc80c295e6f6fcaa92-24e2ac64-2d46d7bb",
+        "type": "2",
+        "comment": "",
+        "created_at": "2020-12-18 02:08:00",
+        "updated_at": "2021-06-14 20:17:34"
+    },
+    {
+        "id": "9",
+        "name": "mail_encryption",
+        "value": "tls",
+        "type": "2",
+        "comment": "",
+        "created_at": "2020-12-18 01:15:28",
+        "updated_at": "2020-12-18 01:15:28"
+    },
+    {
+        "id": "10",
+        "name": "from_mail",
+        "value": "info@theassignmentguru.org",
+        "type": "2",
+        "comment": "",
+        "created_at": "2020-12-18 02:09:17",
+        "updated_at": "2021-06-14 20:17:34"
+    },
+    {
+        "id": "11",
+        "name": "from_name",
+        "value": "Fineme",
+        "type": "2",
+        "comment": "",
+        "created_at": "2020-09-02 09:49:34",
+        "updated_at": "2020-09-02 09:49:34"
+    },
+    {
+        "id": "14",
+        "name": "favicon",
+        "value": "uploads/setting_images/logo.png",
+        "type": "1",
+        "comment": "",
+        "created_at": "2020-09-21 09:38:50",
+        "updated_at": "2021-04-07 23:45:09"
+    },
+    {
+        "id": "15",
+        "name": "meta_keywords",
+        "value": "Fineme, writing service, rewriting, editing, freelance market, 2021",
+        "type": "1",
+        "comment": "",
+        "created_at": "2020-09-21 09:38:50",
+        "updated_at": "2021-06-23 15:17:23"
+    },
+    {
+        "id": "16",
+        "name": "meta_description",
+        "value": "The Fineme is a professional team of hand-picked authors, editors, andproofreaders, available 24/7 andready to handle any written assignment in any subject. Our customes say writing service and tutoring, and homework help are popular among students from all over the world.",
+        "type": "1",
+        "comment": "",
+        "created_at": "2020-09-21 09:38:50",
+        "updated_at": "2021-06-23 15:17:23"
+    },
+    {
+        "id": "17",
+        "name": "meta_title",
+        "value": "Fineme",
+        "type": "1",
+        "comment": "",
+        "created_at": "2020-09-21 09:38:50",
+        "updated_at": "2020-09-01 21:55:35"
+    },
+    {
+        "id": "18",
+        "name": "currency",
+        "value": "$",
+        "type": "3",
+        "comment": "",
+        "created_at": "2020-09-21 09:38:50",
+        "updated_at": "2020-09-01 21:55:35"
+    },
+    {
+        "id": "19",
+        "name": "currency_code",
+        "value": "USD",
+        "type": "3",
+        "comment": "percentage",
+        "created_at": "2021-04-27 11:11:15",
+        "updated_at": "NULL"
+    },
+    {
+        "id": "20",
+        "name": "default_avatar",
+        "value": "uploads/setting_images/avatar.jpg",
+        "type": "1",
+        "comment": "",
+        "created_at": "2020-09-21 09:38:50",
+        "updated_at": "2021-06-23 14:02:56"
+    },
+    {
+        "id": "21",
+        "name": "MAX_FILE_SIZE_ALLOW",
+        "value": "10240",
+        "type": "0",
+        "comment": "",
+        "created_at": "2020-09-21 09:38:50",
+        "updated_at": "2020-09-01 21:55:35"
+    },
+    {
+        "id": "29",
+        "name": "id_length",
+        "value": "6",
+        "type": "3",
+        "comment": "",
+        "created_at": "NULL",
+        "updated_at": "2021-06-23 16:04:34"
+    },
+    {
+        "id": "31",
+        "name": "is_affilate",
+        "value": "1",
+        "type": "3",
+        "comment": "",
+        "created_at": "2021-05-19 00:23:05",
+        "updated_at": "NULL"
+    },
+    {
+        "id": "33",
+        "name": "min_withdrawn_amount",
+        "value": "10",
+        "type": "3",
+        "comment": "doller",
+        "created_at": "2021-04-27 11:11:15",
+        "updated_at": "NULL"
+    },
+    {
+        "id": "34",
+        "name": "withdraw_fee",
+        "value": "2",
+        "type": "3",
+        "comment": "doller amount",
+        "created_at": "2021-04-27 11:11:15",
+        "updated_at": "NULL"
+    },
+    {
+        "id": "35",
+        "name": "date_format",
+        "value": "d-m-Y",
+        "type": "3",
+        "comment": "percentage",
+        "created_at": "2021-04-27 11:11:15",
+        "updated_at": "NULL"
+    },
+    {
+        "id": "36",
+        "name": "contact_address",
+        "value": "423B, Road Wordwide Country, USA",
+        "type": "1",
+        "comment": "",
+        "created_at": "NULL",
+        "updated_at": "NULL"
+    },
+    {
+        "id": "37",
+        "name": "contact_email",
+        "value": "assignmentxguru@gmail.com",
+        "type": "1",
+        "comment": "",
+        "created_at": "NULL",
+        "updated_at": "2021-07-27 17:48:25"
+    },
+    {
+        "id": "38",
+        "name": "contact_phone",
+        "value": "+971 52 398 3395 (Whatsapp only, No Calling)",
+        "type": "0",
+        "comment": "",
+        "created_at": "NULL",
+        "updated_at": "2021-07-27 17:48:25"
+    },
+   
+    {
+        "id": "45",
+        "name": "default_shop_profile",
+        "value": "uploads/setting_images/shop.png",
+        "type": "1",
+        "comment": "Profile Picture for shop",
+        "created_at": "2020-09-21 09:38:50",
+        "updated_at": "2021-06-23 14:02:56"
+    },
+    {
+        "id": "46",
+        "name": "default_shop_cover_photo",
+        "value": "uploads/setting_images/cover.png",
+        "type": "1",
+        "comment": "Cover Photo for shop",
+        "created_at": "2020-09-21 09:38:50",
+        "updated_at": "2021-06-23 14:02:56"
+    }
+]

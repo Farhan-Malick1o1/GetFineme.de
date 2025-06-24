@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "eas-cli": "^2.7.1"
+  }
+}
