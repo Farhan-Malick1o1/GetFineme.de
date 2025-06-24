@@ -608,7 +608,7 @@
                                     <input type="hidden" name="longitude" value="{{ $long ?? '' }}" />
                                     <input type="hidden" name="city" id="cityid" value="{{ $city ?? '' }}" />
                                     <input type="hidden" id="category_id" name="category_id"
-                                        value="{{  $cat_id ?? ''}}" />
+                                        value="{{ $cat_id ?? '' }}" />
                                     <input type="hidden" id="langSelect" value="de-DE">
                                     <!-- Was? -->
                                     <div class="search-section">
@@ -626,24 +626,24 @@
                                             </ul>
                                         </div> --}}
                                         @php
-    $allowedCategories = ['Barbier', 'Friseure', 'Mobiler Friseur'];
-@endphp
+                                            $allowedCategories = ['Barbier', 'Friseure', 'Mobiler Friseur'];
+                                        @endphp
+                                        
+                                        <div class="category-dropdown">
+                                            <input type="text" id="categoryInput" autocomplete="off"
+                                                placeholder="Barbier"
+                                                value="{{ $categoryname ?? ($normalized_cat_slug ?? '') }}">
 
-<div class="category-dropdown">
-    <input type="text" id="categoryInput" autocomplete="off"
-        placeholder="Barbier"
-        value="{{ $categoryname ?? $normalized_cat_slug ?? '' }}">
-
-    <ul id="categoryList" class="dropdown-menu">
-        @foreach ($categories as $category)
-            @if (in_array($category->name, $allowedCategories))
-                <li data-id="{{ $category->id }}" style="font-weight: 300">
-                    {{ $category->name }}
-                </li>
-            @endif
-        @endforeach
-    </ul>
-</div>
+                                            <ul id="categoryList" class="dropdown-menu">
+                                                @foreach ($categories as $category)
+                                                    @if (in_array($category->name, $allowedCategories))
+                                                        <li data-id="{{ $category->id }}" style="font-weight: 300">
+                                                            {{ $category->name }}
+                                                        </li>
+                                                    @endif
+                                                @endforeach
+                                            </ul>
+                                        </div>
 
                                         <style>
                                             .category-dropdown {
@@ -747,8 +747,6 @@
                                         // const finalUrl = `/de-DE/barbier/${encodeURIComponent(rawCity)}`;
                                         window.location.href = finalUrl;
                                     }
-
-
                                     // === FORM SUBMIT HANDLER ===
                                     form.addEventListener('submit', function(e) {
                                         e.preventDefault();

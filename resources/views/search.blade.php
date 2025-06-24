@@ -511,7 +511,7 @@
                                     href="#">{{ ucfirst($categoryname ?? ($normalized_cat_slug ?? '')) }}</a>
                             </li>
                             <li><i class="bi bi-chevron-right custom-chev-icon"></i></li>
-                            <li class="breadcrumb-item active" aria-current="page">{{ ucfirst($city ?? '') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ str_replace('+', ' ', ($city ?? $lastSegment)) }}</li>
                         </ol>
                     </nav>
                     <!-- Title and Description -->
@@ -521,10 +521,10 @@
                     @endphp
 
                     <div class="d-flex justify-content-between align-items-center flex-wrap">
-                        <h4 class="fw-bold m-0">{{ ucfirst($categoryname ?? ($normalized_cat_slug ?? '')) }} in
-                            {{ $city ?? $lastSegment }}
-
-                        </h4>
+                        <h4 class="fw-bold m-0">
+    {{ ucfirst($categoryname ?? ($normalized_cat_slug ?? '')) }} in
+    {{ str_replace('+', ' ', ($city ?? $lastSegment)) }}
+</h4>
                         <span class="text-muted mb-1 mb-lg-0 fs-sm fw-5">
                             {{-- @php
                             $displayCount = $totalCount > 0 ? $totalCount : rand(40, 300);

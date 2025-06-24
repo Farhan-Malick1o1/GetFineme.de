@@ -866,6 +866,7 @@ class FrontSearchController extends Controller
             'whatsapp_count',
             'call_count',
             'image_url',
+            'phone_number',
             'impression_count',
             'is_verified_partner',
             'id as user_id',
@@ -906,6 +907,7 @@ class FrontSearchController extends Controller
             ->when($request->is_self_service_provider, function ($query, $is_self_service_provider) {
                 $query->where('is_self_service_provider', $is_self_service_provider);
             })
+            ->groupBy('phone_number')
             ->orderBy('distance');
            $nonRegisterPartners = $nonRegisterPartners->distinct();
 
