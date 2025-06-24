@@ -585,7 +585,7 @@
                                     den größten Städten</p>
                             </div>
 
-                            @if ($largestCities->isEmpty())
+                             @if ($largestCities->isEmpty())
                                 <p class="text-muted">Keine Städte gefunden.</p>
                             @else
                                 @foreach ($largestCities->chunk(8) as $chunk)
@@ -640,29 +640,32 @@
                                     <div class="col-4 content-list">
                                         <ul class="p-0">
                                             @foreach ($chunk as $Nearby_city)
-                                                @php
-                                                    $categorySlug = Str::slug($Nearby_city->category_name);
-                                                    $cityEncoded = urlencode(Str::lower($Nearby_city->city)); // lowercase for URL
-                                                    switch (strtolower($Nearby_city->country_code)) {
-                                                        case 'de':
-                                                            $localeCode = 'de-DE';
-                                                            break;
-                                                        case 'at':
-                                                            $localeCode = 'de-AT';
-                                                            break;
-                                                        case 'ch':
-                                                            $localeCode = 'de-CH';
-                                                            break;
-                                                        case 'nl':
-                                                            $localeCode = 'nl-NL';
-                                                            break;
-                                                        case 'fr':
-                                                            $localeCode = 'fr-CH';
-                                                            break;
-                                                        default:
-                                                            $localeCode = Str::lower($Nearby_city->country_code); // fallback
-                                                    }
-                                                @endphp
+                                               @php
+    $categorySlug = Str::slug($Nearby_city->category_name);
+    $cityEncoded = urlencode(Str::lower($Nearby_city->city)); // lowercase for URL
+
+    switch (strtolower($Nearby_city->country_code)) {
+        case 'de':
+            $localeCode = 'de-DE';
+            break;
+        case 'at':
+            $localeCode = 'de-AT';
+            break;
+        case 'ch':
+            $localeCode = 'de-CH';
+            break;
+        case 'nl':
+            $localeCode = 'nl-NL';
+            break;
+        case 'fr':
+            $localeCode = 'fr-CH';
+            break;
+        default:
+            $cc = strtolower($Nearby_city->country_code);
+            $localeCode = $cc . '-' . strtoupper($cc); // fallback as "nl-NL", "pl-PL", etc.
+    }
+@endphp
+
                                                 <li>
                                                     <a href="{{ url("/{$localeCode}/{$categorySlug}/{$cityEncoded}") }}">
                                                         {{ $Nearby_city->city }}
