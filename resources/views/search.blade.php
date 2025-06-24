@@ -77,8 +77,8 @@
     <section class="searchResult-wrapper" style="padding: 0px 0px 0px 0px;">
 
         <div class="row px-0 mx-0 partners-listing-page">
-  <input type="hidden" name="country_code" id="country_code" value="" />
-    <input type="hidden" name="country_name" id="country_name" value="" />
+            <input type="hidden" name="country_code" id="country_code" value="" />
+            <input type="hidden" name="country_name" id="country_name" value="" />
             <!-- Mobile Search Box (Initial View) -->
             <div class="d-sm-none d-block p-3 search-bg">
                 <!-- Search Input Box -->
@@ -87,15 +87,15 @@
                         <img src="{{ asset('/frontend/PartnersPage/icons/search.png') }}" alt="Search" width="13">
                     </span>
                     <input type="text" class="form-control search-input border-0" placeholder="Barbier · Oldenburg"
-                        id="searchTrigger" value="{{ ucfirst($categoryname ?? ($normalized_cat_slug ?? '')) }} · {{ $city ?? '' }}"
-                        readonly>
+                        id="searchTrigger"
+                        value="{{ ucfirst($categoryname ?? ($normalized_cat_slug ?? '')) }} · {{ $city ?? '' }}" readonly>
                 </div>
                 <form class="row" method="post" id="searchFormNew" action="#" autocomplete="off">
                     @csrf
                     <input type="hidden" name="latitude" value="{{ $lat ?? '' }}" />
                     <input type="hidden" name="longitude" value="{{ $long ?? '' }}" />
                     <input type="hidden" name="city" id="cityidMobile" value="{{ $city ?? '' }}" />
-                    <input type="hidden" id="category_idMobile" name="category_idMobile" value="{{ $cat_id ?? "" }}" />
+                    <input type="hidden" id="category_idMobile" name="category_idMobile" value="{{ $cat_id ?? '' }}" />
 
                     <!-- Expanded Search View -->
                     <div class="expanded-search p-3" id="expandedSearch">
@@ -229,9 +229,9 @@
 
                         const catSlug = generateCategorySlug(rawCategory, lang);
                         if (!catSlug || catSlug === 'de-DE/barbier') {
-                                            alert("Ungültige Kategorie. Bitte aus der Liste auswählen.");
-                                            return;
-                                        }
+                            alert("Ungültige Kategorie. Bitte aus der Liste auswählen.");
+                            return;
+                        }
                         const finalUrl = `/${lang}/${encodeURIComponent(catSlug)}/${encodeURIComponent(rawCity)}`;
                         window.location.href = finalUrl;
                     }
@@ -498,7 +498,8 @@
                 <div class="start-p px-md-5 p-3 py-md-3">
                     <!-- Badges section  -->
                     <div class="flex gap-2 mb-sm-3 mb-2">
-                        <span class="badge rounded-badge  text-base">{{ ucfirst($categoryname ?? ($normalized_cat_slug ?? '')) }}</span>
+                        <span
+                            class="badge rounded-badge  text-base">{{ ucfirst($categoryname ?? ($normalized_cat_slug ?? '')) }}</span>
                         <span class="badge rounded-badge  text-muted">{{ ucfirst($city ?? '') }}</span>
                     </div>
                     <!-- Breadcrumb -->
@@ -515,20 +516,21 @@
                     </nav>
                     <!-- Title and Description -->
                     @php
-    $segments = request()->segments(); // returns an array of URL segments
-    $lastSegment = end($segments);     // gets the last segment
-@endphp
+                        $segments = request()->segments(); // returns an array of URL segments
+                        $lastSegment = end($segments); // gets the last segment
+                    @endphp
 
                     <div class="d-flex justify-content-between align-items-center flex-wrap">
-                        <h4 class="fw-bold m-0">{{ ucfirst($categoryname ?? ($normalized_cat_slug ?? '')) }} in {{ $city ?? $lastSegment }}
-                        
+                        <h4 class="fw-bold m-0">{{ ucfirst($categoryname ?? ($normalized_cat_slug ?? '')) }} in
+                            {{ $city ?? $lastSegment }}
+
                         </h4>
                         <span class="text-muted mb-1 mb-lg-0 fs-sm fw-5">
-                        {{-- @php
+                            {{-- @php
                             $displayCount = $totalCount > 0 ? $totalCount : rand(40, 300);
                         @endphp --}}
 
-                        <a class="text-dark" href="#">{{ $totalCount }} Dienstleister gefunden</a>
+                            <a class="text-dark" href="#">{{ $totalCount }} Dienstleister gefunden</a>
                         </span>
                     </div>
                     @php
@@ -570,80 +572,119 @@
                     </div>
                     {{-- Desktop largest and nearby cities --}}
                     @php
-                    // use Illuminate\Support\Str;
+                        // use Illuminate\Support\Str;
 
-                    $locale = request()->segment(1);
-                @endphp
+                        $localeCode = request()->segment(1);
+                    @endphp
 
-                <div class="mobile-bg d-sm-block d-none">
-                    <!-- Barbiere in den größten Städten -->
-                    <div class="row listing-para">
-                        <div class="col-12">
-                            <p class="fs-sm fw-bold">{{ ucfirst($categoryname ?? ($normalized_cat_slug ?? '')) }} in den größten Städten</p>
+                    <div class="mobile-bg d-sm-block d-none">
+                        <!-- Barbiere in den größten Städten -->
+                        <div class="row listing-para">
+                            <div class="col-12">
+                                <p class="fs-sm fw-bold">{{ ucfirst($categoryname ?? ($normalized_cat_slug ?? '')) }} in
+                                    den größten Städten</p>
+                            </div>
+
+                            @if ($largestCities->isEmpty())
+                                <p class="text-muted">Keine Städte gefunden.</p>
+                            @else
+                                @foreach ($largestCities->chunk(8) as $chunk)
+                                    <div class="col-4 content-list">
+                                        <ul class="p-0">
+                                            @foreach ($chunk as $largest_city)
+                                                @php
+                                                    $categorySlug = Str::slug($largest_city->category_name);
+                                                    $cityEncoded = urlencode(Str::lower($largest_city->city)); // lowercase for URL
+                                                    switch (strtolower($localeCode)) {
+                                                        case 'de':
+                                                            $localeCode = 'de-DE';
+                                                            break;
+                                                        case 'at':
+                                                            $localeCode = 'de-AT';
+                                                            break;
+                                                        case 'ch':
+                                                            $localeCode = 'de-CH';
+                                                            break;
+                                                        case 'nl':
+                                                            $localeCode = 'nl-NL';
+                                                            break;
+                                                        case 'fr':
+                                                            $localeCode = 'fr-CH';
+                                                            break;
+                                                        default:
+                                                            $localeCode = Str::lower($localeCode); // fallback
+                                                    }
+                                                @endphp
+                                                <li>
+                                                    <a href="{{ url("/{$localeCode}/{$categorySlug}/{$cityEncoded}") }}">
+                                                        {{ $largest_city->city }}
+                                                    </a>
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                @endforeach
+                            @endif
                         </div>
 
-                        @if ($largestCities->isEmpty())
-                            <p class="text-muted">Keine Städte gefunden.</p>
-                        @else
-                            @foreach ($largestCities->chunk(8) as $chunk)
-                                <div class="col-4 content-list">
-                                    <ul class="p-0">
-                                        @foreach ($chunk as $largest_city)
-                                            @php
-                                                $categorySlug = Str::slug($largest_city->category_name);
-                                                $cityEncoded = urlencode(Str::lower($largest_city->city)); // lowercase for URL
-                                            @endphp
-                                            <li>
-                                                <a href="{{ url("/{$locale}/{$categorySlug}/{$cityEncoded}") }}">
-                                                    {{ $largest_city->city }}
-                                                </a>
-                                            </li>
-                                        @endforeach
-                                    </ul>
-                                </div>
-                            @endforeach
-                        @endif
-                    </div>
+                        <!-- In der Umgebung -->
+                        <div class="row">
+                            <div class="col-12">
+                                <p class="fs-sm fw-bold">In der Umgebung</p>
+                            </div>
 
-                    <!-- In der Umgebung -->
-                    <div class="row">
-                        <div class="col-12">
-                            <p class="fs-sm fw-bold">In der Umgebung</p>
+                            @if ($nearbyCities->isEmpty())
+                                <p class="text-muted">Keine Städte gefunden.</p>
+                            @else
+                                @foreach ($nearbyCities->chunk(8) as $chunk)
+                                    <div class="col-4 content-list">
+                                        <ul class="p-0">
+                                            @foreach ($chunk as $Nearby_city)
+                                                @php
+                                                    $categorySlug = Str::slug($Nearby_city->category_name);
+                                                    $cityEncoded = urlencode(Str::lower($Nearby_city->city)); // lowercase for URL
+                                                    switch (strtolower($localeCode)) {
+                                                        case 'de':
+                                                            $localeCode = 'de-DE';
+                                                            break;
+                                                        case 'at':
+                                                            $localeCode = 'de-AT';
+                                                            break;
+                                                        case 'ch':
+                                                            $localeCode = 'de-CH';
+                                                            break;
+                                                        case 'nl':
+                                                            $localeCode = 'nl-NL';
+                                                            break;
+                                                        case 'fr':
+                                                            $localeCode = 'fr-CH';
+                                                            break;
+                                                        default:
+                                                            $localeCode = Str::lower($localeCode); // fallback
+                                                    }
+                                                @endphp
+                                                <li>
+                                                    <a href="{{ url("/{$localeCode}/{$categorySlug}/{$cityEncoded}") }}">
+                                                        {{ $Nearby_city->city }}
+                                                    </a>
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                @endforeach
+                            @endif
                         </div>
 
-                        @if ($nearbyCities->isEmpty())
-                            <p class="text-muted">Keine Städte gefunden.</p>
-                        @else
-                            @foreach ($nearbyCities->chunk(8) as $chunk)
-                                <div class="col-4 content-list">
-                                    <ul class="p-0">
-                                        @foreach ($chunk as $Nearby_city)
-                                            @php
-                                                $categorySlug = Str::slug($Nearby_city->category_name);
-                                                $cityEncoded = urlencode(Str::lower($Nearby_city->city)); // lowercase for URL
-                                            @endphp
-                                            <li>
-                                                <a href="{{ url("/{$locale}/{$categorySlug}/{$cityEncoded}") }}">
-                                                    {{ $Nearby_city->city }}
-                                                </a>
-                                            </li>
-                                        @endforeach
-                                    </ul>
-                                </div>
-                            @endforeach
-                        @endif
-                    </div>
-
-                    <!-- Nach Dienstleistung -->
-                    <div class="row">
-                        <div class="col-12">
-                            <p class="fs-sm fw-bold">{{ $title_h2 ?? 'Default H2 Title' }}</p>
-                            <p class="fs-sm text-grey lh-18px">
-                                {{ $end_long_text ?? 'Default long text content goes here.' }}
-                            </p>
+                        <!-- Nach Dienstleistung -->
+                        <div class="row">
+                            <div class="col-12">
+                                <p class="fs-sm fw-bold">{{ $title_h2 ?? 'Default H2 Title' }}</p>
+                                <p class="fs-sm text-grey lh-18px">
+                                    {{ $end_long_text ?? 'Default long text content goes here.' }}
+                                </p>
+                            </div>
                         </div>
                     </div>
-                </div>
 
                 </div>
                 {{-- Mobile Largest and Nearby Cities --}}
@@ -658,7 +699,8 @@
                     <!-- content: Barbiere in den größten Städten -->
                     <div class="row listing-para">
                         <div class="col-12">
-                            <p class="fs-sm fw-bold">{{ ucfirst($categoryname ?? ($normalized_cat_slug ?? '')) }} in den größten
+                            <p class="fs-sm fw-bold">{{ ucfirst($categoryname ?? ($normalized_cat_slug ?? '')) }} in den
+                                größten
                                 Städten</p>
                         </div>
 
@@ -1723,51 +1765,51 @@
 
                     // }
 
-    var countryCode = "";
-    var countryName = "";
+                    var countryCode = "";
+                    var countryName = "";
 
-    var addressComponents = results[0].address_components;
+                    var addressComponents = results[0].address_components;
 
-    for (var i = 0; i < addressComponents.length; i++) {
-        var component = addressComponents[i];
-        var types = component.types;
+                    for (var i = 0; i < addressComponents.length; i++) {
+                        var component = addressComponents[i];
+                        var types = component.types;
 
-        if (types.includes("locality") && !city) {
-            city = component.long_name;
-        }
+                        if (types.includes("locality") && !city) {
+                            city = component.long_name;
+                        }
 
-        if (types.includes("country") && !countryCode) {
-            countryCode = component.short_name;
-            countryName = component.long_name;
+                        if (types.includes("country") && !countryCode) {
+                            countryCode = component.short_name;
+                            countryName = component.long_name;
 
-          switch (countryCode.toLowerCase()) {
-                case 'de':
-                    countryCode = 'de-DE';
-                    break;
-                case 'at':
-                    countryCode = 'de-AT';
-                    break;
-                case 'ch':
-                    countryCode = 'de-CH';
-                    break;
-                case 'nl':
-                    countryCode = 'nl-NL';
-                    break;
-                case 'fr':
-                    countryCode = 'fr-CH';
-                    break;
-                default:
-                    countryCode = countryCode; // fallback
-            }
+                            switch (countryCode.toLowerCase()) {
+                                case 'de':
+                                    countryCode = 'de-DE';
+                                    break;
+                                case 'at':
+                                    countryCode = 'de-AT';
+                                    break;
+                                case 'ch':
+                                    countryCode = 'de-CH';
+                                    break;
+                                case 'nl':
+                                    countryCode = 'nl-NL';
+                                    break;
+                                case 'fr':
+                                    countryCode = 'fr-CH';
+                                    break;
+                                default:
+                                    countryCode = countryCode; // fallback
+                            }
 
 
-            $('#country_code').val(countryCode);
-            $('#country_name').val(countryName);
-        }
+                            $('#country_code').val(countryCode);
+                            $('#country_name').val(countryName);
+                        }
 
-        // Optional: stop loop early if both are found
-        if (city && countryCode) break;
-    }
+                        // Optional: stop loop early if both are found
+                        if (city && countryCode) break;
+                    }
 
 
 
@@ -1921,7 +1963,7 @@
                 @if (isset($categoryname))
                     catName = "{{ strtolower($categoryname) }}";
                 @else
-                    catName =$("#country_code").val();
+                    catName = $("#country_code").val();
                 @endif
             }
 
@@ -1937,7 +1979,7 @@
             }
 
 
-                categoryInput=$("#categoryInput").val();
+            categoryInput = $("#categoryInput").val();
             city = city.toLowerCase();
 
             var url = '/';

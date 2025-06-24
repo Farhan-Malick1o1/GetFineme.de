@@ -896,7 +896,6 @@ class FrontSearchController extends Controller
                 $query->where('is_self_service_provider', $is_self_service_provider);
             })
             ->orderBy('distance');
-             $nonRegisterPartners = $nonRegisterPartners->distinct();
             return $nonRegisterPartners;
     }
 

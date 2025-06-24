@@ -608,7 +608,7 @@
                                     <input type="hidden" name="longitude" value="{{ $long ?? '' }}" />
                                     <input type="hidden" name="city" id="cityid" value="{{ $city ?? '' }}" />
                                     <input type="hidden" id="category_id" name="category_id"
-                                        value="{{ $cat_id }}" />
+                                        value="{{  $cat_id ?? ''}}" />
                                     <input type="hidden" id="langSelect" value="de-DE">
                                     <!-- Was? -->
                                     <div class="search-section">
@@ -704,7 +704,7 @@
                                     }
 
                                     // === URL REDIRECTION FUNCTION ===
-                                   
+
                                     function redirectToSearch() {
                                         const rawCategory = categoryInput.value.trim().toLowerCase();
                                         const rawCity = cityInputHidden.value.trim().toLowerCase() || 'berlin';
@@ -1132,7 +1132,7 @@
                                     </li>
                                 </ul>
                                 <ul class="footer-navbar-nav list-unstyled mb-0">
-                                    
+
                                     <li class="mb-3 footer-nav-item">
                                         <a class="footer-nav-link" href="#">Barbier</a>
                                     </li>
@@ -1146,7 +1146,7 @@
                                         <a class="footer-nav-link" href="#">Mobiler Friseur</a>
                                     </li>
                                 </ul>
-                                
+
                                 {{-- <ul class="footer-navbar-nav list-unstyled mb-0">
                                     @foreach ($services as $service)
                                         <li class="mb-3 footer-nav-item">
