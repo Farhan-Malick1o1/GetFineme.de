@@ -2,12 +2,14 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
+use App\Models\Language;
 //use Illuminate\Support\Facades\Validator;
 //use ReCaptcha\ReCaptcha;
-use Illuminate\Support\Facades\View;
-use App\Models\Language;
 use App\Models\ThemeManagement;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\View;
+use Illuminate\Support\ServiceProvider;
+
 class AppServiceProvider extends ServiceProvider
 {
     /**
@@ -38,23 +40,31 @@ class AppServiceProvider extends ServiceProvider
             $response = $recaptcha->verify($value, $_SERVER['REMOTE_ADDR']);
             return $response->isSuccess();
         });*/
-        
-     
+
+      View::composer('layout.app', function ($view) {
+            $categories = DB::table('partner_categories')->orderBy('name', 'asc')->where('status', 1)->get();
+               $allowedCategories = ['Barbier', 'Friseure', 'Mobiler Friseur'];
+
+            $view->with([
+                'categories' => $categories,
+                'allowedCategories' => $allowedCategories
+            ]);
+        });
         View::composer('*', function ($view) {
             $local = \App::getLocale();
             $language = Language::where('code', $local)->first();
             $footer = null;
-    
+
             if ($language) {
                 $footer = ThemeManagement::where('slug', 'footer-section')
                     ->where('language', $language->id)
                     ->first();
-    
+
                 if ($footer) {
                     $footer = json_decode($footer->data);
                 }
             }
-    
+
             $view->with('footer_section', $footer);
         });
 

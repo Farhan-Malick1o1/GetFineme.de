@@ -1715,11 +1715,12 @@ if ($partner && $partner->latitude && $partner->longitude) {
         }
 
         // Categories fetch karna
-        $categories = \DB::table('partner_categories')->orderBy('name', 'asc')->where('status', 1)->get();
+        // $categories = \DB::table('partner_categories')->orderBy('name', 'asc')->where('status', 1)->get();
+        // $categories this is pass to view by appServiceProvider
         $faqs = FAQ::where('type', 'customer')->orderBy('question', 'asc')->get();
         $services = PartnerCategory::Where('status', 1)->get('name');
 
-        return view('faq-contact', compact(['faqs', 'services','cat_id','categories','categoryname','searchCategory']));
+        return view('faq-contact', compact(['faqs', 'services','cat_id','categoryname','searchCategory']));
     }
 
     //save contact form
