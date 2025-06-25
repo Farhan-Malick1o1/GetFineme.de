@@ -274,11 +274,11 @@ Route::get('/facebook/callback', [InstagramController::class, 'handleFacebookCal
     Route::post('/account-deactivate', 'PartnerController@accountDeactive');
     Route::post('/account-delete', 'PartnerController@accountDelete');
     Route::post('/change-password', 'PartnerController@changePassword')->name('partner.change-password');
-    //Change Email Request 
+    //Change Email Request
     Route::post('/change-email-request', 'PartnerController@changeEmailReq')->name('partner.change-email-request');
     Route::get('/change-email-view', 'PartnerController@changeEmailview')->name('partner.change-email-view');
     Route::post('/verify-email-otp', 'PartnerController@verifyEmailOtp')->name('partner.verify-email-otp');
-    //End Change Email Request 
+    //End Change Email Request
 
     Route::get('/publish-shop', 'PartnerController@publishShop');
     Route::get('/plans', 'PartnerController@plans')->name('partner.plans');
@@ -535,3 +535,7 @@ Route::get('/change-language/{locale}', function ($locale) {
 });
 
 // Route::any('/{partner_categories:cat_slug}/{city?}', 'FrontSearchController@partner_search_new')->name('partner_search');
+
+Route::fallback(function () {
+    return response()->view('page_not_found', [], 404);
+});
