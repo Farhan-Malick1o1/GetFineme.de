@@ -107,43 +107,53 @@
                         );
 
                 @endphp
-<style>
-    /* Default: Show desktop images and hide mobile images */
-    .desktop-img {
-        display: inline-block; /* Show desktop images */
-    }
+                <style>
+                    /* Default: Show desktop images and hide mobile images */
+                    .desktop-img {
+                        display: inline-block;
+                        /* Show desktop images */
+                    }
 
-    .mobile-img {
-        display: none; /* Hide mobile images */
-    }
+                    .mobile-img {
+                        display: none;
+                        /* Hide mobile images */
+                    }
 
-    /* Media query for mobile view */
-    @media (max-width: 768px) {
-        .desktop-img {
-            display: none; /* Hide desktop images */
-            width: 100%;
-        }
+                    /* Media query for mobile view */
+                    @media (max-width: 768px) {
+                        .desktop-img {
+                            display: none;
+                            /* Hide desktop images */
+                            width: 100%;
+                        }
 
-        .mobile-img {
-            display: inline-block; /* Show mobile images */
-            width: 100%;
-        }
-    }
-</style>
-<div class="d-flex align-items-center justify-content-center gap-2 mt-3">
-    <a style="text-decoration: none" id="whatsapp-link" href="javascript:void(0);" onclick="openWhatsAppChatForNonPartner()" class="whatsapp-link">
-        <img src="{{ asset('frontend/PartnersPage/non-part-whtsapp-btn.svg') }}" class="btnSize desktop-img" alt="whatsapp">
-        <img src="{{ asset('frontend/PartnersPage/non-part-whtsapp-btn-mob.svg') }}" class="btnSize mobile-img" alt="whatsapp">
-    </a>
-    <a style="text-decoration: none" href="tel:{{ str_replace('+', '', $partner->phone_number) }}" onclick="increaseCallCountforNonPartner('{{ $partner->id }}')">
-        <img src="{{ asset('frontend/PartnersPage/non-part-phone-btn.svg') }}" class="btnSize desktop-img" alt="phone">
-        <img src="{{ asset('frontend/PartnersPage/non-part-phone-btn-mob.svg') }}" class="btnSize mobile-img" alt="phone">
-    </a>
-</div>
+                        .mobile-img {
+                            display: inline-block;
+                            /* Show mobile images */
+                            width: 100%;
+                        }
+                    }
+                </style>
+                <div class="d-flex align-items-center justify-content-center gap-2 mt-3">
+                    <a style="text-decoration: none" id="whatsapp-link" href="javascript:void(0);"
+                        onclick="openWhatsAppChatForNonPartner()" class="whatsapp-link">
+                        <img src="{{ asset('frontend/PartnersPage/non-part-whtsapp-btn.svg') }}" class="btnSize desktop-img"
+                            alt="whatsapp">
+                        <img src="{{ asset('frontend/PartnersPage/non-part-whtsapp-btn-mob.svg') }}"
+                            class="btnSize mobile-img" alt="whatsapp">
+                    </a>
+                    <a style="text-decoration: none" href="tel:{{ str_replace('+', '', $partner->phone_number) }}"
+                        onclick="increaseCallCountforNonPartner('{{ $partner->id }}')">
+                        <img src="{{ asset('frontend/PartnersPage/non-part-phone-btn.svg') }}" class="btnSize desktop-img"
+                            alt="phone">
+                        <img src="{{ asset('frontend/PartnersPage/non-part-phone-btn-mob.svg') }}"
+                            class="btnSize mobile-img" alt="phone">
+                    </a>
+                </div>
 
                 <script>
                     function openWhatsAppChatForNonPartner() {
-                        const phoneNumber = "{{  $partner->phone_number }}";
+                        const phoneNumber = "{{ $partner->phone_number }}";
                         console.log('WhatsApp phone number:', phoneNumber);
                         const message = "Hallo ich komme von FineMe und würde gerne einen Termin ausmachen...";
                         const whatsappUrl = "https://api.whatsapp.com/send/?phone=" + phoneNumber + "&text=" + encodeURIComponent(
@@ -178,7 +188,7 @@
                 </script>
             </div>
             <!-- Mobile section  -->
-            @if($partner->description != null || $partner->description != '')
+            @if ($partner->description != null || $partner->description != '')
                 <div class="d-block d-sm-none mt-3 border-bottom pb-3">
                     <p style="font-weight:600" class="text-dark fs-18 m-0 p-0">Weitere Informationen</p>
                     <span class="fs-sm sub-text">
@@ -216,74 +226,74 @@
             </div>
             <div class="col-12 col-md-6 col-lg-4 timings">
                 <table class="table">
-                    
+
                     <tbody>
                         <tr>
                             <th scope="col">Montag</th>
                             <th scope="col">Geschlossen</th>
                         </tr>
                         @php
-                        // Parse the hours field into an array
-                        $hours = $partner->hours ?? '';
-                        $timings = explode('', $hours); // Split by the delimiter
-                    
-                        $parsedTimings = [];
-                        foreach ($timings as $timing) {
-                            preg_match('/^(.*?)(\d{1,2}.*?–.*?|Closed)$/', $timing, $matches);
-                            if (count($matches) === 3) {
-                                $parsedTimings[] = [
-                                    'day' => trim($matches[1]),
-                                    'hours' => trim($matches[2]),
-                                ];
+                            // Parse the hours field into an array
+                            $hours = $partner->hours ?? '';
+                            $timings = explode('', $hours); // Split by the delimiter
+
+                            $parsedTimings = [];
+                            foreach ($timings as $timing) {
+                                preg_match('/^(.*?)(\d{1,2}.*?–.*?|Closed)$/', $timing, $matches);
+                                if (count($matches) === 3) {
+                                    $parsedTimings[] = [
+                                        'day' => trim($matches[1]),
+                                        'hours' => trim($matches[2]),
+                                    ];
+                                }
                             }
-                        }
-                    @endphp
-                    @if (!empty($parsedTimings))
-                    @foreach ($parsedTimings as $timing)
-                        <tr>
-                            <th scope="row">{{ $timing['day'] }}</th>
-                            <td>
-                                @if ($timing['hours'] === 'Closed')
-                                    Geschlossen
-                                @else
-                                    {{ $timing['hours'] }}
-                                @endif
-                            </td>
-                        </tr>
-                    @endforeach
-                @else
-                    {{-- <tr>
+                        @endphp
+                        @if (!empty($parsedTimings))
+                            @foreach ($parsedTimings as $timing)
+                                <tr>
+                                    <th scope="row">{{ $timing['day'] }}</th>
+                                    <td>
+                                        @if ($timing['hours'] === 'Closed')
+                                            Geschlossen
+                                        @else
+                                            {{ $timing['hours'] }}
+                                        @endif
+                                    </td>
+                                </tr>
+                            @endforeach
+                        @else
+                            {{-- <tr>
                         <td colspan="2">Keine Öffnungszeiten verfügbar.</td>
                     </tr> --}}
-                    {{-- <tr>
+                            {{-- <tr>
                         <th scope="row">Montag</th>
                         <td>08:00 - 18:00</td>
                     </tr> --}}
-                    <tr>
-                        <th scope="row">Dienstag</th>
-                        <td>08:00 - 18:00</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">Mittwoch</th>
-                        <td>08:00 - 18:00</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">Donnerstag</th>
-                        <td>08:00 - 18:00</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">Freitag</th>
-                        <td>08:00 - 18:00</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">Samstag</th>
-                        <td>09:00 - 14:00</td>
-                    </tr>
-                    {{-- <tr>
+                            <tr>
+                                <th scope="row">Dienstag</th>
+                                <td>08:00 - 18:00</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Mittwoch</th>
+                                <td>08:00 - 18:00</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Donnerstag</th>
+                                <td>08:00 - 18:00</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Freitag</th>
+                                <td>08:00 - 18:00</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Samstag</th>
+                                <td>09:00 - 14:00</td>
+                            </tr>
+                            {{-- <tr>
                         <th scope="row">Sonntag</th>
                         <td>Geschlossen</td>
                     </tr> --}}
-                @endif
+                        @endif
                     </tbody>
                 </table>
             </div>
@@ -316,7 +326,7 @@
         </div>
 
         <div class="mt-3 p-2">
-            <h4 class="fw-semibold fs-18 mb-3">Weitere {{$partner->main_category_name }} Dienstleister in der Nähe</h4>
+            <h4 class="fw-semibold fs-18 mb-3">Weitere {{ $partner->main_category_name }} Dienstleister in der Nähe</h4>
             <div class="barber-scroll-wrapper">
                 <div class="barber-scroll-container d-flex gap-2 overflow-auto pb-2">
                     @forelse($nearbyPartners as $nearbyPartner)
@@ -330,7 +340,8 @@
                                 $random_image = $images[array_rand($images)];
                             @endphp
 
-                            <a href="{{ url('salon-non-partners/' . $nearbyPartner->slug) }}" class="text-decoration-none">
+                            <a href="{{ url('salon-non-partners/' . $nearbyPartner->slug) }}"
+                                class="text-decoration-none">
                                 <!-- If cover_photo exists, use that, otherwise use the random image -->
                                 <img src="{{ $nearbyPartner->image_url ?? asset('/frontend/PartnersPage/' . $random_image) }}"
                                     alt="{{ $nearbyPartner->username }}" class="mb-2 card-img">

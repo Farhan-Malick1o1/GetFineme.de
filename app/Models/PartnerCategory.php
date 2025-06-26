@@ -17,6 +17,8 @@ class PartnerCategory extends Model
         'name', 'translations', 'slug', 'status','created_at', 'updated_at', 
     ];
 
+        public $timestamps = true; // ✅ Because your table has created_at and updated_at
+
     public $translatable = ['name','translations'];
 
     // Define slug source per language

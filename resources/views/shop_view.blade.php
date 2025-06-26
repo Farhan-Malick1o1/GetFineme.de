@@ -157,13 +157,14 @@
                     </button>
                 </div>
             </div>
-<style>
-    .custom-carousel .carousel-item img {
-    width: 100%;
-    height: auto;
-    object-fit: cover; /* or 'contain' if you want full visibility */
-}
-</style>
+            <style>
+                .custom-carousel .carousel-item img {
+                    width: 100%;
+                    height: auto;
+                    object-fit: cover;
+                    /* or 'contain' if you want full visibility */
+                }
+            </style>
             <!-- Modal -->
             <div class="modal fade" id="imageGalleryModal" tabindex="-1" aria-hidden="true">
                 <div class="modal-dialog modal-fullscreen">
@@ -199,47 +200,47 @@
                 }
 
                 /* .carousel-item.active {
-                            transition: opacity 1s ease-in-out !important;
-                        } */
+                                transition: opacity 1s ease-in-out !important;
+                            } */
                 /* .custom-carousel .carousel-indicators button {
-                    width: 7px;
-                    height: 7px;
+                        width: 7px;
+                        height: 7px;
+                        border-radius: 50%;
+                        background-color: transparent;
+                        border: 1px solid white;
+                        opacity: 1;
+                        margin: 0 5px;
+                    }
+
+                    .custom-carousel .carousel-indicators .active {
+                        background-color: white;
+                    } */
+                .custom-carousel .carousel-indicators {
+                    bottom: 10px;
+                    /* or adjust spacing from image bottom */
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    gap: 8px;
+                    margin: 0;
+                }
+
+                .custom-carousel .carousel-indicators button {
+                    width: 8px;
+                    height: 8px;
                     border-radius: 50%;
                     background-color: transparent;
                     border: 1px solid white;
                     opacity: 1;
-                    margin: 0 5px;
+                    transition: background-color 0.3s ease;
+                    padding: 0;
+                    box-sizing: border-box;
+                    flex: 0 0 auto;
                 }
 
                 .custom-carousel .carousel-indicators .active {
                     background-color: white;
-                } */
-                .custom-carousel .carousel-indicators {
-    bottom: 10px; /* or adjust spacing from image bottom */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    margin: 0;
-}
-
-.custom-carousel .carousel-indicators button {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: transparent;
-    border: 1px solid white;
-    opacity: 1;
-    transition: background-color 0.3s ease;
-    padding: 0;
-    box-sizing: border-box;
-    flex: 0 0 auto;
-}
-
-.custom-carousel .carousel-indicators .active {
-    background-color: white;
-}
-
+                }
             </style>
             <script>
                 // Manually initialize the carousel if needed
@@ -407,13 +408,13 @@
 
                         @php
                             // Check if partner's phone number matches the German mobile number format
-                            $isGermanMobile =
-                                isset($partner->phone_number) &&
-                                preg_match('/^\+49(1[5-7]|71)\d{7,9}$/', $partner->phone_number);
-                            $isLandline =
-                                isset($partner->phone_number) &&
-                                preg_match(
-                                    '/^\+49(2[0-9]{1,4}|3[0-9]{1,4}|4[0-9]{1,4}|5[0-9]{1,4}|6[0-9]{1,4}|7[0-9]{1,4}|8[0-9]{1,4}|9[0-9]{1,4})[0-9]{6,8}$/',
+$isGermanMobile =
+    isset($partner->phone_number) &&
+    preg_match('/^\+49(1[5-7]|71)\d{7,9}$/', $partner->phone_number);
+$isLandline =
+    isset($partner->phone_number) &&
+    preg_match(
+        '/^\+49(2[0-9]{1,4}|3[0-9]{1,4}|4[0-9]{1,4}|5[0-9]{1,4}|6[0-9]{1,4}|7[0-9]{1,4}|8[0-9]{1,4}|9[0-9]{1,4})[0-9]{6,8}$/',
                                     $partner->phone_number,
                                 );
                         @endphp
@@ -477,7 +478,7 @@
                                 <img src="{{ asset('frontend/PartnersPage/phone-btn-mobile.svg') }}" alt="phone">
                             </a>
                         @endif
-                        
+
                     </div>
                     <hr class="d-sm-none mb-5">
                 </div>
@@ -543,7 +544,8 @@
                         max-height: 90vh;
                         object-fit: contain;
                     }
-                    .btnAlignment{
+
+                    .btnAlignment {
                         margin-top: 10px;
                         margin-bottom: 15px;
                     }
@@ -589,7 +591,7 @@
 
 
 
-               
+
                 <style>
                     .modal-fullscreen {
                         width: 100% !important;
@@ -640,13 +642,13 @@
                                 @lang('All')
                             </span>
                             @foreach ($product_categories as $product_cat)
-                            @if ($product_cat->p_cat)
-                                <span class="badge rounded-filter position-relative progress-field"
-                                    onclick="filterSubcategories('{{ $product_cat->p_cat }}')">
-                                    {{ $product_cat->p_cat }}
-                                </span>
-                            @endif
-                        @endforeach
+                                @if ($product_cat->p_cat)
+                                    <span class="badge rounded-filter position-relative progress-field"
+                                        onclick="filterSubcategories('{{ $product_cat->p_cat }}')">
+                                        {{ $product_cat->p_cat }}
+                                    </span>
+                                @endif
+                            @endforeach
                             {{-- @foreach ($Cat as $cat)
                                 <span class="badge rounded-filter new-category-badge"
                                     onclick="filterNewSubcategories('{{ $cat->category_name }}', '{{ $cat->id }}', this)"
@@ -753,27 +755,26 @@
                                 <div class="nav flex-column flex-md-column flex-row flex-nowrap sidebar-tabs"
                                     id="v-pills-tab-old" role="tablist" aria-orientation="vertical">
                                     @foreach ($product_categories as $product_cat)
-                @if ($product_cat->sub_cat)
-                    <button
-                        class="progress-field fw-normal nav-link subcategory-item fs-sm"
-                        id="v-pills-{{ $loop->index }}-tab" data-toggle="pill"
-                        data-target="#v-pills-{{ $loop->index }}" type="button" role="tab"
-                        aria-controls="v-pills-{{ $loop->index }}"
-                        aria-selected="{{ $loop->first ? 'true' : 'false' }}"
-                        data-parent-super-category="{{ $product_cat->p_cat }}"
-                        data-sub-cat-name="{{ $product_cat->sub_cat }}">
-                        {{ $product_cat->sub_cat }}
-                    </button>
-                @endif
-            @endforeach
+                                        @if ($product_cat->sub_cat)
+                                            <button class="progress-field fw-normal nav-link subcategory-item fs-sm"
+                                                id="v-pills-{{ $loop->index }}-tab" data-toggle="pill"
+                                                data-target="#v-pills-{{ $loop->index }}" type="button" role="tab"
+                                                aria-controls="v-pills-{{ $loop->index }}"
+                                                aria-selected="{{ $loop->first ? 'true' : 'false' }}"
+                                                data-parent-super-category="{{ $product_cat->p_cat }}"
+                                                data-sub-cat-name="{{ $product_cat->sub_cat }}">
+                                                {{ $product_cat->sub_cat }}
+                                            </button>
+                                        @endif
+                                    @endforeach
                                 </div>
                             </div>
-                        
+
                             <!-- 🟢 New Filter Section -->
                             <div id="new-filter-section" style="display: none;">
                                 <div class="nav flex-column flex-md-column flex-row flex-nowrap sidebar-tabs"
                                     id="v-pills-tab" role="tablist" aria-orientation="vertical">
-                        
+
                                     @foreach ($SubCat as $categorySubCats)
                                         @php $innerIndex = 0; @endphp
                                         @foreach ($categorySubCats as $sub_cat)
@@ -783,12 +784,9 @@
                                                 <button
                                                     class="progress-field fw-normal nav-link new-subcategory-item fs-sm"
                                                     data-sub-cat-id="{{ $sub_cat->id }}"
-                                                    id="v-pills-{{ $sub_cat->id }}-tab"
-                                                    data-toggle="pill"
-                                                    data-target="#v-pills-{{ $sub_cat->id }}"
-                                                    type="button"
-                                                    role="tab"
-                                                    aria-controls="v-pills-{{ $sub_cat->id }}"
+                                                    id="v-pills-{{ $sub_cat->id }}-tab" data-toggle="pill"
+                                                    data-target="#v-pills-{{ $sub_cat->id }}" type="button"
+                                                    role="tab" aria-controls="v-pills-{{ $sub_cat->id }}"
                                                     aria-selected="{{ $innerIndex === 0 ? 'true' : 'false' }}"
                                                     data-parent-super-category="{{ $sub_cat->category_name }}"
                                                     data-sub-cat-name="{{ $sub_cat->sub_category }}">
@@ -798,11 +796,11 @@
                                             @php $innerIndex++; @endphp
                                         @endforeach
                                     @endforeach
-                        
+
                                 </div>
                             </div>
                         </div>
-                        
+
                         {{-- <div class="sidebar-scroll-wrapper d-none d-sm-block">
                             <!-- 🟡 Old Filter Section -->
                             <div id="old-filter-section">
@@ -1089,7 +1087,7 @@
                 <div class="col-12  border-bottom pb-3">
                     <h4 class="fw-semibold main-heading m-0">Weitere Informationen</h4>
                     <p class="pb-3 m-0 fs-sm content-color">
-                       {{$partner->description}}
+                        {{ $partner->description }}
                     </p>
                 </div>
 
@@ -1148,7 +1146,7 @@
             </div>
             <!-- Cards sections start here -->
             <div class="mobile_padding">
-                <h4 class="fw-semibold main-heading m-0">Weitere Barbiere in der Nähe</h4>
+                <h4 class="fw-semibold main-heading m-0">Weitere {{ $categoryName ?? 'Dienstleister' }} in der Nähe</h4>
                 <div class="barber-scroll-wrapper mt-3">
                     <div class="barber-scroll-container d-flex gap-2 overflow-auto pb-2">
                         @forelse($nearby_salons as $partner)
@@ -1211,7 +1209,8 @@
                             <div class="barber-cardsa bg-white rounded shadow-sm ml-2">
 
                                 <a href="{{ url('salon/' . $partner->slug) }}" class="text-decoration-none">
-                                    <img src="{{ $partner->cover_photo ?? $image_path }}" alt="{{ $image }}" class="mb-2 card-img">
+                                    <img src="{{ $partner->cover_photo ?? $image_path }}" alt="{{ $image }}"
+                                        class="mb-2 card-img">
                                 </a>
 
                                 <div class="p-2">
@@ -1238,7 +1237,7 @@
                         @endforelse
                     </div>
                 </div>
-               
+
             </div>
         </div>
 
@@ -1284,11 +1283,12 @@
             </div>
             <style>
                 @media (max-width: 767.98px) {
-                    .containerCart{
+                    .containerCart {
                         max-width: 100%;
                         padding: 0px 12px;
                         box-sizing: border-box;
                     }
+
                     .whatsapptextStyle {
                         font-weight: 500;
                         font-size: 18px;

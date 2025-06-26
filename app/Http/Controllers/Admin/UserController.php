@@ -464,62 +464,68 @@ class UserController extends Controller
     //     return view('admin.seo_partners.partners', compact('count','count2'));
     // }
     public function seoAllPartner(Request $request)
-    {
-        // Count total missing and present phone numbers
-        $count = SeoNonRegisterPartners::whereNull('phone_number')->count();
-        $count2 = SeoNonRegisterPartners::whereNotNull('phone_number')->count();
-    
-        // Count mobile numbers (for German mobile numbers)
-        $mobileCount = SeoNonRegisterPartners::whereNotNull('phone_number')
-            ->where('phone_number', 'REGEXP', '^\+49(15|16|17)[0-9]{8}$')
-            ->count();
-            // $mobileExists = SeoNonRegisterPartners::where('user_id', $userId)
-            // ->whereNotNull('phone_number')
-            // ->where('phone_number', 'REGEXP', '^\+49(15|16|17)[0-9]{8}$') // Regex for German mobile numbers
-            // ->exists();
-        // Count landline numbers (for German landline numbers)
-        $landlineCount = SeoNonRegisterPartners::whereNotNull('phone_number')
-            ->where('phone_number', 'REGEXP', '^\+49(2[0-9]{1,4}|3[0-9]{1,4}|4[0-9]{1,4}|5[0-9]{1,4}|6[0-9]{1,4}|7[0-9]{1,4}|8[0-9]{1,4}|9[0-9]{1,4})[0-9]{6,8}$')
-            ->count();
-    
-        if ($request->ajax()) {
-            $data = SeoNonRegisterPartners::select('id', 'username', 'phone_number', 'address', 'city', 'zip_code', 'is_self_service_provider', 'email');
-    
-            return DataTables::of($data)
-                ->addIndexColumn()
-                ->addColumn('checkbox', function ($row) {
-                    return '<input type="checkbox" name="user_ids[]" class="user_ids selectItem" value="'.$row->id.'" />';
-                })
-                ->editColumn('username', fn($row) => $row->username)
-                ->editColumn('phone_number', fn($row) => $row->phone_number ?? "")
-                ->editColumn('address', fn($row) => $row->address ?? "")
-                ->editColumn('city', fn($row) => $row->city ?? "")
-                ->editColumn('zip_code', fn($row) => $row->zip_code ?? "")
-                ->editColumn('is_self_service_provider', function ($row) {
-                    $badgeClass = $row->is_self_service_provider == 1 ? 'badge-light-danger' : 'badge-light-success';
-                    $partnerType = $row->is_self_service_provider == 1 ? __("Mobile") : __("Saloon");
-                    return '<div class="badge '.$badgeClass.' fw-bolder">' . $partnerType . '</div>';
-                })
-                ->addColumn('action', function ($row) {
-                    return '<div class="d-flex justify-content-end flex-shrink-0">
-                            <a href="javascript:;" onclick="deleteSeoPartner(' . $row->id . ')" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm" title="' . __('Jetzt Löschen') . '">
-                                <span class="svg-icon svg-icon-3">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                        <path d="M5 9C5 8.44772 5.44772 8 6 8H18C18.5523 8 19 8.44772 19 9V18C19 19.6569 17.6569 21 16 21H8C6.34315 21 5 19.6569 5 18V9Z" fill="black"></path>
-                                        <path opacity="0.5" d="M5 5C5 4.44772 5.44772 4 6 4H18C18.5523 4 19 4.44772 19 5V5C19 5.55228 18.5523 6 18 6H6C5.44772 6 5 5.55228 5 5V5Z" fill="black"></path>
-                                        <path opacity="0.5" d="M9 4C9 3.44772 9.44772 3 10 3H14C14.5523 3 15 3.44772 15 4V4H9V4Z" fill="black"></path>
-                                    </svg>
-                                </span>
-                            </a>
-                        </div>';
-                })
-                ->rawColumns(['action', 'checkbox', 'username', 'phone_number', 'address', 'city', 'zip_code', 'is_self_service_provider'])
-                ->make(true);
-        }
-    
-        // Return view with counts
-        return view('admin.seo_partners.partners', compact('count2', 'count', 'mobileCount', 'landlineCount'));
+{
+    // Count total missing and present phone numbers
+    $count = SeoNonRegisterPartners::whereNull('phone_number')->count();
+    $count2 = SeoNonRegisterPartners::whereNotNull('phone_number')->count();
+
+    // Count mobile numbers (German mobile)
+    $mobileCount = SeoNonRegisterPartners::whereNotNull('phone_number')
+        ->where('phone_number', 'REGEXP', '^\+49(15|16|17)[0-9]{8}$')
+        ->count();
+
+    // Count landline numbers (German landline)
+    $landlineCount = SeoNonRegisterPartners::whereNotNull('phone_number')
+        ->where('phone_number', 'REGEXP', '^\+49(2[0-9]{1,4}|3[0-9]{1,4}|4[0-9]{1,4}|5[0-9]{1,4}|6[0-9]{1,4}|7[0-9]{1,4}|8[0-9]{1,4}|9[0-9]{1,4})[0-9]{6,8}$')
+        ->count();
+
+    if ($request->ajax()) {
+        $data = SeoNonRegisterPartners::select('id', 'whatsapp_count', 'call_count', 'username', 'phone_number', 'address', 'city', 'zip_code', 'is_self_service_provider', 'email');
+
+        return DataTables::of($data)
+            ->addIndexColumn()
+            ->addColumn('checkbox', function ($row) {
+                return '<input type="checkbox" name="user_ids[]" class="user_ids selectItem" value="'.$row->id.'" />';
+            })
+            ->editColumn('username', fn($row) => $row->username)
+            ->editColumn('phone_number', fn($row) => $row->phone_number ?? "")
+            ->editColumn('address', fn($row) => $row->address ?? "")
+            ->editColumn('city', fn($row) => $row->city ?? "")
+            ->editColumn('zip_code', fn($row) => $row->zip_code ?? "")
+            ->editColumn('is_self_service_provider', function ($row) {
+                $badgeClass = $row->is_self_service_provider == 1 ? 'badge-light-danger' : 'badge-light-success';
+                $partnerType = $row->is_self_service_provider == 1 ? __("Mobile") : __("Saloon");
+                return '<div class="badge '.$badgeClass.' fw-bolder">' . $partnerType . '</div>';
+            })
+            ->addColumn('interaction', function ($row) {
+                $whatsapp = (int) $row->whatsapp_count;
+                $call = (int) $row->call_count;
+                return $whatsapp + $call;
+            })
+            ->addColumn('action', function ($row) {
+                return '<div class="d-flex justify-content-end flex-shrink-0">
+                        <a href="javascript:;" onclick="deleteSeoPartner(' . $row->id . ')" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm" title="' . __('Jetzt Löschen') . '">
+                            <span class="svg-icon svg-icon-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M5 9C5 8.44772 5.44772 8 6 8H18C18.5523 8 19 8.44772 19 9V18C19 19.6569 17.6569 21 16 21H8C6.34315 21 5 19.6569 5 18V9Z" fill="black"></path>
+                                    <path opacity="0.5" d="M5 5C5 4.44772 5.44772 4 6 4H18C18.5523 4 19 4.44772 19 5V5C19 5.55228 18.5523 6 18 6H6C5.44772 6 5 5.55228 5 5V5Z" fill="black"></path>
+                                    <path opacity="0.5" d="M9 4C9 3.44772 9.44772 3 10 3H14C14.5523 3 15 3.44772 15 4V4H9V4Z" fill="black"></path>
+                                </svg>
+                            </span>
+                        </a>
+                    </div>';
+            })
+            ->rawColumns([
+                'action', 'checkbox', 'username', 'phone_number',
+                'address', 'city', 'zip_code', 'is_self_service_provider', 'interaction'
+            ])
+            ->make(true);
     }
+
+    // Return view with counts
+    return view('admin.seo_partners.partners', compact('count2', 'count', 'mobileCount', 'landlineCount'));
+}
+
     
     public function seoAllPartnerAndNumbers(Request $request)
     {

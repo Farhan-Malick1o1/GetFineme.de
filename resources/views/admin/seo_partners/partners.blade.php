@@ -123,6 +123,9 @@
                                         <th>@lang("All") <input type="checkbox" id="selectAll"></th>
                                         <th>#</th>
                                         <th>@lang('Name')</th>
+                                        <th>@lang('Whatsapp Count')</th>
+                                        <th>@lang('Call Count')</th>
+                                        <th>@lang('Interaction')</th>
                                         <th>@lang('Mobile')</th>
                                         <th >@lang('Address')</th>
                                         <th >@lang('City')</th>
@@ -169,6 +172,9 @@
                 {data: "checkbox", orderable:false, searchable:false},
                 {data: 'DT_RowIndex' , name: 'DT_RowIndex',orderable: false, searchable: false },
                 {data: 'username', name: 'username'},
+                {data: 'whatsapp_count', name: 'whatsapp_count'},
+                {data: 'call_count', name: 'call_count'},
+                {data: 'interaction', name: 'interaction'},
 				{data: 'phone_number', name: 'phone_number'},
                 {data: 'address', name: 'address'},
                 {data: 'city', name: 'city'},

@@ -795,53 +795,7 @@
                                         }
                                     });
 
-                                    // === GOOGLE MAPS AUTOCOMPLETE INIT ===
-                                    // function initAutocomplete() {
-                                    //     const autocomplete = new google.maps.places.Autocomplete(locationInput);
-                                    //     autocomplete.addListener('place_changed', function() {
-                                    //         const place = autocomplete.getPlace();
-
-                                    //         if (!place.geometry) {
-                                    //             console.log("No geometry found — possible API limit?");
-                                    //             return;
-                                    //         }
-
-                                    //         if (place.status === "OVER_QUERY_LIMIT") {
-                                    //             console.log("Google Maps API limit full — city search disabled temporarily.");
-                                    //             return;
-                                    //         }
-
-                                    //         if (place.address_components) {
-                                    //             const cityComponent = place.address_components.find(component =>
-                                    //                 component.types.includes("locality") ||
-                                    //                 component.types.includes("administrative_area_level_1") ||
-                                    //                 component.types.includes("postal_town")
-                                    //             );
-                                    //             if (cityComponent) {
-                                    //                 const cityName = cityComponent.long_name.toLowerCase();
-                                    //                 document.getElementById('cityid').value = cityName;
-                                    //                 redirectToSearch();
-                                    //             }
-                                    //         }
-                                    //     });
-
-                                    //     // autocomplete.addListener('place_changed', function () {
-                                    //     //     const place = autocomplete.getPlace();
-                                    //     //     if (place.geometry && place.address_components) {
-                                    //     //         const cityComponent = place.address_components.find(component =>
-                                    //     //             component.types.includes("locality") ||
-                                    //     //             component.types.includes("administrative_area_level_1") ||
-                                    //     //             component.types.includes("postal_town")
-                                    //     //         );
-                                    //     //         if (cityComponent) {
-                                    //     //             const cityName = cityComponent.long_name.toLowerCase();
-                                    //     //             cityInputHidden.value = cityName;
-                                    //     //             redirectToSearch();
-                                    //     //         }
-                                    //     //     }
-                                    //     // });
-
-                                    // }
+                                   
                                     function initAutocomplete() {
                                         let apiLimitReached = false;
 
