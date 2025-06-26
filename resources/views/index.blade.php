@@ -32,30 +32,6 @@
             setInterval(autoScroll, scrollSpeed);
         });
     </script>
-    {{-- HomePage Categories Animation --}}
-    {{-- <script>
-        window.onload = function() {
-            const container = document.querySelector('.category-container');
-            let scrollAmount = 0;
-            const scrollStep = 2; // Smaller step for mobile
-            const scrollSpeed = 20; // Faster scroll for mobile
-
-            function autoScroll() {
-                // Scroll the container by a small amount
-                container.scrollLeft += scrollStep;
-                scrollAmount += scrollStep;
-
-                // Reset to start of scroll when reaching the end
-                if (scrollAmount >= container.scrollWidth - container.clientWidth) {
-                    scrollAmount = 0;
-                    container.scrollLeft = 0;
-                }
-            }
-
-            // Set interval for the auto-scrolling effect
-            setInterval(autoScroll, scrollSpeed);
-        }
-    </script> --}}
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             // Get all category-box elements
@@ -293,22 +269,19 @@
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <link href="{{ asset('/frontend/css/index.css') }}?v={{ getOption('version') }}" rel="stylesheet" />
 
+    {{-- Translation START --}}
     {{-- Banner Section --}}
     <div class="container mt-5 mb-5">
         <div class="row">
             <div class="col-lg-7">
                 <h2 class="bannerText">
-                    {{ __('Dein Beauty-Termin') }}<br>
-                    <span class="dash">–</span> {{ __('Wann und wo es dir passt!') }}
+                    {{ __('Your beauty appointment') }}<br>
+                    <span class="dash">–</span> {{ __('Whenever and wherever it suits you!') }}
                 </h2>
+
                 <h3 class="bannerText2">
                     {{ __('Im Salon oder bequem bei dir zu Hause.') }}
-
-
                     <br>
-
-
-
                     <form method="post" id="searchForm" action="#" autocomplete="off" class="">
                         @csrf
                         <div class="custom-input-group">
@@ -347,8 +320,8 @@
                             </div>
                             <style>
                                 /* .custom-input-group {
-                                                width: fit-content;
-                                            } */
+                                                                            width: fit-content;
+                                                                        } */
 
                                 #langSelect {
                                     border: none;
@@ -379,7 +352,7 @@
                             </style>
                             <!-- Search Button -->
                             <div class="justify-content-end">
-                                <button type="submit" class="btn custom-button submitBtn">Suchen</button>
+                                <button type="submit" class="btn custom-button submitBtn">{{ __('Search') }}</button>
                             </div>
 
                             <!-- Category List (if applicable) -->
@@ -476,22 +449,31 @@
                 {{-- <video width="320" height="240" controls class="video-styling"> --}}
                 <video autoplay loop muted playsinline class="video-smooth-diagonal">
                     <source src="{{ asset('frontend/bannerVideo.mp4') }}" type="video/mp4">
-                    Your browser does not support the video tag.
+                    {{ __('Your browser does not support the video tag.') }}
                 </video>
                 {{-- <img src="{{ asset('frontend/header/Component.svg') }}" alt="banner" class="imageForMobile"> --}}
             </div>
         </div>
         <div class="row">
             <div class="col-lg-9">
+                <p class="bannerText2">
+                    {{ __('Developed in Europe, Germany') }}
+                    <img src="{{ asset('frontend/header/germany.png') }}" width="46px" alt="">
+                    {{ __('and loved by customers ❤️ Trusted worldwide by over 10,000 beauty salons and mobile beauty providers.') }}
+                </p>
+                <br>
+            </div>
+
+            {{-- <div class="col-lg-9">
                 <p class="bannerText2 ">Entwickelt in Europa, Deutschland<img
                         src="{{ asset('frontend/header/germany.png') }}" width="46px" alt="">
                     {{ __('und von Kunden
-                                                            geliebt ❤️ Weltweit von über
-                                                            10000 Beauty-Salons und mobilen Beauty Dienstleistern vertraut.') }}
+                                                                                                    geliebt ❤️ Weltweit von über
+                                                                                                    10000 Beauty-Salons und mobilen Beauty Dienstleistern vertraut.') }}
                 </p>
                 <br>
 
-            </div>
+            </div> --}}
         </div>
         <div class="row">
             <div class="col-12">
@@ -512,29 +494,23 @@
     </div>
     {{-- Feature Section --}}
     <div class="container-fluid bg-white conFluid">
-        <div class="container ">
+        <div class="container">
             <div class="row">
-
                 <div class="col-12 colHeading text-left">
-                    <span class="highlighted-text">{{ __('So Funktioniert Es!') }}</span>
+                    <span class="highlighted-text">{{ __('How it works!') }}</span>
                 </div>
-
-
-
             </div>
             <div class="row mt-5">
                 <div class="col-md-4">
                     <div class="feature-box">
                         <div class="feature-icon iconsOnHover">
                             <img src="{{ asset('frontend/header/section1.svg') }}" class="img1" alt="banner">
-
                         </div>
-                        <div class="feature-title ">
-                            {{ __('Wähle deinen Standort') }}
-
+                        <div class="feature-title">
+                            {{ __('Choose your location') }}
                         </div>
-                        <div class="feature-description ">
-                            {{ __('Gib deinen Standort ein und entdecke Beauty-Services in deiner Nähe.') }}
+                        <div class="feature-description">
+                            {{ __('Enter your location and discover beauty services near you.') }}
                         </div>
                     </div>
                 </div>
@@ -542,16 +518,12 @@
                     <div class="feature-box">
                         <div class="feature-icon iconsOnHover">
                             <img src="{{ asset('frontend/header/compo2.svg') }}" class="img1" alt="banner">
-
                         </div>
-                        <div class="feature-title ">
-                            {{ __('Wähle deinen mobilen Dienstleister oder Salon!') }}
-
+                        <div class="feature-title">
+                            {{ __('Choose your mobile provider or salon!') }}
                         </div>
-                        <div class="feature-description ">
-                            {{ __('Finde deinen Beauty-Profi – mobil oder im Salon – ganz nach deinen Wünschen.') }}
-
-
+                        <div class="feature-description">
+                            {{ __('Find your beauty pro – mobile or in the salon – exactly as you wish.') }}
                         </div>
                     </div>
                 </div>
@@ -560,129 +532,104 @@
                         <div class="feature-icon iconsOnHover">
                             <img src="{{ asset('frontend/header/compo3.svg') }}" class="img1" alt="banner">
                         </div>
-                        <div class="feature-title ">
-                            {{ __('Erhalte deinen personalisierten Termin.') }}
+                        <div class="feature-title">
+                            {{ __('Get your personalized appointment.') }}
                         </div>
-                        <div class="feature-description ">
-                            {{ __('Buche jetzt. Bezahle online oder vor Ort und genieße deinen persönlichen Beauty-Termin.') }}
-
+                        <div class="feature-description">
+                            {{ __('Book now. Pay online or on-site and enjoy your personal beauty appointment.') }}
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-
     {{-- Categories Section --}}
     <div class="container-fluid bg-white conFluid text-center">
         <div class="container conFluid">
             <div class="row">
                 <div class="col-12 col-md-8 offset-md-2">
-
-                    <span class="Cate-text ">{{ __('Welche Dienstleistungen möchtest du') }}<span
-                            class="highlighted-textBuchen Cate-text ">{{ __('buchen') }}</span> ?
+                    <span class="Cate-text ">
+                        {{ __('Which services would you like to') }}
+                        <span class="highlighted-textBuchen Cate-text ">{{ __('book ?') }}</span>?
                     </span>
                 </div>
             </div>
             <div class="row category-container mt-5">
                 <div class="col-6 col-md-4 col-lg-2">
-                    <div class="category-box" data-name="Nägel">
+                    <div class="category-box" data-name="{{ __('Nails') }}">
                         <div class="category-icon">
                             <img src="{{ asset('frontend/header/Nagel.svg') }}" class="" alt="banner">
                         </div>
-                        <div class="category-title">Nägel</div>
+                        <div class="category-title">{{ __('Nails') }}</div>
                     </div>
                 </div>
                 <div class="col-6 col-md-4 col-lg-2">
-                    <div class="category-box" data-name="Friseure">
+                    <div class="category-box" data-name="{{ __('Hairdressers') }}">
                         <div class="category-icon">
                             <img src="{{ asset('frontend/header/Friseure.svg') }}" class="" alt="banner">
                         </div>
-                        <div class="category-title">Friseure</div>
+                        <div class="category-title">{{ __('Hairdressers') }}</div>
                     </div>
                 </div>
                 <div class="col-6 col-md-4 col-lg-2">
-                    <div class="category-box" data-name="Massagen">
+                    <div class="category-box" data-name="{{ __('Massages') }}">
                         <div class="category-icon">
                             <img src="{{ asset('frontend/header/Massagen.svg') }}" class="" alt="banner">
                         </div>
-                        <div class="category-title">Massagen</div>
+                        <div class="category-title">{{ __('Massages') }}</div>
                     </div>
                 </div>
                 <div class="col-6 col-md-4 col-lg-2">
-                    <div class="category-box" data-name="Kosmetik">
+                    <div class="category-box" data-name="{{ __('Cosmetics') }}">
                         <div class="category-icon">
                             <img src="{{ asset('frontend/header/Kosmetik.svg') }}" class="" alt="banner">
                         </div>
-                        <div class="category-title">Kosmetik</div>
+                        <div class="category-title">{{ __('Cosmetics') }}</div>
                     </div>
                 </div>
                 <div class="col-6 col-md-4 col-lg-2">
-                    <div class="category-box" data-name="Fußpflege">
+                    <div class="category-box" data-name="{{ __('Foot care') }}">
                         <div class="category-icon">
                             <img src="{{ asset('frontend/header/flege.svg') }}" class="" alt="banner">
                         </div>
-                        <div class="category-title">Fußpflege</div>
+                        <div class="category-title">{{ __('Foot care') }}</div>
                     </div>
                 </div>
                 <div class="col-6 col-md-4 col-lg-2">
-                    <div class="category-box" data-name="Barbier">
+                    <div class="category-box" data-name="{{ __('Barber') }}">
                         <div class="category-icon">
                             <img src="{{ asset('frontend/header/Barbier.svg') }}" class="" alt="banner">
                         </div>
-                        <div class="category-title">Barbier</div>
+                        <div class="category-title">{{ __('Barber') }}</div>
                     </div>
                 </div>
                 <div class="col-6 col-md-4 col-lg-2">
-                    <div class="category-box" data-name="Stylist">
+                    <div class="category-box" data-name="{{ __('Stylist') }}">
                         <div class="category-icon">
                             <img src="{{ asset('frontend/header/Stylist.svg') }}" class="" alt="banner">
                         </div>
-                        <div class="category-title">Stylist</div>
+                        <div class="category-title">{{ __('Stylist') }}</div>
                     </div>
                 </div>
                 <div class="col-6 col-md-4 col-lg-2">
-                    <div class="category-box" data-name="Hundefriseur">
+                    <div class="category-box" data-name="{{ __('Dog groomer') }}">
                         <div class="category-icon">
                             <img src="{{ asset('frontend/header/Hundefriseur.svg') }}" class="" alt="banner">
                         </div>
-                        <div class="category-title">Hundefriseur</div>
+                        <div class="category-title">{{ __('Dog groomer') }}</div>
                     </div>
                 </div>
                 <div class="col-6 col-md-4 col-lg-2">
-                    <div class="category-box" data-name="Mobiler Friseur">
+                    <div class="category-box" data-name="{{ __('Mobile hairdresser') }}">
                         <div class="category-icon">
                             <img src="{{ asset('frontend/header/MobilerFriseur.svg') }}" class="" alt="banner">
                         </div>
-                        <div class="category-title">Mobiler Friseur</div>
+                        <div class="category-title">{{ __('Mobile hairdresser') }}</div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    {{-- <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Get all category-box elements
-            const categories = document.querySelectorAll('.category-box');
-
-            categories.forEach(category => {
-                category.addEventListener('click', function() {
-                    // Get the category name from data-name attribute
-                    const categoryName = this.getAttribute('data-name');
-
-                    // Set the category name in the searchTopic input
-                    document.getElementById('searchTopic').value = categoryName;
-
-                    // Scroll smoothly to the form
-                    document.getElementById('searchForm').scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                });
-            });
-        });
-    </script> --}}
-
     {{-- Was Kunden über uns sagen  Section --}}
     <div class="container-fluid bg-white text-center py-5">
         <!-- Title Section (Static) -->
@@ -692,10 +639,11 @@
             </div>
             <div class="row justify-content-center mb-4">
                 <div class="col-md-9">
-                    <h2 class="section-title-uber">{{ __('Was Kunden Über Uns Sagen') }}</h2>
+                    <h2 class="section-title-uber">{{ __('What customers say about us') }}</h2>
                 </div>
             </div>
         </div>
+
 
         <!-- Testimonials Section (Scrolling) -->
         <div class="container testiContainer">
@@ -703,26 +651,12 @@
                 <!-- Testimonial 1 -->
                 <div class="col-md-4">
                     <div class="testimonial-box">
-                        {{-- <div class="rating">⭐⭐⭐⭐⭐ 4.8</div> --}}
                         <br>
-                        <p class="testimonial-text ">Dank FineMe habe ich endlich die
-                            perfekte mobile Friseurin gefunden! Kein Stress mehr, einfach online buchen und sie kommt zu mir
-                            nach Hause. So einfach und bequem – ich kann es nur jedem empfehlen!</p>
+                        <p class="testimonial-text">
+                            {{ __('Thanks to FineMe I finally found the perfect mobile hairdresser! No more stress, just book online and she comes to my home. So easy and convenient – I highly recommend it!') }}
+                        </p>
                         <div class="testimonial-footer">
-                            <div class="row">
-                                {{-- <div class="col-md-2 forMobileView">
-                                    <img src="{{ asset('frontend/header/avatar.svg') }}" alt="Avatar"
-                                        class="imgAvatar">
-                                </div>
-                                <div class="col-md-10 forMobileViewtext">
-                                    <div class="row">
-                                        <div class="col-12 testimonial-name">Lukas Schneider</div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-12 testimonial-role">Barber</div>
-                                    </div>
-                                </div> --}}
-                            </div>
+                            <div class="row"></div>
                         </div>
                     </div>
                 </div>
@@ -731,29 +665,16 @@
                 <div class="col-md-4">
                     <img src="{{ asset('frontend/header/tes1.jpg') }}" alt="Avatar" class="image-Box">
                 </div>
+
                 <!-- Testimonial 3 -->
                 <div class="col-md-4">
                     <div class="testimonial-box">
-                        {{-- <div class="rating">⭐⭐⭐⭐⭐ 4.8</div> --}}
                         <br>
-                        <p class="testimonial-text ">Mit FineMe spare ich so viel Zeit!
-                            Wir können als Familie entspannt bleiben, denn unser mobiler Friseur kommt direkt zu uns nach
-                            Hause. So haben wir mehr gemeinsame Momente und weniger Stress!</p>
+                        <p class="testimonial-text">
+                            {{ __('With FineMe I save so much time! As a family, we can stay relaxed because our mobile hairdresser comes straight to us. That gives us more shared moments and less stress!') }}
+                        </p>
                         <div class="testimonial-footer">
-                            <div class="row">
-                                {{-- <div class="col-md-2 forMobileView">
-                                    <img src="{{ asset('frontend/header/avatar.svg') }}" alt="Avatar"
-                                        class="imgAvatar">
-                                </div>
-                                <div class="col-md-10 forMobileViewtext">
-                                    <div class="row">
-                                        <div class="col-12 testimonial-name">Lukas Schneider</div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-12 testimonial-role">Barber</div>
-                                    </div>
-                                </div> --}}
-                            </div>
+                            <div class="row"></div>
                         </div>
                     </div>
                 </div>
@@ -766,26 +687,12 @@
                 <!-- Testimonial 5 -->
                 <div class="col-md-4">
                     <div class="testimonial-box">
-                        {{-- <div class="rating">⭐⭐⭐⭐⭐ 4.8</div> --}}
                         <br>
-                        <p class="testimonial-text ">FineMe hat meinen Alltag
-                            revolutioniert. Ich kann meinen Friseurtermin schnell und unkompliziert buchen – ganz nach
-                            meinem Zeitplan. Ein professioneller Service, der perfekt zu meinem beruflichen Leben passt!</p>
+                        <p class="testimonial-text">
+                            {{ __('FineMe has revolutionized my everyday life. I can book my hair appointment quickly and easily – exactly according to my schedule. A professional service that fits perfectly into my work life!') }}
+                        </p>
                         <div class="testimonial-footer">
-                            <div class="row">
-                                {{-- <div class="col-md-2 forMobileView">
-                                    <img src="{{ asset('frontend/header/avatar.svg') }}" alt="Avatar"
-                                        class="imgAvatar">
-                                </div>
-                                <div class="col-md-10 forMobileViewtext">
-                                    <div class="row">
-                                        <div class="col-12 testimonial-name">Lukas Schneider</div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-12 testimonial-role">Barber</div>
-                                    </div>
-                                </div> --}}
-                            </div>
+                            <div class="row"></div>
                         </div>
                     </div>
                 </div>
@@ -794,30 +701,16 @@
                 <div class="col-md-4">
                     <img src="{{ asset('frontend/header/tes3.jpg') }}" alt="Avatar" class="image-Box">
                 </div>
+
                 <!-- Testimonial 7 -->
                 <div class="col-md-4">
                     <div class="testimonial-box">
-                        {{-- <div class="rating">⭐⭐⭐⭐⭐ 4.8</div> --}}
                         <br>
-                        <p class="testimonial-text ">Dank FineMe muss ich mir keine
-                            Gedanken mehr über den Weg zum Friseur machen. Die mobile Buchung ist perfekt für mich, und der
-                            Friseur kommt direkt zu mir – barrierefrei und ohne Stress. Ein echter Gewinn an Lebensqualität!
+                        <p class="testimonial-text">
+                            {{ __('Thanks to FineMe I no longer have to worry about getting to the salon. Mobile booking is perfect for me, and the hairdresser comes directly to me – barrier-free and stress-free. A real gain in quality of life!') }}
                         </p>
                         <div class="testimonial-footer">
-                            <div class="row">
-                                {{-- <div class="col-md-2 forMobileView">
-                                    <img src="{{ asset('frontend/header/avatar.svg') }}" alt="Avatar"
-                                        class="imgAvatar">
-                                </div>
-                                <div class="col-md-10 forMobileViewtext">
-                                    <div class="row">
-                                        <div class="col-12 testimonial-name">Lukas Schneider</div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-12 testimonial-role">Barber</div>
-                                    </div>
-                                </div> --}}
-                            </div>
+                            <div class="row"></div>
                         </div>
                     </div>
                 </div>
@@ -828,21 +721,22 @@
                 </div>
             </div>
         </div>
+
     </div>
     {{-- Promo Section --}}
     <div class="container-fluid bg-white text-center py-5">
         <div class="container conFluid">
             <div class="row promo-section">
                 <div class="col-md-4 promo-image-container">
-                    <img src="{{ asset('frontend/header/promo.svg') }}" alt="Beauty Expert"
+                    <img src="{{ asset('frontend/header/promo.svg') }}" alt="{{ __('Beauty Expert') }}"
                         class="img-fluid promo-image">
                 </div>
                 <div class="col-md-8 promo-content">
-                    <h2 class="">Sie Sind Beauty-Experte?<br>Entdecken Sie Die
-                        Online-Terminbuchung!</h2>
-                    <p class=" promoTextSize">Werde Teil von FineMe und gewinne neue
-                        Kunden – alles über eine einfache App!</p>
-                    <a href="{{ url('partner/register') }}" class="btn btn-light">Jetzt registrieren</a>
+                    <h2 class="">
+                        {{ __('Are you a beauty expert?') }}<br>{{ __('Discover online appointment booking!') }}</h2>
+                    <p class="promoTextSize">
+                        {{ __('Become part of FineMe and gain new customers – all through a simple app!') }}</p>
+                    <a href="{{ url('partner/register') }}" class="btn btn-light">{{ __('Register now') }}</a>
                 </div>
             </div>
         </div>
@@ -867,16 +761,18 @@
             });
         });
     </script>
-    {{-- Wie Tragen Section --}}
+    {{-- How We Contribute Section --}}
     <div class="container-fluid bg-white conFluid text-center">
         <div class="container conFluid">
             <div class="icon-circle mb-2">
                 <img src="{{ asset('frontend/header/Tragen.svg') }}" alt="banner" class="">
             </div>
             <div class="col-12 colHeading">
-                <h1 class="section-title">Wie tragen wir zu einer </h1>
-                <h1 class="section-title"><span
-                        class="highlighted-textUmweltfreundlichen section-title ">umweltfreundlichen</span>Welt bei? </h1>
+                <h1 class="section-title">{{ __('How do we contribute to a') }}</h1>
+                <h1 class="section-title">
+                    <span class="highlighted-textUmweltfreundlichen section-title">{{ __('sustainable') }}</span>
+                    {{ __('world?') }}
+                </h1>
             </div>
 
             <div class="row">
@@ -884,31 +780,33 @@
                     <div class="tragen-icon iconsOnHover">
                         <img src="{{ asset('frontend/header/tragen1.svg') }}" alt="banner" class="img1">
                     </div>
-                    <div class="tragen-title">Nachhaltigkeit leicht gemacht
+                    <div class="tragen-title">
+                        {{ __('Sustainability made easy') }}
                     </div>
-                    <div class="tragen-text ">
-                        Buche Anbieter, die umweltfreundliche Produkte nutzen und Chemikalien reduzieren.
-
+                    <div class="tragen-text">
+                        {{ __('Book providers who use eco-friendly products and reduce chemicals.') }}
                     </div>
                 </div>
                 <div class="col-md-4 tragen-box">
                     <div class="tragen-icon iconsOnHover">
                         <img src="{{ asset('frontend/header/tragen2.svg') }}" alt="banner" class="img1">
                     </div>
-                    <div class="tragen-title">CO2-Fußabdruck minimieren
+                    <div class="tragen-title">
+                        {{ __('Minimize CO₂ footprint') }}
                     </div>
-                    <div class="tragen-text ">
-                        Optimierte Routen und Terminplanung sparen dir Zeit und schonen die Umwelt.
+                    <div class="tragen-text">
+                        {{ __('Optimized routes and scheduling save you time and protect the environment.') }}
                     </div>
                 </div>
                 <div class="col-md-4 tragen-box">
                     <div class="tragen-icon iconsOnHover">
                         <img src="{{ asset('frontend/header/tragen3.svg') }}" alt="banner" class="img1">
                     </div>
-                    <div class="tragen-title">Innovativ und umweltfreundlich</div>
-                    <div class="tragen-text ">
-                        FineMe arbeitet digital und papierlos – für dich und die Umwelt.
-
+                    <div class="tragen-title">
+                        {{ __('Innovative and environmentally friendly') }}
+                    </div>
+                    <div class="tragen-text">
+                        {{ __('FineMe works digitally and paperless – for you and the planet.') }}
                     </div>
                 </div>
             </div>
@@ -918,9 +816,10 @@
     <div class="container-fluid bg-white text-center py-5">
         <div class="container conFluid">
             <div class="col-12 colHeading">
-                <h1 class="mobileBeautyHeading">Buche Jetzt Mobile Beauty-Profis In </h1>
-                <h1 class="mobileBeautyHeading"><span class="highlighted-textDeiner mobileBeautyHeading">Deiner
-                        Nähe!</span> </h1>
+                <h1 class="mobileBeautyHeading">{{ __('Book Mobile Beauty Professionals Now In') }}</h1>
+                <h1 class="mobileBeautyHeading">
+                    <span class="highlighted-textDeiner mobileBeautyHeading">{{ __('Your Area!') }}</span>
+                </h1>
             </div>
             <h1 class="mb-4 "><span class="highlight"></span></h1>
             <div class="row">
@@ -931,32 +830,31 @@
                             <img src="{{ asset('frontend/header/mobileSci.svg') }}" alt="icon"
                                 class="me-2 mobileIcon">
                             <div>
-                                <span class="mobileSubHeadings">Bequem zu Hause</span><br>
-                                <span class="mobileTextSize ">Gönn dir professionelle
-                                    Beauty-Services, ohne das Haus zu verlassen.</span>
+                                <span class="mobileSubHeadings">{{ __('Comfort at Home') }}</span><br>
+                                <span
+                                    class="mobileTextSize">{{ __('Treat yourself to professional beauty services without leaving your home.') }}</span>
                             </div>
                         </li>
                         <li class="mb-4 d-flex align-items-start">
                             <img src="{{ asset('frontend/header/mobileSci.svg') }}" alt="icon"
                                 class="me-2 mobileIcon">
                             <div>
-                                <span class="mobileSubHeadings">Flexibel buchen</span><br>
-                                <span class="mobileTextSize ">Ob im Salon oder mobil,
-                                    finde deinen perfekten Termin.</span>
+                                <span class="mobileSubHeadings">{{ __('Flexible Booking') }}</span><br>
+                                <span
+                                    class="mobileTextSize">{{ __('Whether in the salon or at home – find your perfect appointment.') }}</span>
                             </div>
                         </li>
                         <li class="mb-4 d-flex align-items-start">
                             <img src="{{ asset('frontend/header/mobileSci.svg') }}" alt="icon"
                                 class="me-2 mobileIcon">
                             <div>
-                                <span class="mobileSubHeadings">Grün und schön</span><br>
-                                <span class="mobileTextSize ">Wähle Anbieter, die auf
-                                    umweltfreundliche Produkte setzen.</span>
+                                <span class="mobileSubHeadings">{{ __('Green & Beautiful') }}</span><br>
+                                <span
+                                    class="mobileTextSize">{{ __('Choose providers who use eco-friendly products.') }}</span>
                             </div>
                         </li>
                     </ul>
                 </div>
-
 
                 <!-- Center Column (Phone with Map) -->
                 <div class="col-md-4 order-3 order-md-2">
@@ -964,77 +862,23 @@
                         <img src="{{ asset('frontend/header/mobileSci2.svg') }}" alt="Mobile phone with map"
                             class="img-fluid mobile-image">
 
-                        <!-- Icon Overlay with Hover Effect (1) -->
-                        <div class="icon-overlay position-absolute" style="width: 12%; top: 40%; left: 45%;">
-                            <img src="{{ asset('frontend/header/F-icon.svg') }}" alt="F Icon" class="icon-hover">
-                            <div class="hover-image">
-                                <img src="{{ asset('frontend/header/hover-image1.svg') }}" alt="Hover Image 1">
+                        @for ($i = 1; $i <= 8; $i++)
+                            <div class="icon-overlay position-absolute"
+                                style="width: 12%; top: {{ [40, 19, 27, 32, 42, 60, 64, 49][$i - 1] }}%; left: {{ [45, 50, 16, 70, 21, 20, 66, 75][$i - 1] }}%;">
+                                <img src="{{ asset('frontend/header/F-icon.svg') }}" alt="F Icon" class="icon-hover">
+                                <div class="hover-image">
+                                    <img src="{{ asset('frontend/header/hover-image1.svg') }}"
+                                        alt="Hover Image {{ $i }}">
+                                </div>
                             </div>
-                        </div>
-
-                        <!-- Icon Overlay with Hover Effect (2) -->
-                        <div class="icon-overlay position-absolute" style="width: 12%; top: 19%; left: 50%;">
-                            <img src="{{ asset('frontend/header/F-icon.svg') }}" alt="F Icon" class="icon-hover">
-                            <div class="hover-image">
-                                <img src="{{ asset('frontend/header/hover-image1.svg') }}" alt="Hover Image 2">
-                            </div>
-                        </div>
-
-                        <!-- Icon Overlay with Hover Effect (3) -->
-                        <div class="icon-overlay position-absolute" style="width: 12%; top: 27%; left: 16%;">
-                            <img src="{{ asset('frontend/header/F-icon.svg') }}" alt="F Icon" class="icon-hover">
-                            <div class="hover-image">
-                                <img src="{{ asset('frontend/header/hover-image1.svg') }}" alt="Hover Image 3">
-                            </div>
-                        </div>
-
-                        <!-- Icon Overlay with Hover Effect (4) -->
-                        <div class="icon-overlay position-absolute" style="width: 12%; top: 32%; left: 70%;">
-                            <img src="{{ asset('frontend/header/F-icon.svg') }}" alt="F Icon" class="icon-hover">
-                            <div class="hover-image">
-                                <img src="{{ asset('frontend/header/hover-image1.svg') }}" alt="Hover Image 4">
-                            </div>
-                        </div>
-
-                        <!-- Icon Overlay with Hover Effect (5) -->
-                        <div class="icon-overlay position-absolute" style="width: 12%; top: 42%; left: 21%;">
-                            <img src="{{ asset('frontend/header/F-icon.svg') }}" alt="F Icon" class="icon-hover">
-                            <div class="hover-image">
-                                <img src="{{ asset('frontend/header/hover-image1.svg') }}" alt="Hover Image 5">
-                            </div>
-                        </div>
-
-                        <!-- Icon Overlay with Hover Effect (6) -->
-                        <div class="icon-overlay position-absolute" style="width: 12%; top: 60%; left: 20%;">
-                            <img src="{{ asset('frontend/header/F-icon.svg') }}" alt="F Icon" class="icon-hover">
-                            <div class="hover-image">
-                                <img src="{{ asset('frontend/header/hover-image1.svg') }}" alt="Hover Image 6">
-                            </div>
-                        </div>
-
-                        <!-- Icon Overlay with Hover Effect (7) -->
-                        <div class="icon-overlay position-absolute" style="width: 12%; top: 64%; left: 66%;">
-                            <img src="{{ asset('frontend/header/F-icon.svg') }}" alt="F Icon" class="icon-hover">
-                            <div class="hover-image">
-                                <img src="{{ asset('frontend/header/hover-image1.svg') }}" alt="Hover Image 7">
-                            </div>
-                        </div>
-
-                        <!-- Icon Overlay with Hover Effect (8) -->
-                        <div class="icon-overlay position-absolute" style="width: 12%; top: 49%; left: 75%;">
-                            <img src="{{ asset('frontend/header/F-icon.svg') }}" alt="F Icon" class="icon-hover">
-                            <div class="hover-image">
-                                <img src="{{ asset('frontend/header/hover-image1.svg') }}" alt="Hover Image 8">
-                            </div>
-                        </div>
+                        @endfor
 
                         <!-- Book Now Button -->
                         <div class="button text-center">
-                            <a id="dynamic-btn" href="" class="btn btn-primary mt-4">Jetzt buchen</a>
+                            <a id="dynamic-btn" href="" class="btn btn-primary mt-4">{{ __('Book Now') }}</a>
                         </div>
                     </div>
 
-                    <!-- Add CSS for hover and positioning -->
                     <style>
                         .mobile-map-container {
                             position: relative;
@@ -1054,25 +898,20 @@
 
                         .icon-hover:hover {
                             transform: scale(1.2);
-                            /* Enlarge on hover */
                         }
 
                         .hover-image {
                             display: none;
-                            /* Hidden by default */
                             position: absolute;
                             top: 150%;
-                            /* Adjust to position the image directly on top of the icon */
                             left: 50%;
                             transform: translate(-50%, -100%);
                             width: 60px;
-                            /* Adjust width if needed */
                             height: auto;
                         }
 
                         .icon-overlay:hover .hover-image {
                             display: block;
-                            /* Show the hover image on icon hover */
                         }
 
                         .mobile-image {
@@ -1086,9 +925,7 @@
                             border-radius: 8px;
                         }
                     </style>
-
                 </div>
-
 
                 <!-- Right Column -->
                 <div class="col-md-4 d-flex flex-column justify-content-center text-start order-md-3">
@@ -1097,27 +934,27 @@
                             <img src="{{ asset('frontend/header/mobileSci.svg') }}" alt="icon"
                                 class="me-2 mobileIcon">
                             <div>
-                                <span class="mobileSubHeadings">Top-Profis</span><br>
-                                <span class="mobileTextSize ">Buche die besten
-                                    Stylisten in deiner Nähe und genieße erstklassigen Service.</span>
+                                <span class="mobileSubHeadings">{{ __('Top Professionals') }}</span><br>
+                                <span
+                                    class="mobileTextSize">{{ __('Book the best stylists nearby and enjoy premium service.') }}</span>
                             </div>
                         </li>
                         <li class="mb-4 d-flex align-items-start">
                             <img src="{{ asset('frontend/header/mobileSci.svg') }}" alt="icon"
                                 class="me-2 mobileIcon">
                             <div>
-                                <span class="mobileSubHeadings">Transparente Preise</span><br>
-                                <span class="mobileTextSize ">Vergleiche einfach und
-                                    schnell, um den besten Service zu finden.</span>
+                                <span class="mobileSubHeadings">{{ __('Transparent Pricing') }}</span><br>
+                                <span
+                                    class="mobileTextSize">{{ __('Compare quickly and easily to find the best service.') }}</span>
                             </div>
                         </li>
                         <li class="mb-4 d-flex align-items-start">
                             <img src="{{ asset('frontend/header/mobileSci.svg') }}" alt="icon"
                                 class="me-2 mobileIcon">
                             <div>
-                                <span class="mobileSubHeadings">Deine Beauty-Erfahrung</span><br>
-                                <span class="mobileTextSize ">Gestalte deinen Service
-                                    so, wie er perfekt zu dir passt.</span>
+                                <span class="mobileSubHeadings">{{ __('Your Beauty Experience') }}</span><br>
+                                <span
+                                    class="mobileTextSize">{{ __('Customize your service exactly how it suits you.') }}</span>
                             </div>
                         </li>
                     </ul>
@@ -1126,20 +963,21 @@
             </div>
         </div>
     </div>
-    {{-- Holen App Section --}}
+    {{-- Get App Section --}}
     <div class="container-fluid bg-white text-center py-5">
         <div class="container conFluid bg-primary AppHolen">
             <div class="row">
                 <div class="col-md-6">
                     <div class="col-12 colHeading">
-                        <span class="HolenText">Holen Sie Sich Noch Heute <span
-                                class=" highlighted-textUnsere text-white">Unsere
-                                App</span></span>
+                        <span class="HolenText">
+                            {{ __('Get Our') }} <span
+                                class="highlighted-textUnsere text-white">{{ __('App Today') }}</span>
+                        </span>
                     </div>
                     @foreach ($app_section as $app_data)
                         <div class="app_link_img">
                             <a href="{{ $app_data->android_app_url }}" target="_blank">
-                                <img class=" mb-2" height="50px"
+                                <img class="mb-2" height="50px"
                                     src="{{ asset('/frontend/images/mobile_app/android.png') }}" alt="">
                             </a>
                             <a href="{{ $app_data->ios_app_url }}" target="_blank">
@@ -1155,19 +993,19 @@
             </div>
         </div>
     </div>
-    {{-- Fragen Section --}}
+    {{-- FAQ Section --}}
     <div class="container-fluid bg-white text-center py-5">
         <div class="container conFluid bg-primary FragenBg py-4">
             <div class="col-12 colHeading">
-                <span class="highlighted-textFragen">Fragen?</span>
-                <h2 class="text-dark mb-4 fragen">Wir haben Antworten.</h2>
+                <span class="highlighted-textFragen">{{ __('Questions?') }}</span>
+                <h2 class="text-dark mb-4 fragen">{{ __('We have answers.') }}</h2>
             </div>
 
             <!-- FAQ Accordion -->
             <div class="accordion bg-white" id="faqAccordion">
                 @foreach ($faqs as $key => $faq)
                     @if ($faq->type == 'customer')
-                        <!-- Question 1 -->
+                        <!-- Question -->
                         <div class="card cardsBox">
                             <div class="card-header bg-white" id="headingOne">
                                 <h2 class="mb-0">
@@ -1183,7 +1021,7 @@
 
                             <div id="collapse{{ $key }}" class="collapse" aria-labelledby="headingOne"
                                 data-parent="#faqAccordion">
-                                <div class="card-body cardBody text-start  ">
+                                <div class="card-body cardBody text-start">
                                     <span class="ml-5 fragenFont">
                                         @lang($faq->answer)
                                     </span>
@@ -1195,254 +1033,78 @@
             </div>
         </div>
     </div>
-
     {{-- Countries Section --}}
     <div class="container-fluid bg-white text-center py-5">
         <div class="container bg-white text-center py-5">
             <div class="custom-inner-container py-4">
-                <h2 class="custom-heading text-dark mb-5">Finden Sie mobile Beauty Dienstleister überall in Deutschland
+                <h2 class="custom-heading text-dark mb-5">
+                    {{ __('Find mobile beauty professionals all across Germany') }}
                 </h2>
 
                 <!-- Scrollable Section -->
                 <div class="custom-scrollable-section">
                     <div class="custom-row mt-4 locations-grid" id="">
-                        <!-- City Card Example -->
-                        <div class="custom-col mb-3">
-                            <a href="{{ url('de-DE/mobiler-friseur/aachen') }}" style="text-decoration:none"
-                                class=" text-dark custom-card d-flex flex-row">
-                                <img src="{{ asset('frontend/header/country/Aachen.svg') }}" class="custom-card-img-left"
-                                    alt="Aachen">
-                                <div class="custom-card-body text-start">
-                                    <h5 class="custom-card-title">Aachen</h5>
-                                    {{-- <p class="custom-card-text">239 Dienstleister</p> --}}
-                                </div>
-                            </a>
-                        </div>
+                        @php
+                            $cities = [
+                                ['aachen', 'Aachen'],
+                                ['bergisch', 'Bergisch'],
+                                ['berlin', 'Berlin'],
+                                ['bielefeld', 'Bielefeld'],
+                                ['bochum', 'Bochum'],
+                                ['bonn', 'Bonn'],
+                                ['braunschweig', 'Braunschweig'],
+                                ['bremen', 'Bremen'],
+                                ['chemnitz', 'Chemnitz'],
+                                ['dortmund', 'Dortmund'],
+                                ['dresden', 'Dresden'],
+                                ['duesseldorf', 'Düsseldorf'],
+                                ['duisburg', 'Duisburg'],
+                                ['erfurt', 'Erfurt'],
+                                ['essen', 'Essen'],
+                                ['frankfurt', 'Frankfurt'],
+                            ];
+                        @endphp
 
-                        <div class="custom-col mb-3">
-                            <a href="{{ url('de-DE/mobiler-friseur/bergisch') }}" style="text-decoration:none"
-                                class=" text-dark custom-card d-flex flex-row">
-                                <img src="{{ asset('frontend/header/country/Bergisch.svg') }}"
-                                    class="custom-card-img-left" alt="Bergisch">
-                                <div class="custom-card-body text-start">
-                                    <h5 class="custom-card-title">Bergisch</h5>
-                                    {{-- <p class="custom-card-text">239 Dienstleister</p> --}}
-                                </div>
-                            </a>
-                        </div>
-
-                        <div class="custom-col mb-3">
-                            <a href="{{ url('de-DE/mobiler-friseur/berlin') }}" style="text-decoration:none"
-                                class=" text-dark custom-card d-flex flex-row">
-                                <img src="{{ asset('frontend/header/country/Berlin.svg') }}" class="custom-card-img-left"
-                                    alt="Berlin">
-                                <div class="custom-card-body text-start">
-                                    <h5 class="custom-card-title">Berlin</h5>
-                                    {{-- <p class="custom-card-text">239 Dienstleister</p> --}}
-                                </div>
-                            </a>
-                        </div>
-
-                        <div class="custom-col mb-3">
-                            <a href="{{ url('de-DE/mobiler-friseur/bielefeld') }}" style="text-decoration:none"
-                                class=" text-dark custom-card d-flex flex-row">
-                                <img src="{{ asset('frontend/header/country/Bielefeld.svg') }}"
-                                    class="custom-card-img-left" alt="Bielefeld">
-                                <div class="custom-card-body text-start">
-                                    <h5 class="custom-card-title">Bielefeld</h5>
-                                    {{-- <p class="custom-card-text">239 Dienstleister</p> --}}
-                                </div>
-                            </a>
-                        </div>
-
-                        <!-- Add more cities as needed -->
-                    </div>
-                    <div class="custom-row mt-4 locations-grid" id="">
-                        <!-- City Card Example -->
-                        <div class="custom-col mb-3">
-                            <a href="{{ url('de-DE/mobiler-friseur/bochum') }}" style="text-decoration:none"
-                                class=" text-dark custom-card d-flex flex-row">
-                                <img src="{{ asset('frontend/header/country/Bochum.svg') }}" class="custom-card-img-left"
-                                    alt="Bochum">
-                                <div class="custom-card-body text-start">
-                                    <h5 class="custom-card-title">Bochum</h5>
-                                    {{-- <p class="custom-card-text">239 Dienstleister</p> --}}
-                                </div>
-                            </a>
-                        </div>
-
-                        <div class="custom-col mb-3">
-                            <a href="{{ url('de-DE/mobiler-friseur/bonn') }}" style="text-decoration:none"
-                                class=" text-dark custom-card d-flex flex-row">
-                                <img src="{{ asset('frontend/header/country/Bonn.svg') }}" class="custom-card-img-left"
-                                    alt="Bonn">
-                                <div class="custom-card-body text-start">
-                                    <h5 class="custom-card-title">Bonn</h5>
-                                    {{-- <p class="custom-card-text">239 Dienstleister</p> --}}
-                                </div>
-                            </a>
-                        </div>
-
-                        <div class="custom-col mb-3">
-                            <a href="{{ url('de-DE/mobiler-friseur/braunschweig') }}" style="text-decoration:none"
-                                class=" text-dark custom-card d-flex flex-row">
-                                <img src="{{ asset('frontend/header/country/Braunschweig.svg') }}"
-                                    class="custom-card-img-left" alt="Braunschweig">
-                                <div class="custom-card-body text-start">
-                                    <h5 class="custom-card-title">Braunschweig</h5>
-                                    {{-- <p class="custom-card-text">239 Dienstleister</p> --}}
-                                </div>
-                            </a>
-                        </div>
-
-                        <div class="custom-col mb-3">
-                            <a href="{{ url('de-DE/mobiler-friseur/bremen') }}" style="text-decoration:none"
-                                class=" text-dark custom-card d-flex flex-row">
-                                <img src="{{ asset('frontend/header/country/Bremen.svg') }}"
-                                    class="custom-card-img-left" alt="Bremen">
-                                <div class="custom-card-body text-start">
-                                    <h5 class="custom-card-title">Bremen</h5>
-                                    {{-- <p class="custom-card-text">239 Dienstleister</p> --}}
-                                </div>
-                            </a>
-                        </div>
-
-                        <!-- Add more cities as needed -->
-                    </div>
-                    <div class="custom-row mt-4 locations-grid" id="">
-                        <!-- City Card Example -->
-                        <div class="custom-col mb-3">
-                            <a href="{{ url('de-DE/mobiler-friseur/chemnitz') }}" style="text-decoration:none"
-                                class=" text-dark custom-card d-flex flex-row">
-                                <img src="{{ asset('frontend/header/country/Chemnitz.svg') }}"
-                                    class="custom-card-img-left" alt="Chemnitz">
-                                <div class="custom-card-body text-start">
-                                    <h5 class="custom-card-title">Chemnitz</h5>
-                                    {{-- <p class="custom-card-text">239 Dienstleister</p> --}}
-                                </div>
-                            </a>
-                        </div>
-
-                        <div class="custom-col mb-3">
-                            <a href="{{ url('de-DE/mobiler-friseur/dortmund') }}" style="text-decoration:none"
-                                class=" text-dark custom-card d-flex flex-row">
-                                <img src="{{ asset('frontend/header/country/Dortmund.svg') }}"
-                                    class="custom-card-img-left" alt="Dortmund">
-                                <div class="custom-card-body text-start">
-                                    <h5 class="custom-card-title">Dortmund</h5>
-                                    {{-- <p class="custom-card-text">239 Dienstleister</p> --}}
-                                </div>
-                            </a>
-                        </div>
-
-                        <div class="custom-col mb-3">
-                            <a href="{{ url('de-DE/mobiler-friseur/dresden') }}" style="text-decoration:none"
-                                class=" text-dark custom-card d-flex flex-row">
-                                <img src="{{ asset('frontend/header/country/Dresden.svg') }}"
-                                    class="custom-card-img-left" alt="Dresden">
-                                <div class="custom-card-body text-start">
-                                    <h5 class="custom-card-title">Dresden</h5>
-                                    {{-- <p class="custom-card-text">239 Dienstleister</p> --}}
-                                </div>
-                            </a>
-                        </div>
-
-                        <div class="custom-col mb-3">
-                            <a href="{{ url('de-DE/mobiler-friseur/duesseldorf') }}" style="text-decoration:none"
-                                class=" text-dark custom-card d-flex flex-row">
-                                <img src="{{ asset('frontend/header/country/Dldorf.svg') }}"
-                                    class="custom-card-img-left" alt="Düsseldorf">
-                                <div class="custom-card-body text-start">
-                                    <h5 class="custom-card-title">Düsseldorf</h5>
-                                    {{-- <p class="custom-card-text">239 Dienstleister</p> --}}
-                                </div>
-                            </a>
-                        </div>
-
-                        <!-- Add more cities as needed -->
-                    </div>
-                    <div class="custom-row mt-4 locations-grid" id="more-locations" style="display: none;">
-                        <!-- City Card Example -->
-                        <div class="custom-col mb-3">
-                            <a href="{{ url('de-DE/mobiler-friseur/duisburg') }}" style="text-decoration:none"
-                                class=" text-dark custom-card d-flex flex-row">
-                                <img src="{{ asset('frontend/header/country/Duisburg.svg') }}"
-                                    class="custom-card-img-left" alt="Duisburg">
-                                <div class="custom-card-body text-start">
-                                    <h5 class="custom-card-title">Duisburg</h5>
-                                    {{-- <p class="custom-card-text">239 Dienstleister</p> --}}
-                                </div>
-                            </a>
-                        </div>
-
-                        <div class="custom-col mb-3">
-                            <a href="{{ url('de-DE/mobiler-friseur/erfurt') }}" style="text-decoration:none"
-                                class=" text-dark custom-card d-flex flex-row">
-                                <img src="{{ asset('frontend/header/country/Erfurt.svg') }}"
-                                    class="custom-card-img-left" alt="Erfurt">
-                                <div class="custom-card-body text-start">
-                                    <h5 class="custom-card-title">Erfurt</h5>
-                                    {{-- <p class="custom-card-text">239 Dienstleister</p> --}}
-                                </div>
-                            </a>
-                        </div>
-
-                        <div class="custom-col mb-3">
-                            <a href="{{ url('de-DE/mobiler-friseur/essen') }}" style="text-decoration:none"
-                                class=" text-dark custom-card d-flex flex-row">
-                                <img src="{{ asset('frontend/header/country/Essen2.svg') }}"
-                                    class="custom-card-img-left" alt="Essen">
-                                <div class="custom-card-body text-start">
-                                    <h5 class="custom-card-title">Essen</h5>
-                                    {{-- <p class="custom-card-text">239 Dienstleister</p> --}}
-                                </div>
-                            </a>
-                        </div>
-
-                        <div class="custom-col mb-3">
-                            <a href="{{ url('de-DE/mobiler-friseur/frankfurt') }}" style="text-decoration:none"
-                                class=" text-dark custom-card d-flex flex-row">
-                                <img src="{{ asset('frontend/header/country/Frankfurt.svg') }}"
-                                    class="custom-card-img-left" alt="Frankfurt">
-                                <div class="custom-card-body text-start">
-                                    <h5 class="custom-card-title">Frankfurt</h5>
-                                    {{-- <p class="custom-card-text">239 Dienstleister</p> --}}
-                                </div>
-                            </a>
-                        </div>
-
-                        <!-- Add more cities as needed -->
+                        @foreach ($cities as $city)
+                            <div class="custom-col mb-3">
+                                <a href="{{ url('de-DE/mobiler-friseur/' . $city[0]) }}" style="text-decoration:none"
+                                    class="text-dark custom-card d-flex flex-row">
+                                    <img src="{{ asset('frontend/header/country/' . ucfirst($city[1]) . '.svg') }}"
+                                        class="custom-card-img-left" alt="{{ $city[1] }}">
+                                    <div class="custom-card-body text-start">
+                                        <h5 class="custom-card-title">{{ $city[1] }}</h5>
+                                    </div>
+                                </a>
+                            </div>
+                        @endforeach
                     </div>
 
+                    <!-- Load More -->
+                    <div class="button-container">
+                        <button id="load-more" class="custom-btn mt-4 p-3">{{ __('Load more') }}</button>
+                    </div>
+
+                    <style>
+                        #load-more {
+                            border-radius: 35px;
+                            padding: 10px;
+                        }
+
+                        .button-container {
+                            text-align: center;
+                            margin-top: 20px;
+                        }
+
+                        .custom-btn {
+                            margin: 5px;
+                        }
+                    </style>
                 </div>
-                <!-- End Scrollable Section -->
-                <div class="button-container">
-                    <button id="load-more" class="custom-btn mt-4 p-3">Mehr laden</button>
-                    {{-- <button id="hide-more" class="custom-btn btn btn-danger mt-4" style="display:none;">Verbergen</button> --}}
-                </div>
-                <style>
-                    #load-more {
-                        border-radius: 35px;
-                        padding: 10px;
-                    }
-
-                    /* Container for buttons */
-                    .button-container {
-                        text-align: center;
-                        margin-top: 20px;
-                        /* Adjust margin as needed */
-                    }
-
-                    /* Button styling */
-                    .custom-btn {
-                        margin: 5px;
-                        /* Adjust margin to space buttons if needed */
-                    }
-                </style>
-
             </div>
         </div>
     </div>
+
+    {{--  Translation END --}}
 
 
 
