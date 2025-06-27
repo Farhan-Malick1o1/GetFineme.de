@@ -1,6 +1,6 @@
 @php
     $currentLocale = app()->getLocale();
-
+    // dd($currentLocale);
 @endphp
 
 
@@ -270,6 +270,7 @@
     <link href="{{ asset('/frontend/css/index.css') }}?v={{ getOption('version') }}" rel="stylesheet" />
 
     {{-- Translation START --}}
+    
     {{-- Banner Section --}}
     <div class="container mt-5 mb-5">
         <div class="row">
