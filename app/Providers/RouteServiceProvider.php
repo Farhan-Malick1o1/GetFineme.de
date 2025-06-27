@@ -43,7 +43,7 @@ class RouteServiceProvider extends ServiceProvider
 
         // Route::bind('partner_categories', function ($value) {
         //     $locale = app()->getLocale();
-          
+
         //     return PartnerCategory::whereJsonContains("translations->$locale->slug", $value)
         //            ->orWhere('cat_slug', $value)
         //            ->firstOrFail();
@@ -55,12 +55,7 @@ class RouteServiceProvider extends ServiceProvider
         $this->routes(function () {
 
             //need to modify it by session
-            $locale = 'en';
-            if (! in_array($locale, ['en', 'de'])) {
-                abort(400);
-            }
 
-            App::setLocale($locale);
 
 
             Route::prefix('api')
