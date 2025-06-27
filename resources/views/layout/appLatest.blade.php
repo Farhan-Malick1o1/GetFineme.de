@@ -1,13 +1,13 @@
 @php
     $local = \App::getLocale();
     $language = App\Models\Language::where('code', $local)->first();
-$language_id = $language ? $language->id : 1; // fallback to 1 or default
+    $language_id = $language ? $language->id : 1; // fallback to 1 or default
 
     // dd( $language_id);
     $footer_section = App\Models\ThemeManagement::where('slug', 'footer-section')
         ->where('language', $language_id)
         ->first();
-        // dd($footer_section);
+    // dd($footer_section);
     $footer_section = json_decode($footer_section->data);
     $services = App\Models\PartnerCategory::Where('status', 1)->get('name');
     $app_section = App\Models\ThemeManagement::where('slug', 'app-section')->where('language', $language_id)->first();
@@ -38,7 +38,7 @@ $language_id = $language ? $language->id : 1; // fallback to 1 or default
 <html lang="{{ $local }}">
 
 <head>
-     
+
     <meta charset="utf-8">
     <meta name="title" content="@yield('meta_title', getOption('meta_title', 'Fineme'))">
     <meta name="title" content="@yield('search_meta_title', getOption('search_meta_title', 'Fineme'))">
@@ -84,7 +84,7 @@ $language_id = $language ? $language->id : 1; // fallback to 1 or default
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script src="https://npmcdn.com/flatpickr/dist/l10n/de.js"></script>
 
-<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 
     <!-- font awesome css  -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
@@ -465,7 +465,7 @@ $language_id = $language ? $language->id : 1; // fallback to 1 or default
                             <li class="nav-item">
                                 <a class="nav-link text-dark" href="{{ url('/faq-contact') }}">Kontakt</a>
                             </li>
-                           
+
                             @if (!Auth::check())
                                 <li class="nav-item {{ request()->is('partner/register') ? 'active' : '' }}">
                                     <a href="{{ url('partner/register') }}"
@@ -498,12 +498,11 @@ $language_id = $language ? $language->id : 1; // fallback to 1 or default
                                 }); // Smooth scroll to sign-up section
                             }
                         </script>
-                           
+
 
 
                         <ul class="navbar-nav ">
                             @if (Auth::check())
-                            
                                 {{-- <li class="nav-item ">
                                     <a href="{{ url(Auth::user()->role_name . '/account-settings') }}"
                                         class=" btn btn d-sm-block text-capitalize "
@@ -530,8 +529,8 @@ $language_id = $language ? $language->id : 1; // fallback to 1 or default
                                 <ul class="navbar-nav ml-auto align-items-center">
                                     {{-- Language Dropdown --}}
                                     {{-- filepath: c:\xampp\htdocs\fineme-webapp-dev\resources\views\layout\appLatest.blade.php --}}
-{{-- filepath: c:\xampp\htdocs\fineme-webapp-dev\resources\views\layout\appLatest.blade.php --}}
-{{-- <li class="nav-item dropdown">
+                                    {{-- filepath: c:\xampp\htdocs\fineme-webapp-dev\resources\views\layout\appLatest.blade.php --}}
+                                    {{-- <li class="nav-item dropdown">
     <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-toggle="dropdown" aria-expanded="false">
         {{ strtoupper(app()->getLocale()) }}
     </a>
@@ -547,7 +546,9 @@ $language_id = $language ? $language->id : 1; // fallback to 1 or default
                             </div>
                             <script>
                                 function changeLanguage(locale) {
-                                    axios.post('/change-language', { locale: locale })
+                                    axios.post('/change-language', {
+                                            locale: locale
+                                        })
                                         .then(response => {
                                             if (response.data.success) {
                                                 location.reload(); // Reload the page to apply the new language
@@ -667,15 +668,14 @@ $language_id = $language ? $language->id : 1; // fallback to 1 or default
         <footer class="navColr pt-5 ">
             <div class="container  navColr">
                 <div class="row">
-                    
+
                     @foreach ($footer_section as $footer_data)
                         <div class="col-md-4 pl-5 pl-lg-0 pl-xl-0 ">
                             <img src="{{ asset(getOption('logo')) }}" alt="" class="img-fluid"
                                 style="height: 50px">
                             @if (Request::is('/'))
                                 <p class="pt-3 pr-5 text-light">
-                                    FineMe ist Ihr One-Stop-Shop fur alles, was mit Ihrer Pflege zu tun hat
-                                </p>
+                                    {{ __('FineMe is your one-stop shop for everything related to your care.') }}</p>
                             @endif
                             @if (Request::is('partner/register'))
                                 <p class="pt-3 pr-5 text-light">FineMe: Dein Beauty-Booster!</p>
@@ -700,127 +700,133 @@ $language_id = $language ? $language->id : 1; // fallback to 1 or default
     </select>
 </div> --}}
                                 <div class="language-switcher-wrapper">
-    <div class="current-language" onclick="toggleLanguageDropdown()">
-        <img src="https://flagcdn.com/24x18/de.png" alt="Deutsch">
-        Deutsch
-        {{-- <span class="arrow"></span> --}}
-    </div>
+                                    <div class="current-language" onclick="toggleLanguageDropdown()">
+                                        <img src="https://flagcdn.com/24x18/de.png" alt="Deutsch">
+                                        Deutsch
+                                        {{-- <span class="arrow"></span> --}}
+                                    </div>
 
-    <div class="language-dropdown" id="languageDropdown">
-        <div class="language-grid">
-            <a href="{{ url('/change-language/en') }}" {{ app()->getLocale() == 'en' ? 'selected' : '' }}><img src="https://flagcdn.com/24x18/gb.png"> English</a>
-            <a href="{{ url('/change-language/de') }}" {{ app()->getLocale() == 'de' ? 'selected' : '' }}><img src="https://flagcdn.com/24x18/de.png"> Deutsch</a>
-            {{-- <a href="{{ url('/change-language/fr') }}" {{ app()->getLocale() == 'fr' ? 'selected' : '' }}><img src="https://flagcdn.com/24x18/fr.png"> Français</a> --}}
-            <a href="{{ url('/change-language/nl') }}" {{ app()->getLocale() == 'nl' ? 'selected' : '' }}><img src="https://flagcdn.com/24x18/nl.png"> Nederlands</a>
-        </div>
-    </div>
-</div>
-<style>
-    .language-switcher-wrapper {
-    position: relative;
-    display: inline-block;
-    font-family: Arial, sans-serif;
-    z-index: 999;
-}
+                                    <div class="language-dropdown" id="languageDropdown">
+                                        <div class="language-grid">
+                                            <a href="{{ url('/change-language/en') }}"
+                                                {{ app()->getLocale() == 'en' ? 'selected' : '' }}><img
+                                                    src="https://flagcdn.com/24x18/gb.png"> English</a>
+                                            <a href="{{ url('/change-language/de') }}"
+                                                {{ app()->getLocale() == 'de' ? 'selected' : '' }}><img
+                                                    src="https://flagcdn.com/24x18/de.png"> Deutsch</a>
+                                            {{-- <a href="{{ url('/change-language/fr') }}" {{ app()->getLocale() == 'fr' ? 'selected' : '' }}><img src="https://flagcdn.com/24x18/fr.png"> Français</a> --}}
+                                            <a href="{{ url('/change-language/nl') }}"
+                                                {{ app()->getLocale() == 'nl' ? 'selected' : '' }}><img
+                                                    src="https://flagcdn.com/24x18/nl.png"> Nederlands</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <style>
+                                    .language-switcher-wrapper {
+                                        position: relative;
+                                        display: inline-block;
+                                        font-family: Arial, sans-serif;
+                                        z-index: 999;
+                                    }
 
-.current-language {
-    padding: 8px 12px;
-    border: 1px solid #ccc;
-    border-radius: 20px;
-    background: #fff;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 14px;
-    min-width: 130px;
-}
+                                    .current-language {
+                                        padding: 8px 12px;
+                                        border: 1px solid #ccc;
+                                        border-radius: 20px;
+                                        background: #fff;
+                                        cursor: pointer;
+                                        display: flex;
+                                        align-items: center;
+                                        gap: 8px;
+                                        font-size: 14px;
+                                        min-width: 130px;
+                                    }
 
-.current-language img {
-    width: 20px;
-    height: auto;
-}
+                                    .current-language img {
+                                        width: 20px;
+                                        height: auto;
+                                    }
 
-.language-dropdown {
-    display: none;
-    position: absolute;
-    background: #fff;
-    border: 1px solid #ccc;
-    padding: 12px;
-    border-radius: 10px;
-    bottom: 100%;         /* ← Opens upward */
-    left: 0;
-    margin-bottom: 8px;
-    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
-    width: 420px;
-}
-
-
-.language-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-}
-
-.language-grid a {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    color: #000;
-    font-size: 13px;
-}
-
-.language-grid img {
-    width: 20px;
-    height: 15px;
-    border-radius: 2px;
-}
-@media (max-width: 768px) {
-    .language-dropdown {
-        width: 90vw;
-        left: -20px; /* Adjust if needed to align under toggle */
-        border-radius: 0 0 10px 10px;
-        padding: 10px;
-    }
-
-    .language-grid {
-        grid-template-columns: repeat(2, 1fr); /* From 4 to 2 */
-        gap: 8px;
-    }
-
-    .language-grid a {
-        font-size: 14px;
-        padding: 4px 0;
-    }
-
-    .current-language {
-        min-width: auto;
-        font-size: 14px;
-    }
-}
-
-</style>
-<script>
-function toggleLanguageDropdown() {
-    const dropdown = document.getElementById('languageDropdown');
-    dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
-}
-
-document.addEventListener("click", function(event) {
-    const wrapper = document.querySelector('.language-switcher-wrapper');
-    if (!wrapper.contains(event.target)) {
-        document.getElementById('languageDropdown').style.display = 'none';
-    }
-});
-</script>
+                                    .language-dropdown {
+                                        display: none;
+                                        position: absolute;
+                                        background: #fff;
+                                        border: 1px solid #ccc;
+                                        padding: 12px;
+                                        border-radius: 10px;
+                                        bottom: 100%;
+                                        /* ← Opens upward */
+                                        left: 0;
+                                        margin-bottom: 8px;
+                                        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+                                        width: 420px;
+                                    }
 
 
+                                    .language-grid {
+                                        display: grid;
+                                        grid-template-columns: repeat(4, 1fr);
+                                        gap: 10px;
+                                    }
+
+                                    .language-grid a {
+                                        display: flex;
+                                        align-items: center;
+                                        gap: 8px;
+                                        text-decoration: none;
+                                        color: #000;
+                                        font-size: 13px;
+                                    }
+
+                                    .language-grid img {
+                                        width: 20px;
+                                        height: 15px;
+                                        border-radius: 2px;
+                                    }
+
+                                    @media (max-width: 768px) {
+                                        .language-dropdown {
+                                            width: 90vw;
+                                            left: -20px;
+                                            /* Adjust if needed to align under toggle */
+                                            border-radius: 0 0 10px 10px;
+                                            padding: 10px;
+                                        }
+
+                                        .language-grid {
+                                            grid-template-columns: repeat(2, 1fr);
+                                            /* From 4 to 2 */
+                                            gap: 8px;
+                                        }
+
+                                        .language-grid a {
+                                            font-size: 14px;
+                                            padding: 4px 0;
+                                        }
+
+                                        .current-language {
+                                            min-width: auto;
+                                            font-size: 14px;
+                                        }
+                                    }
+                                </style>
+                                <script>
+                                    function toggleLanguageDropdown() {
+                                        const dropdown = document.getElementById('languageDropdown');
+                                        dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+                                    }
+
+                                    document.addEventListener("click", function(event) {
+                                        const wrapper = document.querySelector('.language-switcher-wrapper');
+                                        if (!wrapper.contains(event.target)) {
+                                            document.getElementById('languageDropdown').style.display = 'none';
+                                        }
+                                    });
+                                </script>
                             @endforeach
                         </div>
-                        
                     @endforeach
-                    
+
                     <div class="col-md-8 pl-5 pl-lg-0 pl-xl-0 ">
                         <div class="row pt-0 ">
                             <div class="col-12 col-sm-4 navbar-light  ">
@@ -877,13 +883,13 @@ document.addEventListener("click", function(event) {
                                         <!--    <a class="footer-nav-link" href="#">Nägel</a>-->
                                         <!--</li>-->
                                         <li class="mb-3 footer-nav-item">
-                                            <a class="footer-nav-link" href="#">Friseure</a>
-                                        </li>
-                                         <li class="mb-3 footer-nav-item">
-                                            <a class="footer-nav-link" href="#">Barbier</a>
+                                            <a class="footer-nav-link" href="#">{{__('Friseure')}}</a>
                                         </li>
                                         <li class="mb-3 footer-nav-item">
-                                            <a class="footer-nav-link" href="#">Mobiler Friseur</a>
+                                            <a class="footer-nav-link" href="#">{{__('Barbier')}}</a>
+                                        </li>
+                                        <li class="mb-3 footer-nav-item">
+                                            <a class="footer-nav-link" href="#">{{__('Mobiler Friseur')}}</a>
                                         </li>
                                         <!--<li class="mb-3 footer-nav-item">-->
                                         <!--    <a class="footer-nav-link" href="#">Massagen</a>-->
@@ -896,17 +902,17 @@ document.addEventListener("click", function(event) {
                                         <!--</li>-->
                                     </ul>
                                     {{-- <ul class="footer-navbar-nav list-unstyled mb-0"> --}}
-                                        
-                                        {{-- <li class="mb-3 footer-nav-item">
+
+                                    {{-- <li class="mb-3 footer-nav-item">
                                             <a class="footer-nav-link" href="#">Barbier</a>
                                         </li> --}}
-                                        <!--<li class="mb-3 footer-nav-item">-->
-                                        <!--    <a class="footer-nav-link" href="#">Stylist</a>-->
-                                        <!--</li>-->
-                                        <!--<li class="mb-3 footer-nav-item">-->
-                                        <!--    <a class="footer-nav-link" href="#">Hundefriseur</a>-->
-                                        <!--</li>-->
-                                        {{-- <li class="mb-3 footer-nav-item">
+                                    <!--<li class="mb-3 footer-nav-item">-->
+                                    <!--    <a class="footer-nav-link" href="#">Stylist</a>-->
+                                    <!--</li>-->
+                                    <!--<li class="mb-3 footer-nav-item">-->
+                                    <!--    <a class="footer-nav-link" href="#">Hundefriseur</a>-->
+                                    <!--</li>-->
+                                    {{-- <li class="mb-3 footer-nav-item">
                                             <a class="footer-nav-link" href="#">Mobiler Friseur</a>
                                         </li> --}}
                                     {{-- </ul> --}}
@@ -1007,21 +1013,21 @@ document.addEventListener("click", function(event) {
     {{-- axios --}}
     <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
     <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
-       <script src='https://www.google.com/recaptcha/api.js'></script>
+    <script src='https://www.google.com/recaptcha/api.js'></script>
 
     @stack('script')
 
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-<script>
-    $(document).ready(function() {
-        $('#lang_select').select2();
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('#lang_select').select2();
 
-        $('#lang_select').on('change', function() {
-            window.location.href = $(this).val();
+            $('#lang_select').on('change', function() {
+                window.location.href = $(this).val();
+            });
         });
-    });
-</script>
+    </script>
     <script type="text/javascript">
         //newsletter
 
@@ -1182,7 +1188,7 @@ document.addEventListener("click", function(event) {
     
         checkWidgetVisibility();
     </script> --}}
-    
+
 </body>
 
 </html>

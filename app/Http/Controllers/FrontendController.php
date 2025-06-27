@@ -1599,11 +1599,12 @@ class FrontendController extends Controller
     
 
     //get dynamic page
-    public function getPage($slug)
+     public function getPage($slug)
     {
         $local = \App::getLocale();
+
         $language_id = Language::where('code', $local)->first()->id;
-        $page = Page::where('slug', $slug)->where('language_id', $language_id)->first();
+        $page = Page::where('slug', $slug)->first();
 
         if (empty($page)) {
             return abort(404);

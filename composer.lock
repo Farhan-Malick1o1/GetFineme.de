@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2576d6640f9c05d9dc08162f5efb2b18",
+    "content-hash": "1546839792f6a9c7cc20ba5b397fa55d",
     "packages": [
         {
             "name": "adrianorosa/laravel-geolocation",

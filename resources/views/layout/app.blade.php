@@ -1,5 +1,8 @@
 @php
     $local = \App::getLocale();
+    use Stichoza\GoogleTranslate\GoogleTranslate;
+
+    $tr = new GoogleTranslate($local);
     $language = App\Models\Language::where('code', $local)->first();
     $language_id = $language ? $language->id : 1; // fallback to 1 or default
 
@@ -381,7 +384,7 @@
         flex-direction: column;
         align-items: center;
         width: 100%;
-    } */
+            } */
 
         .nav-item {
             width: 100%;
@@ -405,12 +408,6 @@
         }
 
         @media (max-width: 768px) {
-
-            /* .container {
-        max-width: 100%;
-        padding: 28px 12px;
-        box-sizing: border-box;
-    } */
             #header-wrap {
                 display: flex;
                 margin-bottom: 0px;
@@ -526,17 +523,6 @@
             }
         }
 
-        /* .search-wrapper {
-        max-width: 600px;
-        margin: 0 auto;
-        background-color: #fff;
-        border-radius: 999px;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-        display: flex;
-        align-items: center;
-        padding: 3px 28px;
-    } */
-
 
 
         @media (max-width: 990px) {
@@ -553,27 +539,7 @@
             }
         }
     </style>
-    {{-- <div id="preloader" class="preloader">
-    <div class="loader">
-    <div class="dots">
-        <span></span>
-        <span></span>
-        <span></span>
-    </div>
-    </div>
-</div> --}}
 
-    <!-- page wrapper start -->
-    <!-- Preloader -->
-    {{-- <div class="preloader">
-    <div class="loader">
-        @if (App::getLocale() == 'de')
-            <img style="height: 100px" src="{{ asset('logo-animation-de.gif') }}" alt="">
-        @else
-            <img style="height: 100px" src="{{ asset(getOption('preloader_logo')) }}" alt="">
-        @endif
-    </div>
-</div> --}}
     <!-- End Preloader -->
     <div class="page-wrapper">
 
@@ -948,36 +914,6 @@
 
         @yield('content')
 
-
-        {{-- @if (!request()->is('partner/register'))
-        <!--newsletter start-->
-        <section class="">
-            <div class="container">
-                <div class="row justify-content-center">
-                    <div class="col-12 col-md-6">
-                        <div class="text-center">
-                            <h3 class="heading">@lang('Newsletter')</h3>
-                            <p>@lang('You will be informed by email about exclusive offers and current beauty trends in your area').</p>
-                            <div class="message pb-2" id="show-news-message"></div>
-
-                            <!-- Custom form with button inside input field -->
-                            <form id="newsletter-form" class="group position-relative">
-                                @csrf
-                                <input type="email" class="form-control" name="email" id="mc-email"
-                                    placeholder="{{ __('Email Address') }}" required>
-                                <button type="submit"
-                                    class="btn btn-primary inside-btn">@lang('Subscribe')</button>
-                            </form>
-
-                            <div class="help-block with-errors email-error p-3" style="position: inherit;">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!--newsletter end-->
-    @endif --}}
         <style>
             .group {
                 position: relative;
@@ -1036,8 +972,7 @@
                         <div class="col-12 col-lg-5 col-xl-4">
                             <img src="{{ asset(getOption('logo')) }}" alt="" class="img-fluid"
                                 style="height: 50px">
-                            <p class="pt-3 pr-5">FineMe ist Ihr One-Stop-Shop fur alles, was mit Ihrer Pflege zu tun
-                                hat </p>
+                            <p class="pt-3 pr-5">{{__('FineMe is your one-stop shop for everything related to your care.')}}</p>
                             {{-- <p class="pt-3 pr-5">{!! $footer_data->description !!}</p> --}}
                             @foreach ($app_section as $app_data)
                                 <div>
@@ -1091,13 +1026,13 @@
                                         <a class="footer-nav-link" href="#">Nägel</a>
                                     </li> --}}
                                     <li class="mb-3 footer-nav-item">
-                                        <a class="footer-nav-link" href="#">Friseure</a>
+                                        <a class="footer-nav-link" href="#">{{__('Friseure')}}</a>
                                     </li>
                                       <li class="mb-3 footer-nav-item">
-                                        <a class="footer-nav-link" href="#">Barbier</a>
+                                        <a class="footer-nav-link" href="#">{{__('Barbier')}}</a>
                                     </li>
                                     <li class="mb-3 footer-nav-item">
-                                        <a class="footer-nav-link" href="#">Mobiler Friseur</a>
+                                        <a class="footer-nav-link" href="#">{{__('Mobiler Friseur')}}</a>
                                     </li>
                                     {{-- <li class="mb-3 footer-nav-item">
                                         <a class="footer-nav-link" href="#">Massagen</a>

@@ -1,5 +1,9 @@
 @php
+use Stichoza\GoogleTranslate\GoogleTranslate;
+
     $currentLocale = app()->getLocale();
+    $tr = new GoogleTranslate($currentLocale);
+
     // dd($currentLocale);
 @endphp
 
@@ -1014,7 +1018,7 @@
                                         data-target="#collapse{{ $key }}" aria-expanded="true"
                                         aria-controls="collapseOne">
                                         <span class="fragenFont">
-                                            @lang($faq->question)
+                                            {{ $tr->translate($faq->question) }}
                                         </span>
                                     </button>
                                 </h2>
@@ -1024,7 +1028,7 @@
                                 data-parent="#faqAccordion">
                                 <div class="card-body cardBody text-start">
                                     <span class="ml-5 fragenFont">
-                                        @lang($faq->answer)
+                                        {{ $tr->translate($faq->answer) }}
                                     </span>
                                 </div>
                             </div>
