@@ -1,6 +1,5 @@
 @php
-use Stichoza\GoogleTranslate\GoogleTranslate;
-
+    use Stichoza\GoogleTranslate\GoogleTranslate;
     $currentLocale = app()->getLocale();
     $tr = new GoogleTranslate($currentLocale);
 

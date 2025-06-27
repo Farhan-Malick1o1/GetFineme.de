@@ -35,7 +35,7 @@ class AuthController extends Controller
     {
         $this->middleware('guest:web')->except('logout', 'verificationNoticeShow', 'resendVerification', 'emailVerification');
         $local = \App::getLocale();
-        $this->language_id = Language::where('code', $local)->first()->id;
+        // $this->language_id = Language::where('code', $local)->first()->id;
     }
 
 

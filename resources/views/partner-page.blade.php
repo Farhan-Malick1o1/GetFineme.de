@@ -1,6 +1,12 @@
 @extends('layout/appLatest')
 @section('title', __('FineMe'))
 @section('content')
+@php
+    use Stichoza\GoogleTranslate\GoogleTranslate;
+    $currentLocale = app()->getLocale();
+    $tr = new GoogleTranslate($currentLocale);
+    // dd($currentLocale);
+@endphp
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
@@ -204,7 +210,8 @@
                         style="box-shadow: 0px 0px 30px 0px #ca9e3f1c; background: #ffff; border-radius: 10px 0px 0px 10px;">
                         <!-- Heading -->
                         <h3 class=" heading2">
-                            Sei ein Teil von FineMe
+                                                       {{ $tr->translate(' Sei ein Teil von FineMe')}}
+
                         </h3>
                         <p class="">
                             Mehr Umsatz. Weniger Kosten.
