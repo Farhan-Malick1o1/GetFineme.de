@@ -539,6 +539,7 @@
             </div>
         </div>
     </div>
+
     {{-- Categories Section --}}
     <div class="container-fluid bg-white conFluid text-center">
         <div class="container conFluid">
