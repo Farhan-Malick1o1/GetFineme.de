@@ -280,7 +280,7 @@
             <div class="col-lg-7">
                 <h2 class="bannerText">
                     {{ __('Your beauty appointment') }}<br>
-                    <span class="dash">–</span> {{ __('Whenever and wherever it suits you!') }}
+                    <sp an class="dash">–</span> {{ __('Whenever and wherever it suits you!') }}
                 </h2>
 
                 <h3 class="bannerText2">
@@ -547,7 +547,6 @@
             </div>
         </div>
     </div>
-
     {{-- Categories Section --}}
     <div class="container-fluid bg-white conFluid text-center">
         <div class="container conFluid">

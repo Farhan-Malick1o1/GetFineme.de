@@ -576,8 +576,6 @@
                 </nav>
             </div>
         </header>
-
-
         <!--header end-->
 
         @yield('content')
