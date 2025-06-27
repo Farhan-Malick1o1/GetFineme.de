@@ -205,7 +205,6 @@
   "Contact By Email": "Kontakt per E-Mail",
   "Contact By Phone": "Kontakt per Telefon",
   "Bill to": "Rechnung bis",
-  "days": "Tage",
   "Payment Method": "Zahlungsmethode",
   "Payment Status": "Status der Zahlung",
   "Appointment Time Left": "Verbleibende Zeit des Termins",
@@ -852,7 +851,6 @@
   "Close Today": "Heute geschlossen",
   "Particularities": "Besonderheiten",
   "Card": "Karte",
-  "Day": "Tag",
   "Inactive": "Inaktiv",
   "Deactivate Account": " Kontodeaktivierung",
   "Profile Details": "Profildetails",
@@ -1453,7 +1451,6 @@
   "Your beauty appointment": "Dein Beauty-Termin",
   "Whenever and wherever it suits you!": "Wann und wo es dir passt!",
   "In the salon or comfortably at your home.": "Im Salon oder bequem bei dir zu Hause.",
-  "Load more": "Mehr laden",
   "Frankfurt": "Frankfurt",
   "Essen": "Essen",
   "Erfurt": "Erfurt",
@@ -1465,14 +1462,6 @@
   "Bremen": "Bremen",
   "Braunschweig": "Braunschweig",
   "Bonn": "Bonn",
-  "Your browser does not support the video tag.": "Ihr Browser unterstützt das Video-Tag nicht.",
-  "Developed in Europe, Germany": "Entwickelt in Europa, Deutschland",
-  "Choose your location": "Wähle deinen Standort",
-  "Enter your location and discover beauty services near you.": "Gib deinen Standort ein und entdecke Beauty-Services in deiner Nähe.",
-  "Choose your mobile provider or salon!": "Wähle deinen mobilen Dienstleister oder Salon!",
-  "Find your beauty pro – mobile or in the salon – exactly as you wish.": "Finde deinen Beauty-Profi – mobil oder im Salon – ganz nach deinen Wünschen.",
-  "Get your personalized appointment.": "Erhalte deinen personalisierten Termin.",
-  "Book now. Pay online or on-site and enjoy your personal beauty appointment.": "Buche jetzt. Bezahle online oder vor Ort und genieße deinen persönlichen Beauty-Termin.",
   "Which services would you like?": "Welche Dienstleistungen möchtest du?",
   "Nails": "Nägel",
   "Hairdressers": "Friseure",
@@ -1484,16 +1473,12 @@
   "Dog groomer": "Hundefriseur",
   "Mobile hairdresser": "Mobiler Friseur",
   "What customers say about us": "Was Kunden über uns sagen",
-  "Thanks to FineMe I finally found the perfect mobile hairdresser! No more stress, just book online and she comes to my home. So easy and convenient – I highly recommend it!": "Dank FineMe habe ich endlich die perfekte mobile Friseurin gefunden! Kein Stress mehr, einfach online buchen und sie kommt zu mir nach Hause. So einfach und bequem – ich kann es nur jedem empfehlen!",
-  "With FineMe I save so much time! As a family, we can stay relaxed because our mobile hairdresser comes straight to us. That gives us more shared moments and less stress!": "Mit FineMe spare ich so viel Zeit! Wir können als Familie entspannt bleiben, denn unser mobiler Friseur kommt direkt zu uns nach Hause. So haben wir mehr gemeinsame Momente und weniger Stress!",
-  "FineMe has revolutionized my everyday life. I can book my hair appointment quickly and easily – exactly according to my schedule. A professional service that fits perfectly into my work life!": "FineMe hat meinen Alltag revolutioniert. Ich kann meinen Friseurtermin schnell und unkompliziert buchen – ganz nach meinem Zeitplan. Ein professioneller Service, der perfekt zu meinem beruflichen Leben passt!",
-  "Thanks to FineMe I no longer have to worry about getting to the salon. Mobile booking is perfect for me, and the hairdresser comes directly to me – barrier-free and stress-free. A real gain in quality of life!": "Dank FineMe muss ich mir keine Gedanken mehr über den Weg zum Friseur machen. Die mobile Buchung ist perfekt für mich, und der Friseur kommt direkt zu mir – barrierefrei und ohne Stress. Ein echter Gewinn an Lebensqualität!",
   "Are you a beauty expert?": "Sie sind Beauty-Experte?",
   "Discover online appointment booking!": "Entdecken Sie die Online-Terminbuchung!",
   "Become part of FineMe and gain new customers – all through a simple app!": "Werde Teil von FineMe und gewinne neue Kunden – alles über eine einfache App!",
   "Register now": "Jetzt registrieren",
   "Thanks to FineMe I finally found the perfect mobile hairdresser! No more stress, just book online and she comes to my home. So easy and convenient – I highly recommend it!": "Dank FineMe habe ich endlich die perfekte mobile Friseurin gefunden! Kein Stress mehr, einfach online buchen und sie kommt zu mir nach Hause. So einfach und bequem – ich kann es nur jedem empfehlen!",
-  
+
   "With FineMe I save so much time! As a family, we can stay relaxed because our mobile hairdresser comes straight to us. That gives us more shared moments and less stress!": "Mit FineMe spare ich so viel Zeit! Wir können als Familie entspannt bleiben, denn unser mobiler Friseur kommt direkt zu uns nach Hause. So haben wir mehr gemeinsame Momente und weniger Stress!",
 
   "FineMe has revolutionized my everyday life. I can book my hair appointment quickly and easily – exactly according to my schedule. A professional service that fits perfectly into my work life!": "FineMe hat meinen Alltag revolutioniert. Ich kann meinen Friseurtermin schnell und unkompliziert buchen – ganz nach meinem Zeitplan. Ein professioneller Service, der perfekt zu meinem beruflichen Leben passt!",
@@ -1539,8 +1524,8 @@
   "App Today": "Unsere App",
   "Questions?": "Fragen?",
   "We have answers.": "Wir haben Antworten.",
-  "Find mobile beauty professionals all across Germany": "Finden Sie mobile Beauty Dienstleister überall in Deutschland",
-  "Load more": "Mehr laden"
+  "Find mobile beauty professionals all across Germany": "Finden Sie mobile Beauty Dienstleister überall in Deutschland"
+
 
 
 }
