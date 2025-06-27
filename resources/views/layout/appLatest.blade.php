@@ -805,7 +805,8 @@
                                         }
 
                                         .current-language {
-                                            min-width: auto;
+                                            width: 255px;
+                                            margin: 10px 0px 10px 0px;
                                             font-size: 14px;
                                         }
                                     }
@@ -883,13 +884,13 @@
                                         <!--    <a class="footer-nav-link" href="#">Nägel</a>-->
                                         <!--</li>-->
                                         <li class="mb-3 footer-nav-item">
-                                            <a class="footer-nav-link" href="#">{{__('Friseure')}}</a>
+                                            <a class="footer-nav-link" href="#">{{ __('Friseure') }}</a>
                                         </li>
                                         <li class="mb-3 footer-nav-item">
-                                            <a class="footer-nav-link" href="#">{{__('Barbier')}}</a>
+                                            <a class="footer-nav-link" href="#">{{ __('Barbier') }}</a>
                                         </li>
                                         <li class="mb-3 footer-nav-item">
-                                            <a class="footer-nav-link" href="#">{{__('Mobiler Friseur')}}</a>
+                                            <a class="footer-nav-link" href="#">{{ __('Mobiler Friseur') }}</a>
                                         </li>
                                         <!--<li class="mb-3 footer-nav-item">-->
                                         <!--    <a class="footer-nav-link" href="#">Massagen</a>-->

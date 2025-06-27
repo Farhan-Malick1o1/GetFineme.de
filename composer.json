@@ -26,7 +26,7 @@
         "spatie/laravel-stripe-webhooks": "^3.2",
         "spatie/laravel-translatable": "*",
         "srmklive/paypal": "~3.0",
-        "stichoza/google-translate-php": "*",
+        "stichoza/google-translate-php": "^5.3",
         "stripe/stripe-php": "^13.16",
         "torann/geoip": "^3.0",
         "twilio/sdk": "^8.0",

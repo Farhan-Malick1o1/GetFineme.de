@@ -198,17 +198,6 @@
     </style>
     <section class="">
         <div class="container">
-            <!--<div class="row">-->
-            <!--    <div class="col-lg-4">-->
-            <!--        <a href="https://play.google.com/store/apps/details?id=com.clevpro.fineme&gl=DE" target="_blank">-->
-            <!--            <img class=" mb-2" height="40" src="{{ asset('/frontend/images/mobile_app/android.png') }} " alt="">-->
-            <!--        </a>-->
-            <!--        <a href="https://apps.apple.com/de/app/fineme/id1665118110" target="_blank">-->
-            <!--            <img class="mb-2" height="40"  src="{{ asset('/frontend/images/mobile_app/ios.png') }}" alt="">-->
-            <!--        </a>-->
-            <!--                            </div>-->
-            <!--    </div>-->
-            <!--</div>-->
             <div class="row signupcontainer" id="signupSection">
                 <div class="col-12 col-lg-6 col-xl-6 p-0" data-aos="" data-aos-duration="1000" data-aos-delay="50">
                     <div class="p-5"
@@ -347,7 +336,8 @@
 
                             <div class="d-flex">
                                 <i class="fa-crown fas fs-6 p-1 text-primary"></i>
-                                <h6 class="pl-1 pb-2 text-light" style="font-size:18px">mehr Kunden durch das Online-Buchungssystem</h6>
+                                <h6 class="pl-1 pb-2 text-light" style="font-size:18px">mehr Kunden durch das
+                                    Online-Buchungssystem</h6>
                             </div>
                             <div class="d-flex">
                                 <i class="fa-crown fas fs-6 p-1 text-primary"></i>
@@ -457,7 +447,8 @@
                         Loslegen
                     </div>
                     <div class="feature-description  ">
-                        Aktiviere dein Profil und nimm deine ersten Buchungen entgegen – wir sorgen dafür, dass die richtigen Kunden dich finden.
+                        Aktiviere dein Profil und nimm deine ersten Buchungen entgegen – wir sorgen dafür, dass die
+                        richtigen Kunden dich finden.
                     </div>
                 </div>
             </div>
@@ -526,7 +517,8 @@
                     </div>
                     <div class="stat-item">
                         <h2>60 %</h2>
-                        <p class="">Die Buchungen geschehen außerhalb der regulären Öffnungszeiten – ideal für Flexibilität.</p>
+                        <p class="">Die Buchungen geschehen außerhalb der regulären Öffnungszeiten – ideal
+                            für Flexibilität.</p>
                         {{-- <button class="stat-btn">Registrieren</button> --}}
                     </div>
                     <div class="stat-item">
@@ -636,14 +628,17 @@
                                 <input type="hidden" class="plan_id" value="{{ $plan->id }}">
                                 <p class="plan-description ">
                                     @if ($plan->name == 'Free')
-                                    Perfekt für aufstrebende Beauty-Profis, die starten und ohne Risiko neue Kunden gewinnen möchten.
-                                @elseif ($plan->name == 'Business')
-                                    Ideal für etablierte Beauty-Experten, die ihre Reichweite vergrößern und ihren Kundenstamm ausbauen wollen.
-                                @elseif ($plan->name == 'Enterprise')
-                                    Optimal für expandierende Studios und Beauty-Ketten, die maßgeschneiderte Lösungen und maximale Flexibilität benötigen.
-                                @else
-                                    <!-- Default description or fallback, if necessary -->
-                                @endif
+                                        Perfekt für aufstrebende Beauty-Profis, die starten und ohne Risiko neue Kunden
+                                        gewinnen möchten.
+                                    @elseif ($plan->name == 'Business')
+                                        Ideal für etablierte Beauty-Experten, die ihre Reichweite vergrößern und ihren
+                                        Kundenstamm ausbauen wollen.
+                                    @elseif ($plan->name == 'Enterprise')
+                                        Optimal für expandierende Studios und Beauty-Ketten, die maßgeschneiderte Lösungen
+                                        und maximale Flexibilität benötigen.
+                                    @else
+                                        <!-- Default description or fallback, if necessary -->
+                                    @endif
                                 </p>
                                 <div class="text-center">
                                     @if ($plan->price != 0 && $plan->monthly_discount > 0)
@@ -778,7 +773,7 @@
                             console.log("Switching to: ", paymentType); // Check which payment type is selected
                             console.log("Monthly Price: ", monthlyPrice, "Yearly Price: ", yearlyPrice); // Check prices
                             console.log("Monthly Discount: ", monthlyDiscount, "Yearly Discount: ",
-                            yearlyDiscount); // Check discounts
+                                yearlyDiscount); // Check discounts
 
                             // Switch based on selected payment type (monthly or yearly)
                             if (paymentType === 'monthly') {
@@ -788,7 +783,7 @@
                                 if (monthlyDiscount > 0) {
                                     monthlyDiscountElement.style.display = 'block';
                                     changeDiscountElement.innerText = monthlyDiscount +
-                                    '%'; // Update discount to monthly discount
+                                        '%'; // Update discount to monthly discount
                                 } else {
                                     monthlyDiscountElement.style.display = 'none';
                                     changeDiscountElement.innerText = ''; // No discount to show
@@ -811,7 +806,7 @@
                                 if (yearlyDiscount > 0) {
                                     yearlyDiscountElement.style.display = 'block';
                                     changeDiscountElement.innerText = yearlyDiscount +
-                                    '%'; // Update discount to yearly discount
+                                        '%'; // Update discount to yearly discount
                                 } else {
                                     yearlyDiscountElement.style.display = 'none';
                                     changeDiscountElement.innerText = ''; // No discount to show
@@ -910,12 +905,14 @@
                                     <img src="{{ asset('frontend/images/partnership/Frame.svg') }}" alt="">
                                 </div>
                                 <div class="col-10">
-                                    <i class="bi bi-exclamation-triangle"></i> <b style="font-size: 21px;">Verpasste Wachstumschancen</b>
-                                    <p class="descriptionOhne">Schwieriger, neue Kunden zu gewinnen und langfristig zu binden.</p>
+                                    <i class="bi bi-exclamation-triangle"></i> <b style="font-size: 21px;">Verpasste
+                                        Wachstumschancen</b>
+                                    <p class="descriptionOhne">Schwieriger, neue Kunden zu gewinnen und langfristig zu
+                                        binden.</p>
                                 </div>
                             </div>
                         </li>
-                
+
                         <!-- Zweites Element -->
                         <li class="list-group-item">
                             <div class="row">
@@ -928,7 +925,7 @@
                                 </div>
                             </div>
                         </li>
-                
+
                         <!-- Drittes Element -->
                         <li class="list-group-item">
                             <div class="row">
@@ -937,11 +934,12 @@
                                 </div>
                                 <div class="col-10">
                                     <i class="bi bi-link"></i> <b style="font-size: 21px;">Veraltete Tools</b>
-                                    <p class="descriptionOhne">Keine modernen Lösungen, um Kundenbedürfnisse optimal zu erfüllen.</p>
+                                    <p class="descriptionOhne">Keine modernen Lösungen, um Kundenbedürfnisse optimal zu
+                                        erfüllen.</p>
                                 </div>
                             </div>
                         </li>
-                
+
                         <!-- Viertes Element -->
                         <li class="list-group-item">
                             <div class="row">
@@ -950,11 +948,12 @@
                                 </div>
                                 <div class="col-10">
                                     <i class="bi bi-slash-circle"></i> <b style="font-size: 21px;">Ineffizienz</b>
-                                    <p class="descriptionOhne">Keine Automatisierungen und Optimierungen, alles läuft manuell.</p>
+                                    <p class="descriptionOhne">Keine Automatisierungen und Optimierungen, alles läuft
+                                        manuell.</p>
                                 </div>
                             </div>
                         </li>
-                
+
                         <!-- Fünftes Element -->
                         <li class="list-group-item">
                             <div class="row">
@@ -963,13 +962,14 @@
                                 </div>
                                 <div class="col-10">
                                     <i class="bi bi-x-octagon"></i> <b style="font-size: 21px;">Geringe Nachhaltigkeit</b>
-                                    <p class="descriptionOhne">Fokus auf umweltunfreundliche Prozesse und nachhaltige Geschäftspraktiken.</p>
+                                    <p class="descriptionOhne">Fokus auf umweltunfreundliche Prozesse und nachhaltige
+                                        Geschäftspraktiken.</p>
                                 </div>
                             </div>
                         </li>
                     </ul>
                 </div>
-                
+
 
                 <!-- Mit FineMe Column -->
                 <div class="col-md-6 with-fineme">
@@ -978,7 +978,8 @@
                             <img src="{{ asset('frontend/images/partnership/tick.svg') }}" alt="">
                         </div>
                     </div>
-                    <h4 class="text-primary"><i class="icon bi bi-check-circle-fill"></i> <b style="font-size: 21px;">Mit FineMe</b></h4>
+                    <h4 class="text-primary"><i class="icon bi bi-check-circle-fill"></i> <b style="font-size: 21px;">Mit
+                            FineMe</b></h4>
                     <ul class="list-group">
                         <!-- Erstes Element -->
                         <li class="list-group-item">
@@ -988,11 +989,12 @@
                                 </div>
                                 <div class="col-10">
                                     <i class="bi bi-people"></i> <b style="font-size: 21px;">Zugriff auf mehr Kunden</b>
-                                    <p class="descriptionOhne">Die smarte Plattform erleichtert die Buchung und Kundenverwaltung.</p>
+                                    <p class="descriptionOhne">Die smarte Plattform erleichtert die Buchung und
+                                        Kundenverwaltung.</p>
                                 </div>
                             </div>
                         </li>
-                
+
                         <!-- Zweites Element -->
                         <li class="list-group-item">
                             <div class="row">
@@ -1000,12 +1002,14 @@
                                     <img src="{{ asset('frontend/images/partnership/Frame-7.svg') }}" alt="">
                                 </div>
                                 <div class="col-10">
-                                    <i class="bi bi-arrow-repeat"></i> <b style="font-size: 21px;">Automatisierte Prozesse</b>
-                                    <p class="descriptionOhne">Terminvereinbarungen und Abrechnungen laufen automatisch.</p>
+                                    <i class="bi bi-arrow-repeat"></i> <b style="font-size: 21px;">Automatisierte
+                                        Prozesse</b>
+                                    <p class="descriptionOhne">Terminvereinbarungen und Abrechnungen laufen automatisch.
+                                    </p>
                                 </div>
                             </div>
                         </li>
-                
+
                         <!-- Drittes Element -->
                         <li class="list-group-item">
                             <div class="row">
@@ -1014,11 +1018,12 @@
                                 </div>
                                 <div class="col-10">
                                     <i class="bi bi-tools"></i> <b style="font-size: 21px;">Umfassende Tools</b>
-                                    <p class="descriptionOhne">KI-gestützte Funktionen optimieren deine Abläufe und sparen Zeit.</p>
+                                    <p class="descriptionOhne">KI-gestützte Funktionen optimieren deine Abläufe und sparen
+                                        Zeit.</p>
                                 </div>
                             </div>
                         </li>
-                
+
                         <!-- Viertes Element -->
                         <li class="list-group-item">
                             <div class="row">
@@ -1026,12 +1031,14 @@
                                     <img src="{{ asset('frontend/images/partnership/Frame-9.svg') }}" alt="">
                                 </div>
                                 <div class="col-10">
-                                    <i class="bi bi-arrows-expand"></i> <b style="font-size: 21px;">Maximierte Flexibilität</b>
-                                    <p class="descriptionOhne">Du sparst Zeit und konzentrierst dich auf das, was wirklich zählt - deine Kunden.</p>
+                                    <i class="bi bi-arrows-expand"></i> <b style="font-size: 21px;">Maximierte
+                                        Flexibilität</b>
+                                    <p class="descriptionOhne">Du sparst Zeit und konzentrierst dich auf das, was wirklich
+                                        zählt - deine Kunden.</p>
                                 </div>
                             </div>
                         </li>
-                
+
                         <!-- Fünftes Element -->
                         <li class="list-group-item">
                             <div class="row">
@@ -1040,13 +1047,14 @@
                                 </div>
                                 <div class="col-10">
                                     <i class="bi bi-recycle"></i> <b style="font-size: 21px;">Nachhaltige Lösungen</b>
-                                    <p class="descriptionOhne">Digitalisiere dein Geschäft für mehr Komfort und Nachhaltigkeit.</p>
+                                    <p class="descriptionOhne">Digitalisiere dein Geschäft für mehr Komfort und
+                                        Nachhaltigkeit.</p>
                                 </div>
                             </div>
                         </li>
                     </ul>
                 </div>
-                
+
             </div>
 
             <!-- Button Section -->
