@@ -1,15 +1,7 @@
-@php
-    use Stichoza\GoogleTranslate\GoogleTranslate;
-    $currentLocale = app()->getLocale();
-    $tr = new GoogleTranslate($currentLocale);
-
-    // dd($currentLocale);
-@endphp
-
-
 @extends('layout/appLatest')
 @section('title', __('FineMe'))
 @section('content')
+    @php $currentLocale=\App::getLocale(); @endphp
     {{-- HomePage Testimonial Animation --}}
     <script>
         document.addEventListener("DOMContentLoaded", function() {
@@ -273,18 +265,18 @@
     <link href="{{ asset('/frontend/css/index.css') }}?v={{ getOption('version') }}" rel="stylesheet" />
 
     {{-- Translation START --}}
-    
+
     {{-- Banner Section --}}
     <div class="container mt-5 mb-5">
         <div class="row">
             <div class="col-lg-7">
                 <h2 class="bannerText">
-                    {{ __('Your beauty appointment') }}<br>
+                    @translate('Your beauty appointment') <br>
                     <span class="dash">–</span> {{ __('Whenever and wherever it suits you!') }}
                 </h2>
 
                 <h3 class="bannerText2">
-                    {{ __('Im Salon oder bequem bei dir zu Hause.') }}
+                    @translate('Im Salon oder bequem bei dir zu Hause.')
                     <br>
                     <form method="post" id="searchForm" action="#" autocomplete="off" class="">
                         @csrf
@@ -300,7 +292,7 @@
                                     <i class="fas fa-map-marker-alt"></i>
                                 </span>
                                 <input type="text" name="location" class="form-control"
-                                    placeholder="{{ __('Adresse z.B. Oldenburg') }}" aria-label="Location"
+                                    placeholder="@translate('Adresse z.B. Oldenburg')" aria-label="Location"
                                     id="SearchGoogleLocation">
                                 <input type="hidden" name="latitude" id="lat" />
                                 <input type="hidden" name="longitude" id="long" />
@@ -324,8 +316,8 @@
                             </div>
                             <style>
                                 /* .custom-input-group {
-                                                                            width: fit-content;
-                                                                        } */
+                                                                                width: fit-content;
+                                                                            } */
 
                                 #langSelect {
                                     border: none;
@@ -356,12 +348,12 @@
                             </style>
                             <!-- Search Button -->
                             <div class="justify-content-end">
-                                <button type="submit" class="btn custom-button submitBtn">{{ __('Search') }}</button>
+                                <button type="submit" class="btn custom-button submitBtn">@translate('Search')</button>
                             </div>
 
                             <!-- Category List (if applicable) -->
                             <div class="topic-list" style="">
-                                <strong>@lang('Recent Search')</strong>
+                                <strong>@translate('Recent Search')</strong>
 
                                 <ul class="p-0">
                                     {{-- @foreach ($categories as $category[4])
@@ -376,7 +368,7 @@
                                     @foreach ($categories as $category)
                                         @if (in_array($category->name, $allowedCategories))
                                             <li data-id="{{ $category->id }}" data-name="{{ $category->name }}">
-                                                {{ $category->name }} <i class="far fa-circle float-end"></i>
+                                                @translate($category->name) <i class="far fa-circle float-end"></i>
                                             </li>
                                         @endif
                                     @endforeach
@@ -425,7 +417,7 @@
                                 @if (in_array($translatedName, $allowedCategories))
                                     <div class="tag" data-id="{{ $category->id }}"
                                         data-name="{{ strtolower($translatedName) }}" data-slug="{{ $translatedSlug }}">
-                                        {{ $translatedName }}
+                                       @translate($translatedName)
                                     </div>
                                 @endif
                             @endforeach
@@ -501,7 +493,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-12 colHeading text-left">
-                    <span class="highlighted-text">{{ __('How it works!') }}</span>
+                    <span class="highlighted-text">@translate('How it works!')</span>
                 </div>
             </div>
             <div class="row mt-5">
@@ -511,10 +503,10 @@
                             <img src="{{ asset('frontend/header/section1.svg') }}" class="img1" alt="banner">
                         </div>
                         <div class="feature-title">
-                            {{ __('Choose your location') }}
+                            @translate('Choose your location')
                         </div>
                         <div class="feature-description">
-                            {{ __('Enter your location and discover beauty services near you.') }}
+                            @translate('Enter your location and discover beauty services near you.')
                         </div>
                     </div>
                 </div>
@@ -524,10 +516,10 @@
                             <img src="{{ asset('frontend/header/compo2.svg') }}" class="img1" alt="banner">
                         </div>
                         <div class="feature-title">
-                            {{ __('Choose your mobile provider or salon!') }}
+                            @translate('Choose your mobile provider or salon!')
                         </div>
                         <div class="feature-description">
-                            {{ __('Find your beauty pro – mobile or in the salon – exactly as you wish.') }}
+                            @translate('Find your beauty pro – mobile or in the salon – exactly as you wish.')
                         </div>
                     </div>
                 </div>
@@ -537,10 +529,10 @@
                             <img src="{{ asset('frontend/header/compo3.svg') }}" class="img1" alt="banner">
                         </div>
                         <div class="feature-title">
-                            {{ __('Get your personalized appointment.') }}
+                            @translate('Get your personalized appointment.')
                         </div>
                         <div class="feature-description">
-                            {{ __('Book now. Pay online or on-site and enjoy your personal beauty appointment.') }}
+                            @translate('Book now. Pay online or on-site and enjoy your personal beauty appointment.')
                         </div>
                     </div>
                 </div>
@@ -553,7 +545,7 @@
             <div class="row">
                 <div class="col-12 col-md-8 offset-md-2">
                     <span class="Cate-text ">
-                        {{ __('Which services would you like to') }}
+                        @translate('Which services would you like to')
                         <span class="highlighted-textBuchen Cate-text ">{{ __('book ?') }}</span>?
                     </span>
                 </div>
@@ -1017,7 +1009,7 @@
                                         data-target="#collapse{{ $key }}" aria-expanded="true"
                                         aria-controls="collapseOne">
                                         <span class="fragenFont">
-                                            {{ $tr->translate($faq->question) }}
+                                            @translate($faq->question)
                                         </span>
                                     </button>
                                 </h2>
@@ -1027,7 +1019,7 @@
                                 data-parent="#faqAccordion">
                                 <div class="card-body cardBody text-start">
                                     <span class="ml-5 fragenFont">
-                                        {{ $tr->translate($faq->answer) }}
+                                        @translate($faq->answer)
                                     </span>
                                 </div>
                             </div>
@@ -1074,18 +1066,19 @@
                                 <a href="{{ url('de-DE/mobiler-friseur/' . $city[0]) }}" style="text-decoration:none"
                                     class="text-dark custom-card d-flex flex-row">
                                     <img src="{{ asset('frontend/header/country/' . ucfirst($city[1]) . '.svg') }}"
-                                        class="custom-card-img-left" alt="{{ $city[1] }}">
+                                        class="custom-card-img-left" alt="@translate($city[1])">
                                     <div class="custom-card-body text-start">
-                                        <h5 class="custom-card-title">{{ $city[1] }}</h5>
+                                        <h5 class="custom-card-title">@translate($city[1])</h5>
                                     </div>
                                 </a>
                             </div>
                         @endforeach
+
                     </div>
 
                     <!-- Load More -->
                     <div class="button-container">
-                        <button id="load-more" class="custom-btn mt-4 p-3">{{ __('Load more') }}</button>
+                        <button id="load-more" class="custom-btn mt-4 p-3">@translate('Load more') </button>
                     </div>
 
                     <style>

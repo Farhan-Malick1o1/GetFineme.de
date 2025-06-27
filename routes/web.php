@@ -528,9 +528,9 @@ Route::get('/manifest.json', function () {
 
 
 Route::get('/change-language/{locale}', function ($locale) {
-    if (in_array($locale, ['de', 'en', 'nl','at','ch'])) {
+
         session(['locale' => $locale]);
-    }
+
     return redirect()->back();
 });
 
@@ -539,3 +539,6 @@ Route::get('/change-language/{locale}', function ($locale) {
 Route::fallback(function () {
     return response()->view('page_not_found', [], 404);
 });
+
+
+

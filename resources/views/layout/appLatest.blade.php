@@ -373,7 +373,7 @@
         {{-- <header class="site-header p-4">
             <div class="container">
                 <nav class="navbar navbar-expand-lg navbar-light">
-                    
+
                     <a class="navbar-brand" href="{{ url('/') }}">
                         <img src="{{ asset(App\Models\Setting::getOption('logo')) }}" alt="FineMe"
                             style="height: 40px;">
@@ -396,16 +396,16 @@
                             @if (!Auth::check())
                             <li class="nav-item {{ request()->is('partner/register') ? 'active' : '' }}">
                                 <a href="{{ url('partner/register') }}" class="nav-link"
-                                    style="text-transform: unset">@lang('Become a partner')</a>
+                                    style="text-transform: unset">@translate('Become a partner')</a>
                             </li>
                         @endif
                         </ul>
                         <ul class="navbar-nav mr-auto bg-secondary">
-                        
+
                             @if (Auth::check())
                                 <li class="nav-item {{ request()->is('/account-settings') ? 'active' : '' }}">
                                     <a href="{{ url(Auth::user()->role_name . '/account-settings') }}" class="nav-link"
-                                        style="text-transform: unset">@lang('My Account')</a>
+                                        style="text-transform: unset">@translate('My Account')</a>
                                 </li>
                             @endif
 
@@ -413,27 +413,27 @@
 
                                 @if (Auth::check())
                                     <a class="btn  btn-primary  d-sm-block d-lg-none  text-capitalize {{ request()->is('/dashboard') ? 'active' : '' }}"
-                                        href="{{ url(Auth::user()->role_name . '/dashboard') }}">@lang('My Profile')</a>
+                                        href="{{ url(Auth::user()->role_name . '/dashboard') }}">@translate('My Profile')</a>
                                 @else
                                     <a class="btn  btn-primary mb-3 d-sm-block d-lg-none  text-capitalize {{ request()->is('/login') ? 'active' : '' }}"
-                                        href="{{ url('/login') }}">@lang('login')</a>
+                                        href="{{ url('/login') }}">@translate('login')</a>
                                     <a class="btn  btn-primary d-sm-block d-lg-none text-capitalize {{ request()->is('/register') ? 'active' : '' }}"
-                                        href="{{ url('/register') }}">@lang('register')</a>
+                                        href="{{ url('/register') }}">@translate('register')</a>
                                 @endif
 
 
                             </li>
                             @if (Auth::check())
                                 <a class="btn  btn-primary mr-3 ml-4 d-none  d-lg-block text-capitalize"
-                                    href="{{ url(Auth::user()->role_name . '/dashboard') }}">@lang('My Profile')</a>
+                                    href="{{ url(Auth::user()->role_name . '/dashboard') }}">@translate('My Profile')</a>
                             @else
                                 <a class="btn  btn-primary mr-3 ml-4 d-none d-lg-block text-capitalize"
-                                    href="{{ url('/login') }}">@lang('login')</a>
+                                    href="{{ url('/login') }}">@translate('login')</a>
                                 <a class="btn  btn-primary  d-none d-lg-block text-capitalize"
-                                    href="{{ url('/register') }}">@lang('register')</a>
+                                    href="{{ url('/register') }}">@translate('register')</a>
                             @endif
                         </ul>
-                     
+
                     </div>
                 </nav>
 
@@ -471,7 +471,7 @@
                                     <a href="{{ url('partner/register') }}"
                                         class="nav-link text-dark {{ request()->is('partner/register') ? 'active-link' : '' }}"
                                         style="text-transform: unset; color: #0000008C;">
-                                        @lang('Become a partner')
+                                        @translate('Become a partner')
                                     </a>
                                 </li>
                                 <style>
@@ -506,22 +506,22 @@
                                 {{-- <li class="nav-item ">
                                     <a href="{{ url(Auth::user()->role_name . '/account-settings') }}"
                                         class=" btn btn d-sm-block text-capitalize "
-                                        style="text-transform: unset; width: 50%;color:rgba(0, 0, 0, .55)">@lang('My Account')</a>
+                                        style="text-transform: unset; width: 50%;color:rgba(0, 0, 0, .55)">@translate('My Account')</a>
                                 </li> --}}
                                 {{-- <li class="nav-item w-25">
 
                                     <a class="nav-link btn btn-primary d-sm-block d-lg-none text-capitalize {{ request()->is('/dashboard') ? 'active' : '' }}"
-                                        href="{{ url(Auth::user()->role_name . '/dashboard') }}">@lang('My Profile')</a>
+                                        href="{{ url(Auth::user()->role_name . '/dashboard') }}">@translate('My Profile')</a>
                                 </li> --}}
                             @else
                                 <li class="nav-item">
                                     <a class="nav-link btn btn  mb-3 d-sm-block d-lg-none text-capitalize {{ request()->is('/login') ? 'active' : '' }}"
-                                        href="{{ url('/login') }}">@lang('login')</a>
+                                        href="{{ url('/login') }}">@translate('login')</a>
                                 </li>
                                 <li class="nav-item">
                                     <a style="border-radius:8px"
                                         class="nav-link btn btn-primary d-sm-block d-lg-none text-capitalize {{ request()->is('/partner/register') ? 'active' : '' }}"
-                                        href="{{ url('/partner/register') }}">@lang('register')</a>
+                                        href="{{ url('/partner/register') }}">@translate('register')</a>
                                 </li>
                             @endif
                             </li>
@@ -563,13 +563,13 @@
                             </script>
                             @if (Auth::check())
                                 <a class="btn btn-primary mr-3  d-lg-block text-capitalize"
-                                    href="{{ url(Auth::user()->role_name . '/dashboard') }}">@lang('My Profile')</a>
+                                    href="{{ url(Auth::user()->role_name . '/dashboard') }}">@translate('My Profile')</a>
                             @else
                                 <a class="btn btn d-none d-lg-block text-capitalize text-dark"
-                                    style="text-transform: unset;" href="{{ url('/login') }}">@lang('login')</a>
+                                    style="text-transform: unset;" href="{{ url('/login') }}">@translate('login')</a>
 
                                 <a style="border-radius:8px" class="btn btn-primary d-none d-lg-block text-capitalize"
-                                    href="{{ url('/partner/register') }}">@lang('register')</a>
+                                    href="{{ url('/partner/register') }}">@translate('register')</a>
                             @endif
                         </ul>
                     </div>
@@ -591,8 +591,8 @@
                             <div class="row justify-content-center">
                                 <div class="col-12 col-md-6">
                                     <div class="text-center">
-                                        <h3 class="heading">@lang('Newsletter')</h3>
-                                        <p>@lang('You will be informed by email about exclusive offers and current beauty trends in your area').</p>
+                                        <h3 class="heading">@translate('Newsletter')</h3>
+                                        <p>@translate('You will be informed by email about exclusive offers and current beauty trends in your area').</p>
                                         <div class="message pb-2" id="show-news-message"></div>
 
                                         <!-- Custom form with button inside input field -->
@@ -601,7 +601,7 @@
                                             <input type="email" class="form-control" name="email" id="mc-email"
                                                 placeholder="{{ __('Email Address') }}" required>
                                             <button type="submit"
-                                                class="btn btn-primary inside-btn">@lang('Subscribe')</button>
+                                                class="btn btn-primary inside-btn">@translate('Subscribe')</button>
                                         </form>
 
                                         <div class="help-block with-errors email-error p-3"
@@ -675,7 +675,7 @@
                                 style="height: 50px">
                             @if (Request::is('/'))
                                 <p class="pt-3 pr-5 text-light">
-                                    {{ __('FineMe is your one-stop shop for everything related to your care.') }}</p>
+                                    {{ __('Book beauty appointments easily. Directly via WhatsApp.') }}</p>
                             @endif
                             @if (Request::is('partner/register'))
                                 <p class="pt-3 pr-5 text-light">FineMe: Dein Beauty-Booster!</p>
@@ -699,11 +699,25 @@
         <option data-flag="nl" value="{{ url('/change-language/nl') }}" {{ app()->getLocale() == 'nl' ? 'selected' : '' }}>Nederlands</option>
     </select>
 </div> --}}
+                                @php
+                                    $locale = app()->getLocale();
+                                    $languages = [
+                                        'en' => ['name' => 'English', 'flag' => 'gb'],
+                                        'de' => ['name' => 'Deutsch', 'flag' => 'de'],
+                                        'fr' => ['name' => 'Français', 'flag' => 'fr'],
+                                        'nl' => ['name' => 'Nederlands', 'flag' => 'nl'],
+                                    ];
+                                    $current = $languages[$locale] ?? ['name' => strtoupper($locale), 'flag' => 'us'];
+                                @endphp
+
+
+
+
                                 <div class="language-switcher-wrapper">
                                     <div class="current-language" onclick="toggleLanguageDropdown()">
-                                        <img src="https://flagcdn.com/24x18/de.png" alt="Deutsch">
-                                        Deutsch
-                                        {{-- <span class="arrow"></span> --}}
+                                        <img src="https://flagcdn.com/24x18/{{ $current['flag'] }}.png"
+                                            alt="{{ $current['name'] }}">
+                                        {{ $current['name'] }}
                                     </div>
 
                                     <div class="language-dropdown" id="languageDropdown">
@@ -718,6 +732,11 @@
                                             <a href="{{ url('/change-language/nl') }}"
                                                 {{ app()->getLocale() == 'nl' ? 'selected' : '' }}><img
                                                     src="https://flagcdn.com/24x18/nl.png"> Nederlands</a>
+                                            <a href="{{ url('/change-language/fr') }}"
+                                                {{ app()->getLocale() == 'fr' ? 'selected' : '' }}>
+                                                <img src="https://flagcdn.com/24x18/fr.png"> Français
+                                            </a>
+
                                         </div>
                                     </div>
                                 </div>
@@ -831,35 +850,35 @@
                     <div class="col-md-8 pl-5 pl-lg-0 pl-xl-0 ">
                         <div class="row pt-0 ">
                             <div class="col-12 col-sm-4 navbar-light  ">
-                                <h5 class="text-white">@lang('Pages')</h5>
+                                <h5 class="text-white">@translate('Pages')</h5>
                                 <ul class="footer-navbar-nav list-unstyled mb-5">
                                     <li class="mb-3 footer-nav-item">
                                         <a class="footer-nav-link"
-                                            href="{{ url('/partner-faq-contact') }}">@lang('Partner-FAQs')</a>
+                                            href="{{ url('/partner-faq-contact') }}">@translate('Partner-FAQs')</a>
                                     </li>
                                     <li class="mb-3 footer-nav-item">
                                         <a class="footer-nav-link"
-                                            href="{{ url('/customer-faq-contact') }}">@lang('Kunden-FAQs')</a>
+                                            href="{{ url('/customer-faq-contact') }}">@translate('Kunden-FAQs')</a>
                                     </li>
                                     @if (!Auth::check())
                                         <li class="mb-3 footer-nav-item">
                                             <a class="footer-nav-link" style="text-transform: unset;"
-                                                href="{{ url('/partner/register') }}">@lang('Become a partner')</a>
+                                                href="{{ url('/partner/register') }}">@translate('Become a partner')</a>
                                         </li>
                                     @endif
                                     <li class="mb-3 footer-nav-item">
                                         <a class="footer-nav-link" style="text-transform: unset;"
-                                            href="{{ url('/faq-contact') }}">@lang('Contact us')</a>
+                                            href="{{ url('/faq-contact') }}">@translate('Contact us')</a>
                                     </li>
                                     {{-- <li class="footer-nav-item">
                                         <a class="footer-nav-link" style="text-transform: unset;"
-                                            href="{{ url('/sitemap.xml') }}">@lang('Sitemap')</a>
+                                            href="{{ url('/sitemap.xml') }}">@translate('Sitemap')</a>
                                     </li> --}}
                                 </ul>
                             </div>
 
                             <div class="col-12 col-sm-4 navbar-light ">
-                                <h5 class="text-white">@lang('Services')</h5>
+                                <h5 class="text-white">@translate('Services')</h5>
                                 <div class="footer-services-container">
                                     {{-- <ul class="footer-navbar-nav list-unstyled mb-5">
                                         @foreach ($services->take(ceil($services->count() / 2)) as $service)
@@ -921,27 +940,27 @@
                             </div>
 
                             <div class="col-12 col-sm-4 navbar-light   ">
-                                <h5 class="text-white">@lang('Legal')</h5>
+                                <h5 class="text-white">@translate('Legal')</h5>
                                 <ul class="footer-navbar-nav list-unstyled mb-5">
                                     <li class="mb-3 footer-nav-item"><a class="footer-nav-link"
-                                            href="{{ url('/terms') }}">@lang('Term Of Service')</a>
+                                            href="{{ url('/terms') }}">@translate('Term Of Service')</a>
                                     </li>
                                     <li class="mb-3 footer-nav-item"><a class="footer-nav-link"
-                                            href="{{ url('/privacy-policy') }}">@lang('Privacy Policy')</a>
+                                            href="{{ url('/privacy-policy') }}">@translate('Privacy Policy')</a>
                                     </li>
                                     <li class="mb-3 footer-nav-item">
                                         <a class="footer-nav-link"
-                                            href="{{ url('/imprint') }}">@lang('Imprint')</a>
+                                            href="{{ url('/imprint') }}">@translate('Imprint')</a>
                                     </li>
                                     @if (Request::is('partner/register'))
                                         <li class="mb-3 footer-nav-item">
                                             <a class="footer-nav-link"
-                                                href="{{ url('/partner-agb') }}">@lang('Partner AGB')</a>
+                                                href="{{ url('/partner-agb') }}">@translate('Partner AGB')</a>
                                         </li>
                                     @else
                                         <li class="mb-3 footer-nav-item">
                                             <a class="footer-nav-link"
-                                                href="{{ url('/agb') }}">@lang('AGB')</a>
+                                                href="{{ url('/agb') }}">@translate('AGB')</a>
                                         </li>
                                     @endif
                                 </ul>
@@ -955,7 +974,7 @@
             <div class="row text-white text-center navColr">
                 <div class="col-12" style="
                 padding: 20px;">
-                    @lang('Copyright ') <?= date('Y') ?> | @lang('All Rights Reserved')
+                    @translate('Copyright ') <?= date('Y') ?> | @translate('All Rights Reserved')
                 </div>
             </div>
         </footer>
@@ -1122,7 +1141,7 @@
     {{-- <script>
         var Tawk_API = Tawk_API || {},
             Tawk_LoadStart = new Date();
-    
+
         // Create the Tawk.to script element with the new widget ID
         (function() {
             var s1 = document.createElement("script"),
@@ -1133,11 +1152,11 @@
             s1.setAttribute('crossorigin', '*');
             s0.parentNode.insertBefore(s1, s0);
         })();
-    
+
         // Initialize Tawk_API
         window.Tawk_API = window.Tawk_API || {};
         window.Tawk_LoadStart = new Date();
-    
+
         // Function to show the widget and set attributes
         function showTawkWidget() {
             Tawk_API.setAttributes({
@@ -1146,22 +1165,22 @@
                 phone: '{{ @Auth::user()->mobile }}',
                 hash: '{{ @Auth::user()->email }}',
             }, function(error) {});
-    
+
             Tawk_API.maximize(); // Open the Tawk.to chat widget
         }
-    
+
         // Add click event listener to the button
         document.querySelector('.tawk-toggle').addEventListener('click', function() {
             showTawkWidget();
         });
-    
+
         // Hide the widget on load
         var hideWidgetOnLoad = function() {
             if (Tawk_API.hideWidget) {
                 Tawk_API.hideWidget(); // Hide the widget initially
             }
         };
-    
+
         // Set the widget's position using xOffset and yOffset
         function setPosition(xOffset, yOffset) {
             if (Tawk_API.setPosition) {
@@ -1171,7 +1190,7 @@
                 });
             }
         }
-    
+
         // Ensure the widget is hidden initially and check its visibility
         var checkWidgetVisibility = function() {
             if (Tawk_API && typeof Tawk_API.hideWidget === 'function') {
@@ -1180,13 +1199,13 @@
                 setTimeout(checkWidgetVisibility, 100); // Check again after 100ms
             }
         };
-    
+
         // Call to set the position after widget loads
         Tawk_API.onLoad = function() {
             setPosition(20, 50); // Set widget 20px from right and 50px from bottom
             console.log("Widget loaded and position set");
         };
-    
+
         checkWidgetVisibility();
     </script> --}}
 

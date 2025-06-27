@@ -19,7 +19,8 @@ class Locale
      */
     public function handle(Request $request, Closure $next)
     {
-  $locale = Session::get('locale', config('app.locale')); // default: 'de'
+        
+      $locale = Session::get('locale', config('app.locale')); // default: 'de'
         App::setLocale($locale);
 
         return $next($request);

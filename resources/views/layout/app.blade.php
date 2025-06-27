@@ -1,8 +1,6 @@
 @php
     $local = \App::getLocale();
-    use Stichoza\GoogleTranslate\GoogleTranslate;
 
-    $tr = new GoogleTranslate($local);
     $language = App\Models\Language::where('code', $local)->first();
     $language_id = $language ? $language->id : 1; // fallback to 1 or default
 
@@ -761,7 +759,7 @@
                                         }
                                     });
 
-                                   
+
                                     function initAutocomplete() {
                                         let apiLimitReached = false;
 
@@ -972,7 +970,7 @@
                         <div class="col-12 col-lg-5 col-xl-4">
                             <img src="{{ asset(getOption('logo')) }}" alt="" class="img-fluid"
                                 style="height: 50px">
-                            <p class="pt-3 pr-5">{{__('FineMe is your one-stop shop for everything related to your care.')}}</p>
+                            <p class="pt-3 pr-5">{{__('Book beauty appointments easily. Directly via WhatsApp.')}}</p>
                             {{-- <p class="pt-3 pr-5">{!! $footer_data->description !!}</p> --}}
                             @foreach ($app_section as $app_data)
                                 <div>
