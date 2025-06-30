@@ -10,7 +10,7 @@ use Maatwebsite\Excel\Concerns\SkipsEmptyRows;
 
 class SeoPartnersImport implements ToModel, WithHeadingRow, SkipsEmptyRows
 {
-    private $googleMapsApiKey = 'AIzaSyBkG1IXIbkNJQjRCw7tin-wJXMPAbnMT_E'; // Replace with your actual API key
+    private $googleMapsApiKey = 'AIzaSyBtNBCtByxGB7dXpzRuTwZBeidp0nxPwwA'; // Replace with your actual API key
 
     public function model(array $row)
     {
@@ -92,7 +92,7 @@ class SeoPartnersImport implements ToModel, WithHeadingRow, SkipsEmptyRows
                     'longitude' => $longitude,
                     'image_url' => $image_url, // Correct field name
                 ]);
-               
+
             }
 
         } catch (\Exception $e) {

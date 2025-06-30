@@ -273,7 +273,7 @@
     <link href="{{ asset('/frontend/css/index.css') }}?v={{ getOption('version') }}" rel="stylesheet" />
 
     {{-- Translation START --}}
-    
+
     {{-- Banner Section --}}
     <div class="container mt-5 mb-5">
         <div class="row">
@@ -1085,7 +1085,8 @@
 
                     <!-- Load More -->
                     <div class="button-container">
-                        <button id="load-more" class="custom-btn mt-4 p-3">{{ __('Load more') }}</button>
+                        <button id="load-more" class="custom-btn mt-4 p-3">@translate('Load more')</button>
+
                     </div>
 
                     <style>
@@ -1203,11 +1204,11 @@
                 hideMoreBtn.style.display = 'block'; // Show "Hide" button
             });
 
-            hideMoreBtn.addEventListener('click', function() {
-                moreLocations.style.display = 'none'; // Hide new content
-                hideMoreBtn.style.display = 'none'; // Hide "Hide" button
-                loadMoreBtn.style.display = 'block'; // Show "Load More" button again
-            });
+            // hideMoreBtn.addEventListener('click', function() {
+            //     moreLocations.style.display = 'none'; // Hide new content
+            //     hideMoreBtn.style.display = 'none'; // Hide "Hide" button
+            //     loadMoreBtn.style.display = 'block'; // Show "Load More" button again
+            // });
         });
     </script>
 
@@ -1288,17 +1289,14 @@
 
     <script
         src="https://maps.googleapis.com/maps/api/js?key={{ getOption('GOOGLE_MAP_API_KEY') }}&region=DE&language=de&callback=initMap&v=weekly&libraries=places"
-        async></script>
+        async defer></script>
 
     <script>
         function initMap() {
-            currentLocation()
-            //initAutocomplete()
-            $(document).ready(function() {
                 initAutocomplete();
                 currentLocation();
                 $('.submitBtn').removeClass('disabled');
-            });
+
         }
 
         function initAutocomplete() {
@@ -1427,36 +1425,7 @@
                 }
             });
         }
-        // Construct SEO-friendly URL
-        // function updateFormUrl() {
-        //     var catName = $('input[name="topic"]').val();
-        //     if (catName == "" || catName == null || catName == "undefined") {
-        //         catName = $('#searchTopic').val().toLowerCase();
-        //     }
 
-        //     if (catName == "Mobiler Friseur" || catName == "mobiler friseur") {
-        //         catName = "mobiler-friseur";
-        //     }
-
-        //     var city = $('input[name="city"]').val();
-        //     if (city == "" || city == null || city == "undefined") {
-        //         city = $('#city').val();
-        //     }
-
-        //     catName = catName.toLowerCase();
-        //     if (catName == "" || catName == null || catName == "undefined") {
-        //         catName = "all";
-        //     }
-        //     city = city.toLowerCase();
-        //     if (city == "" || city == null || city == "undefined") {
-        //         city = "all";
-        //     }
-        //     var url = '/';
-        //     url += encodeURIComponent(catName) + '/' + encodeURIComponent(city);
-        //     var formUrl = '{{ url('/') }}' + url;
-        //     $('#searchForm').attr('action', formUrl);
-
-        // }
         function updateFormUrl() {
             const categoryInput = $('input[name="topic"]').val().trim().toLowerCase();
             const city = $('input[name="city"]').val().toLowerCase() || 'berlin';
@@ -1476,35 +1445,7 @@
             $('#searchForm').attr('action', url);
         }
     </script>
-    {{-- <script>
-        document.getElementById('searchForm').addEventListener('submit', function(e) {
-            e.preventDefault();
 
-            const catNameRaw = document.getElementById('searchTopic').value.trim().toLowerCase();
-            const cityRaw = document.getElementById('city').value.trim().toLowerCase();
-            const lang = document.getElementById('langSelect').value;
-
-            if (!catNameRaw) {
-                alert('Bitte wähle eine Kategorie.');
-                return;
-            }
-
-            // Optional fallback for allowed static categories
-            let catSlug = catNameRaw;
-            if (catSlug === "friseure" || catSlug === "barbier") {
-                // use as-is
-            } else {
-                // fallback: convert spaces to dash
-                catSlug = catSlug.replace(/\s+/g, '-');
-            }
-
-            let city = cityRaw || 'all';
-
-            const url = `/${lang}/${catSlug}/${encodeURIComponent(city)}`;
-
-            window.location.href = url;
-        });
-    </script> --}}
     <script>
         document.getElementById('searchForm').addEventListener('submit', function(e) {
             e.preventDefault();

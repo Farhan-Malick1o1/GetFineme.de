@@ -12,7 +12,7 @@ use Maatwebsite\Excel\Concerns\WithChunkReading;
 
 class SeoPartnersImport implements ToCollection, WithHeadingRow, SkipsEmptyRows, WithChunkReading
 {
-    private $googleMapsApiKey = 'AIzaSyBkG1IXIbkNJQjRCw7tin-wJXMPAbnMT_E'; // Keep the API key here
+    private $googleMapsApiKey = 'AIzaSyBtNBCtByxGB7dXpzRuTwZBeidp0nxPwwA'; // Keep the API key here
 
     public function collection(Collection $rows)
     {
