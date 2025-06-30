@@ -511,7 +511,8 @@
                                     href="#">{{ ucfirst($categoryname ?? ($normalized_cat_slug ?? '')) }}</a>
                             </li>
                             <li><i class="bi bi-chevron-right custom-chev-icon"></i></li>
-                            <li class="breadcrumb-item active" aria-current="page">{{ str_replace('+', ' ', ($city ?? $lastSegment)) }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">
+                                {{ str_replace('+', ' ', $city ?? $lastSegment) }}</li>
                         </ol>
                     </nav>
                     <!-- Title and Description -->
@@ -522,9 +523,9 @@
 
                     <div class="d-flex justify-content-between align-items-center flex-wrap">
                         <h4 class="fw-bold m-0">
-    {{ ucfirst($categoryname ?? ($normalized_cat_slug ?? '')) }} in
-    {{ str_replace('+', ' ', ($city ?? $lastSegment)) }}
-</h4>
+                            {{ ucfirst($categoryname ?? ($normalized_cat_slug ?? '')) }} in
+                            {{ str_replace('+', ' ', $city ?? $lastSegment) }}
+                        </h4>
                         <span class="text-muted mb-1 mb-lg-0 fs-sm fw-5">
                             {{-- @php
                             $displayCount = $totalCount > 0 ? $totalCount : rand(40, 300);
@@ -585,38 +586,18 @@
                                     den größten Städten</p>
                             </div>
 
-                             @if ($largestCities->isEmpty())
+                            @if ($largestCities->isEmpty())
                                 <p class="text-muted">Keine Städte gefunden.</p>
                             @else
                                 @foreach ($largestCities->chunk(8) as $chunk)
                                     <div class="col-4 content-list">
                                         <ul class="p-0">
                                             @foreach ($chunk as $largest_city)
-                                                @php
-                                                    $categorySlug = Str::slug($largest_city->category_name);
-                                                    $cityEncoded = urlencode(Str::lower($largest_city->city)); // lowercase for URL
-                                                    switch (strtolower($localeCode)) {
-                                                        case 'de':
-                                                            $localeCode = 'de-DE';
-                                                            break;
-                                                        case 'at':
-                                                            $localeCode = 'de-AT';
-                                                            break;
-                                                        case 'ch':
-                                                            $localeCode = 'de-CH';
-                                                            break;
-                                                        case 'nl':
-                                                            $localeCode = 'nl-NL';
-                                                            break;
-                                                        case 'fr':
-                                                            $localeCode = 'fr-CH';
-                                                            break;
-                                                        default:
-                                                            $localeCode = Str::lower($localeCode); // fallback
-                                                    }
-                                                @endphp
+                                                <?php
+                                                    $cleanUrl = str_replace(['https://getfineme.com', 'https://fineme.de'], '', $largest_city->url);
+                                                ?>
                                                 <li>
-                                                    <a href="{{ url("/{$localeCode}/{$categorySlug}/{$cityEncoded}") }}">
+                                                    <a href="{{ url("{$cleanUrl}") }}">
                                                         {{ $largest_city->city }}
                                                     </a>
                                                 </li>
@@ -640,34 +621,11 @@
                                     <div class="col-4 content-list">
                                         <ul class="p-0">
                                             @foreach ($chunk as $Nearby_city)
-                                               @php
-    $categorySlug = Str::slug($Nearby_city->category_name);
-    $cityEncoded = urlencode(Str::lower($Nearby_city->city)); // lowercase for URL
-
-    switch (strtolower($Nearby_city->country_code)) {
-        case 'de':
-            $localeCode = 'de-DE';
-            break;
-        case 'at':
-            $localeCode = 'de-AT';
-            break;
-        case 'ch':
-            $localeCode = 'de-CH';
-            break;
-        case 'nl':
-            $localeCode = 'nl-NL';
-            break;
-        case 'fr':
-            $localeCode = 'fr-CH';
-            break;
-        default:
-            $cc = strtolower($Nearby_city->country_code);
-            $localeCode = $cc . '-' . strtoupper($cc); // fallback as "nl-NL", "pl-PL", etc.
-    }
-@endphp
-
                                                 <li>
-                                                    <a href="{{ url("/{$localeCode}/{$categorySlug}/{$cityEncoded}") }}">
+                                                    <?php
+                                                    $cleanUrl = str_replace(['https://getfineme.com', 'https://fineme.de'], '', $Nearby_city->url);
+                                                    ?>
+                                                    <a href="{{ url("{$cleanUrl}") }}">
                                                         {{ $Nearby_city->city }}
                                                     </a>
                                                 </li>

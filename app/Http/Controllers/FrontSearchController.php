@@ -27,6 +27,7 @@ class FrontSearchController extends Controller
     public function partner_search_new(Request $request, $locale, $cat_slug, $city, PartnerCategory $partner_categories, $categoryname = null, $cityname = null)
     {
         // \Log::info("FrontSearchController@partner_search_new called with locale: $locale, cat_slug: $cat_slug, city: $city");
+      
         set_time_limit(3600);
           $locale = $this->mapCountryCodeToLocale2($locale);
              if (in_array($locale, ['en', 'de','nl','ch','at'])) {
@@ -245,8 +246,9 @@ class FrontSearchController extends Controller
         $partnersCount = $partners->count();
         $nonPartnersCount = $nonPartners->count();
 
+          $searchTerm_loc = str_replace('-', ' ', $cat_slug);
         // Largest and nearby Cities FIXED By Farhan
-            $largestCities = SeoCategories::where('category_name', $normalized_cat_slug)
+            $largestCities = SeoCategories::where('keyword', 'LIKE', '%' . $searchTerm_loc  . '%')
             ->orderBy('search_vol', 'asc')
             ->limit(24)
             ->get();
@@ -255,15 +257,18 @@ class FrontSearchController extends Controller
             // ->orderBy('created_at', 'desc') // Assuming proximity can be determined by recent entries
             // ->limit(24)
             // ->get();
+            $searchTerm = str_replace('-', ' ', $cat_slug . ' ' . $city);
+
             $current = SeoCategories::where('city', $city)
-    ->where('category_name', $normalized_cat_slug)
+    ->where('keyword', 'LIKE', '%' . $searchTerm . '%')
     ->first();
+   
         if ($current && (!$current->latitude || !$current->longitude)) {
     $current->latitude = $lat;
     $current->longitude = $long;
     $current->save(); // Save changes to the database
 }
-
+$nearbyCities = collect();
 
             if ($current) {
 
@@ -276,7 +281,8 @@ class FrontSearchController extends Controller
                 sin(radians(latitude))
             )) AS distance
         "))
-        ->where('category_name', $normalized_cat_slug)
+        ->where('id', '!=', $current->id)
+        ->where('keyword', 'LIKE', '%' . $searchTerm_loc  . '%')
         ->orderBy('distance')
         ->limit(24)
         ->get();

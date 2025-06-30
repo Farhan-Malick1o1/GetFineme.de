@@ -542,3 +542,121 @@ Route::fallback(function () {
 
 
 
+Route::get('/update-city-coordinates', function () {
+    $cities = DB::table('seo_cities_categories')
+        ->where(function ($query) {
+            $query->whereNull('latitude')
+                ->orWhereNull('longitude')
+                ->orWhere('latitude', '')
+                ->orWhere('longitude', '');
+        })
+        ->limit(50)
+        ->get();
+
+    $updated = 0;
+
+    foreach ($cities as $city) {
+        $coordinates = getCoordinatesByGoogleUsingCity($city->city);
+
+        if ($coordinates) {
+            DB::table('seo_cities_categories')
+                ->where('id', $city->id)
+                ->update([
+                    'latitude' => $coordinates['latitude'],
+                    'longitude' => $coordinates['longitude'],
+                ]);
+            $updated++;
+        }
+    }
+
+    return response()->json([
+        'message' => 'Coordinates update complete.',
+        'records_updated' => $updated,
+    ]);
+});
+
+function getCoordinatesByGoogleUsingCity($cityName)
+{
+    $apiKey = getOption('GOOGLE_MAP_API_KEY');
+    $endpoint = "https://maps.googleapis.com/maps/api/geocode/json";
+
+    $response = Http::get($endpoint, [
+        'address' => $cityName,
+        'key' => $apiKey,
+    ]);
+
+    if ($response->successful()) {
+        $data = $response->json();
+        if ($data['status'] == "OK") {
+            return [
+                'latitude' => $data["results"][0]["geometry"]["location"]["lat"],
+                'longitude' => $data["results"][0]["geometry"]["location"]["lng"]
+            ];
+        }
+    }
+
+    return $response;
+}
+
+
+Route::get('/update-city', function () {
+    $cities = DB::table('seo_cities_categories')
+        ->where(function ($query) {
+            $query->whereNull('latitude')
+                  ->orWhereNull('longitude')
+                  ->orWhere('latitude', '')
+                  ->orWhere('longitude', '');
+        })
+        ->limit(100)
+        ->get();
+
+    $updated = 0;
+
+    foreach ($cities as $city) {
+        $coordinates = getCoordinatesByNominatimUsingCity($city->city);
+
+        if ($coordinates) {
+            DB::table('seo_cities_categories')
+                ->where('id', $city->id)
+                ->update([
+                    'latitude' => $coordinates['latitude'],
+                    'longitude' => $coordinates['longitude'],
+                ]);
+            $updated++;
+        }
+    }
+
+    return response()->json([
+        'message' => 'Corr',
+        'records_updated' => $updated,
+    ]);
+});
+
+
+function getCoordinatesByNominatimUsingCity($city)
+{
+    $url = "https://nominatim.openstreetmap.org/search?format=json&q=" . urlencode($city);
+
+    $options = [
+        'http' => [
+            'header' => "User-Agent: LaravelApp"
+        ]
+    ];
+    $context = stream_context_create($options);
+    $response = @file_get_contents($url, false, $context);
+
+    if ($response === false) {
+        return null;
+    }
+
+    $data = json_decode($response, true);
+
+    if (!empty($data) && isset($data[0]['lat'], $data[0]['lon'])) {
+        return [
+            'latitude' => $data[0]['lat'],
+            'longitude' => $data[0]['lon'],
+        ];
+    }
+
+    return null;
+}
