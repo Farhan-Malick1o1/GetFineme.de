@@ -312,10 +312,11 @@
                                     </div>
                                 @endif
                             </span>
-                            <img src="{{ asset('frontend/PartnersPage/icons/Ellipse.svg') }}" alt="stop">
                             @if ($user->partner_info->is_self_service_provider == 1)
                                 @if ($user->partner_info->extra_km_charge_type == 'flat_rate')
                                     <span class="fs-sm fw-medium content-color">
+                            <img src="{{ asset('frontend/PartnersPage/icons/Ellipse.svg') }}" alt="stop">
+
                                         {{ $user->partner_info->extra_amount_per_km ?? 0 }} € @lang('Anfahrtpauschale')
                                     </span>
                                 @else

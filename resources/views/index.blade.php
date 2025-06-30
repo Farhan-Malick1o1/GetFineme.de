@@ -1546,7 +1546,7 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                 switch (selectedLocale) {
                     case 'de-DE':
                     case 'de-AT':
-                        catSlug = 'friseur';
+                        catSlug = 'friseure';
                         break;
                     case 'nl-NL':
                         catSlug = 'kapper';
@@ -1556,7 +1556,7 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                         catSlug = 'coiffeur';
                         break;
                     default:
-                        catSlug = 'friseur';
+                        catSlug = 'friseure';
                 }
             } else if (catInput === 'barbier') {
                 catSlug = 'barbier'; // same in all locales

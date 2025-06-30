@@ -59,7 +59,7 @@
             height: 100vh;
         }
 
-        .badge-marker {
+        /* .badge-marker {
             background-color: white;
             width: 180px !important;
             color: #333;
@@ -69,7 +69,7 @@
             border-radius: 12px;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
             white-space: nowrap;
-        }
+        } */
     </style>
 
 
@@ -927,25 +927,25 @@
                         }
 
                         // Marker with custom divIcon
-                        // const marker = L.marker(latLng, {
-                        //     icon: L.divIcon({
-                        //         className: 'custom-badge-marker',
-                        //         html: `<div class="badge-marker">${partner.shop_name}</div>`,
-                        //         iconSize: [100, 30],
-                        //         iconAnchor: [50, 15],
-                        //         popupAnchor: [0, -15]
-                        //     })
-                        // }).addTo(mobileMap);
                         const marker = L.marker(latLng, {
-                            icon: L.icon({
-                                iconUrl: 'https://maps.gstatic.com/mapfiles/api-3/images/spotlight-poi2.png', // URL for Google location icon
-                                iconSize: [25, 41], // Size of the icon
-                                iconAnchor: [12, 41], // Anchor point of the icon
-                                popupAnchor: [0, -
-                                    41
-                                ] // Position of the popup relative to the icon
+                            icon: L.divIcon({
+                                className: 'custom-badge-marker',
+                                html: `<div class="badge-marker">${partner.shop_name}</div>`,
+                               iconSize: [null, 30],
+                                iconAnchor: [50, 15],
+                                popupAnchor: [0, -15]
                             })
                         }).addTo(mobileMap);
+                        // const marker = L.marker(latLng, {
+                        //     icon: L.icon({
+                        //         iconUrl: 'https://maps.gstatic.com/mapfiles/api-3/images/spotlight-poi2.png', // URL for Google location icon
+                        //         iconSize: [25, 41], // Size of the icon
+                        //         iconAnchor: [12, 41], // Anchor point of the icon
+                        //         popupAnchor: [0, -
+                        //             41
+                        //         ] // Position of the popup relative to the icon
+                        //     })
+                        // }).addTo(mobileMap);
 
                         // Popup content
                         const popupContent = `
@@ -1533,24 +1533,24 @@
                 // Add marker coordinates to the array
                 markerCoords.push(latLng);
 
-                // var marker = L.marker(latLng, {
-                //     icon: L.divIcon({
-                //         className: 'custom-badge-marker',
-                //         html: `<div class="badge-marker">${partnerData.shop_name}</div>`,
-                //         iconSize: [100, 30],
-                //         iconAnchor: [50, 15],
-                //         popupAnchor: [0, -15]
-                //     })
-                // }).addTo(map);
-
-                const marker = L.marker(latLng, {
-                    icon: L.icon({
-                        iconUrl: 'https://maps.gstatic.com/mapfiles/api-3/images/spotlight-poi2.png', // URL for Google location icon
-                        iconSize: [25, 41], // Size of the icon
-                        iconAnchor: [12, 41], // Anchor point of the icon
-                        popupAnchor: [0, -41] // Position of the popup relative to the icon
+                var marker = L.marker(latLng, {
+                    icon: L.divIcon({
+                        className: 'custom-badge-marker',
+                        html: `<div class="badge-marker">${partnerData.shop_name}</div>`,
+                        iconSize: [null, 30],
+                        iconAnchor: [50, 15],
+                        popupAnchor: [0, -15]
                     })
                 }).addTo(map);
+
+                // const marker = L.marker(latLng, {
+                //     icon: L.icon({
+                //         iconUrl: 'https://maps.gstatic.com/mapfiles/api-3/images/spotlight-poi2.png', // URL for Google location icon
+                //         iconSize: [25, 41], // Size of the icon
+                //         iconAnchor: [12, 41], // Anchor point of the icon
+                //         popupAnchor: [0, -41] // Position of the popup relative to the icon
+                //     })
+                // }).addTo(map);
 
 
                 if (!partnerData.cover_photo || partnerData.cover_photo === "undefined" || partnerData
@@ -1603,7 +1603,28 @@
             return map;
         }
     </script>
+<style>
+    .custom-badge-marker {
+    background-color: #fff;
+    color: black;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;       /* Prevent overflow */
+    overflow: hidden;
+    text-overflow: ellipsis;   /* Add "..." if too long */
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
 
+@media (max-width: 576px) {
+    .custom-badge-marker {
+        font-size: 11px;
+        /* max-width: 80px; */
+    }
+}
+
+</style>
     <script>
         const mapStyle = [{
                 "featureType": "administrative",

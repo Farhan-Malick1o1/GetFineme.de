@@ -262,10 +262,20 @@ class FrontSearchController extends Controller
             
           $searchTerm = str_replace('-', ' ', $cat_slug . ' ' . $city);
 
-          $current = SeoCategories::where('city', $city)
-    ->where('keyword', 'LIKE', '%' . $searchTerm . '%')
+    //       $current = SeoCategories::where('city', $city)
+
+    // ->where('keyword', 'LIKE', '%' . $searchTerm . '%')
+    // ->first();
+    $current = SeoCategories::where('city', $city)
+    ->where(function ($query) use ($searchTerm, $cat_slug, $city) {
+        $query->where('keyword', 'LIKE', '%' . str_replace('-', ' ', $cat_slug) . '%')
+              ->where('keyword', 'LIKE', '%' . $city . '%');
+    })
     ->first();
+    
+    // dd($current);
     // dd($searchTerm . ' ' . $city);
+    // dd($current);
 
 $localeSlug = null;
 
@@ -288,15 +298,21 @@ $searchTerm_loc = str_replace('-', ' ', $cat_slug);
 
 $nearbyCities = collect();
 
-$largestCities = SeoCategories::select('*')
-    ->where('category_name', $normalized_cat_slug)
-    ->where(DB::raw("SUBSTRING_INDEX(SUBSTRING_INDEX(url, '/', 4), '/', -1)"), '=', $localeSlug)
-    ->when($current, function ($query) use ($current) {
-        return $query->where('id', '!=', $current->id);
-    })
-    ->orderByDesc('search_vol')
-    ->limit(24)
-    ->get();
+// $largestCities = SeoCategories::select('*')
+//     ->where('category_name', $normalized_cat_slug)
+//     ->where(DB::raw("SUBSTRING_INDEX(SUBSTRING_INDEX(url, '/', 4), '/', -1)"), '=', $localeSlug)
+//     ->when($current, function ($query) use ($current) {
+//         return $query->where('id', '!=', $current->id);
+//     })
+//     ->orderByDesc('search_vol')
+//     ->limit(24)
+//     ->get();
+ $largestCities = SeoCategories::where('category_name', $normalized_cat_slug)
+            ->where(DB::raw("SUBSTRING_INDEX(SUBSTRING_INDEX(url, '/', 4), '/', -1)"), '=', $localeSlug)
+            ->where('city', '!=', $current->city)
+            ->orderBy('search_vol', 'desc')
+            ->limit(24)
+            ->get();
 
             if ($current) {
 
@@ -310,11 +326,13 @@ $nearbyCities = SeoCategories::select('*', DB::raw("
     )) AS distance
 "))
 ->where('id', '!=', $current->id)
+->where('city', '!=', $current->city) // 👈 exclude already searched city
 ->where(DB::raw("SUBSTRING_INDEX(keyword, ' ', 1)"), $searchTerm_loc)
 ->where(DB::raw("SUBSTRING_INDEX(SUBSTRING_INDEX(url, '/', 4), '/', -1)"), '=', $localeSlug)
 ->orderBy('distance')
 ->limit(24)
 ->get();
+
 
 
 
