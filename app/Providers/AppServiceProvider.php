@@ -9,9 +9,6 @@ use App\Models\ThemeManagement;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
-use Stichoza\GoogleTranslate\GoogleTranslate;
-use Illuminate\Support\Facades\Blade;
-
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -43,21 +40,6 @@ class AppServiceProvider extends ServiceProvider
             $response = $recaptcha->verify($value, $_SERVER['REMOTE_ADDR']);
             return $response->isSuccess();
         });*/
-
-//       View::composer('*', function ($view) {
-//     $currentLocale = app()->getLocale();
-
-//     $tr = new GoogleTranslate($currentLocale);
-
-//     $view->with([
-//         'tr' => $tr,
-//         'currentLocale' => $currentLocale,
-//     ]);
-// });
-
-Blade::directive('translate', function ($expression) {
-        return "<?php echo (new \Stichoza\GoogleTranslate\GoogleTranslate(app()->getLocale()))->translate($expression); ?>";
-    });
 
       View::composer('layout.app', function ($view) {
             $categories = DB::table('partner_categories')->orderBy('name', 'asc')->where('status', 1)->get();

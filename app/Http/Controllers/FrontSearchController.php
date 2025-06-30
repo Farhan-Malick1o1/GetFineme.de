@@ -27,7 +27,6 @@ class FrontSearchController extends Controller
     public function partner_search_new(Request $request, $locale, $cat_slug, $city, PartnerCategory $partner_categories, $categoryname = null, $cityname = null)
     {
         // \Log::info("FrontSearchController@partner_search_new called with locale: $locale, cat_slug: $cat_slug, city: $city");
-      
         set_time_limit(3600);
           $locale = $this->mapCountryCodeToLocale2($locale);
              if (in_array($locale, ['en', 'de','nl','ch','at'])) {
@@ -246,48 +245,82 @@ class FrontSearchController extends Controller
         $partnersCount = $partners->count();
         $nonPartnersCount = $nonPartners->count();
 
-          $searchTerm_loc = str_replace('-', ' ', $cat_slug);
         // Largest and nearby Cities FIXED By Farhan
-            $largestCities = SeoCategories::where('keyword', 'LIKE', '%' . $searchTerm_loc  . '%')
-            ->orderBy('search_vol', 'asc')
-            ->limit(24)
-            ->get();
+            // $largestCities = SeoCategories::where('category_name', $normalized_cat_slug)
+            // ->orderBy('search_vol', 'asc')
+            // ->limit(24)
+            // ->get();
+
+
+
             // $nearbyCities = SeoCategories::where('category_name', $normalized_cat_slug)
             // ->where('city', '!=', $city) // Exclude the current city
             // ->orderBy('created_at', 'desc') // Assuming proximity can be determined by recent entries
             // ->limit(24)
             // ->get();
-            $searchTerm = str_replace('-', ' ', $cat_slug . ' ' . $city);
 
-            $current = SeoCategories::where('city', $city)
+            
+          $searchTerm = str_replace('-', ' ', $cat_slug . ' ' . $city);
+
+          $current = SeoCategories::where('city', $city)
     ->where('keyword', 'LIKE', '%' . $searchTerm . '%')
     ->first();
-   
+    // dd($searchTerm . ' ' . $city);
+
+$localeSlug = null;
+
+if ($current && $current->url) {
+    // Extract locale from URL: https://getfineme.com/fr-CH/coiffeur
+    $parts = explode('/', $current->url);
+
+    if (isset($parts[3])) {
+        $localeSlug = $parts[3]; // e.g. fr-CH
+    }
+}
+// dd($localeSlug);
+
         if ($current && (!$current->latitude || !$current->longitude)) {
     $current->latitude = $lat;
     $current->longitude = $long;
     $current->save(); // Save changes to the database
 }
+$searchTerm_loc = str_replace('-', ' ', $cat_slug);
+
 $nearbyCities = collect();
+
+$largestCities = SeoCategories::select('*')
+    ->where('category_name', $normalized_cat_slug)
+    ->where(DB::raw("SUBSTRING_INDEX(SUBSTRING_INDEX(url, '/', 4), '/', -1)"), '=', $localeSlug)
+    ->when($current, function ($query) use ($current) {
+        return $query->where('id', '!=', $current->id);
+    })
+    ->orderByDesc('search_vol')
+    ->limit(24)
+    ->get();
 
             if ($current) {
 
-    $nearbyCities = SeoCategories::select('*', DB::raw("
-            (6371 * acos(
-                cos(radians($current->latitude)) *
-                cos(radians(latitude)) *
-                cos(radians(longitude) - radians($current->longitude)) +
-                sin(radians($current->latitude)) *
-                sin(radians(latitude))
-            )) AS distance
-        "))
-        ->where('id', '!=', $current->id)
-        ->where('keyword', 'LIKE', '%' . $searchTerm_loc  . '%')
-        ->orderBy('distance')
-        ->limit(24)
-        ->get();
+$nearbyCities = SeoCategories::select('*', DB::raw("
+    (6371 * acos(
+        cos(radians($current->latitude)) *
+        cos(radians(latitude)) *
+        cos(radians(longitude) - radians($current->longitude)) +
+        sin(radians($current->latitude)) *
+        sin(radians(latitude))
+    )) AS distance
+"))
+->where('id', '!=', $current->id)
+->where(DB::raw("SUBSTRING_INDEX(keyword, ' ', 1)"), $searchTerm_loc)
+->where(DB::raw("SUBSTRING_INDEX(SUBSTRING_INDEX(url, '/', 4), '/', -1)"), '=', $localeSlug)
+->orderBy('distance')
+->limit(24)
+->get();
+
+
+
 }
 
+// dd($nearbyCities);
 
             //Fetch nearby cities based on proximity to the given city
         //    $apiKey = getOption('GOOGLE_MAP_API_KEY');
