@@ -1,5 +1,14 @@
 @extends('layout.app')
 @php
+use Stichoza\GoogleTranslate\GoogleTranslate;
+
+    $currentLocale = app()->getLocale();
+    $tr = new GoogleTranslate($currentLocale);
+
+    // dd($currentLocale);
+@endphp
+@php
+
     // Initialize mobile number and WhatsApp number variables
     $mobileNumber = $partnerData->mobile ?? null;
     $whatsappNumber = null;
@@ -315,7 +324,7 @@
                             @if ($user->partner_info->is_self_service_provider == 1)
                                 @if ($user->partner_info->extra_km_charge_type == 'flat_rate')
                                     <span class="fs-sm fw-medium content-color">
-                            <img src="{{ asset('frontend/PartnersPage/icons/Ellipse.svg') }}" alt="stop">
+                            {{-- <img src="{{ asset('frontend/PartnersPage/icons/Ellipse.svg') }}" alt="stop"> --}}
 
                                         {{ $user->partner_info->extra_amount_per_km ?? 0 }} € @lang('Anfahrtpauschale')
                                     </span>
@@ -323,7 +332,7 @@
                                     <span class="fs-sm fw-medium content-color">
                                         {{ $user->partner_info->no_extra_charge_km ?? 0 }} km kostenfreie Anfahrt
                                     </span>
-                                    <img src="{{ asset('frontend/PartnersPage/icons/Ellipse.svg') }}" alt="stop">
+                                    {{-- <img src="{{ asset('frontend/PartnersPage/icons/Ellipse.svg') }}" alt="stop"> --}}
                                     <span class="fs-sm fw-medium content-color">
                                         {{ $user->partner_info->extra_amount_per_km ?? 0 }} € pro extra Km
                                     </span>
@@ -350,7 +359,7 @@
                                     </div>
                                 @endif
                             </span>
-                            <img src="{{ asset('frontend/PartnersPage/icons/Ellipse.svg') }}" alt="stop">
+                            {{-- <img src="{{ asset('frontend/PartnersPage/icons/Ellipse.svg') }}" alt="stop"> --}}
                             @if ($user->partner_info->is_self_service_provider == 1)
                                 @if ($user->partner_info->extra_km_charge_type == 'flat_rate')
                                     <span class="fs-sm fw-medium">
@@ -1121,13 +1130,13 @@ $isLandline =
                         </tr>
                         @foreach ($schedule_data as $schedule)
                             <tr class="{{ $schedule->closed ? 'text-muted' : '' }}">
-                                <td>{{ __($schedule->day) }}</td>
+                                <td>{{ $tr->translate($schedule->day) }}</td>
                                 <td class="tableData">
                                     @if ($schedule->closed)
-                                        <span class="">@lang('Geschlossen')</span>
+                                        <span class=""> {{ $tr->translate('Geschlossen')}}</span>
                                     @else
-                                        {{ date('H:i', strtotime($schedule->open_time)) }} -
-                                        {{ date('H:i', strtotime($schedule->close_time)) }}
+                                        {{ $tr->translate(date('H:i', strtotime($schedule->open_time))) }} -
+                                        {{ $tr->translate(date('H:i', strtotime($schedule->close_time))) }}
                                     @endif
                                 </td>
                             </tr>
