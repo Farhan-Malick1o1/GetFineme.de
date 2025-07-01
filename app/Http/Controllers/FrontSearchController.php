@@ -259,7 +259,7 @@ class FrontSearchController extends Controller
             // ->limit(24)
             // ->get();
 
-            
+
           $searchTerm = str_replace('-', ' ', $cat_slug . ' ' . $city);
 
     //       $current = SeoCategories::where('city', $city)
@@ -272,7 +272,7 @@ class FrontSearchController extends Controller
               ->where('keyword', 'LIKE', '%' . $city . '%');
     })
     ->first();
-    
+
     // dd($current);
     // dd($searchTerm . ' ' . $city);
     // dd($current);
@@ -297,7 +297,7 @@ if ($current && $current->url) {
 $searchTerm_loc = str_replace('-', ' ', $cat_slug);
 
 $nearbyCities = collect();
-
+ $largestCities=collect();
 // $largestCities = SeoCategories::select('*')
 //     ->where('category_name', $normalized_cat_slug)
 //     ->where(DB::raw("SUBSTRING_INDEX(SUBSTRING_INDEX(url, '/', 4), '/', -1)"), '=', $localeSlug)
@@ -307,6 +307,7 @@ $nearbyCities = collect();
 //     ->orderByDesc('search_vol')
 //     ->limit(24)
 //     ->get();
+    if ($current) {
  $largestCities = SeoCategories::where('category_name', $normalized_cat_slug)
             ->where(DB::raw("SUBSTRING_INDEX(SUBSTRING_INDEX(url, '/', 4), '/', -1)"), '=', $localeSlug)
             ->where('city', '!=', $current->city)
@@ -314,7 +315,7 @@ $nearbyCities = collect();
             ->limit(24)
             ->get();
 
-            if ($current) {
+
 
 $nearbyCities = SeoCategories::select('*', DB::raw("
     (6371 * acos(
