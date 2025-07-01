@@ -665,6 +665,7 @@
                                     // === CATEGORY SLUG CONVERSION ===
                                     function generateCategorySlug(category, locale) {
                                         category = category.toLowerCase().trim();
+
                                         if (category === 'friseure') {
                                             switch (locale) {
                                                 case 'de':
@@ -697,11 +698,12 @@
                                         const rawCategory = categoryInput.value.trim().toLowerCase();
                                         const rawCity = cityInputHidden.value.trim().toLowerCase() || 'berlin';
                                         const locale = langSelect?.value || 'de-DE';
-                                        const locale1 = document.getElementById('country_code').value;
+
                                         if (!rawCategory) {
                                             alert("Bitte wählen Sie eine Kategorie aus.");
                                             return;
                                         }
+                       const locale1 = document.getElementById('country_code').value || 'de-DE';
 
                                         const catSlug = generateCategorySlug(rawCategory, locale1);
 
@@ -711,7 +713,7 @@
                                             return;
                                         }
 
-                                        const finalUrl = `/${locale}/${encodeURIComponent(catSlug)}/${encodeURIComponent(rawCity)}`;
+                                        const finalUrl = `/${locale1}/${encodeURIComponent(catSlug)}/${encodeURIComponent(rawCity)}`;
                                         // const finalUrl = `/de-DE/barbier/${encodeURIComponent(rawCity)}`;
                                         window.location.href = finalUrl;
                                     }
@@ -764,6 +766,51 @@
                                     });
 
 
+                                    // function initAutocomplete() {
+                                    //     let apiLimitReached = false;
+
+                                    //     const autocomplete = new google.maps.places.Autocomplete(locationInput);
+
+                                    //     autocomplete.addListener('place_changed', function() {
+                                    //         if (apiLimitReached) {
+                                    //             console.warn("API limit hit — autocomplete disabled.");
+                                    //             return;
+                                    //         }
+
+                                    //         const place = autocomplete.getPlace();
+
+                                    //         // Check if API limit exceeded based on internal errors
+                                    //         if (!place.geometry) {
+                                    //             apiLimitReached = true;
+                                    //             console.warn("No geometry found — assuming API limit exceeded.");
+                                    //             // Optionally, disable the input
+                                    //             locationInput.disabled = true;
+                                    //             locationInput.placeholder = "Google Maps API limit reached";
+                                    //             return;
+                                    //         }
+
+                                    //         if (place.status === "OVER_QUERY_LIMIT") {
+                                    //             apiLimitReached = true;
+                                    //             console.warn("Google Maps API limit full — disabling autocomplete.");
+                                    //             locationInput.disabled = true;
+                                    //             locationInput.placeholder = "API limit reached";
+                                    //             return;
+                                    //         }
+
+                                    //         if (place.address_components) {
+                                    //             const cityComponent = place.address_components.find(component =>
+                                    //                 component.types.includes("locality") ||
+                                    //                 component.types.includes("administrative_area_level_1") ||
+                                    //                 component.types.includes("postal_town")
+                                    //             );
+                                    //             if (cityComponent) {
+                                    //                 const cityName = cityComponent.long_name.toLowerCase();
+                                    //                 document.getElementById('cityid').value = cityName;
+                                    //                 redirectToSearch();
+                                    //             }
+                                    //         }
+                                    //     });
+                                    // }
                                     function initAutocomplete() {
                                         let apiLimitReached = false;
 
@@ -777,33 +824,42 @@
 
                                             const place = autocomplete.getPlace();
 
-                                            // Check if API limit exceeded based on internal errors
                                             if (!place.geometry) {
                                                 apiLimitReached = true;
                                                 console.warn("No geometry found — assuming API limit exceeded.");
-                                                // Optionally, disable the input
                                                 locationInput.disabled = true;
                                                 locationInput.placeholder = "Google Maps API limit reached";
                                                 return;
                                             }
 
-                                            if (place.status === "OVER_QUERY_LIMIT") {
-                                                apiLimitReached = true;
-                                                console.warn("Google Maps API limit full — disabling autocomplete.");
-                                                locationInput.disabled = true;
-                                                locationInput.placeholder = "API limit reached";
-                                                return;
-                                            }
+                                            const addressComponents = place.address_components;
 
-                                            if (place.address_components) {
-                                                const cityComponent = place.address_components.find(component =>
-                                                    component.types.includes("locality") ||
-                                                    component.types.includes("administrative_area_level_1") ||
-                                                    component.types.includes("postal_town")
+                                            if (addressComponents) {
+                                                const cityComponent = addressComponents.find(c =>
+                                                    c.types.includes("locality") ||
+                                                    c.types.includes("administrative_area_level_1") ||
+                                                    c.types.includes("postal_town")
                                                 );
+
+                                                const countryComponent = addressComponents.find(c =>
+                                                    c.types.includes("country")
+                                                );
+
                                                 if (cityComponent) {
                                                     const cityName = cityComponent.long_name.toLowerCase();
                                                     document.getElementById('cityid').value = cityName;
+                                                }
+
+                                                if (countryComponent) {
+                                                    const countryCode = countryComponent.short_name.toLowerCase(); // 'de'
+                                                    const countryName = countryComponent.long_name;
+
+                                                    $('#country_code').val(countryCode);
+                                                    $('#country_name').val(countryName);
+                                                }
+
+                                                // Only redirect when all values are present
+                                                if (cityComponent && countryComponent && categoryInput.val()) {
                                                     redirectToSearch();
                                                 }
                                             }
