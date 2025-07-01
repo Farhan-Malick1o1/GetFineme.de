@@ -185,6 +185,8 @@
                             <input type="text" class="form-control search-input" placeholder="26122, Oldenburg"
                                 id="SearchGoogleLocationMobile" value="{{ $loc ?? '' }}">
                         </div>
+                          <input type="hidden" name="country_code_mobile" id="country_code_mobile" value="" />
+                            <input type="hidden" name="country_name_mobile" id="country_name_mobile" value="" />
                     </div>
                 </form>
             </div>
@@ -232,7 +234,29 @@
                             alert("Ungültige Kategorie. Bitte aus der Liste auswählen.");
                             return;
                         }
-                        const finalUrl = `/${lang}/${encodeURIComponent(catSlug)}/${encodeURIComponent(rawCity)}`;
+                       const countryCodeEl = document.getElementById('country_code_mobile');
+                     let lang1 = (countryCodeEl && countryCodeEl.value) ? countryCodeEl.value.toLowerCase() : 'de-DE';
+
+
+                          switch (lang1) {
+                        case 'de':
+                            lang1 = 'de-DE';
+                            break;
+                        case 'at':
+                            lang1 = 'de-AT';
+                            break;
+                        case 'ch':
+                            lang1 = 'de-CH';
+                            break;
+                        case 'nl':
+                            lang1 = 'nl-NL';
+                            break;
+                        case 'fr':
+                            lang1 = 'fr-CH';
+                            break;
+
+                    }
+                        const finalUrl = `/${lang1}/${encodeURIComponent(catSlug)}/${encodeURIComponent(rawCity)}`;
                         window.location.href = finalUrl;
                     }
 
@@ -268,26 +292,74 @@
                     });
 
                     // === GOOGLE AUTOCOMPLETE ===
-                    function initAutocompleteMobile() {
-                        const autocomplete = new google.maps.places.Autocomplete(locationInput[0]);
-                        autocomplete.addListener('place_changed', function() {
-                            const place = autocomplete.getPlace();
-                            if (place.geometry && place.address_components) {
-                                const cityComponent = place.address_components.find(component =>
-                                    component.types.includes("locality") ||
-                                    component.types.includes("administrative_area_level_1") ||
-                                    component.types.includes("postal_town")
-                                );
-                                if (cityComponent) {
-                                    const cityName = cityComponent.long_name.toLowerCase();
-                                    cityInput.val(cityName);
-                                    if (categoryInput.val()) {
-                                        redirectToSearchMobile();
-                                    }
-                                }
-                            }
-                        });
-                    }
+                    // function initAutocompleteMobile() {
+                    //     const autocomplete = new google.maps.places.Autocomplete(locationInput[0]);
+                    //     autocomplete.addListener('place_changed', function() {
+                    //         const place = autocomplete.getPlace();
+                    //         if (place.geometry && place.address_components) {
+                    //             const cityComponent = place.address_components.find(component =>
+                    //                 component.types.includes("locality") ||
+                    //                 component.types.includes("administrative_area_level_1") ||
+                    //                 component.types.includes("postal_town")
+                    //             );
+                    //             if (cityComponent) {
+                    //                 const cityName = cityComponent.long_name.toLowerCase();
+                    //                 cityInput.val(cityName);
+                    //                 if (categoryInput.val()) {
+                    //                     redirectToSearchMobile();
+                    //                 }
+                    //             }
+                    //               if (component.types.includes('country')) {
+                    //                 countryCode = component.short_name;
+                    //                 countryName = component.long_name;
+                    //                 $('#country_code_mobile').val(countryCode);
+                    //                 $('#country_name_mobile').val(countryName);
+
+                    //             }
+                    //         }
+                    //     });
+                    // }
+function initAutocompleteMobile() {
+    const autocomplete = new google.maps.places.Autocomplete(locationInput[0]);
+
+    autocomplete.addListener('place_changed', function() {
+        const place = autocomplete.getPlace();
+
+        if (place.geometry && place.address_components) {
+            // Find city component
+            const cityComponent = place.address_components.find(component =>
+                component.types.includes("locality") ||
+                component.types.includes("administrative_area_level_1") ||
+                component.types.includes("postal_town")
+            );
+
+            // Find country component
+            const countryComponent = place.address_components.find(component =>
+                component.types.includes("country")
+            );
+
+            // Set city input
+            if (cityComponent) {
+                const cityName = cityComponent.long_name.toLowerCase();
+                cityInput.val(cityName);
+            }
+
+            // Set country code and name
+            if (countryComponent) {
+                const countryCode = countryComponent.short_name;
+                const countryName = countryComponent.long_name;
+                $('#country_code_mobile').val(countryCode);
+                $('#country_name_mobile').val(countryName);
+            }
+
+            // Call redirect only after both components are handled
+            if (cityComponent && countryComponent && categoryInput.val()) {
+                redirectToSearchMobile();
+            }
+        }
+    });
+}
+
 
                     locationInput.on('focus', function() {
                         initAutocompleteMobile();
