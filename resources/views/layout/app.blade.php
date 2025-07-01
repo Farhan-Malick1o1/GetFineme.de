@@ -667,16 +667,20 @@
                                         category = category.toLowerCase().trim();
                                         if (category === 'friseure') {
                                             switch (locale) {
-                                                case 'de-DE':
-                                                case 'de-AT':
-                                                    return 'friseure';
-                                                case 'nl-NL':
-                                                    return 'kapper';
-                                                case 'de-CH':
-                                                case 'fr-CH':
-                                                    return 'coiffeur';
-                                                default:
-                                                    return 'friseure';
+                                                case 'de':
+                                case 'de-DE':
+                                case 'de-AT':
+                                    return 'friseure';
+                                    case 'nl':
+                                case 'nl-NL':
+                                    return 'kapper';
+                                case 'fr':
+                                case 'ch':
+                                case 'de-CH':
+                                case 'fr-CH':
+                                    return 'coiffeur';
+                                default:
+                                    return 'friseure';
                                             }
                                         } else if (category === 'barbier') {
                                             return 'barbier';
@@ -693,13 +697,13 @@
                                         const rawCategory = categoryInput.value.trim().toLowerCase();
                                         const rawCity = cityInputHidden.value.trim().toLowerCase() || 'berlin';
                                         const locale = langSelect?.value || 'de-DE';
-
+                                         const locale1 = document.getElementById('country_code').value;
                                         if (!rawCategory) {
                                             alert("Bitte wählen Sie eine Kategorie aus.");
                                             return;
                                         }
 
-                                        const catSlug = generateCategorySlug(rawCategory, locale);
+                                        const catSlug = generateCategorySlug(rawCategory, locale1);
 
                                         // Prevent 'all' from being used as a fallback
                                         if (!catSlug || catSlug === 'de-DE/barbier') {

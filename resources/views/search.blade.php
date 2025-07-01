@@ -193,6 +193,7 @@
             <script>
                 $(document).ready(function() {
                     const categoryInput = $('#categoryInputMobile');
+                    
                     const categoryList = $('#categoryListMobile');
                     const categoryIdField = $('#category_idMobile');
                     const cityInput = $('#cityidMobile');
@@ -202,13 +203,18 @@
                     // === CATEGORY SLUG CONVERSION ===
                     function generateCategorySlug(category, locale) {
                         category = category.toLowerCase().trim();
+                        // alert(locale );
                         if (category === 'friseure') {
                             switch (locale) {
+                                case 'de':
                                 case 'de-DE':
                                 case 'de-AT':
-                                    return 'friseur';
+                                    return 'friseure';
+                                    case 'nl':
                                 case 'nl-NL':
                                     return 'kapper';
+                                case 'fr':
+                                case 'ch':
                                 case 'de-CH':
                                 case 'fr-CH':
                                     return 'coiffeur';
@@ -228,14 +234,17 @@
                     function redirectToSearchMobile() {
                         const rawCategory = categoryInput.val().trim().toLowerCase();
                         const rawCity = cityInput.val().trim().toLowerCase() || 'all';
-
-                        const catSlug = generateCategorySlug(rawCategory, lang);
+                        const countryCodeEl = document.getElementById('country_code_mobile');
+                         let lang1 = (countryCodeEl && countryCodeEl.value) ? countryCodeEl.value.toLowerCase() : 'de-DE';
+                         
+                        const catSlug = generateCategorySlug(rawCategory, lang1);
+                        alert(catSlug);
                         if (!catSlug || catSlug === 'de-DE/barbier') {
                             alert("Ungültige Kategorie. Bitte aus der Liste auswählen.");
                             return;
                         }
-                       const countryCodeEl = document.getElementById('country_code_mobile');
-                     let lang1 = (countryCodeEl && countryCodeEl.value) ? countryCodeEl.value.toLowerCase() : 'de-DE';
+                       
+                    
 
 
                           switch (lang1) {
@@ -256,7 +265,9 @@
                             break;
 
                     }
+                    // alert( catSlug);
                         const finalUrl = `/${lang1}/${encodeURIComponent(catSlug)}/${encodeURIComponent(rawCity)}`;
+                        
                         window.location.href = finalUrl;
                     }
 

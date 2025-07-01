@@ -1544,13 +1544,17 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
             // Static manual translation for friseure and barbier
             if (catInput === 'friseure') {
                 switch (selectedLocale) {
+                    case 'de':
                     case 'de-DE':
                     case 'de-AT':
                         catSlug = 'friseure';
                         break;
+                    case 'nl':
                     case 'nl-NL':
                         catSlug = 'kapper';
                         break;
+                    case 'fr':
+                    case 'ch':
                     case 'de-CH':
                     case 'fr-CH':
                         catSlug = 'coiffeur';
