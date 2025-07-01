@@ -668,19 +668,19 @@
                                         if (category === 'friseure') {
                                             switch (locale) {
                                                 case 'de':
-                                case 'de-DE':
-                                case 'de-AT':
-                                    return 'friseure';
-                                    case 'nl':
-                                case 'nl-NL':
-                                    return 'kapper';
-                                case 'fr':
-                                case 'ch':
-                                case 'de-CH':
-                                case 'fr-CH':
-                                    return 'coiffeur';
-                                default:
-                                    return 'friseure';
+                                                case 'de-DE':
+                                                case 'de-AT':
+                                                    return 'friseure';
+                                                case 'nl':
+                                                case 'nl-NL':
+                                                    return 'kapper';
+                                                case 'fr':
+                                                case 'ch':
+                                                case 'de-CH':
+                                                case 'fr-CH':
+                                                    return 'coiffeur';
+                                                default:
+                                                    return 'friseure';
                                             }
                                         } else if (category === 'barbier') {
                                             return 'barbier';
@@ -697,7 +697,7 @@
                                         const rawCategory = categoryInput.value.trim().toLowerCase();
                                         const rawCity = cityInputHidden.value.trim().toLowerCase() || 'berlin';
                                         const locale = langSelect?.value || 'de-DE';
-                                         const locale1 = document.getElementById('country_code').value;
+                                        const locale1 = document.getElementById('country_code').value;
                                         if (!rawCategory) {
                                             alert("Bitte wählen Sie eine Kategorie aus.");
                                             return;
@@ -974,7 +974,8 @@
                         <div class="col-12 col-lg-5 col-xl-4">
                             <img src="{{ asset(getOption('logo')) }}" alt="" class="img-fluid"
                                 style="height: 50px">
-                            <p class="pt-3 pr-5">{{__('Book beauty appointments easily. Directly via WhatsApp.')}}</p>
+                            <p class="pt-3 pr-5">{{ __('Book beauty appointments easily. Directly via WhatsApp.') }}
+                            </p>
                             {{-- <p class="pt-3 pr-5">{!! $footer_data->description !!}</p> --}}
                             @foreach ($app_section as $app_data)
                                 <div>
@@ -1028,13 +1029,13 @@
                                         <a class="footer-nav-link" href="#">Nägel</a>
                                     </li> --}}
                                     <li class="mb-3 footer-nav-item">
-                                        <a class="footer-nav-link" href="#">{{__('Friseure')}}</a>
-                                    </li>
-                                      <li class="mb-3 footer-nav-item">
-                                        <a class="footer-nav-link" href="#">{{__('Barbier')}}</a>
+                                        <a class="footer-nav-link" href="#">{{ __('Friseure') }}</a>
                                     </li>
                                     <li class="mb-3 footer-nav-item">
-                                        <a class="footer-nav-link" href="#">{{__('Mobiler Friseur')}}</a>
+                                        <a class="footer-nav-link" href="#">{{ __('Barbier') }}</a>
+                                    </li>
+                                    <li class="mb-3 footer-nav-item">
+                                        <a class="footer-nav-link" href="#">{{ __('Mobiler Friseur') }}</a>
                                     </li>
                                     {{-- <li class="mb-3 footer-nav-item">
                                         <a class="footer-nav-link" href="#">Massagen</a>
@@ -1048,16 +1049,16 @@
                                 </ul>
                                 {{-- <ul class="footer-navbar-nav list-unstyled mb-0"> --}}
 
-                                    {{-- <li class="mb-3 footer-nav-item">
+                                {{-- <li class="mb-3 footer-nav-item">
                                         <a class="footer-nav-link" href="#">Barbier</a>
                                     </li> --}}
-                                    {{-- <li class="mb-3 footer-nav-item">
+                                {{-- <li class="mb-3 footer-nav-item">
                                         <a class="footer-nav-link" href="#">Stylist</a>
                                     </li>
                                     <li class="mb-3 footer-nav-item">
                                         <a class="footer-nav-link" href="#">Hundefriseur</a>
                                     </li> --}}
-                                    {{-- <li class="mb-3 footer-nav-item">
+                                {{-- <li class="mb-3 footer-nav-item">
                                         <a class="footer-nav-link" href="#">Mobiler Friseur</a>
                                     </li> --}}
                                 {{-- </ul> --}}
