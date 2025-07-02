@@ -61,7 +61,7 @@ Route::prefix('v1')->group(function () {
     Route::get('categories/{user_id}', 'Api\FrontendController@getCategory');
     Route::get('subcategories/{parent_id}', 'Api\FrontendController@getSubCategory');
     Route::get('/{slug}', 'Api\FrontendController@getPage')->where('slug', '(terms|about-us|privacy-policy|imprint|faq|agb|partner-agb)');
-    Route::get('/settings/{slug}', 'Api\FrontendController@getSettings');
+    // Route::get('/settings/{slug}', 'Api\FrontendController@getSettings');
 
     Route::get('/get-ajax/partner-services', 'Api\FrontendController@getPartnerServicesAjax');
     Route::get('/get-ajax/partner-service-details/{id}', 'Api\FrontendController@getPartnerServicesDetailsAjax');
@@ -161,7 +161,7 @@ Route::prefix('v1')->group(function () {
         return response()->json(['message' => 'API is working']);
     });
     ######## These routes no need partner verification #########
-    
+
     // Route::any('partner/account-verification', 'Api\Partner\PartnerController@partnerVerification')->middleware(['auth:sanctum',]);
 
     Route::any('customer/account-verification', 'Api\UserController@customerVerification')->middleware(['auth:sanctum',]);
