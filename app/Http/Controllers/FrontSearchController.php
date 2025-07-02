@@ -309,12 +309,29 @@ $nearbyCities = collect();
 //     ->limit(24)
 //     ->get();
     if ($current) {
- $largestCities = SeoCategories::where('category_name', $normalized_cat_slug)
+//  $largestCities = SeoCategories::where('category_name', $normalized_cat_slug)
+//             ->where(DB::raw("SUBSTRING_INDEX(SUBSTRING_INDEX(url, '/', 4), '/', -1)"), '=', $localeSlug)
+//             ->where('city', '!=', $current->city)
+//             ->orderBy('search_vol', 'desc')
+//             ->limit(24)
+//             ->get();
+ if ($normalized_cat_slug == 'barbier') {
+        // Barbier ke liye search_vol nahi hai, toh city ke hisaab se top 24
+        $largestCities = SeoCategories::where('category_name', $normalized_cat_slug)
+            ->where(DB::raw("SUBSTRING_INDEX(SUBSTRING_INDEX(url, '/', 4), '/', -1)"), '=', $localeSlug)
+            ->where('city', '!=', $current->city)
+            ->orderBy('city', 'asc') // ya 'id', 'desc' for recent
+            ->limit(24)
+            ->get();
+    } else {
+        // Friseure ya dusri categories ke liye search_vol ke hisaab se
+        $largestCities = SeoCategories::where('category_name', $normalized_cat_slug)
             ->where(DB::raw("SUBSTRING_INDEX(SUBSTRING_INDEX(url, '/', 4), '/', -1)"), '=', $localeSlug)
             ->where('city', '!=', $current->city)
             ->orderBy('search_vol', 'desc')
             ->limit(24)
             ->get();
+    }
 
 
 
