@@ -83,7 +83,12 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
-        .withoutBGText {
+    
+    .custom-input-group input{
+        width:260px !important;
+    }
+    
+    .withoutBGText {
             font-family: poppins;
             font-size: 3rem;
             font-weight: 550;
@@ -324,9 +329,6 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                                 </select> --}}
                             </div>
                             <style>
-                                .custom-input-group input{
-                                    width: 260px !important;
-                                }
                                 /* .custom-input-group {
                                                                             width: fit-content;
                                                                         } */
@@ -1180,7 +1182,6 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
     <script src="https://www.google.com/recaptcha/api.js?render={{ env('NOCAPTCHA_SITEKEY') }}" async defer></script>
     {{-- HomePage MobileImage Animation --}}
     <script>
-        
         document.addEventListener("DOMContentLoaded", function() {
             const image = document.querySelector(".animate-image");
 
