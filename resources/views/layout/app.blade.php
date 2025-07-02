@@ -370,134 +370,278 @@
     <div class="page-wrapper">
 
         <!--header start-->
-        {{-- <header class="site-header p-4">
-            <div class="container">
-                <nav class="navbar navbar-expand-lg navbar-light">
-                    
-                    <a class="navbar-brand" href="{{ url('/') }}">
-                        <img src="{{ asset(App\Models\Setting::getOption('logo')) }}" alt="FineMe"
-                            style="height: 40px;">
-                    </a>
-
-                    <button class="navbar-toggler" type="button" data-toggle="collapse"
-                        data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-
-                    <div class="collapse navbar-collapse ml-5" id="navbarSupportedContent">
-                        <ul class="navbar-nav mr-auto">
-                            <li class="nav-item">
-                                <a class="nav-link" href="{{ url('/') }}">Startseite</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="{{ url('/faq-contact') }}">Kontakt</a>
-                            </li>
-                            @if (!Auth::check())
-                            <li class="nav-item {{ request()->is('partner/register') ? 'active' : '' }}">
-                                <a href="{{ url('partner/register') }}" class="nav-link"
-                                    style="text-transform: unset">@lang('Become a partner')</a>
-                            </li>
-                        @endif
-                        </ul>
-                        <ul class="navbar-nav mr-auto bg-secondary">
-                        
-                            @if (Auth::check())
-                                <li class="nav-item {{ request()->is('/account-settings') ? 'active' : '' }}">
-                                    <a href="{{ url(Auth::user()->role_name . '/account-settings') }}" class="nav-link"
-                                        style="text-transform: unset">@lang('My Account')</a>
-                                </li>
-                            @endif
-
-                            <li class="nav-item d-flex flex-column w-50 m-auto ">
-
-                                @if (Auth::check())
-                                    <a class="btn  btn-primary  d-sm-block d-lg-none  text-capitalize {{ request()->is('/dashboard') ? 'active' : '' }}"
-                                        href="{{ url(Auth::user()->role_name . '/dashboard') }}">@lang('My Profile')</a>
-                                @else
-                                    <a class="btn  btn-primary mb-3 d-sm-block d-lg-none  text-capitalize {{ request()->is('/login') ? 'active' : '' }}"
-                                        href="{{ url('/login') }}">@lang('login')</a>
-                                    <a class="btn  btn-primary d-sm-block d-lg-none text-capitalize {{ request()->is('/register') ? 'active' : '' }}"
-                                        href="{{ url('/register') }}">@lang('register')</a>
-                                @endif
-
-
-                            </li>
-                            @if (Auth::check())
-                                <a class="btn  btn-primary mr-3 ml-4 d-none  d-lg-block text-capitalize"
-                                    href="{{ url(Auth::user()->role_name . '/dashboard') }}">@lang('My Profile')</a>
-                            @else
-                                <a class="btn  btn-primary mr-3 ml-4 d-none d-lg-block text-capitalize"
-                                    href="{{ url('/login') }}">@lang('login')</a>
-                                <a class="btn  btn-primary  d-none d-lg-block text-capitalize"
-                                    href="{{ url('/register') }}">@lang('register')</a>
-                            @endif
-                        </ul>
-                     
-                    </div>
-                </nav>
-
-            </div>
-        </header> --}}
-
         <header class="site-header">
-            <div class="container">
-                <nav class="navbar p-2 navbar-expand-lg navbar-light">
-                    <!-- Brand/logo -->
-                    <a class="navbar-brand" href="{{ url('/') }}">
-                        <img src="{{ asset(App\Models\Setting::getOption('logo')) }}" alt="FineMe"
-                            style="height: 40px;">
-                    </a>
+            <div id="header-wrap">
+                <div class="container cons position-relative">
+                    <div class="row m-0">
+                        <div class="col d-flex align-items-center justify-content-between">
+                            <div class="navbar-brand d-sm-none d-flex align-items-center"
+                                style="text-decoration: none; color: #000; font-size: 18px; cursor: pointer;"
+                                onclick="history.back()">
 
-                    <!-- Toggler/collapsibe Button -->
-                    <button class="navbar-toggler" type="button" data-toggle="collapse"
-                        data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
+                                <img src="{{ asset('/frontend/Vector.png') }}" alt="Logo" height='10px'
+                                    width='6px' class="me-2">
+                                <span>Dienstleister</span>
 
-                    <!-- Navbar links -->
-                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                        <ul class="navbar-nav " style="justify-content: center">
-                            <li class="nav-item ">
-                                <a class="nav-link text-dark" href="{{ url('/') }}">Startseite</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" href="{{ url('/faq-contact') }}">Kontakt</a>
-                            </li>
+                            </div>
 
-                            @if (!Auth::check())
-                                <li class="nav-item {{ request()->is('partner/register') ? 'active' : '' }}">
-                                    <a href="{{ url('partner/register') }}"
-                                        class="nav-link text-dark {{ request()->is('partner/register') ? 'active-link' : '' }}"
-                                        style="text-transform: unset; color: #0000008C;">
-                                        @lang('Become a partner')
-                                    </a>
-                                </li>
-                                <style>
-                                    .active-link {
-                                        color: #ca9e3f !important;
+                            <a class="navbar-brand d-none d-lg-block text-capitalize logo text-dark mb-0"
+                                href="{{ url('/') }}">
+                                <img src="{{ asset(App\Models\Setting::getOption('logo')) }}" style="height: 40px;"
+                                    alt="{{ getOption('site_name') }}">
+                            </a>
+
+                            <form class="row justify-content-center" method="post" id="searchFormNew" action="#"
+                                autocomplete="off">
+                                @csrf
+
+                                <div class="search-wrapper">
+                                    <input type="hidden" name="latitude" value="{{ $lat ?? '' }}" />
+                                    <input type="hidden" name="longitude" value="{{ $long ?? '' }}" />
+                                    <input type="hidden" name="city" id="cityid" value="{{ $city ?? '' }}" />
+                                    <input type="hidden" id="category_id" name="category_id"
+                                        value="{{ $cat_id ?? '' }}" />
+                                    <input type="hidden" id="langSelect" value="de-DE">
+                                    <!-- Was? -->
+                                    <div class="search-section">
+                                        <label for="was">Was?</label>
+                                        {{-- <div class="category-dropdown">
+                                            <input type="text" id="categoryInput" autocomplete="off"
+                                                placeholder="Barbier"
+                                                value="{{ $categoryname ?? $normalized_cat_slug ?? '' }}">
+                                            <ul id="categoryList" class="dropdown-menu">
+                                                @foreach ($categories as $category)
+                                                    <li data-id="{{ $category->id }}" style="font-weight: 300">
+                                                        {{ $category->name }}
+                                                    </li>
+                                                @endforeach
+                                            </ul>
+                                        </div> --}}
+                                        @php
+                                            $allowedCategories = ['Barbier', 'Friseure', 'Mobiler Friseur'];
+                                        @endphp
+
+                                        <div class="category-dropdown">
+                                            <input type="text" id="categoryInput" autocomplete="off"
+                                                placeholder="Barbier"
+                                                value="{{ $categoryname ?? ($normalized_cat_slug ?? '') }}">
+
+                                            <ul id="categoryList" class="dropdown-menu">
+                                                @foreach ($categories as $category)
+                                                    @if (in_array($category->name, $allowedCategories))
+                                                        <li data-id="{{ $category->id }}" style="font-weight: 300">
+                                                            {{ $category->name }}
+                                                        </li>
+                                                    @endif
+                                                @endforeach
+                                            </ul>
+                                        </div>
+
+                                        <style>
+                                            .category-dropdown {
+                                                position: relative;
+                                            }
+
+                                            .dropdown-menu {
+                                                position: absolute;
+                                                width: 100%;
+                                                max-height: 200px;
+                                                overflow-y: auto;
+                                                display: none;
+                                                /* Initially hidden */
+                                                background: white;
+                                                border: 1px solid #ccc;
+                                                list-style: none;
+                                                padding: 0;
+                                                margin: 0;
+                                                z-index: 10;
+                                            }
+
+                                            .dropdown-menu li {
+                                                padding: 10px;
+                                                cursor: pointer;
+                                            }
+
+                                            .dropdown-menu li:hover {
+                                                background: #f0f0f0;
+                                            }
+                                        </style>
+                                    </div>
+
+                                    <!-- Divider -->
+                                    <div class="divider"></div>
+
+                                    <!-- Wo? -->
+                                    <div class="search-section">
+                                        <label for="wo">Wo?</label>
+                                        <input type="text" id="SearchGoogleLocation"
+                                            placeholder="26122, Oldenburg" name="location"
+                                            value="{{ $loc ?? '' }}" />
+                                    </div>
+                                </div>
+                            </form>
+                            <script>
+                                document.addEventListener('DOMContentLoaded', function() {
+                                    const form = document.getElementById('searchFormNew');
+                                    const categoryInput = document.getElementById('categoryInput');
+                                    const cityInputHidden = document.getElementById('cityid');
+                                    const langSelect = document.getElementById('langSelect');
+                                    const categoryList = document.getElementById('categoryList');
+                                    const categoryIdField = document.getElementById('category_id');
+                                    const locationInput = document.getElementById('SearchGoogleLocation');
+
+                                    // === CATEGORY SLUG CONVERSION ===
+                                    function generateCategorySlug(category, locale) {
+                                        category = category.toLowerCase().trim();
+                                        if (category === 'friseure') {
+                                            switch (locale) {
+                                                case 'de':
+                                                case 'de-DE':
+                                                case 'de-AT':
+                                                    return 'friseure';
+                                                case 'nl':
+                                                case 'nl-NL':
+                                                    return 'kapper';
+                                                case 'fr':
+                                                case 'ch':
+                                                case 'de-CH':
+                                                case 'fr-CH':
+                                                    return 'coiffeur';
+                                                default:
+                                                    return 'friseure';
+                                            }
+                                        } else if (category === 'barbier') {
+                                            return 'barbier';
+                                        } else if (category === 'mobiler friseur') {
+                                            return 'mobiler-friseur';
+                                        } else {
+                                            return category.replace(/\s+/g, '-');
+                                        }
                                     }
-                                </style>
-                            @endif
 
-                            @if (request()->is('partner/register'))
-                                <li class="nav-item">
-                                    <a class="nav-link text-dark" href="#"
-                                        onclick="redirectToPricing()">Preise</a>
-                                </li>
-                            @endif
-                        </ul>
-                        <script>
-                            function redirectToPricing() {
-                                const pricingSection = document.getElementById('pricingSection');
-                                pricingSection.style.display = ''; // Show the sign-up section
-                                window.scrollTo({
-                                    top: pricingSection.offsetTop,
-                                    behavior: 'smooth'
-                                }); // Smooth scroll to sign-up section
-                            }
-                        </script>
+                                    // === URL REDIRECTION FUNCTION ===
+
+                                    function redirectToSearch() {
+                                        const rawCategory = categoryInput.value.trim().toLowerCase();
+                                        const rawCity = cityInputHidden.value.trim().toLowerCase() || 'berlin';
+                                        const locale = langSelect?.value || 'de-DE';
+                                        const locale1 = document.getElementById('country_code').value;
+                                        if (!rawCategory) {
+                                            alert("Bitte wählen Sie eine Kategorie aus.");
+                                            return;
+                                        }
+
+                                        const catSlug = generateCategorySlug(rawCategory, locale1);
+
+                                        // Prevent 'all' from being used as a fallback
+                                        if (!catSlug || catSlug === 'de-DE/barbier') {
+                                            alert("Ungültige Kategorie. Bitte aus der Liste auswählen.");
+                                            return;
+                                        }
+
+                                        const finalUrl = `/${locale}/${encodeURIComponent(catSlug)}/${encodeURIComponent(rawCity)}`;
+                                        // const finalUrl = `/de-DE/barbier/${encodeURIComponent(rawCity)}`;
+                                        window.location.href = finalUrl;
+                                    }
+                                    // === FORM SUBMIT HANDLER ===
+                                    form.addEventListener('submit', function(e) {
+                                        e.preventDefault();
+                                        redirectToSearch();
+                                    });
+
+                                    // === CATEGORY DROPDOWN CLICK HANDLER ===
+                                    document.querySelectorAll('#categoryList li').forEach(item => {
+                                        item.addEventListener('click', function() {
+                                            const categoryName = this.innerText.trim();
+                                            const categoryId = this.getAttribute('data-id');
+                                            categoryInput.value = categoryName;
+                                            categoryIdField.value = categoryId;
+                                            categoryList.style.display = 'none';
+                                            redirectToSearch(); // Immediately redirect after selection
+                                        });
+                                    });
+
+                                    // === CATEGORY DROPDOWN BEHAVIOR ===
+                                    categoryInput.addEventListener('focus', () => {
+                                        categoryList.style.display = 'block';
+                                    });
+
+                                    document.addEventListener('click', (e) => {
+                                        if (!e.target.closest('.category-dropdown')) {
+                                            categoryList.style.display = 'none';
+                                        }
+                                    });
+                                    // === PREVENT ENTER KEY IN CITY INPUT FIELD ===
+                                    locationInput.addEventListener('keydown', function(e) {
+                                        if (e.key === 'Enter') {
+                                            e.preventDefault();
+                                        }
+                                    });
+
+                                    categoryInput.addEventListener('keyup', function() {
+                                        const value = this.value.toLowerCase();
+                                        if (value.length > 0) {
+                                            categoryList.style.display = 'block';
+                                            document.querySelectorAll('#categoryList li').forEach(li => {
+                                                li.style.display = li.textContent.toLowerCase().includes(value) ? 'block' :
+                                                    'none';
+                                            });
+                                        } else {
+                                            categoryList.style.display = 'none';
+                                        }
+                                    });
+
+
+                                    function initAutocomplete() {
+                                        let apiLimitReached = false;
+
+                                        const autocomplete = new google.maps.places.Autocomplete(locationInput);
+
+                                        autocomplete.addListener('place_changed', function() {
+                                            if (apiLimitReached) {
+                                                console.warn("API limit hit — autocomplete disabled.");
+                                                return;
+                                            }
+
+                                            const place = autocomplete.getPlace();
+
+                                            // Check if API limit exceeded based on internal errors
+                                            if (!place.geometry) {
+                                                apiLimitReached = true;
+                                                console.warn("No geometry found — assuming API limit exceeded.");
+                                                // Optionally, disable the input
+                                                locationInput.disabled = true;
+                                                locationInput.placeholder = "Google Maps API limit reached";
+                                                return;
+                                            }
+
+                                            if (place.status === "OVER_QUERY_LIMIT") {
+                                                apiLimitReached = true;
+                                                console.warn("Google Maps API limit full — disabling autocomplete.");
+                                                locationInput.disabled = true;
+                                                locationInput.placeholder = "API limit reached";
+                                                return;
+                                            }
+
+                                            if (place.address_components) {
+                                                const cityComponent = place.address_components.find(component =>
+                                                    component.types.includes("locality") ||
+                                                    component.types.includes("administrative_area_level_1") ||
+                                                    component.types.includes("postal_town")
+                                                );
+                                                if (cityComponent) {
+                                                    const cityName = cityComponent.long_name.toLowerCase();
+                                                    document.getElementById('cityid').value = cityName;
+                                                    redirectToSearch();
+                                                }
+                                            }
+                                        });
+                                    }
+
+                                    // === CALL AUTOCOMPLETE INIT ===
+                                    initAutocomplete();
+                                });
+                            </script>
 
 
 
