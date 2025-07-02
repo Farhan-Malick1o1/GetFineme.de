@@ -60,16 +60,16 @@
         }
 
         /* .badge-marker {
-            background-color: white;
-            width: 180px !important;
-            color: #333;
-            font-weight: 600;
-            text-align: center;
-            padding: 4px 10px;
-            border-radius: 12px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-            white-space: nowrap;
-        } */
+                background-color: white;
+                width: 180px !important;
+                color: #333;
+                font-weight: 600;
+                text-align: center;
+                padding: 4px 10px;
+                border-radius: 12px;
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+                white-space: nowrap;
+            } */
     </style>
 
 
@@ -185,15 +185,15 @@
                             <input type="text" class="form-control search-input" placeholder="26122, Oldenburg"
                                 id="SearchGoogleLocationMobile" value="{{ $loc ?? '' }}">
                         </div>
-                          <input type="hidden" name="country_code_mobile" id="country_code_mobile" value="" />
-                            <input type="hidden" name="country_name_mobile" id="country_name_mobile" value="" />
+                        <input type="hidden" name="country_code_mobile" id="country_code_mobile" value="" />
+                        <input type="hidden" name="country_name_mobile" id="country_name_mobile" value="" />
                     </div>
                 </form>
             </div>
             <script>
                 $(document).ready(function() {
                     const categoryInput = $('#categoryInputMobile');
-                    
+
                     const categoryList = $('#categoryListMobile');
                     const categoryIdField = $('#category_idMobile');
                     const cityInput = $('#cityidMobile');
@@ -210,7 +210,7 @@
                                 case 'de-DE':
                                 case 'de-AT':
                                     return 'friseure';
-                                    case 'nl':
+                                case 'nl':
                                 case 'nl-NL':
                                     return 'kapper';
                                 case 'fr':
@@ -235,39 +235,39 @@
                         const rawCategory = categoryInput.val().trim().toLowerCase();
                         const rawCity = cityInput.val().trim().toLowerCase() || 'all';
                         const countryCodeEl = document.getElementById('country_code_mobile');
-                         let lang1 = (countryCodeEl && countryCodeEl.value) ? countryCodeEl.value.toLowerCase() : 'de-DE';
-                         
+                        let lang1 = (countryCodeEl && countryCodeEl.value) ? countryCodeEl.value.toLowerCase() : 'de-DE';
+
                         const catSlug = generateCategorySlug(rawCategory, lang1);
-                        alert(catSlug);
+                        // alert(catSlug);
                         if (!catSlug || catSlug === 'de-DE/barbier') {
                             alert("Ungültige Kategorie. Bitte aus der Liste auswählen.");
                             return;
                         }
-                       
-                    
 
 
-                          switch (lang1) {
-                        case 'de':
-                            lang1 = 'de-DE';
-                            break;
-                        case 'at':
-                            lang1 = 'de-AT';
-                            break;
-                        case 'ch':
-                            lang1 = 'de-CH';
-                            break;
-                        case 'nl':
-                            lang1 = 'nl-NL';
-                            break;
-                        case 'fr':
-                            lang1 = 'fr-CH';
-                            break;
 
-                    }
-                    // alert( catSlug);
+
+                        switch (lang1) {
+                            case 'de':
+                                lang1 = 'de-DE';
+                                break;
+                            case 'at':
+                                lang1 = 'de-AT';
+                                break;
+                            case 'ch':
+                                lang1 = 'de-CH';
+                                break;
+                            case 'nl':
+                                lang1 = 'nl-NL';
+                                break;
+                            case 'fr':
+                                lang1 = 'fr-CH';
+                                break;
+
+                        }
+                        // alert( catSlug);
                         const finalUrl = `/${lang1}/${encodeURIComponent(catSlug)}/${encodeURIComponent(rawCity)}`;
-                        
+
                         window.location.href = finalUrl;
                     }
 
@@ -330,46 +330,46 @@
                     //         }
                     //     });
                     // }
-function initAutocompleteMobile() {
-    const autocomplete = new google.maps.places.Autocomplete(locationInput[0]);
+                    function initAutocompleteMobile() {
+                        const autocomplete = new google.maps.places.Autocomplete(locationInput[0]);
 
-    autocomplete.addListener('place_changed', function() {
-        const place = autocomplete.getPlace();
+                        autocomplete.addListener('place_changed', function() {
+                            const place = autocomplete.getPlace();
 
-        if (place.geometry && place.address_components) {
-            // Find city component
-            const cityComponent = place.address_components.find(component =>
-                component.types.includes("locality") ||
-                component.types.includes("administrative_area_level_1") ||
-                component.types.includes("postal_town")
-            );
+                            if (place.geometry && place.address_components) {
+                                // Find city component
+                                const cityComponent = place.address_components.find(component =>
+                                    component.types.includes("locality") ||
+                                    component.types.includes("administrative_area_level_1") ||
+                                    component.types.includes("postal_town")
+                                );
 
-            // Find country component
-            const countryComponent = place.address_components.find(component =>
-                component.types.includes("country")
-            );
+                                // Find country component
+                                const countryComponent = place.address_components.find(component =>
+                                    component.types.includes("country")
+                                );
 
-            // Set city input
-            if (cityComponent) {
-                const cityName = cityComponent.long_name.toLowerCase();
-                cityInput.val(cityName);
-            }
+                                // Set city input
+                                if (cityComponent) {
+                                    const cityName = cityComponent.long_name.toLowerCase();
+                                    cityInput.val(cityName);
+                                }
 
-            // Set country code and name
-            if (countryComponent) {
-                const countryCode = countryComponent.short_name;
-                const countryName = countryComponent.long_name;
-                $('#country_code_mobile').val(countryCode);
-                $('#country_name_mobile').val(countryName);
-            }
+                                // Set country code and name
+                                if (countryComponent) {
+                                    const countryCode = countryComponent.short_name;
+                                    const countryName = countryComponent.long_name;
+                                    $('#country_code_mobile').val(countryCode);
+                                    $('#country_name_mobile').val(countryName);
+                                }
 
-            // Call redirect only after both components are handled
-            if (cityComponent && countryComponent && categoryInput.val()) {
-                redirectToSearchMobile();
-            }
-        }
-    });
-}
+                                // Call redirect only after both components are handled
+                                if (cityComponent && countryComponent && categoryInput.val()) {
+                                    redirectToSearchMobile();
+                                }
+                            }
+                        });
+                    }
 
 
                     locationInput.on('focus', function() {
@@ -677,7 +677,7 @@ function initAutocompleteMobile() {
                                         <ul class="p-0">
                                             @foreach ($chunk as $largest_city)
                                                 <?php
-                                                    $cleanUrl = str_replace(['https://getfineme.com', 'https://fineme.de'], '', $largest_city->url);
+                                                $cleanUrl = str_replace(['https://getfineme.com', 'https://fineme.de'], '', $largest_city->url);
                                                 ?>
                                                 <li>
                                                     <a href="{{ url("{$cleanUrl}") }}">
@@ -1010,25 +1010,24 @@ function initAutocompleteMobile() {
                         }
 
                         // Marker with custom divIcon
-                        const marker = L.marker(latLng, {
-                            icon: L.divIcon({
-                                className: 'custom-badge-marker',
-                                html: `<div class="badge-marker">${partner.shop_name}</div>`,
-                               iconSize: [null, 30],
-                                iconAnchor: [50, 15],
-                                popupAnchor: [0, -15]
-                            })
-                        }).addTo(mobileMap);
                         // const marker = L.marker(latLng, {
-                        //     icon: L.icon({
-                        //         iconUrl: 'https://maps.gstatic.com/mapfiles/api-3/images/spotlight-poi2.png', // URL for Google location icon
-                        //         iconSize: [25, 41], // Size of the icon
-                        //         iconAnchor: [12, 41], // Anchor point of the icon
-                        //         popupAnchor: [0, -
-                        //             41
-                        //         ] // Position of the popup relative to the icon
+                        //     icon: L.divIcon({
+                        //         className: 'custom-badge-marker',
+                        //         html: `<div class="badge-marker">${partner.shop_name}</div>`,
+                        //        iconSize: [null, 30],
+                        //         iconAnchor: [50, 15],
+                        //         popupAnchor: [0, -15]
                         //     })
                         // }).addTo(mobileMap);
+                        const marker = L.marker(latLng, {
+                            icon: L.icon({
+                                iconUrl: 'https://maps.gstatic.com/mapfiles/api-3/images/spotlight-poi2.png', // URL for Google location icon
+                                iconAnchor: [12, 41], // Anchor point of the icon
+                                popupAnchor: [0, -
+                                    41
+                                ] // Position of the popup relative to the icon
+                            })
+                        }).addTo(mobileMap);
 
                         // Popup content
                         const popupContent = `
@@ -1616,24 +1615,24 @@ function initAutocompleteMobile() {
                 // Add marker coordinates to the array
                 markerCoords.push(latLng);
 
-                var marker = L.marker(latLng, {
-                    icon: L.divIcon({
-                        className: 'custom-badge-marker',
-                        html: `<div class="badge-marker">${partnerData.shop_name}</div>`,
-                        iconSize: [null, 30],
-                        iconAnchor: [50, 15],
-                        popupAnchor: [0, -15]
-                    })
-                }).addTo(map);
-
-                // const marker = L.marker(latLng, {
-                //     icon: L.icon({
-                //         iconUrl: 'https://maps.gstatic.com/mapfiles/api-3/images/spotlight-poi2.png', // URL for Google location icon
-                //         iconSize: [25, 41], // Size of the icon
-                //         iconAnchor: [12, 41], // Anchor point of the icon
-                //         popupAnchor: [0, -41] // Position of the popup relative to the icon
+                // var marker = L.marker(latLng, {
+                //     icon: L.divIcon({
+                //         className: 'custom-badge-marker',
+                //         html: `<div class="badge-marker">${partnerData.shop_name}</div>`,
+                //         iconSize: [null, 30],
+                //         iconAnchor: [50, 15],
+                //         popupAnchor: [0, -15]
                 //     })
                 // }).addTo(map);
+
+                const marker = L.marker(latLng, {
+                    icon: L.icon({
+                        iconUrl: 'https://maps.gstatic.com/mapfiles/api-3/images/spotlight-poi2.png', // URL for Google location icon
+                        iconSize: [25, 41], // Size of the icon
+                        iconAnchor: [12, 41], // Anchor point of the icon
+                        popupAnchor: [0, -41] // Position of the popup relative to the icon
+                    })
+                }).addTo(map);
 
 
                 if (!partnerData.cover_photo || partnerData.cover_photo === "undefined" || partnerData
@@ -1686,28 +1685,29 @@ function initAutocompleteMobile() {
             return map;
         }
     </script>
-<style>
-    .custom-badge-marker {
-    background-color: #fff;
-    color: black;
-    padding: 5px 10px;
-    border-radius: 6px;
-    font-size: 12px;
-    white-space: nowrap;       /* Prevent overflow */
-    overflow: hidden;
-    text-overflow: ellipsis;   /* Add "..." if too long */
-    text-align: center;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-}
+    <style>
+        .custom-badge-marker {
+            background-color: #fff;
+            color: black;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            white-space: nowrap;
+            /* Prevent overflow */
+            overflow: hidden;
+            text-overflow: ellipsis;
+            /* Add "..." if too long */
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
 
-@media (max-width: 576px) {
-    .custom-badge-marker {
-        font-size: 11px;
-        /* max-width: 80px; */
-    }
-}
-
-</style>
+        @media (max-width: 576px) {
+            .custom-badge-marker {
+                font-size: 11px;
+                /* max-width: 80px; */
+            }
+        }
+    </style>
     <script>
         const mapStyle = [{
                 "featureType": "administrative",
@@ -2060,7 +2060,6 @@ function initAutocompleteMobile() {
             $('#searchFormNew').attr('action', formUrl);
 
         }
-
 
         function strtofirstCapital(str) {
             return str.charAt(0).toUpperCase() + str.slice(1);

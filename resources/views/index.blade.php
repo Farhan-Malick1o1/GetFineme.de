@@ -324,6 +324,9 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                                 </select> --}}
                             </div>
                             <style>
+                                .custom-input-group input{
+                                    width: 260px !important;
+                                }
                                 /* .custom-input-group {
                                                                             width: fit-content;
                                                                         } */
@@ -1177,6 +1180,7 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
     <script src="https://www.google.com/recaptcha/api.js?render={{ env('NOCAPTCHA_SITEKEY') }}" async defer></script>
     {{-- HomePage MobileImage Animation --}}
     <script>
+        
         document.addEventListener("DOMContentLoaded", function() {
             const image = document.querySelector(".animate-image");
 

@@ -128,6 +128,7 @@ class FrontSearchController extends Controller
                     $lat = $getLatLong['latitude'];
                     $long = $getLatLong['longitude'];
                 }
+                // dd($getLatLong);
 
                 if ((!isset($lat) || $lat == null) && (!isset($long) || $long == null)) {
                     $getLatLong = $this->getLatLongFromOpenAPiUsingCity($cityname);
@@ -338,117 +339,6 @@ $nearbyCities = SeoCategories::select('*', DB::raw("
 
 
 }
-
-// dd($nearbyCities);
-
-            //Fetch nearby cities based on proximity to the given city
-        //    $apiKey = getOption('GOOGLE_MAP_API_KEY');
-        //     $radiusInKm = 50;
-        //     $maxCities = 24;
-
-        //     $lat = is_numeric($lat) ? (float)$lat : null;
-        //     $long = is_numeric($long) ? (float)$long : null;
-
-        //     $cityName = collect();
-        //     $selectedCountryCode = null;
-
-        //     if ($lat !== null && $long !== null) {
-        //         // Get selected city’s country first
-        //         try {
-        //             $originGeo = Http::get("https://maps.googleapis.com/maps/api/geocode/json", [
-        //                 'latlng' => "$lat,$long",
-        //                 'key' => $apiKey
-        //             ]);
-
-        //             if ($originGeo->successful()) {
-        //                 $originData = $originGeo->json();
-        //                 $selectedCountryCode = collect($originData['results'])
-        //                     ->flatMap(function ($result) {
-        //                         return collect($result['address_components'])
-        //                             ->filter(fn($comp) => in_array('country', $comp['types']))
-        //                             ->pluck('short_name');
-        //                     })->first(); // e.g., 'DE'
-        //             }
-        //         } catch (\Throwable $e) {
-        //             Log::error("Failed to detect selected city country: " . $e->getMessage());
-        //         }
-
-        //         $step = 0.1;
-
-        //            try {
-        //             for ($latOffset = -1; $latOffset <= 1; $latOffset += $step) {
-        //                 for ($longOffset = -1; $longOffset <= 1; $longOffset += $step) {
-        //                     $newLat = $lat + $latOffset;
-        //                     $newLong = $long + $longOffset;
-
-        //                     $geoResponse = Http::get("https://maps.googleapis.com/maps/api/geocode/json", [
-        //                         'latlng' => "$newLat,$newLong",
-        //                         'key' => $apiKey
-        //                     ]);
-
-        //                     if ($geoResponse->successful()) {
-        //                         $geoData = $geoResponse->json();
-
-        //                         $resultCountryCode = collect($geoData['results'])
-        //                             ->flatMap(function ($result) {
-        //                                 return collect($result['address_components'])
-        //                                     ->filter(fn($comp) => in_array('country', $comp['types']))
-        //                                     ->pluck('short_name');
-        //                             })->first();
-
-        //                         // Country mismatch: skip
-        //                         if ($resultCountryCode !== $selectedCountryCode) {
-        //                             continue;
-        //                         }
-
-        //                         $city = collect($geoData['results'])
-        //                             ->flatMap(function ($result) {
-        //                                 return collect($result['address_components'])
-        //                                     ->filter(fn($comp) => in_array('locality', $comp['types']))
-        //                                     ->pluck('long_name');
-        //                             })
-        //                             ->first();
-
-        //                         // if ($city && !$cityName->contains($city)) {
-        //                         //     $cityName->push($city);
-        //                         // }
-        //                          if ($city && !$cityName->contains(fn($item) => $item['city'] === $city)) {
-
-        //                               $cityName->push([
-        //                                     'city' => $city,
-        //                                      'country_code' => $resultCountryCode,
-        //                                        ]);
-        //                                          }
-        //                     }
-
-        //                     if ($cityName->count() >= $maxCities) break 2;
-        //                 }
-        //             }
-        //         } catch (\Throwable $e) {
-        //             Log::error("Nearby cities API failed: " . $e->getMessage());
-        //         }
-        //     }
-
-        //     // Final nearby cities list
-        //     if ($cityName->isNotEmpty()) {
-        //         // $nearbyCities = $cityName->map(function ($city) use ($normalized_cat_slug) {
-        //         //     return (object)[
-        //         //         'city' => $city,
-        //          $nearbyCities = $cityName->map(function ($entry) use ($normalized_cat_slug) {
-        // return (object)[
-        //     'city' => $entry['city'],
-        //     'country_code' => $entry['country_code'],
-        //                 'category_name' => $normalized_cat_slug,
-        //             ];
-        //         });
-        //     } else {
-        //         $nearbyCities = SeoCategories::where('category_name', $normalized_cat_slug)
-        //             ->where('city', '!=', $city)
-        //             ->orderBy('created_at', 'desc')
-        //             ->limit(24)
-        //             ->get();
-        //     }
-        // Largest and nearby Cities FIXED By Farhan End
 
 
         $city = $cityname;

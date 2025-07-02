@@ -205,8 +205,7 @@
                         style="box-shadow: 0px 0px 30px 0px #ca9e3f1c; background: #ffff; border-radius: 10px 0px 0px 10px;">
                         <!-- Heading -->
                         <h3 class=" heading2">
-                                                       @translate('Sei ein Teil von FineMe')
-
+                            Sei ein Teil von FineMe
                         </h3>
                         <p class="">
                             Mehr Umsatz. Weniger Kosten.

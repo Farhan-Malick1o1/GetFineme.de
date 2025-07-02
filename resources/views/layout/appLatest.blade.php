@@ -556,10 +556,10 @@
                                                 <a href="{{ url('/change-language/nl') }}"
                                                     {{ app()->getLocale() == 'nl' ? 'selected' : '' }}><img
                                                         src="https://flagcdn.com/24x18/nl.png"> Nederlands</a>
-                                                {{-- <a href="{{ url('/change-language/fr') }}"
+                                                <a href="{{ url('/change-language/fr') }}"
                                                 {{ app()->getLocale() == 'fr' ? 'selected' : '' }}>
                                                 <img src="https://flagcdn.com/24x18/fr.png"> Français
-                                            </a> --}}
+                                            </a>
 
                                             </div>
                                         </div>
@@ -701,7 +701,7 @@
                                 style="height: 50px">
                             @if (Request::is('/'))
                                 <p class="pt-3 pr-5 text-light">
-                                    {{ __('Book beauty appointments easily. Directly via WhatsApp.') }}</p>
+                                    {{ __('Book beauty appointments easily. Directly via WhatsApp.') }}</p>
                             @endif
                             @if (Request::is('partner/register'))
                                 <p class="pt-3 pr-5 text-light">FineMe: Dein Beauty-Booster!</p>

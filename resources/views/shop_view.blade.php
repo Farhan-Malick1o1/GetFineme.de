@@ -1,11 +1,12 @@
 @extends('layout.app')
 @php
-use Stichoza\GoogleTranslate\GoogleTranslate;
+    use Stichoza\GoogleTranslate\GoogleTranslate;
 
     $currentLocale = app()->getLocale();
     $tr = new GoogleTranslate($currentLocale);
 
     // dd($currentLocale);
+
 @endphp
 @php
 
@@ -209,21 +210,21 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                 }
 
                 /* .carousel-item.active {
-                                transition: opacity 1s ease-in-out !important;
-                            } */
+                                    transition: opacity 1s ease-in-out !important;
+                                } */
                 /* .custom-carousel .carousel-indicators button {
-                        width: 7px;
-                        height: 7px;
-                        border-radius: 50%;
-                        background-color: transparent;
-                        border: 1px solid white;
-                        opacity: 1;
-                        margin: 0 5px;
-                    }
+                            width: 7px;
+                            height: 7px;
+                            border-radius: 50%;
+                            background-color: transparent;
+                            border: 1px solid white;
+                            opacity: 1;
+                            margin: 0 5px;
+                        }
 
-                    .custom-carousel .carousel-indicators .active {
-                        background-color: white;
-                    } */
+                        .custom-carousel .carousel-indicators .active {
+                            background-color: white;
+                        } */
                 .custom-carousel .carousel-indicators {
                     bottom: 10px;
                     /* or adjust spacing from image bottom */
@@ -324,7 +325,7 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                             @if ($user->partner_info->is_self_service_provider == 1)
                                 @if ($user->partner_info->extra_km_charge_type == 'flat_rate')
                                     <span class="fs-sm fw-medium content-color">
-                            {{-- <img src="{{ asset('frontend/PartnersPage/icons/Ellipse.svg') }}" alt="stop"> --}}
+                                        {{-- <img src="{{ asset('frontend/PartnersPage/icons/Ellipse.svg') }}" alt="stop"> --}}
 
                                         {{ $user->partner_info->extra_amount_per_km ?? 0 }} € @lang('Anfahrtpauschale')
                                     </span>
@@ -1133,7 +1134,7 @@ $isLandline =
                                 <td>{{ $tr->translate($schedule->day) }}</td>
                                 <td class="tableData">
                                     @if ($schedule->closed)
-                                        <span class=""> {{ $tr->translate('Geschlossen')}}</span>
+                                        <span class=""> {{ $tr->translate('Geschlossen') }}</span>
                                     @else
                                         {{ $tr->translate(date('H:i', strtotime($schedule->open_time))) }} -
                                         {{ $tr->translate(date('H:i', strtotime($schedule->close_time))) }}
@@ -1247,11 +1248,39 @@ $isLandline =
                         @endforelse
                     </div>
                 </div>
-
             </div>
         </div>
 
-
+<style>
+    .barber-scroll-wrapper {
+        position: relative;
+    }
+    .barber-scroll-container {
+        overflow-x: auto !important;
+        overflow-y: hidden;
+        white-space: nowrap;
+        scrollbar-color: #bbb #f5f5f5;
+        scrollbar-width: thin;
+        padding-bottom: 8px; /* Space for scrollbar */
+    }
+    /* Always show scrollbar for Webkit browsers (Chrome, Safari, Edge) */
+    .barber-scroll-container::-webkit-scrollbar {
+        height: 8px;
+        background: #f5f5f5;
+        display: block;
+    }
+    .barber-scroll-container::-webkit-scrollbar-thumb {
+        background: #bbb;
+        border-radius: 4px;
+    }
+    /* Optional: Make sure cards don't wrap */
+    .barber-cardsa {
+        display: inline-block;
+        vertical-align: top;
+        min-width: 220px;
+        max-width: 240px;
+    }
+</style>
         {{-- CART BAR ON BOTTOM WHEN SERVICE IS SELECTED  --}}
         {{-- <div
             class="justify-content-center position-fixed bottom-0 book_btn_section w-100 z-index-1 {{ count($cart_items) > 0 && $logged_userid !== null && $productsUserId !== $logged_userid ? 'book_btn_section_show' : '' }}">

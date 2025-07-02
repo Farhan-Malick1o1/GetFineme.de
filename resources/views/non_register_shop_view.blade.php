@@ -371,7 +371,34 @@
                 </div>
             </div>
         </div>
-
+<style>
+    .barber-scroll-wrapper {
+        position: relative;
+    }
+    .barber-scroll-container {
+        overflow-x: auto !important;
+        overflow-y: hidden;
+        white-space: nowrap;
+        scrollbar-color: #bbb #f5f5f5;
+        scrollbar-width: thin;
+        padding-bottom: 8px; /* Scrollbar ke liye space */
+    }
+    .barber-scroll-container::-webkit-scrollbar {
+        height: 8px;
+        background: #f5f5f5;
+        display: block;
+    }
+    .barber-scroll-container::-webkit-scrollbar-thumb {
+        background: #bbb;
+        border-radius: 4px;
+    }
+    .barber-card {
+        display: inline-block;
+        vertical-align: top;
+        min-width: 220px;
+        max-width: 240px;
+    }
+</style>
         <div class="row mt-5 p-2">
             <div class="col-12">
                 <h4 class="fw-semibold">Rechtlicher Hinweis</h4>
