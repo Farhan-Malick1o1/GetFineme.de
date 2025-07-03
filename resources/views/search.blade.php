@@ -60,16 +60,16 @@
         }
 
         /* .badge-marker {
-                background-color: white;
-                width: 180px !important;
-                color: #333;
-                font-weight: 600;
-                text-align: center;
-                padding: 4px 10px;
-                border-radius: 12px;
-                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-                white-space: nowrap;
-            } */
+                    background-color: white;
+                    width: 180px !important;
+                    color: #333;
+                    font-weight: 600;
+                    text-align: center;
+                    padding: 4px 10px;
+                    border-radius: 12px;
+                    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+                    white-space: nowrap;
+                } */
     </style>
 
 
@@ -605,10 +605,10 @@
                     @endphp
 
                     <div class="d-flex justify-content-between align-items-center flex-wrap">
-                        <h4 class="fw-bold m-0">
+                        <h1 class="fw-bold m-0">
                             {{ ucfirst($categoryname ?? ($normalized_cat_slug ?? '')) }} in
-                            {{ str_replace('+', ' ', $city ?? $lastSegment) }}
-                        </h4>
+                            {{ str_replace('+', ' ', ucfirst(strtolower(str_replace('-', ' ', $city ?? $lastSegment)))) }}
+                        </h1>
                         <span class="text-muted mb-1 mb-lg-0 fs-sm fw-5">
                             {{-- @php
                             $displayCount = $totalCount > 0 ? $totalCount : rand(40, 300);
