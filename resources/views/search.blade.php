@@ -595,7 +595,7 @@
                             </li>
                             <li><i class="bi bi-chevron-right custom-chev-icon"></i></li>
                             <li class="breadcrumb-item active" aria-current="page">
-                                {{ str_replace('+', ' ', $city ?? $lastSegment) }}</li>
+                                {{ str_replace('+', ' ', ucfirst(strtolower(str_replace('-', ' ', $city ?? $lastSegment)))) }}</li>
                         </ol>
                     </nav>
                     <!-- Title and Description -->
@@ -803,7 +803,7 @@
                     <!-- content: Nach Dienstleistung -->
                     <div class="row">
                         <div class="col-12">
-                            <p class="fs-sm fw-bold">{{ $title_h2 ?? '' }}</p>
+                            <h2 class="fs-sm fw-bold">{{ $title_h2 ?? '' }}</h2>
                             <p class="fs-sm text-grey lh-18px">
                                 {{ $end_long_text ?? 'Default long text content goes here.' }}
                             </p>
@@ -1966,7 +1966,7 @@
             var url = $(this).attr('href'); // Get the URL for the next page
             var page = url.split('page=')[1]; // Extract page number from URL
 
-            // Save scroll position in localStorage
+            // Save scroll position in localStorage 
             localStorage.setItem('scrollPosition', $(window).scrollTop());
 
             // Add the 'active' class to the clicked pagination link

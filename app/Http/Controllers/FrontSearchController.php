@@ -315,6 +315,7 @@ $nearbyCities = collect();
 //             ->orderBy('search_vol', 'desc')
 //             ->limit(24)
 //             ->get();
+        // dd($normalized_cat_slug , "=>" , $current->city, $localeSlug);
  if ($normalized_cat_slug == 'barbier') {
         // Barbier ke liye search_vol nahi hai, toh city ke hisaab se top 24
         $largestCities = SeoCategories::where('category_name', $normalized_cat_slug)
@@ -885,8 +886,8 @@ $nearbyCities = SeoCategories::select('*', DB::raw("
         ])
             ->when($request->longitude && $request->latitude, function ($query) use ($request) {
                 if (isset($request->min_distance) && isset($request->max_distance)) {
-                    $query->having('distance', '>=', ((int)$request->min_distance * 1000));
-                    $query->having('distance', '<=', ((int)$request->max_distance * 1000));
+                    $query->having('distance', '>=', ((int)$request->min_distance * 5000));
+                    $query->having('distance', '<=', ((int)$request->max_distance * 5000));
                 } else {
                     $query->having('distance', '<=', 50000);
                 }
@@ -896,6 +897,19 @@ $nearbyCities = SeoCategories::select('*', DB::raw("
                     $query->where('main_category_id', $category_id);
                 }
             })
+            // ->when($request->city, function ($query, $city) {
+            //         $query->where('city', 'LIKE', "%$city%");
+            //     })
+
+
+            //      ->when($request->city, function ($query, $city) {
+            //     $query->where(function ($q) use ($city) {
+            //         // City match
+            //         $q->where('city', 'LIKE', "%$city%")
+            //         // OR address ends with city
+            //         ->orWhereRaw("TRIM(SUBSTRING_INDEX(address, ',', -1)) LIKE ?", ["%$city%"]);
+            //     });
+            // })
             ->when($request->is_self_service_provider, function ($query, $is_self_service_provider) {
                 $query->where('is_self_service_provider', $is_self_service_provider);
             })

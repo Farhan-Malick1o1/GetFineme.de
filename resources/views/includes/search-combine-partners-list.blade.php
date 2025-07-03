@@ -205,9 +205,9 @@
                                 In deiner Nähe
                             </span>
                         </div>
-                        <h6 class="fw-medium fs-sm">
+                        <p class="fw-medium fs-sm text-primary">
                             {{ \Illuminate\Support\Str::limit($partner['shop_name'] ?? 'Shop Name', 22, '..') }}
-                        </h6>
+                        </p>
 
                         <div class="d-flex justify-content-between align-items-center">
                             <p class="text-muted small m-0">
@@ -293,10 +293,10 @@
                         </script>
                        
                         <div class="partners-content p-3">
-                            <h5 class="text-primary fw-5 fs-sm m-0">{{ $service_name ?? '' }}</h5>
-                            <h6 class="fw-medium fs-sm">
+                            <p class="text-primary fw-5 fs-sm m-0">{{  $service_name ?? '' }}</p>
+                            <p class="fw-medium fs-sm text-primary">
                                 {{ \Illuminate\Support\Str::limit($partner['username'] ?? 'Username not available', 20, '..') }}
-                            </h6>
+                            </p>
                             <p class="text-muted fw-5 fs-sm ">{{ $username }}</p>
 
                             {{-- @if ($average_ratings > 0)
