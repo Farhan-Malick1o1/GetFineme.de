@@ -135,7 +135,7 @@
                     }
                 </style>
                 <div class="d-flex align-items-center justify-content-center gap-2 mt-3">
-                    <a style="text-decoration: none" id="whatsapp-link" href="javascript:void(0);"
+                    <a style="text-decoration: none" id="whatsapp-link" href="{{$whatsappLink}}"
                         onclick="openWhatsAppChatForNonPartner()" class="whatsapp-link">
                         <img src="{{ asset('frontend/PartnersPage/non-part-whtsapp-btn.svg') }}" class="btnSize desktop-img"
                             alt="whatsapp">

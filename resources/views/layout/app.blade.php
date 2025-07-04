@@ -1,4 +1,8 @@
 @php
+
+     $segments = request()->segments(); // returns an array of URL segments
+     $lastSegment = end($segments); // gets the last segment
+
     $local = \App::getLocale();
 
     $language = App\Models\Language::where('code', $local)->first();
@@ -648,7 +652,7 @@
                                         <label for="wo">Wo?</label>
                                         <input type="text" id="SearchGoogleLocation"
                                             placeholder="26122, Oldenburg" name="location"
-                                            value="{{ $loc ?? '' }}" />
+                                            value="{{ str_replace('+', ' ', ucfirst(strtolower(str_replace('-', ' ', $loc ?? $lastSegment)))) }}" />
                                     </div>
                                 </div>
                             </form>

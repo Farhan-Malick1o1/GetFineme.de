@@ -56,7 +56,7 @@
             } elseif (isset($partner->image_url)) {
                 $image_url = $partner->image_url;
             }
-            
+
             $username = '';
             if (isset($partner['username '])) {
                 $username = $partner['username '];
@@ -183,6 +183,7 @@
                 }
             }
         @endphp
+
         {{-- Testing --}}
             {{-- Partner  --}}
         @if (!isset($seo_partner) || (isset($seo_partner) && $seo_partner != 1))
@@ -236,14 +237,14 @@
                         {{-- <img src="{{ $image_path }}" alt="{{ $image }}" class="card-img"> --}}
                         {{-- <img src="{{   $image_path ?? $image_url  }}" alt="{{ $image }}" class="mb-2 card-img"> --}}
                         <img src="{{ $image_url ?: $image_path }}" data-image-url="{{ $image_url }}" alt="{{ $image }}" class="mb-2 card-img">
-                        
+
                         {{-- <script>
                             $(document).ready(function() {
                                 // Preload fallback image to ensure it's cached
                                 var fallbackImage = '{{ asset('assets/logo/fineme_default_logo.png') }}';
                                 var preloadFallback = new Image();
                                 preloadFallback.src = fallbackImage;
-                        
+
                                 // Handle image loading and retry mechanism
                                 $('img.card-img').each(function() {
                                     var $this = $(this);
@@ -251,10 +252,10 @@
                                     var imageUrl = $this.data('image-url'); // Background image (image_url)
                                     var retryCount = 0; // Retry counter
                                     var maxRetries = 5; // Maximum retries allowed
-                        
+
                                     // Set initial image (image_path)
                                     $this.attr('src', imagePath);
-                        
+
                                     // Function to retry loading image_url
                                     function loadImageUrl() {
                                         var tempImage = new Image();
@@ -274,7 +275,7 @@
                                         };
                                         tempImage.src = imageUrl + '?retry=' + new Date().getTime(); // Force reload by appending a timestamp
                                     }
-                        
+
                                     // Start loading image_url in the background
                                     if (imageUrl) {
                                         loadImageUrl();
@@ -291,12 +292,10 @@
                                 });
                             });
                         </script>
-                       
+
                         <div class="partners-content p-3">
-                            <p class="text-primary fw-5 fs-sm m-0">{{  $service_name ?? '' }}</p>
-                            <p class="fw-medium fs-sm text-primary">
-                                {{ \Illuminate\Support\Str::limit($partner['username'] ?? 'Username not available', 20, '..') }}
-                            </p>
+                            <p class="text-primary fw-5 fs-sm m-0">{{  $service_name ?? '' }}  {{ \Illuminate\Support\Str::limit($partner['username'] ?? 'Username not available', 20, '..') }}</p>
+
                             <p class="text-muted fw-5 fs-sm ">{{ $username }}</p>
 
                             {{-- @if ($average_ratings > 0)
@@ -307,7 +306,7 @@
                             @endif --}}
                             <div class="d-flex justify-content-between align-items-center">
                                 <span class="text-muted fw-5 fs-xs">
-                                    {{ \Illuminate\Support\Str::limit($partner['address'] ?? 'Address not available', 10) }}
+                                    {{ \Illuminate\Support\Str::limit($partner['address'] ?? 'Address not available',20) }}
                                 </span>
                                 <p class="card-footersa m-0">
                                     <img src="{{ asset('/frontend/PartnersPage/icons/location.png') }}" alt="">

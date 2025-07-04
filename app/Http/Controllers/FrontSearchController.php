@@ -656,6 +656,8 @@ $nearbyCities = SeoCategories::select('*', DB::raw("
                 $partners = $this->registeredPartners($request)->get();
                 $nonRegisterPartners = $this->nonRegisterPartners($request)->get();
 
+// return $nonRegisterPartners;
+
                 // Combine both partners and non-registered partners
                 $combined = collect(array_merge(
                     $partners->toArray(),

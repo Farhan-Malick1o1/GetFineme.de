@@ -339,7 +339,6 @@ class FrontendController extends Controller
         // 1. Fetch partner
         $partner = SeoNonRegisterPartners::where('slug', $username)->first();
 
-        // 2. Get category info early
         $searchCategory = null;
         $cat_id = null;
 
