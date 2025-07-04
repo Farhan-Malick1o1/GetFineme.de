@@ -268,10 +268,12 @@ class FrontSearchController extends Controller
 
     // ->where('keyword', 'LIKE', '%' . $searchTerm . '%')
     // ->first();
+
+    // dd($city,$cat_slug , $searchTerm);
     $current = SeoCategories::where('city', $city)
     ->where(function ($query) use ($searchTerm, $cat_slug, $city) {
         $query->where('keyword', 'LIKE', '%' . str_replace('-', ' ', $cat_slug) . '%')
-              ->where('keyword', 'LIKE', '%' . $city . '%');
+              ->where('city', 'LIKE', '%' . $city . '%');
     })
     ->first();
 
