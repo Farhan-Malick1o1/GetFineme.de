@@ -904,42 +904,104 @@ class FrontendController extends Controller
     public function request_for_seo_data(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'category_id' => ['required'],
-            'cityname' => ['required'],
-        ]);
+    'category_id' => ['required'],
+    'cityname' => ['required'],
+]);
 
-        if ($validator->fails()) {
+if ($validator->fails()) {
+    return response()->json([
+        'success' => false,
+        'errors' => $validator->errors()
+    ], 200);
+}
 
-            return response()->json([
-                'success' => false,
-                'errors' => $validator->errors()
-            ], 200);
-        } else {
+$getSeoData = null;
 
-            $getSeoData = [];
+$cat_id   = $request->category_id;
+$cityname = str_replace('-', ' ', strtolower($request->cityname));
 
-            if (isset($request->cityname) && $request->cityname != null && isset($request->category_id) && $request->category_id != null) {
+// Find city by name or breadcrumb
+$citydata = Cities::where('name', $cityname)
+    ->orWhere('city_breadcrumb', $cityname)
+    ->first();
 
-                $cat_id         = $request->category_id;
-                $cityname       = strtolower($request->cityname);
-                $citydata       = Cities::where('name', $cityname)->orWhere('city_breadcrumb', $request->cityname)->first();
-                if (isset($cat_id) && isset($citydata) && isset($citydata->id)) {
-                    $getSeoData = SeoCategories::select('title_h1', 'introduction', 'title_h2', 'end_long_text', 'keyword', 'meta_description')->where('category_id', $cat_id)->where('city_id', $citydata->id)->first();
-                }
-            }
+if ($citydata) {
+    // First try by city_id
+    $getSeoData = SeoCategories::select('title_h1', 'introduction', 'title_h2', 'end_long_text', 'keyword', 'meta_description')
+        ->where('category_id', $cat_id)
+        ->where('city_id', $citydata->id)
+        ->first();
 
-            if ($getSeoData && $getSeoData != null) {
+    // If not found, try fallback to city name
 
-                return response(['success' => true, 'seodata' => json_encode($getSeoData)]);
-            } else {
 
-                return response([
-                    'success' => false,
-                    'seodata' => null,
-                    'message' => __('Something is wrong'),
-                ]);
-            }
-        }
+}
+  if (!$getSeoData) {
+
+    $getSeoData = SeoCategories::select('title_h1', 'introduction', 'title_h2', 'end_long_text', 'keyword', 'meta_description')
+        ->where('category_id', $cat_id)
+        ->where('city', 'LIKE', '%' . $request->$cityname . '%')
+        ->first();
+}
+if ($getSeoData) {
+    return response()->json(['success' => true, 'seodata' => $getSeoData]);
+}
+
+return response()->json([
+    'success' => false,
+    'seodata' => null,
+    'message' => __('Something is wrong'),
+]);
+
+//         $validator = Validator::make($request->all(), [
+//             'category_id' => ['required'],
+//             'cityname' => ['required'],
+//         ]);
+
+
+
+//         if ($validator->fails()) {
+
+//             return response()->json([
+//                 'success' => false,
+//                 'errors' => $validator->errors()
+//             ], 200);
+//         } else {
+
+//             $getSeoData = [];
+
+//             if (isset($request->cityname) && $request->cityname != null && isset($request->category_id) && $request->category_id != null) {
+
+//                 $cat_id         = $request->category_id;
+//                 $cityname       = strtolower($request->cityname);
+//                 $citydata       = Cities::where('name', $cityname)->orWhere('city_breadcrumb', $request->cityname)->first();
+//                 if (isset($cat_id) && isset($citydata) && isset($citydata->id)) {
+//                     $getSeoData = SeoCategories::select('title_h1', 'introduction', 'title_h2', 'end_long_text', 'keyword', 'meta_description')->where('category_id', $cat_id)->where('city_id', $citydata->id)->first();
+//                 }
+
+//                 if($getSeoData == null || $getSeoData == [] || $getSeoData == ''){
+
+//                     $getSeoData = SeoCategories::select('title_h1', 'introduction', 'title_h2', 'end_long_text', 'keyword', 'meta_description')
+//                     ->where('category_id', $cat_id)->where('city', $request->cityname)->first();
+// return $getSeoData;
+//                 }
+// return "FGF end";
+
+//             }
+
+
+//             if ($getSeoData && $getSeoData != null) {
+
+//                 return response(['success' => true, 'seodata' => json_encode($getSeoData)]);
+//             } else {
+
+//                 return response([
+//                     'success' => false,
+//                     'seodata' => null,
+//                     'message' => __('Something is wrong'),
+//                 ]);
+//             }
+//         }
     }
 
     // /getPartnerServicesDetailsAjax

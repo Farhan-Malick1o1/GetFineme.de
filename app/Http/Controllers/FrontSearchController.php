@@ -34,6 +34,7 @@ class FrontSearchController extends Controller
              }
             // Keep original cat_slug for display
             $original_cat_slug = $cat_slug;
+             $city = str_replace('-', ' ', strtolower($city));
 
             // Find the canonical cat_slug for internal use
 
