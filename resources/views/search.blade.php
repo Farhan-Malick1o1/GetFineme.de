@@ -588,7 +588,7 @@
                      <div class="flex gap-2 mb-sm-3 mb-2">
                          <span
                              class="badge rounded-badge  text-base">{{ ucfirst($categoryname ?? ($normalized_cat_slug ?? '')) }}</span>
-                         <span class="badge rounded-badge  text-muted">{{ ucfirst($city ?? '') }}</span>
+                         <span class="badge rounded-badge  text-muted">{{ str_replace('+', ' ', ucfirst(strtolower(str_replace('-', ' ', $city ?? $lastSegment)))) }}</span>
                      </div>
                      <!-- Breadcrumb -->
                      <nav aria-label="breadcrumb">
