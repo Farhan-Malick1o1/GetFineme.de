@@ -8,7 +8,7 @@
     // dd($currentLocale);
 
 @endphp
-@php
+{{-- @php
 
     // Initialize mobile number and WhatsApp number variables
     $mobileNumber = $partnerData->mobile ?? null;
@@ -25,6 +25,39 @@
     //     $whatsappNumber = str_replace('+', '', $mobileNumber);
     // }
 
+@endphp --}}
+@php
+    // Example: $partnerData->mobile = '0612345678', $partnerData->country_code = 'NL'
+    $mobileNumber = $partnerData->mobile ?? null;
+    $countryCode = $partnerData->country_code ?? 'DE'; // Default to Germany
+
+    // Country code mapping (expand as needed)
+    $countryDialCodes = [
+        'DE' => '49',
+        'AT' => '43',
+        'CH' => '41',
+        'NL' => '31', // Netherlands
+        // Add more as needed
+    ];
+
+    // Format mobile number
+    if ($mobileNumber) {
+        // Remove spaces, dashes, etc.
+        $mobileNumber = preg_replace('/\D/', '', $mobileNumber);
+
+        // If number starts with 0, replace with country code
+        if (substr($mobileNumber, 0, 1) === '0') {
+            $dialCode = $countryDialCodes[$countryCode] ?? '49';
+            $mobileNumber = $dialCode . substr($mobileNumber, 1);
+        } elseif (substr($mobileNumber, 0, 2) === '00') {
+            // Remove leading 00
+            $mobileNumber = substr($mobileNumber, 2);
+        } elseif (substr($mobileNumber, 0, 1) === '+') {
+            // Remove leading +
+            $mobileNumber = substr($mobileNumber, 1);
+        }
+        // Now $mobileNumber is in international format without +
+    }
 @endphp
 @php
     $portfolioImages = $user->portfolio->take(3);

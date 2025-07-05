@@ -269,16 +269,16 @@ class FrontSearchController extends Controller
     // ->where('keyword', 'LIKE', '%' . $searchTerm . '%')
     // ->first();
 
-    // dd($city,$cat_slug , $searchTerm);
-    $current = SeoCategories::where('city', $city)
+    // dd($city,$cat_slug );
+    $current = SeoCategories::where('city', 'LIKE', '%' . $city . '%')
     ->where(function ($query) use ($searchTerm, $cat_slug, $city) {
         $query->where('keyword', 'LIKE', '%' . str_replace('-', ' ', $cat_slug) . '%')
-              ->where('city', 'LIKE', '%' . $city . '%');
+             ->where('city', 'LIKE', '%' . $city . '%');
     })
     ->first();
 
     // dd($current);
-    // dd($searchTerm . ' ' . $city);
+    // dd($searchTerm );
     // dd($current);
 
 $localeSlug = null;
@@ -323,7 +323,8 @@ $nearbyCities = collect();
         // Barbier ke liye search_vol nahi hai, toh city ke hisaab se top 24
         $largestCities = SeoCategories::where('category_name', $normalized_cat_slug)
             ->where(DB::raw("SUBSTRING_INDEX(SUBSTRING_INDEX(url, '/', 4), '/', -1)"), '=', $localeSlug)
-            ->where('city', '!=', $current->city)
+            // ->where('city', '!=', $current->city)
+            ->where('city', 'NOT LIKE', '%' . $current->city . '%')
             ->orderBy('city', 'asc') // ya 'id', 'desc' for recent
             ->limit(24)
             ->get();
@@ -331,7 +332,8 @@ $nearbyCities = collect();
         // Friseure ya dusri categories ke liye search_vol ke hisaab se
         $largestCities = SeoCategories::where('category_name', $normalized_cat_slug)
             ->where(DB::raw("SUBSTRING_INDEX(SUBSTRING_INDEX(url, '/', 4), '/', -1)"), '=', $localeSlug)
-            ->where('city', '!=', $current->city)
+            // ->where('city', '!=', $current->city)
+            ->where('city', 'NOT LIKE', '%' . $current->city . '%')
             ->orderBy('search_vol', 'desc')
             ->limit(24)
             ->get();
@@ -659,7 +661,7 @@ $nearbyCities = SeoCategories::select('*', DB::raw("
                 $partners = $this->registeredPartners($request)->get();
                 $nonRegisterPartners = $this->nonRegisterPartners($request)->get();
 
-// return $nonRegisterPartners;
+                // return $nonRegisterPartners;
 
                 // Combine both partners and non-registered partners
                 $combined = collect(array_merge(
@@ -783,7 +785,6 @@ $nearbyCities = SeoCategories::select('*', DB::raw("
             ->where('partners.isPublished', 1)
             ->where('users.status', 1)
             ->where('users.is_verified_partner', 1)
-
             // Distance Filter
             ->when($request->longitude && $request->latitude, function ($query) use ($request) {
                 // Log::info('Distance filter applied', ['latitude' => $request->latitude, 'longitude' => $request->longitude]);
@@ -915,12 +916,31 @@ $nearbyCities = SeoCategories::select('*', DB::raw("
             //         ->orWhereRaw("TRIM(SUBSTRING_INDEX(address, ',', -1)) LIKE ?", ["%$city%"]);
             //     });
             // })
+
+            ->when($request->city, function ($query, $city) {
+    $cityWithSpace = str_replace('-', ' ', $city);
+    $query->where(function ($q) use ($city, $cityWithSpace) {
+        $q->where('city', 'LIKE', "%$cityWithSpace%")
+          ->orWhere('city', 'LIKE', "%$city%");
+    });
+})
+
+//             ->when($request->city, function ($query, $city) {
+//     $query->where(function ($q) use ($city) {
+//         $q->where('city', 'LIKE', "%". str_replace('-', ' ', $city) ."%");
+
+//     });
+// })
+
+   
             ->when($request->is_self_service_provider, function ($query, $is_self_service_provider) {
                 $query->where('is_self_service_provider', $is_self_service_provider);
             })
-            ->groupBy('phone_number')
-            ->orderBy('distance');
+            ->groupBy('phone_number');
+            // ->orderBy('distance');
            $nonRegisterPartners = $nonRegisterPartners->distinct();
+               $slugs = $nonRegisterPartners->pluck('slug')->toArray();
+            Log::info('Non-registered partner slugs:', $slugs);
 
             return $nonRegisterPartners;
     }
