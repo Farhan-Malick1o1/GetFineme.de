@@ -600,7 +600,7 @@
                                         <div class="category-dropdown">
                                             <input type="text" id="categoryInput" autocomplete="off"
                                                 placeholder="Barbier"
-                                                value="{{ str_replace('+', ' ', ucfirst(strtolower(str_replace('-', ' ', $categoryname)))) }}">
+                                                value="{{ ucfirst(strtolower(str_replace('-', ' ', $categoryname ?? $normalized_cat_slug ?? '')))}} ">
 
                                             <ul id="categoryList" class="dropdown-menu">
                                                 @foreach ($categories as $category)

@@ -1164,10 +1164,10 @@
                          window.partnersDataForMap = response.data.partnersdata; // Save globally for mobile map
                          //  setMap(centerLatlng, response.data.partnersdata); 
                          setTimeout(() => {
-                             console.log("Calling setMap for page:", page, response.data.partnersdata);
+                            //  console.log("Calling setMap for page:", page, response.data.partnersdata);
                              setMap(centerLatlng, response.data.partnersdata);
                          }, 100);
-                         console.log("New partners for map:", response.data.partnersdata);
+                        //  console.log("New partners for map:", response.data.partnersdata);
 
                      }
 

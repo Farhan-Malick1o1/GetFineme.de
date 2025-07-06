@@ -224,7 +224,7 @@
                         @endphp
 
                         <p class="text-muted small m-0 textSeoSizeAddress">
-                            {{ $streetNameAndNumber }}
+                            {{ \Illuminate\Support\Str::limit($streetNameAndNumber, 20, '.') }}
                         </p>
 
                             <div class="card-footersa">
@@ -298,13 +298,13 @@
                                 @endphp
 
                                 <span class="textSeoAddress desktop text-muted fw-5 fs-xs textSeoSizeAddress">
-                                    {{ $streetNameAndNumber }}
+                                    {{ \Illuminate\Support\Str::limit($streetNameAndNumber, 20, '.') }}
                                 </span>
 
 
                                 <!-- Mobile -->
                                 <span class="textSeoAddress mobile  text-muted fw-5 fs-xs textSeoSizeAddress">
-                                    {{ $streetNameAndNumber }}
+                                    {{ \Illuminate\Support\Str::limit($streetNameAndNumber, 15, '.') }}
                                 </span>
 
                                 <p class="card-footersa m-0">
@@ -372,6 +372,10 @@
     }
 
     @media (max-width: 576px) {
+        .partners-listing-page .card-footersa img {
+    height: 9px !important;
+    width: 9px !important;
+}
         .badge-custom {
             font-weight: 500 !important;
             margin-right: 0px !important;
