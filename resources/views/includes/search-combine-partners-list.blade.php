@@ -185,7 +185,7 @@
         @endphp
 
         {{-- Testing --}}
-            {{-- Partner  --}}
+        {{-- Partner  --}}
         @if (!isset($seo_partner) || (isset($seo_partner) && $seo_partner != 1))
             <div class="col-6 col-lg-4">
                 <div class="barber-cardlist  bg-white  rounded shadow-sm">
@@ -206,14 +206,27 @@
                                 In deiner Nähe
                             </span>
                         </div>
-                        <p class="fw-medium fs-sm text-primary">
+                        <p class="fw-medium fs-sm text-dark textSeoSize">
                             {{ \Illuminate\Support\Str::limit($partner['shop_name'] ?? 'Shop Name', 22, '..') }}
                         </p>
 
                         <div class="d-flex justify-content-between align-items-center">
-                            <p class="text-muted small m-0">
-                                {{ \Illuminate\Support\Str::limit($partner['address'] ?? 'Address not available', 15) }}
-                            </p>
+                        @php
+                            $fullAddress = $partner['address'] ?? '';
+                            
+                            // Extract only the part before comma (street part)
+                            $streetPart = explode(',', $fullAddress)[0];
+
+                            // Now split that by space and take first two words (street name + number)
+                            $streetWords = explode(' ', trim($streetPart));
+
+                            $streetNameAndNumber = implode(' ', array_slice($streetWords, 0, 2));
+                        @endphp
+
+                        <p class="text-muted small m-0 textSeoSizeAddress">
+                            {{ $streetNameAndNumber }}
+                        </p>
+
                             <div class="card-footersa">
                                 <img src="{{ asset('/frontend/PartnersPage/icons/location.png') }}" alt="">
                                 <span class="fs-xs  text-dark">
@@ -229,60 +242,28 @@
                 </div>
             </div>
         @endif
-            {{-- non partners  --}}
+        {{-- non partners  --}}
         @if (isset($seo_partner) && $seo_partner == 1)
             <div class="col-6 col-lg-4">
                 <a href="{{ url('salon-non-partners/' . $slug) }}" class="text-decoration-none">
                     <div class="barber-cardlist bg-white rounded shadow-sm">
-                        {{-- <img src="{{ $image_path }}" alt="{{ $image }}" class="card-img"> --}}
-                        {{-- <img src="{{   $image_path ?? $image_url  }}" alt="{{ $image }}" class="mb-2 card-img"> --}}
-                        <img src="{{ $image_url ?: $image_path }}" data-image-url="{{ $image_url }}" alt="{{ $image }}" class="mb-2 card-img">
+                        {{-- <img src="{{ $image_url ?: $image_path }}" data-image-url="{{ $image_url }}"
+                            alt="{{ $image }}" class="mb-2 card-img "> --}}
+                        @php
+                            $googleBlockedImages = [
+                                'https://lh5.googleusercontent.com/p/AF1QipODmbwfzHkubss8kSLAqYujLWNVQegxqrI8QTG4=w426-h240-k-no',
+                                'https://lh5.googleusercontent.com/p/AF1QipOjPqmR-B9hD7O3HCaE2aI7R61K1ab0ycMN74yI=w425-h240-k-no',
+                                'https://lh5.googleusercontent.com/p/AF1QipM_PnxiZ5NI_bF_QkJnXpuAzWveXdvdeX59QxE-=w408-h408-k-no',
+                            ];
 
-                        {{-- <script>
-                            $(document).ready(function() {
-                                // Preload fallback image to ensure it's cached
-                                var fallbackImage = '{{ asset('assets/logo/fineme_default_logo.png') }}';
-                                var preloadFallback = new Image();
-                                preloadFallback.src = fallbackImage;
+                            $isUsingImagePath = empty($image_url) || in_array($image_url, $googleBlockedImages);
+                        @endphp
 
-                                // Handle image loading and retry mechanism
-                                $('img.card-img').each(function() {
-                                    var $this = $(this);
-                                    var imagePath = $this.attr('src'); // Initial image (image_path)
-                                    var imageUrl = $this.data('image-url'); // Background image (image_url)
-                                    var retryCount = 0; // Retry counter
-                                    var maxRetries = 5; // Maximum retries allowed
+                        <img src="{{ $isUsingImagePath ? $image_path : $image_url }}"
+                            data-image-url="{{ $image_url }}" alt="{{ $image }}"
+                            class="mb-2 card-img {{ $isUsingImagePath ? 'custom-style-class' : '' }}"
+                            style="{{ $isUsingImagePath ? 'object-fit: scale-down;' : '' }}">
 
-                                    // Set initial image (image_path)
-                                    $this.attr('src', imagePath);
-
-                                    // Function to retry loading image_url
-                                    function loadImageUrl() {
-                                        var tempImage = new Image();
-                                        tempImage.onload = function() {
-                                            // Replace image_path with image_url when successfully loaded
-                                            $this.attr('src', imageUrl);
-                                        };
-                                        tempImage.onerror = function() {
-                                            retryCount++;
-                                            if (retryCount < maxRetries) {
-                                                // Retry loading image_url
-                                                setTimeout(loadImageUrl, 1000); // Retry after 1 second
-                                            } else {
-                                                // If retries fail, keep fallback image
-                                                $this.attr('src', fallbackImage);
-                                            }
-                                        };
-                                        tempImage.src = imageUrl + '?retry=' + new Date().getTime(); // Force reload by appending a timestamp
-                                    }
-
-                                    // Start loading image_url in the background
-                                    if (imageUrl) {
-                                        loadImageUrl();
-                                    }
-                                });
-                            });
-                        </script> --}}
                         <script>
                             $(document).ready(function() {
                                 // Check if images fail to load
@@ -294,7 +275,10 @@
                         </script>
 
                         <div class="partners-content p-3">
-                            <p class="text-primary fw-5 fs-sm m-0">{{  $service_name ?? '' }}  {{ \Illuminate\Support\Str::limit($partner['username'] ?? 'Username not available', 20, '..') }}</p>
+                            <p class="text-dark fw-5 fs-sm m-0 textSeoSize">
+                                {{-- {{  $service_name ?? '' }}  --}}
+                                {{ \Illuminate\Support\Str::limit($partner['username'] ?? 'Username not available', 20, '..') }}
+                            </p>
 
                             <p class="text-muted fw-5 fs-sm ">{{ $username }}</p>
 
@@ -305,12 +289,27 @@
                                 </p>
                             @endif --}}
                             <div class="d-flex justify-content-between align-items-center">
-                                <span class="text-muted fw-5 fs-xs">
-                                    {{ \Illuminate\Support\Str::limit($partner['address'] ?? 'Address not available',20) }}
+                                <!-- Desktop -->
+                               @php
+                                    $fullAddress = $partner['address'] ?? '';
+                                    $streetPart = explode(',', $fullAddress)[0]; // Pehle comma tak
+                                    $streetWords = explode(' ', trim($streetPart)); // Space se split
+                                    $streetNameAndNumber = implode(' ', array_slice($streetWords, 0, 2)); // Pehle 2 lafz
+                                @endphp
+
+                                <span class="textSeoAddress desktop text-muted fw-5 fs-xs textSeoSizeAddress">
+                                    {{ $streetNameAndNumber }}
                                 </span>
+
+
+                                <!-- Mobile -->
+                                <span class="textSeoAddress mobile  text-muted fw-5 fs-xs textSeoSizeAddress">
+                                    {{ $streetNameAndNumber }}
+                                </span>
+
                                 <p class="card-footersa m-0">
                                     <img src="{{ asset('/frontend/PartnersPage/icons/location.png') }}" alt="">
-                                    <span class="fs-xs  text-dark">
+                                    <span class="fs-xs  text-dark ">
                                         {{ $distance_km }} km
                                     </span>
                                 </p>
@@ -337,6 +336,10 @@
         justify-content: center;
     }
 
+    .defaultImg {
+        object-fit: scale-down !important;
+    }
+
     .search-pagination-wrapper .pagination .page-link {
         border: none;
         display: flex;
@@ -357,6 +360,58 @@
     .search-pagination-wrapper .page-item.active .page-link {
         background: none !important;
         color: #1D2939 !important;
+    }
+
+    .badge-custom {
+        font-weight: 500 !important;
+        margin-right: 0px !important;
+    }
+
+    .textSeoSize {
+        font-weight: 500 !important;
+    }
+
+    @media (max-width: 576px) {
+        .badge-custom {
+            font-weight: 500 !important;
+            margin-right: 0px !important;
+        }
+
+        .textSeoSize {
+            font-weight: 500 !important;
+            font-size: 10.12px !important;
+        }
+
+        .textSeoSizeAddress {
+            font-size: 8.12px !important;
+        }
+
+        .card-footersa {
+            gap: 3px !important;
+            font-size: 8.12px !important;
+        }
+    }
+
+    /* Desktop (≥768px) */
+    @media (min-width: 768px) {
+        .textSeoAddress.desktop {
+            display: inline;
+        }
+
+        .textSeoAddress.mobile {
+            display: none;
+        }
+    }
+
+    /* Mobile (<768px) */
+    @media (max-width: 767.98px) {
+        .textSeoAddress.desktop {
+            display: none;
+        }
+
+        .textSeoAddress.mobile {
+            display: inline;
+        }
     }
 </style>
 

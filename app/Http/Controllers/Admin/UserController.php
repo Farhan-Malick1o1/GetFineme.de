@@ -480,7 +480,7 @@ class UserController extends Controller
         ->count();
 
     if ($request->ajax()) {
-        $data = SeoNonRegisterPartners::select('id', 'whatsapp_count', 'call_count', 'username', 'phone_number', 'address', 'city', 'zip_code', 'is_self_service_provider', 'email');
+        $data = SeoNonRegisterPartners::select('id', 'created_at', 'whatsapp_count', 'call_count', 'username', 'phone_number', 'address', 'city', 'zip_code', 'is_self_service_provider', 'email')->inRandomOrder();
 
         return DataTables::of($data)
             ->addIndexColumn()
@@ -496,6 +496,9 @@ class UserController extends Controller
                 $badgeClass = $row->is_self_service_provider == 1 ? 'badge-light-danger' : 'badge-light-success';
                 $partnerType = $row->is_self_service_provider == 1 ? __("Mobile") : __("Saloon");
                 return '<div class="badge '.$badgeClass.' fw-bolder">' . $partnerType . '</div>';
+            })
+            ->editColumn('created_at', function ($row) {
+                return $row->created_at ? $row->created_at->format('d.m.Y H:i') : '';
             })
             ->addColumn('interaction', function ($row) {
                 $whatsapp = (int) $row->whatsapp_count;
@@ -1527,4 +1530,3 @@ class UserController extends Controller
     }
 
 }
-

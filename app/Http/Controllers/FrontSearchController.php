@@ -302,22 +302,9 @@ $searchTerm_loc = str_replace('-', ' ', $cat_slug);
 
 $nearbyCities = collect();
  $largestCities=collect();
-// $largestCities = SeoCategories::select('*')
-//     ->where('category_name', $normalized_cat_slug)
-//     ->where(DB::raw("SUBSTRING_INDEX(SUBSTRING_INDEX(url, '/', 4), '/', -1)"), '=', $localeSlug)
-//     ->when($current, function ($query) use ($current) {
-//         return $query->where('id', '!=', $current->id);
-//     })
-//     ->orderByDesc('search_vol')
-//     ->limit(24)
-//     ->get();
+
     if ($current) {
-//  $largestCities = SeoCategories::where('category_name', $normalized_cat_slug)
-//             ->where(DB::raw("SUBSTRING_INDEX(SUBSTRING_INDEX(url, '/', 4), '/', -1)"), '=', $localeSlug)
-//             ->where('city', '!=', $current->city)
-//             ->orderBy('search_vol', 'desc')
-//             ->limit(24)
-//             ->get();
+
         // dd($normalized_cat_slug , "=>" , $current->city, $localeSlug);
  if ($normalized_cat_slug == 'barbier') {
         // Barbier ke liye search_vol nahi hai, toh city ke hisaab se top 24
@@ -328,7 +315,12 @@ $nearbyCities = collect();
             ->orderBy('city', 'asc') // ya 'id', 'desc' for recent
             ->limit(24)
             ->get();
-    } else {
+    }
+    elseif($normalized_cat_slug == 'mobiler-friseur') {
+        $largestCities = SeoCategories::where('category_name', 'Mobiler Friseur')
+            ->limit(24)
+            ->get();
+    }else {
         // Friseure ya dusri categories ke liye search_vol ke hisaab se
         $largestCities = SeoCategories::where('category_name', $normalized_cat_slug)
             ->where(DB::raw("SUBSTRING_INDEX(SUBSTRING_INDEX(url, '/', 4), '/', -1)"), '=', $localeSlug)
@@ -340,7 +332,13 @@ $nearbyCities = collect();
     }
 
 
-
+if($normalized_cat_slug == 'mobiler-friseur') {
+        $nearbyCities = SeoCategories::where('category_name', 'Mobiler Friseur')
+            ->limit(24)
+            ->orderBy('id', 'desc')
+            ->get();
+    }
+    else{
 $nearbyCities = SeoCategories::select('*', DB::raw("
     (6371 * acos(
         cos(radians($current->latitude)) *
@@ -357,6 +355,8 @@ $nearbyCities = SeoCategories::select('*', DB::raw("
 ->orderBy('distance')
 ->limit(24)
 ->get();
+
+    }
 
 
 
@@ -659,7 +659,7 @@ $nearbyCities = SeoCategories::select('*', DB::raw("
 
                 // Re-fetch data for registered and non-registered partners
                 $partners = $this->registeredPartners($request)->get();
-                $nonRegisterPartners = $this->nonRegisterPartners($request)->get();
+                $nonRegisterPartners = $this->nonRegisterPartners($request);
 
                 // return $nonRegisterPartners;
 
@@ -737,7 +737,11 @@ $nearbyCities = SeoCategories::select('*', DB::raw("
                 $lastpage = $paginatedCombinedPartners->lastPage();
                 return response([
                     'html' => $view,
-                    'partnersdata' => $this->getPartnersMapDetailsFromArray($partnersGoogleMap), // Pass paginated data to the map
+                    // 'partnersdata' => $this->getPartnersMapDetailsFromArray($partnersGoogleMap), // Pass paginated data to the map
+                    // 'partnersdata' => $this->getPartnersMapDetailsFromArray($finalCombined),
+                    'partnersdata' => $this->getPartnersMapDetailsFromArray($currentItems),
+
+
                     'total' => $total,
                     'total_page' => $lastpage,
                 ]);
@@ -856,94 +860,215 @@ $nearbyCities = SeoCategories::select('*', DB::raw("
         return $partners;
     }
 
-    public function nonRegisterPartners($request)
-    {
-        Log::info('NON-registeredPartners method called');
+    // public function nonRegisterPartners($request)
+    // {
+    //     $city = $request->city ?? '';
+    //     $cityWithSpace = str_replace('-', ' ', $city);
 
-        $nonRegisterPartners = SeoNonRegisterPartners::select([
-            'username',
-            'whatsapp_count',
-            'call_count',
-            'image_url',
-            'phone_number',
-            'impression_count',
-            'is_verified_partner',
-            'id as user_id',
-            'cover_photo',
-            'shop_name',
-            'slug',
-            'address',
-            'latitude',
-            'longitude',
-            'google_ratings',
-            'google_total_user_rate',
-            'main_category_id',
-            'main_category_name',
-            'minimum_booking_price',
-            'service_for',
-            DB::raw("(CASE WHEN is_self_service_provider = '1' THEN 'true' ELSE 'false' END) as is_self_service_provider"),
-            DB::raw('1 as seo_partner'),
-            DB::raw("(6371000 * acos(
+    //     $nonRegisterPartners = SeoNonRegisterPartners::select([
+    //         'username',
+    //         'whatsapp_count',
+    //         'call_count',
+    //         'image_url',
+    //         'phone_number',
+    //         'impression_count',
+    //         'is_verified_partner',
+    //         'id as user_id',
+    //         'cover_photo',
+    //         'shop_name',
+    //         'slug',
+    //         'address',
+    //         'latitude',
+    //         'longitude',
+    //         'google_ratings',
+    //         'google_total_user_rate',
+    //         'main_category_id',
+    //         'main_category_name',
+    //         'minimum_booking_price',
+    //         'service_for',
+    //        DB::raw("(CASE WHEN is_self_service_provider = '1' THEN 'true' ELSE 'false' END) as is_self_service_provider"),
+    //         DB::raw('1 as seo_partner'),
+    //         DB::raw("(6371000 * acos(
+    //         cos(radians($request->latitude)) * cos(radians(latitude)) * cos(radians(longitude) - radians($request->longitude)) +
+    //         sin(radians($request->latitude)) * sin(radians(latitude))
+    //     )) AS distance"),
+    //         'total_reviews',
+    //         'average_ratings'
+    //     ])
+
+    //     ->when($request->longitude && $request->latitude, function ($query) use ($request) {
+    //     if (isset($request->min_distance) && isset($request->max_distance)) {
+    //         $query->having('distance', '>=', ((int)$request->min_distance * 1000));
+    //         $query->having('distance', '<=', ((int)$request->max_distance * 1000));
+    //     } else {
+    //         $query->having('distance', '<=', 50000);
+    //     }
+    //                 })
+    //                 ->when($request->category_id, function ($query, $category_id) {
+    //                     if ($category_id != "all") {
+    //                         $query->where('main_category_id', $category_id);
+    //                     }
+    //                 })
+    //                 ->when($request->is_self_service_provider, function ($query, $is_self_service_provider) {
+    //                     $query->where('is_self_service_provider', $is_self_service_provider);
+    //                 })
+    //                 ->when($request->city, function ($query, $city) {
+    //                     $cityWithSpace = str_replace('-', ' ', $city);
+    //                     // log::info("City filter applied", ['city' => $city, 'cityWithSpace' => $cityWithSpace]);
+    //                     $query->where(function ($q) use ($cityWithSpace) {
+    //                             // $q->where('city', 'LIKE', "%$city%")
+    //                             $q->Where('city', 'LIKE', "%$cityWithSpace%")
+    //                             //   ->orWhere('address', 'LIKE', "%$city%")
+    //                             ->orWhere('address', 'LIKE', "%$cityWithSpace%");
+    //                     });
+    //                 })
+    //                 ->groupBy('phone_number')
+    //                 ->orderBy('distance');
+
+    //             $nonRegisterPartners = $nonRegisterPartners->distinct()->get();
+
+    //             // City match first, then others
+    //             $city = $request->city ?? '';
+    //             $cityWithSpace = str_replace('-', ' ', $city);
+
+    //             $cityMatched = $nonRegisterPartners->filter(function ($item) use ($city, $cityWithSpace) {
+    //                 return (stripos($item->city, $city) !== false) || (stripos($item->city, $cityWithSpace) !== false)
+    //                     || (stripos($item->address, $city) !== false) || (stripos($item->address, $cityWithSpace) !== false);
+    //             });
+    //             $cityNotMatched = $nonRegisterPartners->reject(function ($item) use ($city, $cityWithSpace) {
+    //                 return (stripos($item->city, $city) !== false) || (stripos($item->city, $cityWithSpace) !== false)
+    //                     || (stripos($item->address, $city) !== false) || (stripos($item->address, $cityWithSpace) !== false);
+    //             });
+
+    //             $final = $cityMatched->concat($cityNotMatched)->values();
+
+    //             // Duplicate slug: prefer address match
+    //             $filtered = $final->groupBy('slug')->map(function ($items) use ($city, $cityWithSpace) {
+    //                 $match = $items->first(function ($item) use ($city, $cityWithSpace) {
+    //                     return (stripos($item->address, $city) !== false) || (stripos($item->address, $cityWithSpace) !== false);
+    //                 });
+    //                 return $match ?: $items->first();
+    //             })->values();
+
+    //             return $filtered;
+    //         // ->when($request->longitude && $request->latitude, function ($query) use ($request) {
+    //         //     if (isset($request->min_distance) && isset($request->max_distance)) {
+    //         //         $query->having('distance', '>=', ((int)$request->min_distance * 1000));
+    //         //         $query->having('distance', '<=', ((int)$request->max_distance * 1000));
+    //         //     } else {
+    //         //         $query->having('distance', '<=', 50000);
+    //         //     }
+    //         // })
+    //         // ->when($request->category_id, function ($query, $category_id) {
+    //         //     if ($category_id != "all") {
+    //         //         $query->where('main_category_id', $category_id);
+    //         //     }
+    //         // })
+    //         // ->when($request->is_self_service_provider, function ($query, $is_self_service_provider) {
+    //         //     $query->where('is_self_service_provider', $is_self_service_provider);
+    //         // })
+    //         //     ->when($request->city, function ($query, $city) {
+    //         //         $cityWithSpace = str_replace('-', ' ', $city);
+    //         //         $query->where(function ($q) use ($city, $cityWithSpace) {
+    //         //             $q->where('city', 'LIKE', "%$cityWithSpace%")
+    //         //             ->orWhere('city', 'LIKE', "%$city%");
+    //         //         });
+    //         //     })
+    //         // ->groupBy('phone_number')
+    //         // ->orderBy('distance');
+    //         // $nonRegisterPartners = $nonRegisterPartners->distinct();
+    //         // return $nonRegisterPartners;
+       
+    // }
+
+    public function nonRegisterPartners($request)
+{
+    $city = $request->city ?? '';
+    $cityWithSpace = str_replace('-', ' ', $city);
+
+    // Step 1: Get all partners (no distance filter yet)
+    $allPartners = SeoNonRegisterPartners::select([
+        'username',
+        'whatsapp_count',
+        'call_count',
+        'image_url',
+        'phone_number',
+        'impression_count',
+        'is_verified_partner',
+        'id as user_id',
+        'cover_photo',
+        'shop_name',
+        'slug',
+        'city',
+        'address',
+        'latitude',
+        'longitude',
+        'google_ratings',
+        'google_total_user_rate',
+        'main_category_id',
+        'main_category_name',
+        'minimum_booking_price',
+        'service_for',
+        DB::raw("(CASE WHEN is_self_service_provider = '1' THEN 'true' ELSE 'false' END) as is_self_service_provider"),
+        DB::raw('1 as seo_partner'),
+        DB::raw("(6371000 * acos(
             cos(radians($request->latitude)) * cos(radians(latitude)) * cos(radians(longitude) - radians($request->longitude)) +
             sin(radians($request->latitude)) * sin(radians(latitude))
         )) AS distance"),
-            'total_reviews',
-            'average_ratings'
-        ])
-            ->when($request->longitude && $request->latitude, function ($query) use ($request) {
-                if (isset($request->min_distance) && isset($request->max_distance)) {
-                    $query->having('distance', '>=', ((int)$request->min_distance * 5000));
-                    $query->having('distance', '<=', ((int)$request->max_distance * 5000));
-                } else {
-                    $query->having('distance', '<=', 50000);
-                }
-            })
-            ->when($request->category_id, function ($query, $category_id) {
-                if ($category_id != "all") {
-                    $query->where('main_category_id', $category_id);
-                }
-            })
-            // ->when($request->city, function ($query, $city) {
-            //         $query->where('city', 'LIKE', "%$city%");
-            //     })
+        'total_reviews',
+        'average_ratings'
+    ])
+    ->when($request->category_id, function ($query, $category_id) {
+        if ($category_id !== "all") {
+            $query->where('main_category_id', $category_id);
+        }
+    })
+    ->when($request->is_self_service_provider, function ($query, $is_self_service_provider) {
+        $query->where('is_self_service_provider', $is_self_service_provider);
+    })
+    ->groupBy('phone_number')
+    ->orderBy('distance')
+    ->get();
+
+    // Step 2: Filter city-matched results
+   $cityMatched = $allPartners->filter(function ($item) use ($cityWithSpace) {
+    if (empty($cityWithSpace)) return false;
+
+    return (
+        (!empty($item->city) && stripos($item->city, $cityWithSpace) !== false) ||
+        (!empty($item->address) && stripos($item->address, $cityWithSpace) !== false)
+    );
+});
 
 
-            //      ->when($request->city, function ($query, $city) {
-            //     $query->where(function ($q) use ($city) {
-            //         // City match
-            //         $q->where('city', 'LIKE', "%$city%")
-            //         // OR address ends with city
-            //         ->orWhereRaw("TRIM(SUBSTRING_INDEX(address, ',', -1)) LIKE ?", ["%$city%"]);
-            //     });
-            // })
-
-            ->when($request->city, function ($query, $city) {
-    $cityWithSpace = str_replace('-', ' ', $city);
-    $query->where(function ($q) use ($city, $cityWithSpace) {
-        $q->where('city', 'LIKE', "%$cityWithSpace%")
-          ->orWhere('city', 'LIKE', "%$city%");
+    // Step 3: Filter distance-based results (max 50km)
+    $distanceMatched = $allPartners->filter(function ($item) {
+        return is_numeric($item->distance) && $item->distance <= 50000;
     });
-})
 
-//             ->when($request->city, function ($query, $city) {
-//     $query->where(function ($q) use ($city) {
-//         $q->where('city', 'LIKE', "%". str_replace('-', ' ', $city) ."%");
+    // Step 4: Add a flag and merge — city matches first
+$merged = collect();
 
-//     });
-// })
+// Tag and collect city-matched partners first
+foreach ($cityMatched as $partner) {
+    $partner->city_matched = true;
+    $merged->put($partner->slug, $partner);
+}
 
-   
-            ->when($request->is_self_service_provider, function ($query, $is_self_service_provider) {
-                $query->where('is_self_service_provider', $is_self_service_provider);
-            })
-            ->groupBy('phone_number');
-            // ->orderBy('distance');
-           $nonRegisterPartners = $nonRegisterPartners->distinct();
-               $slugs = $nonRegisterPartners->pluck('slug')->toArray();
-            Log::info('Non-registered partner slugs:', $slugs);
-
-            return $nonRegisterPartners;
+// Then tag and add distance-matched partners if not already in
+foreach ($distanceMatched as $partner) {
+    if (!$merged->has($partner->slug)) {
+        $partner->city_matched = false;
+        $merged->put($partner->slug, $partner);
     }
+}
+
+// Reindex and sort so city-matched always on top
+$merged = $merged->values()->sortByDesc('city_matched')->values();
+
+    return $merged;
+}
+
 
     // public function getPartnersMapDetails($partnersGoogleMap)
         // {

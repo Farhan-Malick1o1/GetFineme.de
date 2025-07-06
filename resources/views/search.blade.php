@@ -64,16 +64,16 @@
          }
 
          /* .badge-marker {
-                        background-color: white;
-                        width: 180px !important;
-                        color: #333;
-                        font-weight: 600;
-                        text-align: center;
-                        padding: 4px 10px;
-                        border-radius: 12px;
-                        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-                        white-space: nowrap;
-                    } */
+                                    background-color: white;
+                                    width: 180px !important;
+                                    color: #333;
+                                    font-weight: 600;
+                                    text-align: center;
+                                    padding: 4px 10px;
+                                    border-radius: 12px;
+                                    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+                                    white-space: nowrap;
+                                } */
      </style>
 
 
@@ -413,171 +413,6 @@
                      }, 300);
                  });
              </script>
-             {{-- <script>
-                const trigger = document.getElementById('searchTrigger');
-                const searchBox = document.getElementById('searchBox');
-                const expanded = document.getElementById('expandedSearch');
-                const closeBtn = document.getElementById('closeSearch');
-
-                trigger.addEventListener('click', () => {
-                    // Animate search box out
-                    searchBox.classList.add('box-hide');
-                    setTimeout(() => {
-                        searchBox.style.display = 'none';
-                        expanded.style.display = 'block';
-                        // Allow time for layout reflow before animating in
-                        setTimeout(() => {
-                            expanded.classList.add('expanded-show');
-                        }, 10);
-                    }, 300);
-                });
-
-                closeBtn.addEventListener('click', () => {
-                    expanded.classList.remove('expanded-show');
-                    setTimeout(() => {
-                        expanded.style.display = 'none';
-                        searchBox.style.display = 'flex'; // or 'block' if using block layout
-                        setTimeout(() => {
-                            searchBox.classList.remove('box-hide');
-                        }, 10);
-                    }, 300);
-                });
-
-                $(document).ready(function() {
-                    // Function to get URL parameters
-                    function getUrlParameter(name) {
-                        var regex = new RegExp('[?&]' + name + '=([^&]*)');
-                        var result = regex.exec(location.pathname);
-                        return result ? decodeURIComponent(result[1]) : null;
-                    }
-
-                    // Function to set category and location from URL
-                    function setFormFromUrl() {
-                        var categorySlug = getUrlParameter('category');
-                        var citySlug = getUrlParameter('city');
-
-                        if (categorySlug) {
-                            // Set the category input field based on URL
-                            $('#categoryInputMobile').val(categorySlug.replace(/-/g,
-                                '')); // Replacing hyphens with spaces for display
-                            $('#category_idMobile').val(getCategoryIdBySlug(categorySlug)); // Set category ID hidden field
-                        }
-
-                        if (citySlug) {
-                            // Set the location input field based on URL
-                            $('#SearchGoogleLocationMobile').val(citySlug); // Set the location in input field
-                            $('#cityidMobile').val(citySlug); // Set the city hidden field
-                        }
-                    }
-
-                    // Fetch category ID based on category slug
-                    function getCategoryIdBySlug(slug) {
-                        var categoryId = null;
-                        @foreach ($categories as $category)
-                            if ("{{ $category->cat_slug }}" === slug) {
-                                categoryId = "{{ $category->id }}";
-                            }
-                        @endforeach
-                        return categoryId;
-                    }
-
-                    // Call the function to populate the form fields based on the URL
-                    setFormFromUrl();
-
-                    // Trigger form submission when a category is selected
-                    $('#categoryListMobile li').on('click', function() {
-                        var selectedCategory = $(this).text();
-                        var categoryId = $(this).data('id');
-
-                        // Set the category input and hidden input
-                        $('#categoryInputMobile').val(selectedCategory);
-                        $('#category_idMobile').val(categoryId);
-                        $('#categoryListMobile').hide(); // Hide the dropdown after selection
-
-                        // Update the URL with selected category and city
-                        updateUrlMobile();
-
-                        // Check if both category and location are selected
-                        checkFormCompletionMobile();
-                    });
-
-                    // Function to handle location input changes (location autocomplete)
-                    $('#SearchGoogleLocationMobile').on('focus', function() {
-                        initAutocompleteMobile(); // Initialize Google Places autocomplete
-                    });
-
-                    // Function to handle when both category and location are selected
-                    function checkFormCompletionMobile() {
-                        var categoryId = $('#category_idMobile').val();
-                        var location = $('#SearchGoogleLocationMobile').val();
-
-                        // If both category and location are selected, update the URL
-                        if (categoryId && location) {
-                            updateUrlMobile();
-                        }
-                    }
-
-                    // Function to update the URL dynamically
-                    function updateUrlMobile() {
-                        var categoryName = $('#categoryInputMobile').val();
-                        var city = $('#cityidMobile').val();
-
-                        // Ensure special category handling for 'mobiler-friseur'
-                        if (categoryName.toLowerCase() === "mobiler friseur") {
-                            categoryName = "mobiler-friseur";
-                        }
-
-                        // Replace spaces with hyphens and lowercase the category name
-                        var formattedCategoryName = categoryName.replace(/\s+/g, '').toLowerCase();
-
-                        if (city === "" || city === null) {
-                            city = "all";
-                        }
-
-                        // Update the browser's URL
-                        var newUrl = "/" + formattedCategoryName + "/" + encodeURIComponent(city);
-                        history.pushState(null, null, newUrl);
-
-                        // Trigger the page reload with the new URL
-                        window.location.href = newUrl; // Redirect immediately with the new URL
-                    }
-
-                    // Function to handle geocoding and update location (latitude/longitude) when the user selects a location
-                    function getLocationCoordinatesMobile(location) {
-                        var geocoder = new google.maps.Geocoder();
-                        geocoder.geocode({
-                            'address': location
-                        }, function(results, status) {
-                            if (status == google.maps.GeocoderStatus.OK) {
-                                var lat = results[0].geometry.location.lat();
-                                var lng = results[0].geometry.location.lng();
-                                $('#latitude').val(lat);
-                                $('#longitude').val(lng);
-                                $('#cityidMobile').val(results[0].address_components[0]
-                                    .long_name); // Assuming city is the first address component
-                                checkFormCompletionMobile(); // Check if both fields are filled
-                            }
-                        });
-                    }
-
-                    // Initialize Google Maps Autocomplete for location input
-                    function initAutocompleteMobile() {
-                        var input = document.getElementById('SearchGoogleLocationMobile');
-                        var autocomplete = new google.maps.places.Autocomplete(input);
-                        autocomplete.addListener('place_changed', function() {
-                            var place = autocomplete.getPlace();
-                            if (place.geometry) {
-                                var lat = place.geometry.location.lat();
-                                var lng = place.geometry.location.lng();
-                                $('#latitude').val(lat);
-                                $('#longitude').val(lng);
-                                $('#cityidMobile').val(place.name); // Use place name for the city
-                                checkFormCompletionMobile(); // Check if both fields are filled
-                            }
-                        });
-                    }
-                });
-            </script> --}}
 
 
 
@@ -588,7 +423,8 @@
                      <div class="flex gap-2 mb-sm-3 mb-2">
                          <span
                              class="badge rounded-badge  text-base">{{ ucfirst($categoryname ?? ($normalized_cat_slug ?? '')) }}</span>
-                         <span class="badge rounded-badge  text-muted">{{ str_replace('+', ' ', ucfirst(strtolower(str_replace('-', ' ', $city ?? $lastSegment)))) }}</span>
+                         <span
+                             class="badge rounded-badge  text-muted">{{ str_replace('+', ' ', ucfirst(strtolower(str_replace('-', ' ', $city ?? $lastSegment)))) }}</span>
                      </div>
                      <!-- Breadcrumb -->
                      <nav aria-label="breadcrumb">
@@ -596,7 +432,7 @@
                              <li class="breadcrumb-item fs-sm fw-5"><a href="#">Home</a></li>
                              <li><i class="bi bi-chevron-right custom-chev-icon"></i></li>
                              <li class="breadcrumb-item fs-sm fw-5"><a
-                                     href="#">{{ ucfirst($categoryname ?? ($normalized_cat_slug ?? '')) }}</a>
+                                     href="#">{{ ucwords(strtolower(str_replace('-', ' ', $categoryname ?? ($normalized_cat_slug ?? '')))) }}</a>
                              </li>
                              <li><i class="bi bi-chevron-right custom-chev-icon"></i></li>
                              <li class="breadcrumb-item active" aria-current="page">
@@ -608,8 +444,9 @@
 
 
                      <div class="d-flex justify-content-between align-items-center flex-wrap">
-                         <h1 class="fw-bold m-0">
-                             {{ ucfirst($categoryname ?? ($normalized_cat_slug ?? '')) }} in
+                         <h1 class="fw-bold m-0 seoH1Mobile">
+                             {{ ucwords(strtolower(str_replace('-', ' ', $categoryname ?? ($normalized_cat_slug ?? '')))) }}
+                             in
                              {{ str_replace('+', ' ', ucfirst(strtolower(str_replace('-', ' ', $city ?? $lastSegment)))) }}
                          </h1>
                          <span class="text-muted mb-1 mb-lg-0 fs-sm fw-5">
@@ -645,6 +482,16 @@
 
                      <p class="text-secondary fs-sm fw-normal lh-18px">
                          {{ $intro ?? '' }}</p>
+
+                     <style>
+                         @media (max-width: 576px) {
+                             .seoH1Mobile {
+                                 padding: 12px 0px 5px 0px;
+                                 line-height: 30px;
+                                 font-size: 28px;
+                             }
+                         }
+                     </style>
                  </div>
                  <div class="left-container">
                      <div class="row g-lg-4 g-2">
@@ -668,7 +515,9 @@
                          <!-- Barbiere in den größten Städten -->
                          <div class="row listing-para">
                              <div class="col-12">
-                                 <p class="fs-sm fw-bold">{{ ucfirst($categoryname ?? ($normalized_cat_slug ?? '')) }} in
+                                 <p class="fs-sm fw-bold">
+                                     {{ ucwords(strtolower(str_replace('-', ' ', $categoryname ?? ($normalized_cat_slug ?? '')))) }}
+                                     in
                                      den größten Städten</p>
                              </div>
 
@@ -681,13 +530,19 @@
                                              @foreach ($chunk as $largest_city)
                                                  <?php
                                                  $cleanUrl = str_replace(['https://getfineme.com', 'https://fineme.de'], '', $largest_city->url);
+                                                 
+                                                 // Check and replace 'mobiler-friseure' with 'mobiler-friseur'
+                                                 if (strpos($cleanUrl, 'mobiler-friseure') !== false) {
+                                                     $cleanUrl = str_replace('mobiler-friseure', 'mobiler-friseur', $cleanUrl);
+                                                 }
                                                  ?>
                                                  <li>
-                                                     <a href="{{ url("{$cleanUrl}") }}">
+                                                     <a href="{{ url($cleanUrl) }}">
                                                          {{ $largest_city->city }}
                                                      </a>
                                                  </li>
                                              @endforeach
+
                                          </ul>
                                      </div>
                                  @endforeach
@@ -710,12 +565,18 @@
                                                  <li>
                                                      <?php
                                                      $cleanUrl = str_replace(['https://getfineme.com', 'https://fineme.de'], '', $Nearby_city->url);
+                                                     
+                                                     // Fix the spelling if 'mobiler-friseure' is found
+                                                     if (strpos($cleanUrl, 'mobiler-friseure') !== false) {
+                                                         $cleanUrl = str_replace('mobiler-friseure', 'mobiler-friseur', $cleanUrl);
+                                                     }
                                                      ?>
-                                                     <a href="{{ url("{$cleanUrl}") }}">
+                                                     <a href="{{ url($cleanUrl) }}">
                                                          {{ $Nearby_city->city }}
                                                      </a>
                                                  </li>
                                              @endforeach
+
                                          </ul>
                                      </div>
                                  @endforeach
@@ -1299,8 +1160,15 @@
 
                      // Pass paginated data to the map
                      if (response.data.partnersdata) {
+
                          window.partnersDataForMap = response.data.partnersdata; // Save globally for mobile map
-                         setMap(centerLatlng, response.data.partnersdata); // Update the map with paginated data
+                         //  setMap(centerLatlng, response.data.partnersdata); 
+                         setTimeout(() => {
+                             console.log("Calling setMap for page:", page, response.data.partnersdata);
+                             setMap(centerLatlng, response.data.partnersdata);
+                         }, 100);
+                         console.log("New partners for map:", response.data.partnersdata);
+
                      }
 
                      filter();
@@ -1310,6 +1178,16 @@
                  console.error(error);
              }
          }
+         $(document).on('click', '.pagination a', function(e) {
+             e.preventDefault();
+             var url = $(this).attr('href');
+             var page = url.split('page=')[1];
+             console.log("Pagination clicked. Page:", page); // ✅
+
+             if (page) {
+                 getAjaxPosts(page);
+             }
+         });
      </script>
 
      <script>
@@ -1567,15 +1445,140 @@
          }
 
          // Leaflet Open Source Map
+         //  function setMap(centerLatlng, partners) {
+
+         //      // Ensure radius has a default value if it's not already set
+         //      if (radius == null || radius == "") {
+         //          radius = 5000;
+         //      }
+
+         //      let mapZoom = 10;
+
+         //      // Adjust zoom level based on radius or number of partners
+         //      if (radius < 10) {
+         //          mapZoom = 14;
+         //      } else if (radius >= 10 && radius < 30) {
+         //          mapZoom = 13;
+         //      } else if (radius >= 30 && radius < 40) {
+         //          mapZoom = 11;
+         //      } else if (radius >= 40 && radius < 50) {
+         //          mapZoom = 9;
+         //      } else if (radius >= 50) {
+         //          mapZoom = 8;
+         //      }
+
+         //      // Creating a map object
+         //      //  var map = L.map('map').setView(centerLatlng, mapZoom);
+         //      // 🔁 Create fresh map instance
+         //      const map = L.map('map').setView(centerLatlng, mapZoom);
+         //      window.myLeafletMap = map; // Store it globally
+
+         //      // Creating a Layer object
+         //      var layer = new L.TileLayer('http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png');
+
+         //      // Adding layer to the map
+         //      map.addLayer(layer);
+
+         //      // Validate partners parameter
+         //      if (!partners || partners.type !== "FeatureCollection" || !Array.isArray(partners.features)) {
+         //          console.error('Invalid or missing partners data');
+         //          return;
+         //      }
+
+         //      // Array to store marker coordinates
+         //      var markerCoords = [];
+
+         //      // Adding custom markers and popups
+         //      partners.features.forEach((feature) => {
+         //          const partnerData = feature.properties; // Extract partner data from feature properties
+         //          var coordinates = feature.geometry.coordinates;
+         //          var latLng = {
+         //              lat: coordinates[1],
+         //              lng: coordinates[0]
+         //          };
+
+         //          // Add marker coordinates to the array
+         //          markerCoords.push(latLng);
+
+         //          // var marker = L.marker(latLng, {
+         //          //     icon: L.divIcon({
+         //          //         className: 'custom-badge-marker',
+         //          //         html: `<div class="badge-marker">${partnerData.shop_name}</div>`,
+         //          //         iconSize: [null, 30],
+         //          //         iconAnchor: [50, 15],
+         //          //         popupAnchor: [0, -15]
+         //          //     })
+         //          // }).addTo(map);
+
+         //          const marker = L.marker(latLng, {
+         //              icon: L.icon({
+         //                  iconUrl: 'https://maps.gstatic.com/mapfiles/api-3/images/spotlight-poi2.png', // URL for Google location icon
+         //                  iconSize: [25, 41], // Size of the icon
+         //                  iconAnchor: [12, 41], // Anchor point of the icon
+         //                  popupAnchor: [0, -41] // Position of the popup relative to the icon
+         //              })
+         //          }).addTo(map);
+
+
+         //          if (!partnerData.cover_photo || partnerData.cover_photo === "undefined" || partnerData
+         //              .cover_photo === "https://fineme.de/") {
+         //              var partner_cover_photo = "{{ asset('map-icon.png') }}";
+         //          } else {
+         //              var partner_cover_photo = partnerData.cover_photo
+         //          }
+         //          // console.log(partner_cover_photo);
+         //          const cover_photo = partner_cover_photo;
+
+         //          // Create popup content dynamically
+         //          var content = `
+    //                 <div class="map-card-wrapper">
+    //                     <div class="map-card-img-wrapper">
+    //                         <a href="${partnerData.profile_link}" class="d-block">
+    //                             <img src="${cover_photo}" alt="${partnerData.shop_name}" />
+    //                         </a>
+    //                     </div>
+    //                     <div class="map-card-info-wrapper">
+    //                         <h4><a href="${partnerData.profile_link}">${partnerData.shop_name}</a></h4>
+    //                         <label class="sub-srv">${partnerData.category}</label>
+    //                         <ul class="mapCard-info-list">
+    //                             <li>
+    //                                 <i class="fas fa-map-marker-alt"></i>
+    //                                 <span>${partnerData.address}</span>
+    //                             </li>
+    //                             <li>
+    //                                 <i class="fas fa-location-arrow"></i>
+    //                                 <span>${partnerData.distance} km entfernt</span>
+    //                             </li>
+    //                             <li>
+    //                                 <i class="fas fa-clock"></i>
+    //                                 <span>Open: ${(partnerData.open_time ?? '9 AM')} - ${(partnerData.close_time ?? '5 PM')}</span>
+    //                             </li>
+    //                         </ul>
+    //                     </div>
+    //                 </div>
+    //     `;
+
+         //          // Bind popup to marker
+         //          marker.bindPopup(content);
+         //      });
+
+         //      // Fit map to bounds of all markers
+         //      var bounds = new L.LatLngBounds(markerCoords);
+         //      map.fitBounds(bounds);
+
+         //      // Return the map object if needed
+         //      return map;
+         //  }
          function setMap(centerLatlng, partners) {
-             // Ensure radius has a default value if it's not already set
-             if (radius == null || radius == "") {
-                 radius = 5000;
+             // 💥 1. Destroy previous map instance if it exists
+             if (window.myLeafletMap) {
+                 window.myLeafletMap.off();
+                 window.myLeafletMap.remove();
+                 document.getElementById('map').innerHTML = "<div id='map' style='height: 100%; width: 100%'></div>";
              }
 
              let mapZoom = 10;
 
-             // Adjust zoom level based on radius or number of partners
              if (radius < 10) {
                  mapZoom = 14;
              } else if (radius >= 10 && radius < 30) {
@@ -1588,104 +1591,88 @@
                  mapZoom = 8;
              }
 
-             // Creating a map object
-             var map = L.map('map').setView(centerLatlng, mapZoom);
+             // ✅ 2. Create new map instance and save globally
+             // const map = L.map('map').setView(centerLatlng, mapZoom);
+             const map = L.map('map', {
+                 scrollWheelZoom: true,
+                 dragging: true,
+                 tap: true,
+                 touchZoom: true,
+                 inertia: true, // smooth glide effect on drag
+                 zoomControl: true
+             }).setView(centerLatlng, mapZoom);
 
-             // Creating a Layer object
-             var layer = new L.TileLayer('http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png');
+             window.myLeafletMap = map;
 
-             // Adding layer to the map
+             const layer = new L.TileLayer('http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png');
              map.addLayer(layer);
 
-             // Validate partners parameter
+             // 🔁 3. Validate GeoJSON structure
              if (!partners || partners.type !== "FeatureCollection" || !Array.isArray(partners.features)) {
                  console.error('Invalid or missing partners data');
                  return;
              }
 
-             // Array to store marker coordinates
-             var markerCoords = [];
+             let markerCoords = [];
 
-             // Adding custom markers and popups
              partners.features.forEach((feature) => {
-                 const partnerData = feature.properties; // Extract partner data from feature properties
-                 var coordinates = feature.geometry.coordinates;
-                 var latLng = {
+                 const partnerData = feature.properties;
+                 const coordinates = feature.geometry.coordinates;
+                 const latLng = {
                      lat: coordinates[1],
                      lng: coordinates[0]
                  };
 
-                 // Add marker coordinates to the array
                  markerCoords.push(latLng);
-
-                 // var marker = L.marker(latLng, {
-                 //     icon: L.divIcon({
-                 //         className: 'custom-badge-marker',
-                 //         html: `<div class="badge-marker">${partnerData.shop_name}</div>`,
-                 //         iconSize: [null, 30],
-                 //         iconAnchor: [50, 15],
-                 //         popupAnchor: [0, -15]
-                 //     })
-                 // }).addTo(map);
 
                  const marker = L.marker(latLng, {
                      icon: L.icon({
-                         iconUrl: 'https://maps.gstatic.com/mapfiles/api-3/images/spotlight-poi2.png', // URL for Google location icon
-                         iconSize: [25, 41], // Size of the icon
-                         iconAnchor: [12, 41], // Anchor point of the icon
-                         popupAnchor: [0, -41] // Position of the popup relative to the icon
+                         iconUrl: 'https://maps.gstatic.com/mapfiles/api-3/images/spotlight-poi2.png',
+                         iconSize: [25, 41],
+                         iconAnchor: [12, 41],
+                         popupAnchor: [0, -41]
                      })
                  }).addTo(map);
 
+                 let partner_cover_photo = partnerData.cover_photo;
 
-                 if (!partnerData.cover_photo || partnerData.cover_photo === "undefined" || partnerData
-                     .cover_photo === "https://fineme.de/") {
-                     var partner_cover_photo = "{{ asset('map-icon.png') }}";
-                 } else {
-                     var partner_cover_photo = partnerData.cover_photo
+                 if (!partner_cover_photo || partner_cover_photo === "undefined" || partner_cover_photo ===
+                     "https://fineme.de/") {
+                     partner_cover_photo = "{{ asset('map-icon.png') }}";
                  }
-                 // console.log(partner_cover_photo);
-                 const cover_photo = partner_cover_photo;
 
-                 // Create popup content dynamically
-                 var content = `
-                        <div class="map-card-wrapper">
-                            <div class="map-card-img-wrapper">
-                                <a href="${partnerData.profile_link}" class="d-block">
-                                    <img src="${cover_photo}" alt="${partnerData.shop_name}" />
-                                </a>
-                            </div>
-                            <div class="map-card-info-wrapper">
-                                <h4><a href="${partnerData.profile_link}">${partnerData.shop_name}</a></h4>
-                                <label class="sub-srv">${partnerData.category}</label>
-                                <ul class="mapCard-info-list">
-                                    <li>
-                                        <i class="fas fa-map-marker-alt"></i>
-                                        <span>${partnerData.address}</span>
-                                    </li>
-                                    <li>
-                                        <i class="fas fa-location-arrow"></i>
-                                        <span>${partnerData.distance} km entfernt</span>
-                                    </li>
-                                    <li>
-                                        <i class="fas fa-clock"></i>
-                                        <span>Open: ${(partnerData.open_time ?? '9 AM')} - ${(partnerData.close_time ?? '5 PM')}</span>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-            `;
+                 const popupContent = `
+            <div class="map-card-wrapper">
+                <div class="map-card-img-wrapper">
+                    <a href="${partnerData.profile_link}" class="d-block">
+                        <img src="${partner_cover_photo}" alt="${partnerData.shop_name}" />
+                    </a>
+                </div>
+                <div class="map-card-info-wrapper">
+                    <h4><a href="${partnerData.profile_link}">${partnerData.shop_name}</a></h4>
+                    <label class="sub-srv">${partnerData.category}</label>
+                    <ul class="mapCard-info-list">
+                        <li><i class="fas fa-map-marker-alt"></i><span>${partnerData.address}</span></li>
+                        <li><i class="fas fa-location-arrow"></i><span>${partnerData.distance} km entfernt</span></li>
+                        <li><i class="fas fa-clock"></i><span>Open: ${partnerData.open_time ?? '9 AM'} - ${partnerData.close_time ?? '5 PM'}</span></li>
+                    </ul>
+                </div>
+            </div>
+        `;
 
-                 // Bind popup to marker
-                 marker.bindPopup(content);
+                 marker.bindPopup(popupContent);
              });
 
-             // Fit map to bounds of all markers
-             var bounds = new L.LatLngBounds(markerCoords);
-             map.fitBounds(bounds);
-
-             // Return the map object if needed
-             return map;
+             if (markerCoords.length > 0) {
+                 const bounds = new L.LatLngBounds(markerCoords);
+                 map.fitBounds(bounds);
+             } else {
+                 // map.setView(centerLatlng, mapZoom); // fallback
+                 map.flyTo(centerLatlng, mapZoom, {
+                     animate: true,
+                     duration: 1.5 // seconds
+                 });
+             }
          }
      </script>
      <style>

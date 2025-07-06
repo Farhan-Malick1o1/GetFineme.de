@@ -122,6 +122,7 @@
                                     <tr class="text-start text-muted fw-bolder fs-7 text-uppercase gs-0">
                                         <th>@lang("All") <input type="checkbox" id="selectAll"></th>
                                         <th>#</th>
+                                        <th >@lang('Registration Date')</th>
                                         <th>@lang('Name')</th>
                                         <th>@lang('Whatsapp Count')</th>
                                         <th>@lang('Call Count')</th>
@@ -171,6 +172,7 @@
             columns: [
                 {data: "checkbox", orderable:false, searchable:false},
                 {data: 'DT_RowIndex' , name: 'DT_RowIndex',orderable: false, searchable: false },
+                {data: 'created_at', name: 'created_at'},
                 {data: 'username', name: 'username'},
                 {data: 'whatsapp_count', name: 'whatsapp_count'},
                 {data: 'call_count', name: 'call_count'},

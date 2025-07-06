@@ -395,6 +395,9 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                                 .bannerText {
                                     font-size: 32px !important;
                                 }
+                                .custom-input-group input{
+                                    width:100% !important;
+                                }
                             }
 
                             .topic-list {
