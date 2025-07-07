@@ -831,12 +831,7 @@
 
      </section>
 
-
-
-
  @endsection
-
-
 
 
  @push('script')

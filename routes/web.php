@@ -540,8 +540,6 @@ Route::fallback(function () {
     return response()->view('page_not_found', [], 404);
 });
 
-
-
 Route::get('/update-city-coordinates', function () {
     $cities = DB::table('seo_cities_categories')
         ->where(function ($query) {
