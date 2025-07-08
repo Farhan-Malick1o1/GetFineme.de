@@ -64,7 +64,7 @@
                 $username = $partner->username;
             }
 
-            $distance_km = 1;
+            $distance_km = 0;
             $service_name = __('Friseursalon');
             $city = '';
             $country = '';
@@ -213,7 +213,7 @@
                         <div class="d-flex justify-content-between align-items-center">
                         @php
                             $fullAddress = $partner['address'] ?? '';
-                            
+
                             // Extract only the part before comma (street part)
                             $streetPart = explode(',', $fullAddress)[0];
 
@@ -245,7 +245,7 @@
         {{-- non partners  --}}
         @if (isset($seo_partner) && $seo_partner == 1)
             <div class="col-6 col-lg-4">
-                <a href="{{ url('salon-non-partners/' . $slug) }}" class="text-decoration-none">
+                <a href="{{ url('salon-non-partners/' . $slug.'/'. $city) }}" class="text-decoration-none">
                     <div class="barber-cardlist bg-white rounded shadow-sm">
                         {{-- <img src="{{ $image_url ?: $image_path }}" data-image-url="{{ $image_url }}"
                             alt="{{ $image }}" class="mb-2 card-img "> --}}

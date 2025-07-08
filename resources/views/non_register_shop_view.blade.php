@@ -72,27 +72,19 @@
 
                 </div>
                 @php
-                    // Mobile number check (Germany)
-                    $isGermanMobile =
-                        isset($partner->phone_number) &&
-                        preg_match('/^\+49(1[5-7]|71)\d{7,9}$/', $partner->phone_number);
+                $whatsappLink="";
+                $isGermanMobile = "";
+                $isLandline="";
+                if ($partner && !empty($partner->phone_number))
+                 {   // Mobile number check (Germany)
 
-                    // Landline number check (Germany)
-                    $isLandline =
-                        isset($partner->phone_number) &&
-                        preg_match(
-                            '/^\+49(2[0-9]{1,4}|3[0-9]{1,4}|4[0-9]{1,4}|5[0-9]{1,4}|6[0-9]{1,4}|7[0-9]{1,4}|8[0-9]{1,4}|9[0-9]{1,4})[0-9]{6,8}$/',
-                            $partner->phone_number,
-                        );
 
                     // WhatsApp Link
                     $whatsappLink =
                         'https://api.whatsapp.com/send/?phone=' .
                         str_replace('+', '', $partner->phone_number) .
                         '&text=Hallo ich komme von FineMe und würde gerne einen Termin ausmachen...';
-                @endphp
 
-                @php
                     // Mobile number check (Germany)
                     $isGermanMobile =
                         isset($partner->phone_number) &&
@@ -105,7 +97,7 @@
                             '/^\+49(2[0-9]{1,4}|3[0-9]{1,4}|4[0-9]{1,4}|5[0-9]{1,4}|6[0-9]{1,4}|7[0-9]{1,4}|8[0-9]{1,4}|9[0-9]{1,4})[0-9]{6,8}$/',
                             $partner->phone_number,
                         );
-
+            }
                 @endphp
                 <style>
                     /* Default: Show desktop images and hide mobile images */
@@ -142,7 +134,7 @@
                         <img src="{{ asset('frontend/PartnersPage/non-part-whtsapp-btn-mob.svg') }}"
                             class="btnSize mobile-img" alt="whatsapp">
                     </a>
-                    <a style="text-decoration: none" href="tel:{{ str_replace('+', '', $partner->phone_number) }}"
+                    <a style="text-decoration: none" href="tel:{{ str_replace('+', '', $partner->phone_number??'') }}"
                         onclick="increaseCallCountforNonPartner('{{ $partner->id }}')">
                         <img src="{{ asset('frontend/PartnersPage/non-part-phone-btn.svg') }}" class="btnSize desktop-img"
                             alt="phone">
@@ -153,7 +145,7 @@
 
                 <script>
                     function openWhatsAppChatForNonPartner() {
-                        const phoneNumber = "{{ $partner->phone_number }}";
+                        const phoneNumber = "{{ $partner->phone_number ?? '' }}";
                         console.log('WhatsApp phone number:', phoneNumber);
                         const message = "Hallo ich komme von FineMe und würde gerne einen Termin ausmachen...";
                         const whatsappUrl = "https://api.whatsapp.com/send/?phone=" + phoneNumber + "&text=" + encodeURIComponent(

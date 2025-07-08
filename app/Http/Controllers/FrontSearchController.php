@@ -978,96 +978,47 @@ $nearbyCities = SeoCategories::select('*', DB::raw("
     //         // ->orderBy('distance');
     //         // $nonRegisterPartners = $nonRegisterPartners->distinct();
     //         // return $nonRegisterPartners;
-       
+
     // }
 
     public function nonRegisterPartners($request)
 {
-    $city = $request->city ?? '';
-    $cityWithSpace = str_replace('-', ' ', $city);
+    $city = str_replace('-', ' ', $request->city ?? '');
+    $lat = $request->latitude;
+    $lng = $request->longitude;
+    $merged = collect(); // Initialize empty collection
 
-    // Step 1: Get all partners (no distance filter yet)
-    $allPartners = SeoNonRegisterPartners::select([
-        'username',
-        'whatsapp_count',
-        'call_count',
-        'image_url',
-        'phone_number',
-        'impression_count',
-        'is_verified_partner',
-        'id as user_id',
-        'cover_photo',
-        'shop_name',
-        'slug',
-        'city',
-        'address',
-        'latitude',
-        'longitude',
-        'google_ratings',
-        'google_total_user_rate',
-        'main_category_id',
-        'main_category_name',
-        'minimum_booking_price',
-        'service_for',
-        DB::raw("(CASE WHEN is_self_service_provider = '1' THEN 'true' ELSE 'false' END) as is_self_service_provider"),
-        DB::raw('1 as seo_partner'),
-        DB::raw("(6371000 * acos(
-            cos(radians($request->latitude)) * cos(radians(latitude)) * cos(radians(longitude) - radians($request->longitude)) +
-            sin(radians($request->latitude)) * sin(radians(latitude))
-        )) AS distance"),
-        'total_reviews',
-        'average_ratings'
+    $nonRegistered= SeoNonRegisterPartners::select([
+        'username','city' ,'whatsapp_count', 'call_count', 'image_url', 'impression_count',
+        'is_verified_partner', 'id as user_id', 'cover_photo', 'shop_name', 'slug',
+        'address', 'latitude', 'longitude', 'google_ratings', 'google_total_user_rate',
+        'main_category_id', 'main_category_name', 'minimum_booking_price', 'service_for',
+        'total_reviews', 'average_ratings',
+        DB::raw("CASE WHEN is_self_service_provider = 1 THEN 'true' ELSE 'false' END as is_self_service_provider"),
+        DB::raw("1 as seo_partner"),
+        DB::raw("6371000 * acos(
+            cos(radians($lat)) * cos(radians(latitude)) *
+            cos(radians(longitude) - radians($lng)) +
+            sin(radians($lat)) * sin(radians(latitude))
+        ) AS distance")
     ])
-    ->when($request->category_id, function ($query, $category_id) {
-        if ($category_id !== "all") {
-            $query->where('main_category_id', $category_id);
-        }
-    })
-    ->when($request->is_self_service_provider, function ($query, $is_self_service_provider) {
-        $query->where('is_self_service_provider', $is_self_service_provider);
-    })
-    ->groupBy('phone_number')
+    ->when($request->category_id && $request->category_id !== 'all', fn($q) =>
+        $q->where('main_category_id', $request->category_id)
+    )
+    ->when($request->is_self_service_provider, fn($q) =>
+        $q->where('is_self_service_provider', $request->is_self_service_provider)
+    )
+    ->when($city, fn($q) =>
+        $q->whereRaw('LOWER(city) = ?', [strtolower($city)])
+    )
     ->orderBy('distance')
-    ->get();
-
-    // Step 2: Filter city-matched results
-   $cityMatched = $allPartners->filter(function ($item) use ($cityWithSpace) {
-    if (empty($cityWithSpace)) return false;
-
-    return (
-        (!empty($item->city) && stripos($item->city, $cityWithSpace) !== false) ||
-        (!empty($item->address) && stripos($item->address, $cityWithSpace) !== false)
-    );
-});
+    ->get(); // ← Add get() if you want the data immediately
 
 
-    // Step 3: Filter distance-based results (max 50km)
-    $distanceMatched = $allPartners->filter(function ($item) {
-        return is_numeric($item->distance) && $item->distance <= 50000;
-    });
+      return   $merged = $merged->merge($nonRegistered);
 
-    // Step 4: Add a flag and merge — city matches first
-$merged = collect();
-
-// Tag and collect city-matched partners first
-foreach ($cityMatched as $partner) {
-    $partner->city_matched = true;
-    $merged->put($partner->slug, $partner);
 }
 
-// Then tag and add distance-matched partners if not already in
-foreach ($distanceMatched as $partner) {
-    if (!$merged->has($partner->slug)) {
-        $partner->city_matched = false;
-        $merged->put($partner->slug, $partner);
-    }
-}
-
-// Reindex and sort so city-matched always on top
-$merged = $merged->values()->sortByDesc('city_matched')->values();
-
-    return $merged;
-}
 
 
     // public function getPartnersMapDetails($partnersGoogleMap)

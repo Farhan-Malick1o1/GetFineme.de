@@ -290,8 +290,11 @@ class FrontendController extends Controller
         return response()->json(['services' => $services]);
     }
 
-    public function non_register_shop_view(Request $request, $username, $categoryname = null, $cityname = null)
+    public function non_register_shop_view(Request $request, $username, $categoryname = null, $cityname = null,)
     {
+
+            $city = collect(request()->segments())->last(); // 'karachi'
+
         // // Partner-Daten abrufen
         // $partner = SeoNonRegisterPartners::where('slug', $username)->first();
 
@@ -337,7 +340,7 @@ class FrontendController extends Controller
         // }
 
         // 1. Fetch partner
-        $partner = SeoNonRegisterPartners::where('slug', $username)->first();
+        $partner = SeoNonRegisterPartners::where('slug', $username)->where('city', $city)->first();
 
         $searchCategory = null;
         $cat_id = null;
