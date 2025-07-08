@@ -197,29 +197,41 @@
 
         }
     </style>
+
+  @php
+use Stichoza\GoogleTranslate\GoogleTranslate;
+
+    $currentLocale = app()->getLocale();
+    $tr = new GoogleTranslate($currentLocale);
+
+    // dd($currentLocale);
+@endphp
     <section class="">
         <div class="container">
             <div class="row signupcontainer" id="signupSection">
                 <div class="col-12 col-lg-6 col-xl-6 p-0" data-aos="" data-aos-duration="1000" data-aos-delay="50">
                     <div class="p-5"
                         style="box-shadow: 0px 0px 30px 0px #ca9e3f1c; background: #ffff; border-radius: 10px 0px 0px 10px;">
+
                         <!-- Heading -->
                         <h3 class=" heading2">
-                            Sei ein Teil von FineMe
+                            {{ __('Be a part of FineMe') }}
                         </h3>
                         <p class="">
-                            Mehr Umsatz. Weniger Kosten.
+                            {{ __('More revenue. Less cost.') }}
                         </p>
+
                         <div class="">
                             <a class="btn btn googleBtn" href="{{ url('auth/google?role_name=partner') }}">
                                 <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png"
                                     style="margin-right: 5px;height:15px">
-                                <span>Mit Google anmelden</span>
+                                <span>{{ __('Sign up with Google') }}</span>
                             </a>
                         </div>
+
                         <div class="or-container">
                             <div class="line"></div>
-                            <span class="or-text"><strong>ODER</strong></span>
+                            <span class="or-text"><strong>{{ __('OR') }}</strong></span>
                             <div class="line"></div>
                         </div>
 
@@ -233,30 +245,31 @@
                             <div class="messages"></div>
 
                             <div class="form-group">
-                                <label>Vollständiger Name</label>
+                                <label>{{ __('Full Name') }}</label>
                                 <input type="hidden" name="role_name" value="partner">
                                 <input id="form_name" type="text" name="name" class="form-control"
-                                    placeholder="Gib deinen Namen ein" required="required">
+                                    placeholder="{{ __('Enter your name') }}" required="required">
                                 <div class="help-block with-errors name-error" style="display: none; color: red;"></div>
                             </div>
 
                             <div class="form-group">
-                                <label>E-Mail</label>
+                                <label>{{ __('Email') }}</label>
                                 <input id="form_email" type="email" name="email" class="form-control"
-                                    placeholder="Gib deine E-Mail ein" required="required">
+                                    placeholder="{{ __('Enter your email') }}" required="required">
                                 <div class="help-block with-errors email-error" style="display: none; color: red;"></div>
                             </div>
 
                             <div class="form-group">
-                                <label>Passwort eingeben</label>
+                                <label>{{ __('Enter Password') }}</label>
                                 <div class="input-with-icon">
                                     <input id="form_password" type="password" name="password" class="form-control"
-                                        placeholder="Gib dein Passwort ein" required="required">
+                                        placeholder="{{ __('Enter your password') }}" required="required">
                                     <i class="fas fa-eye toggle-password"
                                         onclick="togglePasswordVisibility('form_password')"></i>
                                 </div>
                                 <div class="help-block with-errors password-error" style="display: none; color: red;"></div>
                             </div>
+
                             <style>
                                 .input-with-icon {
                                     position: relative;
@@ -264,22 +277,18 @@
 
                                 .input-with-icon input {
                                     padding-right: 30px;
-                                    /* Space for the icon */
                                 }
 
                                 .input-with-icon i {
                                     position: absolute;
                                     right: 10px;
-                                    /* Distance from the right */
                                     top: 50%;
-                                    /* Center vertically */
                                     transform: translateY(-50%);
-                                    /* Adjust for perfect centering */
                                     cursor: pointer;
                                     color: #aaa;
-                                    /* Color of the icon */
                                 }
                             </style>
+
                             <script>
                                 function togglePasswordVisibility(inputId) {
                                     const inputField = document.getElementById(inputId);
@@ -296,107 +305,123 @@
                                     }
                                 }
                             </script>
+
                             <div class="form-group">
                                 <div class="remember-checkbox clearfix mb-5">
                                     <div class="custom-control custom-checkbox">
                                         <label class="custom-control-label" for="agree">
-                                            Mit deiner Anmeldung stimmst du unseren <a href="{{ url('terms') }}"
-                                                target="_blank" style="color: black">Servicebedingungen</a> und <a
-                                                href="{{ url('partner-agb') }}" target="_blank"
-                                                style="color: black">Datenschutzrichtlinien</a> zu.
+                                            {{ __('By signing up, you agree to our') }}
+                                            <a href="{{ url('terms') }}" target="_blank"
+                                                style="color: black">{{ __('Terms of Service') }}</a>
+                                            {{ __('and') }}
+                                            <a href="{{ url('partner-agb') }}" target="_blank"
+                                                style="color: black">{{ __('Privacy Policy') }}</a>.
                                         </label>
                                     </div>
                                     <div class="help-block with-errors agree-error"></div>
                                 </div>
                             </div>
-                            <button type="submit" class="btn btn-primary btn-block w-100" id="submit-btn">Jetzt kostenlos
-                                registrieren</button>
-                            <div id="email-error" class="error-message" style="display: none;">The email has already been
-                                taken.</div>
+
+                            <button type="submit" class="btn btn-primary btn-block w-100" id="submit-btn">
+                                {{ __('Register for free now') }}
+                            </button>
+
+                            <div id="email-error" class="error-message" style="display: none;">
+                                {{ __('The email has already been taken.') }}
+                            </div>
                         </form>
 
                         <div class="d-block mt-4 text-center">
-                            <span class="text-muted mr-1">Du hast bereits ein Konto?</span>
-                            <a href="{{ url('login') }}" style="text-decoration: none">Anmelden</a>
+                            <span class="text-muted mr-1">{{ __('Already have an account?') }}</span>
+                            <a href="{{ url('login') }}" style="text-decoration: none">{{ __('Log in') }}</a>
                         </div>
                     </div>
+
                 </div>
 
 
-                <div class=" col-12 col-lg-6 col-xl-6  RightBoxSignup">
-
-                    <div class=" p-5">
-                        <h3 class=" pb-4 fs-4">
-                            <span class="heading2 text-white">Nutze die Power der Künstlichen Intelligenz, um noch mehr zu
-                                erreichen!</span>
-                            {{-- <br>@lang('Then register now!') --}}
+                <div class="col-12 col-lg-6 col-xl-6 RightBoxSignup">
+                    <div class="p-5">
+                        <h3 class="pb-4 fs-4">
+                            <span class="heading2 text-white">
+                                {{ __('Use the power of artificial intelligence to achieve even more!') }}
+                            </span>
                         </h3>
                         <hr class="bg-light">
                         <div class="col-12" style="padding: 0px !important; font-size:18px">
-                            <h5 class="text-white">@lang('Your benefits') </h5>
+                            <h5 class="text-white">{{ __('Your benefits') }}</h5>
 
                             <div class="d-flex">
                                 <i class="fa-crown fas fs-6 p-1 text-primary"></i>
-                                <h6 class="pl-1 pb-2 text-light" style="font-size:18px">mehr Kunden durch das
-                                    Online-Buchungssystem</h6>
-                            </div>
-                            <div class="d-flex">
-                                <i class="fa-crown fas fs-6 p-1 text-primary"></i>
-                                <h6 class="pl-1 pb-2 text-light" style="font-size:18px">Sichtbarer werden mit KI-Marketing
+                                <h6 class="pl-1 pb-2 text-light" style="font-size:18px">
+                                    {{ __('More clients through the online booking system') }}
                                 </h6>
                             </div>
+
                             <div class="d-flex">
                                 <i class="fa-crown fas fs-6 p-1 text-primary"></i>
-                                <h6 class="pl-1 pb-2 text-light" style="font-size:18px">Deine eigene Mini-Webseite</h6>
-                            </div>
-                            <div class="d-flex">
-                                <i class="fa-crown fas fs-6 p-1 text-primary"></i>
-                                <h6 class="pl-1 pb-2 text-light" style="font-size:18px">24/7 Kundenservice – immer da
+                                <h6 class="pl-1 pb-2 text-light" style="font-size:18px">
+                                    {{ __('Become more visible with AI marketing') }}
                                 </h6>
                             </div>
+
                             <div class="d-flex">
                                 <i class="fa-crown fas fs-6 p-1 text-primary"></i>
-                                <h6 class="pl-1 pb-2 text-light" style="font-size:18px">Verdiene bei Stornierungen und
-                                    Anfahrt</h6>
-                            </div>
-                            <div class="d-flex">
-                                <i class="fa-crown fas fs-6 p-1 text-primary"></i>
-                                <h6 class="pl-1 pb-2 text-light" style="font-size:18px">Ziehe qualitätsbewusste Kunden an
+                                <h6 class="pl-1 pb-2 text-light" style="font-size:18px">
+                                    {{ __('Your own mini-website') }}
                                 </h6>
                             </div>
+
                             <div class="d-flex">
                                 <i class="fa-crown fas fs-6 p-1 text-primary"></i>
-                                <h6 class="pl-1 pb-2 text-light" style="font-size:18px">Terminanruf-Erinnerungsservice für
-                                    Deine Kunden! </h6>
+                                <h6 class="pl-1 pb-2 text-light" style="font-size:18px">
+                                    {{ __('24/7 customer service – always available') }}
+                                </h6>
                             </div>
 
+                            <div class="d-flex">
+                                <i class="fa-crown fas fs-6 p-1 text-primary"></i>
+                                <h6 class="pl-1 pb-2 text-light" style="font-size:18px">
+                                    {{ __('Earn from cancellations and travel fees') }}
+                                </h6>
+                            </div>
 
+                            <div class="d-flex">
+                                <i class="fa-crown fas fs-6 p-1 text-primary"></i>
+                                <h6 class="pl-1 pb-2 text-light" style="font-size:18px">
+                                    {{ __('Attract quality-conscious customers') }}
+                                </h6>
+                            </div>
 
+                            <div class="d-flex">
+                                <i class="fa-crown fas fs-6 p-1 text-primary"></i>
+                                <h6 class="pl-1 pb-2 text-light" style="font-size:18px">
+                                    {{ __('Appointment call reminder service for your clients!') }}
+                                </h6>
+                            </div>
                         </div>
+
                         <hr class="bg-light">
-                        <div class="row " style="margin-top: auto">
+                        <div class="row" style="margin-top: auto">
                             <div class="col-md-4">
                                 <h2 class="tenPlus">10.000+</h2>
                             </div>
-                            <div class="col-md-8 ">
-                                <div class="row pl-3" style="margin-top: 15px; ">
+                            <div class="col-md-8">
+                                <div class="row pl-3" style="margin-top: 15px;">
                                     <div class="col-12 text-white">
-                                        Beauty-Experten vertrauen
+                                        {{ __('Beauty experts already trust') }}
                                     </div>
                                 </div>
                                 <div class="row pl-3">
                                     <div class="col-12 text-white">
-                                        bereits auf unsere Plattform!
+                                        {{ __('our platform!') }}
                                     </div>
                                 </div>
                             </div>
                         </div>
-
-
                     </div>
-
-
                 </div>
+
 
             </div>
         </div>
@@ -407,7 +432,8 @@
         <div class="row">
             <div class="col-12 text-center">
                 <img src="{{ asset('frontend/images/partnership/union.svg') }}" class="brushHighFirstSec">
-                <span class="highlighted-text">Unser Einfacher <br> Registrierungsprozess</span>
+                <span class="highlighted-text">{{ __('Our Simple') }}</span><br>
+                <span class="highlighted-text">{{ __('Registration Process') }}</span>
             </div>
         </div>
         <div class="row mt-5">
@@ -415,13 +441,12 @@
                 <div class="feature-box">
                     <div class="feature-icon iconsOnHover">
                         <img src="{{ asset('frontend/images/partnership/profile.svg') }}" class="img1" alt="banner">
-
                     </div>
                     <div class="feature-title">
-                        Profil anlegen
+                        {{ __('Create Profile') }}
                     </div>
-                    <div class="feature-description ">
-                        Registriere dich in 2 Minuten und gib die wichtigsten Infos zu dir und deinem Service ein.
+                    <div class="feature-description">
+                        {{ __('Register in 2 minutes and enter the most important information about yourself and your service.') }}
                     </div>
                 </div>
             </div>
@@ -429,13 +454,12 @@
                 <div class="feature-box">
                     <div class="feature-icon iconsOnHover">
                         <img src="{{ asset('frontend/images/partnership/call.svg') }}" class="img1" alt="banner">
-
                     </div>
                     <div class="feature-title">
-                        Kontakt bestätigen
+                        {{ __('Confirm Contact') }}
                     </div>
-                    <div class="feature-description  ">
-                        Wir prüfen deine Infos und optimieren dein Profil, damit du bei Kunden perfekt ankommst!
+                    <div class="feature-description">
+                        {{ __('We check your information and optimize your profile to help you make a perfect impression on customers!') }}
                     </div>
                 </div>
             </div>
@@ -445,42 +469,42 @@
                         <img src="{{ asset('frontend/images/partnership/plane.svg') }}" class="img1" alt="banner">
                     </div>
                     <div class="feature-title">
-                        Loslegen
+                        {{ __('Get Started') }}
                     </div>
-                    <div class="feature-description  ">
-                        Aktiviere dein Profil und nimm deine ersten Buchungen entgegen – wir sorgen dafür, dass die
-                        richtigen Kunden dich finden.
+                    <div class="feature-description">
+                        {{ __('Activate your profile and accept your first bookings – we make sure the right customers find you.') }}
                     </div>
                 </div>
             </div>
         </div>
     </div>
+
     {{-- Video Section --}}
-    <div class="container-fluid bg-white conFluid ">
-        <div class="container conFluid ">
-            <div class="row ">
+    <div class="container-fluid bg-white conFluid">
+        <div class="container conFluid">
+            <div class="row">
                 <div class="col-12 text-center">
                     <div class="col-12 text-center">
                         <img src="{{ asset('frontend/images/partnership/union.svg') }}" class="brushHighVideo">
                         <span class="highlighted-text mt-5">
-                            So einfach, jeder <br>kann's
+                            {{ __('So simple, anyone can do it') }}
                         </span>
                     </div>
 
                     <p style="font-size: 15px;">
-                        Lass uns für dich arbeiten, während du dich auf das <br>Wesentliche konzentrierst.
+                        {{ __('Let us work for you while you focus on what really matters.') }}
                     </p>
                 </div>
             </div>
-            <div class="row justify-content-center ">
+            <div class="row justify-content-center">
                 <div class="col-lg-12 mt-5">
                     <div class="video_container">
                         <div class="video_overlay">
                             <a href="https://www.youtube.com/embed/LN50gIQlpu8?si=IpXl0DvWGz0Q-l7u" target="_blank"
                                 class="play_button">
                                 <img src="{{ asset('frontend/images/partnership/arrow-up-left.png') }}"
-                                    class="play_buttonArrow" alt=""><span class="text-white">Video
-                                    abspielen</span>
+                                    class="play_buttonArrow" alt="">
+                                <span class="text-white">{{ __('Play video') }}</span>
                             </a>
                         </div>
                         <iframe height="315" src="https://www.youtube.com/embed/LN50gIQlpu8?si=IpXl0DvWGz0Q-l7u"
@@ -490,80 +514,71 @@
                     </div>
                 </div>
             </div>
-
-
         </div>
     </div>
 
+
     {{-- Quote Section --}}
-    <div class="container-fluid bg-white conFluid ">
+    <div class="container-fluid bg-white conFluid">
         <div class="container containerQuote conFluid">
             <!-- Title Section -->
             <div class="quote-section">
                 <h1 class="quote-title">
-                    Entweder Du Gehst Mit Der Zeit <br>
-                    – Oder<span class="highlighted-textGehst">Du Gehst Mit Der</span>Zeit
+                    {{ __('Either you move with the times') }} <br>
+                    – {{ __('Or you go with the') }}<span class="highlighted-textGehst">{{ __('times') }}</span> 
                 </h1>
                 <p class="author">~ Carl Josef Neckermann</p>
             </div>
 
-
             <!-- Scrollable Statistics Section -->
-            <div class="scroll-container " id="statistics">
+            <div class="scroll-container" id="statistics">
                 <div class="stats-grid">
                     <div class="stat-item">
-                        <h2>5 Termine</h2>
-                        <p class="">Werden durchschnittlich pro Kunde gebucht, dank smarter KI-Empfehlungen.</p>
-                        {{-- <button class="stat-btn">Registrieren</button> --}}
+                        <h2>5 {{ __('appointments') }}</h2>
+                        <p>{{ __('Are booked on average per client, thanks to smart AI recommendations.') }}</p>
                     </div>
                     <div class="stat-item">
                         <h2>60 %</h2>
-                        <p class="">Die Buchungen geschehen außerhalb der regulären Öffnungszeiten – ideal
-                            für Flexibilität.</p>
-                        {{-- <button class="stat-btn">Registrieren</button> --}}
+                        <p>{{ __('Bookings occur outside regular business hours – ideal for flexibility.') }}</p>
                     </div>
                     <div class="stat-item">
                         <h2>+ 70 %</h2>
-                        <p class="">Mehr Kunden durch gezielte, KI-basierte Buchungsvorschläge.</p>
-                        {{-- <button class="stat-btn">Registrieren</button> --}}
+                        <p>{{ __('More clients through targeted, AI-powered booking suggestions.') }}</p>
                     </div>
                     <div class="stat-item">
                         <h2>+ 10.000</h2>
-                        <p class="">Beauty-Experten, die bereits auf FineMe aktiv sind.</p>
-                        {{-- <button class="stat-btn">Registrieren</button> --}}
+                        <p>{{ __('Beauty experts already active on FineMe.') }}</p>
                     </div>
                     <div class="stat-item">
                         <h2>7x</h2>
-                        <p class=" ">Weniger vergessene Termine dank Erinnerungsanrufen.</p>
-                        {{-- <button class="stat-btn">Registrieren</button> --}}
+                        <p>{{ __('Fewer missed appointments thanks to reminder calls.') }}</p>
                     </div>
                     <div class="stat-item">
                         <h2>&gt; 10M €</h2>
-                        <p class=" ">Umsatz Aus Gebuchten Beauty-Terminen Bei FineMe.</p>
-                        {{-- <button class="stat-btn">Registrieren</button> --}}
+                        <p>{{ __('Revenue from booked beauty appointments on FineMe.') }}</p>
                     </div>
                 </div>
             </div>
+
             <script>
                 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                     anchor.addEventListener('click', function(e) {
                         e.preventDefault();
-
                         document.querySelector(this.getAttribute('href')).scrollIntoView({
                             behavior: 'smooth'
                         });
                     });
                 });
             </script>
-
         </div>
     </div>
+
     {{-- Pricing Table --}}
     <div class="container-fluid bg-white conFluid">
         <div class="container containerQuote conFluid">
             <div class="row ">
                 <div class="col-12 text-center">
-                    <span class="highlighted-text mt-5">Pläne & Preise</span>
+                    <span class="highlighted-text mt-5">{{ __('Plans & Prices') }}</span>
                 </div>
             </div><br>
             <div class="row">
@@ -586,7 +601,7 @@
                 <nav class="custom-nav bg-white">
                     <div class="nav-container">
                         <div class="nav-left-section">
-                            <p style="color: #96989c">Preis in</p>
+                            <p style="color: #96989c">{{ __('Price in') }}</p>
                             <select class="currency-dropdown">
                                 <option value="eur">EUR</option>
                                 <option value="usd">USD</option>
@@ -594,9 +609,9 @@
                             </select>
                         </div>
                         <div class="nav-right-section">
-                            <button class="nav-btn nav-btn-monthly active">Monatlich zahlen</button>
-                            <button class="nav-btn nav-btn-yearly"><b>Jährlich zahlen</b> <span
-                                    class="yearly-discount">33% sparen</span></button>
+                            <button class="nav-btn nav-btn-monthly active">{{ __('Pay monthly') }}</button>
+                            <button class="nav-btn nav-btn-yearly"><b>{{ __('Pay yearly') }}</b> <span
+                                    class="yearly-discount">{{ __('Save 33%') }}</span></button>
                         </div>
                     </div>
                 </nav>
@@ -629,16 +644,11 @@
                                 <input type="hidden" class="plan_id" value="{{ $plan->id }}">
                                 <p class="plan-description ">
                                     @if ($plan->name == 'Free')
-                                        Perfekt für aufstrebende Beauty-Profis, die starten und ohne Risiko neue Kunden
-                                        gewinnen möchten.
+                                        {{ __('Perfect for emerging beauty professionals who want to start and gain new clients without risk.') }}
                                     @elseif ($plan->name == 'Business')
-                                        Ideal für etablierte Beauty-Experten, die ihre Reichweite vergrößern und ihren
-                                        Kundenstamm ausbauen wollen.
+                                        {{ __('Ideal for established beauty experts looking to expand their reach and grow their customer base.') }}
                                     @elseif ($plan->name == 'Enterprise')
-                                        Optimal für expandierende Studios und Beauty-Ketten, die maßgeschneiderte Lösungen
-                                        und maximale Flexibilität benötigen.
-                                    @else
-                                        <!-- Default description or fallback, if necessary -->
+                                        {{ __('Optimal for expanding studios and beauty chains needing custom solutions and maximum flexibility.') }}
                                     @endif
                                 </p>
                                 <div class="text-center">
@@ -696,7 +706,7 @@
                                         </span>
                                     </div>
 
-                                    <span id="durationText" class="per duration-text">/{{ __($plan->duration) }}</span>
+                                    <span id="durationText" class="per duration-text">/{{ $tr->translate($plan->duration) }}</span>
                                     <!-- This will change based on selected plan -->
                                 </div>
 
@@ -715,7 +725,7 @@
                                 </style>
 
                                 <p class="detail"></p>
-                                <button class="cta-button">Jetzt registrieren</button> <!-- Updated button -->
+                                <button class="cta-button">{{__('Register now')}}</button> <!-- Updated button -->
                                 <hr>
                                 <ul class="features">
                                     @if (count($description) > 0)
@@ -726,7 +736,7 @@
                                                         <img src="https://i.postimg.cc/ht7g996V/check.png">
                                                     </div>
                                                     <div style="flex: 1;">
-                                                        {{ $desc }}
+                                                        {{ $tr->translate($desc) }}
                                                     </div>
                                                 </div>
                                             </li>
@@ -879,230 +889,197 @@
     {{-- Comparison Section  --}}
     <div class="container-fluid bg-white conFluid">
         <section class="comparison-section container">
-            <div class="row">
-                <div class="col-12 text-center">
-                    <h2
-                        style="font-size: 57px;
-                        font-weight: bold;
-                        margin-bottom: 20px;">
-                        Es Ist Zeit Für Veränderung!
-                    </h2>
-                </div>
+        <div class="row">
+            <div class="col-12 text-center">
+                <h2 style="font-size: 57px; font-weight: bold; margin-bottom: 20px;">
+                    {{ __('Its time for a change!') }}
+                </h2>
             </div>
-            <div class="row">
-                <!-- Ohne FineMe Column -->
-                <div class="col-md-6 without-fineme">
-                    <div class="row">
-                        <div class="col-12 mb-4">
-                            <img src="{{ asset('frontend/images/partnership/cross.svg') }}" alt="">
-                        </div>
+        </div>
+        <div class="row">
+            <!-- Ohne FineMe Column -->
+            <div class="col-md-6 without-fineme">
+                <div class="row">
+                    <div class="col-12 mb-4">
+                        <img src="{{ asset('frontend/images/partnership/cross.svg') }}" alt="">
                     </div>
-                    <h4><i class="icon bi bi-x-circle-fill"></i> <b style="color: #8e8e8e;">Ohne FineMe</b></h4>
-                    <ul class="list-group">
-                        <!-- Erstes Element -->
-                        <li class="list-group-item">
-                            <div class="row">
-                                <div class="col-2">
-                                    <img src="{{ asset('frontend/images/partnership/Frame.svg') }}" alt="">
-                                </div>
-                                <div class="col-10">
-                                    <i class="bi bi-exclamation-triangle"></i> <b style="font-size: 21px;">Verpasste
-                                        Wachstumschancen</b>
-                                    <p class="descriptionOhne">Schwieriger, neue Kunden zu gewinnen und langfristig zu
-                                        binden.</p>
-                                </div>
-                            </div>
-                        </li>
-
-                        <!-- Zweites Element -->
-                        <li class="list-group-item">
-                            <div class="row">
-                                <div class="col-2">
-                                    <img src="{{ asset('frontend/images/partnership/Frame-4.svg') }}" alt="">
-                                </div>
-                                <div class="col-10">
-                                    <i class="bi bi-tools"></i> <b style="font-size: 18px;">Manuelle Verwaltung</b>
-                                    <p class="descriptionOhne">Zeitaufwändige Terminorganisation und Ressourcenplanung.</p>
-                                </div>
-                            </div>
-                        </li>
-
-                        <!-- Drittes Element -->
-                        <li class="list-group-item">
-                            <div class="row">
-                                <div class="col-2">
-                                    <img src="{{ asset('frontend/images/partnership/Frame-1.svg') }}" alt="">
-                                </div>
-                                <div class="col-10">
-                                    <i class="bi bi-link"></i> <b style="font-size: 21px;">Veraltete Tools</b>
-                                    <p class="descriptionOhne">Keine modernen Lösungen, um Kundenbedürfnisse optimal zu
-                                        erfüllen.</p>
-                                </div>
-                            </div>
-                        </li>
-
-                        <!-- Viertes Element -->
-                        <li class="list-group-item">
-                            <div class="row">
-                                <div class="col-2">
-                                    <img src="{{ asset('frontend/images/partnership/Frame-2.svg') }}" alt="">
-                                </div>
-                                <div class="col-10">
-                                    <i class="bi bi-slash-circle"></i> <b style="font-size: 21px;">Ineffizienz</b>
-                                    <p class="descriptionOhne">Keine Automatisierungen und Optimierungen, alles läuft
-                                        manuell.</p>
-                                </div>
-                            </div>
-                        </li>
-
-                        <!-- Fünftes Element -->
-                        <li class="list-group-item">
-                            <div class="row">
-                                <div class="col-2">
-                                    <img src="{{ asset('frontend/images/partnership/Frame-3.svg') }}" alt="">
-                                </div>
-                                <div class="col-10">
-                                    <i class="bi bi-x-octagon"></i> <b style="font-size: 21px;">Geringe Nachhaltigkeit</b>
-                                    <p class="descriptionOhne">Fokus auf umweltunfreundliche Prozesse und nachhaltige
-                                        Geschäftspraktiken.</p>
-                                </div>
-                            </div>
-                        </li>
-                    </ul>
                 </div>
-
-
-                <!-- Mit FineMe Column -->
-                <div class="col-md-6 with-fineme">
-                    <div class="row">
-                        <div class="col-12 mb-4">
-                            <img src="{{ asset('frontend/images/partnership/tick.svg') }}" alt="">
+                <h4><i class="icon bi bi-x-circle-fill"></i> <b style="color: #8e8e8e;">{{ __('Without FineMe') }}</b></h4>
+                <ul class="list-group">
+                    <li class="list-group-item">
+                        <div class="row">
+                            <div class="col-2">
+                                <img src="{{ asset('frontend/images/partnership/Frame.svg') }}" alt="">
+                            </div>
+                            <div class="col-10">
+                                <i class="bi bi-exclamation-triangle"></i>
+                                <b style="font-size: 21px;">{{ __('Missed growth opportunities') }}</b>
+                                <p class="descriptionOhne">{{ __('Difficult to acquire and retain new clients.') }}</p>
+                            </div>
                         </div>
+                    </li>
+                    <li class="list-group-item">
+                        <div class="row">
+                            <div class="col-2">
+                                <img src="{{ asset('frontend/images/partnership/Frame-4.svg') }}" alt="">
+                            </div>
+                            <div class="col-10">
+                                <i class="bi bi-tools"></i>
+                                <b style="font-size: 18px;">{{ __('Manual management') }}</b>
+                                <p class="descriptionOhne">{{ __('Time-consuming appointment and resource management.') }}</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="list-group-item">
+                        <div class="row">
+                            <div class="col-2">
+                                <img src="{{ asset('frontend/images/partnership/Frame-1.svg') }}" alt="">
+                            </div>
+                            <div class="col-10">
+                                <i class="bi bi-link"></i>
+                                <b style="font-size: 21px;">{{ __('Outdated tools') }}</b>
+                                <p class="descriptionOhne">{{ __('No modern solutions to meet customer needs effectively.') }}</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="list-group-item">
+                        <div class="row">
+                            <div class="col-2">
+                                <img src="{{ asset('frontend/images/partnership/Frame-2.svg') }}" alt="">
+                            </div>
+                            <div class="col-10">
+                                <i class="bi bi-slash-circle"></i>
+                                <b style="font-size: 21px;">{{ __('Inefficiency') }}</b>
+                                <p class="descriptionOhne">{{ __('No automation or optimization, everything is manual.') }}</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="list-group-item">
+                        <div class="row">
+                            <div class="col-2">
+                                <img src="{{ asset('frontend/images/partnership/Frame-3.svg') }}" alt="">
+                            </div>
+                            <div class="col-10">
+                                <i class="bi bi-x-octagon"></i>
+                                <b style="font-size: 21px;">{{ __('Low sustainability') }}</b>
+                                <p class="descriptionOhne">{{ __('Focus on non-eco-friendly processes and practices.') }}</p>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Mit FineMe Column -->
+            <div class="col-md-6 with-fineme">
+                <div class="row">
+                    <div class="col-12 mb-4">
+                        <img src="{{ asset('frontend/images/partnership/tick.svg') }}" alt="">
                     </div>
-                    <h4 class="text-primary"><i class="icon bi bi-check-circle-fill"></i> <b style="font-size: 21px;">Mit
-                            FineMe</b></h4>
-                    <ul class="list-group">
-                        <!-- Erstes Element -->
-                        <li class="list-group-item">
-                            <div class="row">
-                                <div class="col-2">
-                                    <img src="{{ asset('frontend/images/partnership/Frame5.svg') }}" alt="">
-                                </div>
-                                <div class="col-10">
-                                    <i class="bi bi-people"></i> <b style="font-size: 21px;">Zugriff auf mehr Kunden</b>
-                                    <p class="descriptionOhne">Die smarte Plattform erleichtert die Buchung und
-                                        Kundenverwaltung.</p>
-                                </div>
-                            </div>
-                        </li>
-
-                        <!-- Zweites Element -->
-                        <li class="list-group-item">
-                            <div class="row">
-                                <div class="col-2">
-                                    <img src="{{ asset('frontend/images/partnership/Frame-7.svg') }}" alt="">
-                                </div>
-                                <div class="col-10">
-                                    <i class="bi bi-arrow-repeat"></i> <b style="font-size: 21px;">Automatisierte
-                                        Prozesse</b>
-                                    <p class="descriptionOhne">Terminvereinbarungen und Abrechnungen laufen automatisch.
-                                    </p>
-                                </div>
-                            </div>
-                        </li>
-
-                        <!-- Drittes Element -->
-                        <li class="list-group-item">
-                            <div class="row">
-                                <div class="col-2">
-                                    <img src="{{ asset('frontend/images/partnership/Frame-6.svg') }}" alt="">
-                                </div>
-                                <div class="col-10">
-                                    <i class="bi bi-tools"></i> <b style="font-size: 21px;">Umfassende Tools</b>
-                                    <p class="descriptionOhne">KI-gestützte Funktionen optimieren deine Abläufe und sparen
-                                        Zeit.</p>
-                                </div>
-                            </div>
-                        </li>
-
-                        <!-- Viertes Element -->
-                        <li class="list-group-item">
-                            <div class="row">
-                                <div class="col-2">
-                                    <img src="{{ asset('frontend/images/partnership/Frame-9.svg') }}" alt="">
-                                </div>
-                                <div class="col-10">
-                                    <i class="bi bi-arrows-expand"></i> <b style="font-size: 21px;">Maximierte
-                                        Flexibilität</b>
-                                    <p class="descriptionOhne">Du sparst Zeit und konzentrierst dich auf das, was wirklich
-                                        zählt - deine Kunden.</p>
-                                </div>
-                            </div>
-                        </li>
-
-                        <!-- Fünftes Element -->
-                        <li class="list-group-item">
-                            <div class="row">
-                                <div class="col-2">
-                                    <img src="{{ asset('frontend/images/partnership/Frame-8.svg') }}" alt="">
-                                </div>
-                                <div class="col-10">
-                                    <i class="bi bi-recycle"></i> <b style="font-size: 21px;">Nachhaltige Lösungen</b>
-                                    <p class="descriptionOhne">Digitalisiere dein Geschäft für mehr Komfort und
-                                        Nachhaltigkeit.</p>
-                                </div>
-                            </div>
-                        </li>
-                    </ul>
                 </div>
-
+                <h4 class="text-primary"><i class="icon bi bi-check-circle-fill"></i>
+                    <b style="font-size: 21px;">{{ __('With FineMe') }}</b>
+                </h4>
+                <ul class="list-group">
+                    <li class="list-group-item">
+                        <div class="row">
+                            <div class="col-2">
+                                <img src="{{ asset('frontend/images/partnership/Frame5.svg') }}" alt="">
+                            </div>
+                            <div class="col-10">
+                                <i class="bi bi-people"></i>
+                                <b style="font-size: 21px;">{{ __('Access to more customers') }}</b>
+                                <p class="descriptionOhne">{{ __('The smart platform simplifies bookings and customer management.') }}</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="list-group-item">
+                        <div class="row">
+                            <div class="col-2">
+                                <img src="{{ asset('frontend/images/partnership/Frame-7.svg') }}" alt="">
+                            </div>
+                            <div class="col-10">
+                                <i class="bi bi-arrow-repeat"></i>
+                                <b style="font-size: 21px;">{{ __('Automated processes') }}</b>
+                                <p class="descriptionOhne">{{ __('Appointments and billing are handled automatically.') }}</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="list-group-item">
+                        <div class="row">
+                            <div class="col-2">
+                                <img src="{{ asset('frontend/images/partnership/Frame-6.svg') }}" alt="">
+                            </div>
+                            <div class="col-10">
+                                <i class="bi bi-tools"></i>
+                                <b style="font-size: 21px;">{{ __('Comprehensive tools') }}</b>
+                                <p class="descriptionOhne">{{ __('AI-powered tools optimize your workflow and save time.') }}</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="list-group-item">
+                        <div class="row">
+                            <div class="col-2">
+                                <img src="{{ asset('frontend/images/partnership/Frame-9.svg') }}" alt="">
+                            </div>
+                            <div class="col-10">
+                                <i class="bi bi-arrows-expand"></i>
+                                <b style="font-size: 21px;">{{ __('Maximum flexibility') }}</b>
+                                <p class="descriptionOhne">{{ __('Save time and focus on what really matters - your clients.') }}</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="list-group-item">
+                        <div class="row">
+                            <div class="col-2">
+                                <img src="{{ asset('frontend/images/partnership/Frame-8.svg') }}" alt="">
+                            </div>
+                            <div class="col-10">
+                                <i class="bi bi-recycle"></i>
+                                <b style="font-size: 21px;">{{ __('Sustainable solutions') }}</b>
+                                <p class="descriptionOhne">{{ __('Digitize your business for more convenience and sustainability.') }}</p>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
             </div>
+        </div>
 
-            <!-- Button Section -->
-            <div class="text-center mt-4">
-                <a href="{{ url('partner/register') }}" class="cta-button2">Jetzt registrieren</a>
-            </div>
-        </section>
+        <!-- Button Section -->
+        <div class="text-center mt-4">
+            <a href="{{ url('partner/register') }}" class="cta-button2">{{ __('Register now') }}</a>
+        </div>
+    </section>
     </div>
     {{-- World Section --}}
     <div class="container-fluid bg-white text-center">
         <section class="hero-sectionPartner container">
             <div class="row">
                 <div class="col-12 forPostion">
-                    <h1 class="forPostion">FineMe: Nachhaltigkeit<br>Für Salons <span class="highlighted-textWorld">Und
-                            Mobile</span><br>Beauty-Experten</h1>
+                    <h1 class="forPostion">
+                        {{ __('FineMe: Sustainability') }}<br>
+                        {{ __('For Salons') }} <span class="highlighted-textWorld">{{ __('And Mobile') }}</span><br>
+                        {{ __('Beauty Experts') }}
+                    </h1>
                 </div>
             </div>
             <div class="row mt-4">
-                <!-- Text Section --> <!-- Image Section -->
                 <div class="col-md-6 image-wrapper">
-                    <img src="{{ asset('frontend/images/partnership/worldcircle.svg') }}" alt="Earth"
-                        class="earth-image">
-                    <img src="{{ asset('frontend/images/partnership/comworld.svg') }}" alt="ComWorld"
-                        class="comworld-image">
+                    <img src="{{ asset('frontend/images/partnership/worldcircle.svg') }}" alt="Earth" class="earth-image">
+                    <img src="{{ asset('frontend/images/partnership/comworld.svg') }}" alt="ComWorld" class="comworld-image">
                 </div>
-
 
                 <div class="col-md-6">
                     <p class="description mt-5" style="margin-top: 60px; margin-left: 6%;">
-                        FineMe unterstützt dich und deine Salons oder mobilen Beauty-Dienstleister dabei, umweltfreundlicher
-                        und effizienter zu arbeiten.
-                        Mit unserem Nachhaltigkeits-Dashboard hast du alle CO2-Einsparungen im Blick und reduzierst deinen
-                        ökologischen Fußabdruck.
-                        Wir setzen auf umweltfreundliche Produkte und papierlose Prozesse, um Ressourcen zu schonen und
-                        gleichzeitig deine Effizienz zu steigern.
+                        {{ __('FineMe supports you and your salons or mobile beauty providers to work more sustainably and efficiently. With our sustainability dashboard, you can track all CO₂ savings and reduce your environmental footprint. We rely on eco-friendly products and paperless processes to conserve resources while boosting your efficiency.') }}
                     </p>
                     <p class="description" style="margin-left: 6%;">
-                        Durch intelligente Routenoptimierung für mobile Experten werden unnötige Fahrten vermieden.
-                        FineMe macht es dir einfach, dein Geschäft nachhaltig zu führen – egal, ob mobil oder stationär.
+                        {{ __('Thanks to intelligent route optimization for mobile experts, unnecessary trips are avoided. FineMe makes it easy to run your business sustainably – whether mobile or stationary.') }}
                     </p>
-
                 </div>
-
-
             </div>
         </section>
     </div>
+
     {{-- Demand Section --}}
     <div class="container-fluid bg-white text-center">
         <section class="demand-section container">
@@ -1194,7 +1171,8 @@
                 <div class="col-md-4" style="box-shadow: 0px 0px 1px 0px; border-radius:0px 10px 10px 0px;">
                     <div class="feature-box warum-item">
                         <div class="feature-icon iconsOnHover">
-                            <img src="{{ asset('frontend/images/partnership/msg.svg') }}" class="mb-4" alt="banner">
+                            <img src="{{ asset('frontend/images/partnership/msg.svg') }}" class="mb-4"
+                                alt="banner">
                         </div>
                         <div class="feature-title">
                             Kooperation

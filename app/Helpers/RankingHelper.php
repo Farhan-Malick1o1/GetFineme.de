@@ -134,89 +134,6 @@ class RankingHelper
     
         return $finalScore;
     }
-    // public static function calculateRankingScore($partner, $phase = 'initial_phase', $userLocation = null)
-    // {
-    //     $weights = config("ranking.$phase", []);
-    //     // \Log::info('Ranking Weights:', $weights);
-
-    //     $distanceWeight = $weights['distance_weight'] ?? 0;
-    //     $inquiryWeight = $weights['inquiry_weight'] ?? 0;
-    //     $rotationWeight = $weights['rotation_weight'] ?? 0;
-    //     $profileWeight = $weights['profile_weight'] ?? 0;
-    //     $premiumBoost = $weights['premium_boost'] ?? 1.0;
-    //     $distanceDecay = $weights['distance_decay'] ?? 0.05;
-
-    //     // Distance Factor
-    //     $distance = isset($partner->distance) ? $partner->distance : 0;
-    //     $distanceFactor = exp(-$distanceDecay * $distance);
-    //     // \Log::info('Distance Factor Calculation:', [
-    //     //     'distance' => $distance,
-    //     //     'distance_decay' => $distanceDecay,
-    //     //     'distance_factor' => $distanceFactor,
-    //     // ]);
-
-    //     // Inquiry Factor
-    //     $totalInquiries = ($partner->whatsapp_count ?? 0) + ($partner->call_count ?? 0);
-    //     $maxMonthlyInquiries = config('ranking.max_monthly_inquiries', 10);
-    //     $inquiryFactor = 1 - min($totalInquiries / $maxMonthlyInquiries, 1);
-    //     // \Log::info('Inquiry Factor Calculation:', [
-    //     //     'whatsapp_count' => $partner->whatsapp_count ?? 0,
-    //     //     'call_count' => $partner->call_count ?? 0,
-    //     //     'total_inquiries' => $totalInquiries,
-    //     //     'max_monthly_inquiries' => $maxMonthlyInquiries,
-    //     //     'inquiry_factor' => $inquiryFactor,
-    //     // ]);
-
-    //     // Rotation Factor
-    //     $impressionCount = $partner->impression_count ?? 0;
-    //     $maxRotationDays = $weights['max_rotation_days'] ?? 14;
-    //     $rotationFactor = $impressionCount > 0 ? ($impressionCount / $maxRotationDays) : 1.0;
-    //     // \Log::info('Rotation Factor Calculation:', [
-    //     //     'impression_count' => $impressionCount,
-    //     //     'max_rotation_days' => $maxRotationDays,
-    //     //     'rotation_factor' => $rotationFactor,
-    //     // ]);
-
-    //     // Profile Quality Factor
-    //     $profileQualityScore = $partner->profile_quality_score ?? 0;
-        
-
-    //     // Premium Multiplier (Check plan_subscriptions table)
-    //     $isPremium = DB::table('plan_subscriptions')
-    //         ->where('user_id', $partner->user_id)
-    //         ->where('status', 'captured')
-    //         ->exists();
-    //     $premiumMultiplier = $isPremium ? $premiumBoost : 1.0;
-    //     // \Log::info('Premium Multiplier Calculation:', [
-    //     //     'user_id' => $partner->user_id,
-    //     //     'is_premium' => $isPremium,
-    //     //     'premium_boost' => $premiumBoost,
-    //     //     'premium_multiplier' => $premiumMultiplier,
-    //     // ]);
-
-    //     // Final Score Calculation
-    //     $finalScore = (
-    //         ($distanceWeight * $distanceFactor) +
-    //         ($inquiryWeight * $inquiryFactor) +
-    //         ($rotationWeight * $rotationFactor) +
-    //         ($profileWeight * $profileQualityScore)
-    //     ) * $premiumMultiplier;
-
-    //     // \Log::info('Final Score Calculation:', [
-    //     //     'distance_weight' => $distanceWeight,
-    //     //     'distance_factor' => $distanceFactor,
-    //     //     'inquiry_weight' => $inquiryWeight,
-    //     //     'inquiry_factor' => $inquiryFactor,
-    //     //     'rotation_weight' => $rotationWeight,
-    //     //     'rotation_factor' => $rotationFactor,
-    //     //     'profile_weight' => $profileWeight,
-    //     //     'profile_quality_score' => $profileQualityScore,
-    //     //     'premium_multiplier' => $premiumMultiplier,
-    //     //     'final_score' => round($finalScore, 2),
-    //     // ]);
-
-    //     return round($finalScore, 2);
-    // }
     public static function calculateRankingScore($partner, $phase = 'initial_phase', $userLocation = null)
 {
     $weights = config("ranking.$phase", []);
@@ -285,16 +202,16 @@ class RankingHelper
         ($profileWeight * $profileQualityScore)
     ) * $premiumMultiplier;
 
-    // \Log::info('Partner Ranking:', [
-    //     'user_id' => $partner->user_id ?? null,
-    //     'distance' => $distance,
-    //     'distance_factor' => $distanceFactor,
-    //     'inquiry_factor' => $inquiryFactor,
-    //     'rotation_factor' => $rotationFactor,
-    //     'profile_quality_score' => $profileQualityScore,
-    //     'premium_multiplier' => $premiumMultiplier,
-    //     'ranking_score' => round($finalScore, 2)
-    // ]);
+    \Log::info('Partner Ranking:', [
+        'user_id' => $partner->user_id ?? null,
+        'distance' => $distance,
+        'distance_factor' => $distanceFactor,
+        'inquiry_factor' => $inquiryFactor,
+        'rotation_factor' => $rotationFactor,
+        'profile_quality_score' => $profileQualityScore,
+        'premium_multiplier' => $premiumMultiplier,
+        'ranking_score' => round($finalScore, 2)
+    ]);
 
     return round($finalScore, 2);
 }
