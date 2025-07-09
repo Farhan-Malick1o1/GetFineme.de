@@ -147,38 +147,71 @@ class RankingHelper
 
     $isNonRegistered = isset($partner->seo_partner) && $partner->seo_partner == 1;
 
+    // if ($isNonRegistered) {
+    //     // === LOGIC FOR NON-PARTNERS ===
+    //     $totalInquiries = ($partner->whatsapp_count ?? 0) + ($partner->call_count ?? 0);
+    //     $maxMonthlyInquiries = config('ranking.max_monthly_inquiries', 10);
+    //     $inquiryFactor = 1 - min($totalInquiries / $maxMonthlyInquiries, 1);
+
+    //     $impressionCount = $partner->impression_count ?? 0;
+    //     $maxRotationDays = $weights['max_rotation_days'] ?? 14;
+    //     $rotationFactor = $impressionCount > 0 ? ($impressionCount / $maxRotationDays) : 1.0;
+
+    //     $rankingScore = (
+    //         ($inquiryWeight * $inquiryFactor) +
+    //         ($rotationWeight * $rotationFactor)
+    //     );
+
+    //     \Log::info('Non-Partner Ranking:', [
+    //         'slug' => $partner->slug ?? null,
+    //         'inquiry_weight' => $inquiryWeight,
+    //         'rotation_weight' => $rotationWeight,
+    //         'inquiry_factor' => $inquiryFactor,
+    //         'rotation_factor' => $rotationFactor,
+    //         'ranking_score' => round($rankingScore, 2)
+    //     ]);
+
+    //     return round($rankingScore, 2);
+    // }
+
     if ($isNonRegistered) {
-        // === LOGIC FOR NON-PARTNERS ===
-        $totalInquiries = ($partner->whatsapp_count ?? 0) + ($partner->call_count ?? 0);
-        $maxMonthlyInquiries = config('ranking.max_monthly_inquiries', 10);
-        $inquiryFactor = 1 - min($totalInquiries / $maxMonthlyInquiries, 1);
+    // === LOGIC FOR NON-PARTNERS ===
 
-        $impressionCount = $partner->impression_count ?? 0;
-        $maxRotationDays = $weights['max_rotation_days'] ?? 14;
-        $rotationFactor = $impressionCount > 0 ? ($impressionCount / $maxRotationDays) : 1.0;
+    $distance = isset($partner->distance) ? $partner->distance : 0;
+    $distanceFactor = exp(-$distanceDecay * $distance); // same as registered
 
-        $rankingScore = (
-            ($inquiryWeight * $inquiryFactor) +
-            ($rotationWeight * $rotationFactor)
-        );
+    $totalInquiries = ($partner->whatsapp_count ?? 0) + ($partner->call_count ?? 0);
+    $maxMonthlyInquiries = config('ranking.max_monthly_inquiries', 10);
+    $inquiryFactor = 1 - min($totalInquiries / $maxMonthlyInquiries, 1);
 
-        // \Log::info('Non-Partner Ranking:', [
-        //     'slug' => $partner->slug ?? null,
-        //     'inquiry_weight' => $inquiryWeight,
-        //     'rotation_weight' => $rotationWeight,
-        //     'inquiry_factor' => $inquiryFactor,
-        //     'rotation_factor' => $rotationFactor,
-        //     'ranking_score' => round($rankingScore, 2)
-        // ]);
+    $impressionCount = $partner->impression_count ?? 0;
+    $maxRotationDays = $weights['max_rotation_days'] ?? 14;
+    $rotationFactor = $impressionCount > 0 ? ($impressionCount / $maxRotationDays) : 1.0;
 
-        return round($rankingScore, 2);
-    }
+    $rankingScore = (
+        ($distanceWeight * $distanceFactor) +      // ✅ newly added
+        ($inquiryWeight * $inquiryFactor) +
+        ($rotationWeight * $rotationFactor)
+    );
+
+    \Log::info('Non-Partner Ranking:', [
+        'slug' => $partner->slug ?? null,
+        'distance' => $distance,
+        'distance_factor' => $distanceFactor,
+        'inquiry_factor' => $inquiryFactor,
+        'rotation_factor' => $rotationFactor,
+        'ranking_score' => round($rankingScore, 2)
+    ]);
+
+    return round($rankingScore, 2);
+}
+
 
     // === LOGIC FOR REGISTERED PARTNERS ===
     $distance = isset($partner->distance) ? $partner->distance : 0;
     // $distanceFactor = exp(-$distanceDecay * $distance);
     $maxDistance = 20000; // 20km max distance score range
-$distanceFactor = max(0, 1 - ($distance / $maxDistance));
+    $distanceFactor = max(0, 1 - ($distance / $maxDistance));
 
     $totalInquiries = ($partner->whatsapp_count ?? 0) + ($partner->call_count ?? 0);
     $maxMonthlyInquiries = config('ranking.max_monthly_inquiries', 10);
@@ -204,16 +237,16 @@ $distanceFactor = max(0, 1 - ($distance / $maxDistance));
         ($profileWeight * $profileQualityScore)
     ) * $premiumMultiplier;
 
-    \Log::info('Partner Ranking:', [
-        'user_id' => $partner->user_id ?? null,
-        'distance' => $distance,
-        'distance_factor' => $distanceFactor,
-        'inquiry_factor' => $inquiryFactor,
-        'rotation_factor' => $rotationFactor,
-        'profile_quality_score' => $profileQualityScore,
-        'premium_multiplier' => $premiumMultiplier,
-        'ranking_score' => round($finalScore, 2)
-    ]);
+    // \Log::info('Partner Ranking:', [
+    //     'user_id' => $partner->user_id ?? null,
+    //     'distance' => $distance,
+    //     'distance_factor' => $distanceFactor,
+    //     'inquiry_factor' => $inquiryFactor,
+    //     'rotation_factor' => $rotationFactor,
+    //     'profile_quality_score' => $profileQualityScore,
+    //     'premium_multiplier' => $premiumMultiplier,
+    //     'ranking_score' => round($finalScore, 2)
+    // ]);
 
     return round($finalScore, 2);
 }

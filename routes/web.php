@@ -598,14 +598,15 @@ function getCoordinatesByGoogleUsingCity($cityName)
 
 
 Route::get('/update-city', function () {
-    $cities = DB::table('seo_cities_categories')
+
+    $cities = DB::table('seo_non_register_partners')
         ->where(function ($query) {
             $query->whereNull('latitude')
                   ->orWhereNull('longitude')
                   ->orWhere('latitude', '')
                   ->orWhere('longitude', '');
         })
-        ->limit(100)
+        ->limit(2)
         ->get();
 
     $updated = 0;
@@ -614,7 +615,7 @@ Route::get('/update-city', function () {
         $coordinates = getCoordinatesByNominatimUsingCity($city->city);
 
         if ($coordinates) {
-            DB::table('seo_cities_categories')
+            DB::table('seo_non_register_partners')
                 ->where('id', $city->id)
                 ->update([
                     'latitude' => $coordinates['latitude'],

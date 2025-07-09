@@ -689,30 +689,47 @@ $nearbyCities = SeoCategories::select('*', DB::raw("
 
                     return $partner;
                 });
+                // return dd($combined);
+               $combined = $combined->sort(function ($a, $b) {
+    // First by ranking_score (DESC)
+    if ($a['ranking_score'] != $b['ranking_score']) {
+        return $b['ranking_score'] <=> $a['ranking_score'];
+    }
 
-             $combined = $combined
-    ->sortByDesc('ranking_score') // First, sort by ranking_score
-    ->sortByDesc(function ($item) {
-        return $item['is_premium'] ?? 0; // Then move all premium = 1 to the top
-    })
-    ->values();
+    // Then by is_premium (DESC)
+    if (($a['is_premium'] ?? 0) != ($b['is_premium'] ?? 0)) {
+        return ($b['is_premium'] ?? 0) <=> ($a['is_premium'] ?? 0);
+    }
+
+    // Finally by distance (ASC)
+    return $a['distance'] <=> $b['distance'];
+})->values();
+
+
+            //  $partnersOnly = $combined->where('is_partner', 1)
+            //         ->sortByDesc(function ($item) {
+            //             return $item['ranking_score'] ?? 0;
+            //         })
+            //         ->sortByDesc(function ($item) {
+            //             return $item['is_premium'] ?? 0;
+            //         });
+                    
+            //     $nonPartnersOnly = $combined->where('is_partner', 0)
+            //         ->sortBy(function ($item) {
+            //             return $item['distance'] ?? PHP_INT_MAX;
+            //         });
+            //         return dd($partnersOnly);
+            //     $finalCombined = $partnersOnly->merge($nonPartnersOnly)->values();
+
+                // return dd($finalCombined);
+
+                // return dd($combined);
                 // Limit non-registered partners to 5
                 $partnersOnly = $combined->where('is_partner', 1);
                 $nonPartnersOnly = $combined->where('is_partner', 0);  // Limit non-registered partners to 5
 
                 // Merge partners and limited non-registered partners
                 $finalCombined = $partnersOnly->merge($nonPartnersOnly);
-
-                // Log combined partners after ranking and increment impression counts for both
-                // foreach ($finalCombined as $partner) {
-                //     if ($partner['is_partner']) {
-                //         \DB::table('partners')->where('user_id', $partner['user_id'])->increment('impression_count');
-                //         // \Log::info("Impression incremented: Registered Partner => {$partner['user_id']}");
-                //     } else {
-                //         \DB::table('seo_non_register_partners')->where('latitude', $partner['latitude'])->increment('impression_count');
-                //         // \Log::info("Impression incremented: Non-Partner => {$partner['slug']}");
-                //     }
-                // }
 
                 $perPage = 9;
                 $currentPage = \Illuminate\Pagination\LengthAwarePaginator::resolveCurrentPage();
@@ -731,18 +748,18 @@ $nearbyCities = SeoCategories::select('*', DB::raw("
                 // \Log::info("Total Combined Partners After Ranking: " . $totalCount);
                 // Render the view with the paginated combined partners
                foreach ($currentItems as $partner) {
-    if (!empty($partner['is_partner']) && $partner['is_partner'] == 1) {
+                    if (!empty($partner['is_partner']) && $partner['is_partner'] == 1) {
 
-        \DB::table('partners')
-            ->where('user_id', $partner['user_id'])
-            ->increment('impression_count');
-    } else {
+                        \DB::table('partners')
+                            ->where('user_id', $partner['user_id'])
+                            ->increment('impression_count');
+                    } else {
 
-        \DB::table('seo_non_register_partners')
-            ->where('id', $partner['user_id'])
-            ->increment('impression_count');
-    }
-}
+                        \DB::table('seo_non_register_partners')
+                            ->where('id', $partner['user_id'])
+                            ->increment('impression_count');
+                    }
+                }
 
                 $view = view('includes.search-combine-partners-list', [
                     'partners' => $paginatedCombinedPartners,
@@ -907,12 +924,17 @@ $nearbyCities = SeoCategories::select('*', DB::raw("
     ->when($city, fn($q) =>
         $q->whereRaw('LOWER(city) = ?', [strtolower($city)])
     )
-    ->orderBy('distance')
-    ->get()
-    ->map(function ($item) {
-    $item->is_premium = 0;
-    return $item;
-});
+        // Add these lines to exclude null or empty lat/lng
+        ->whereNotNull('latitude')
+        ->whereNotNull('longitude')
+        ->where('latitude', '!=', '')
+        ->where('longitude', '!=', '')
+            ->orderBy('distance')
+            ->get()
+            ->map(function ($item) {
+            $item->is_premium = 0;
+            return $item;
+        });
 
       return   $merged = $merged->merge($nonRegistered);
 

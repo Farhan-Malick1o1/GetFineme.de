@@ -335,7 +335,8 @@
                             <a href="{{ url('salon-non-partners/' . $nearbyPartner->slug) }}"
                                 class="text-decoration-none">
                                 <!-- If cover_photo exists, use that, otherwise use the random image -->
-                                <img src="{{ $nearbyPartner->image_url ?? asset('/frontend/PartnersPage/' . $random_image) }}"
+                                {{-- <img src="{{ $nearbyPartner->image_url ?? asset('/frontend/PartnersPage/' . $random_image) }}" --}}
+                                <img src="{{ $nearbyPartner->image_url ?? $image_path }}" style="object-fit: scale-down;"
                                     alt="{{ $nearbyPartner->username }}" class="mb-2 card-img">
                             </a>
 
