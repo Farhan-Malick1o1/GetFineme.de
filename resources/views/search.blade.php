@@ -530,7 +530,7 @@
                                              @foreach ($chunk as $largest_city)
                                                  <?php
                                                  $cleanUrl = str_replace(['https://getfineme.com', 'https://fineme.de'], '', $largest_city->url);
-                                                 
+
                                                  // Check and replace 'mobiler-friseure' with 'mobiler-friseur'
                                                  if (strpos($cleanUrl, 'mobiler-friseure') !== false) {
                                                      $cleanUrl = str_replace('mobiler-friseure', 'mobiler-friseur', $cleanUrl);
@@ -565,7 +565,7 @@
                                                  <li>
                                                      <?php
                                                      $cleanUrl = str_replace(['https://getfineme.com', 'https://fineme.de'], '', $Nearby_city->url);
-                                                     
+
                                                      // Fix the spelling if 'mobiler-friseure' is found
                                                      if (strpos($cleanUrl, 'mobiler-friseure') !== false) {
                                                          $cleanUrl = str_replace('mobiler-friseure', 'mobiler-friseur', $cleanUrl);
@@ -1157,7 +1157,7 @@
                      if (response.data.partnersdata) {
 
                          window.partnersDataForMap = response.data.partnersdata; // Save globally for mobile map
-                         //  setMap(centerLatlng, response.data.partnersdata); 
+                         //  setMap(centerLatlng, response.data.partnersdata);
                          setTimeout(() => {
                             //  console.log("Calling setMap for page:", page, response.data.partnersdata);
                              setMap(centerLatlng, response.data.partnersdata);
@@ -1173,16 +1173,17 @@
                  console.error(error);
              }
          }
-         $(document).on('click', '.pagination a', function(e) {
-             e.preventDefault();
-             var url = $(this).attr('href');
-             var page = url.split('page=')[1];
-             console.log("Pagination clicked. Page:", page); // ✅
+        //  $(document).on('click', '.pagination a', function(e) {
+        //      e.preventDefault();
+        //      var url = $(this).attr('href');
+        //      var page = url.split('page=')[1];
+        //      console.log("Pagination clicked. Page:", page); // ✅
 
-             if (page) {
-                 getAjaxPosts(page);
-             }
-         });
+        //      if (page) {
+        //          getAjaxPosts(page);
+        //      }
+        //  });
+
      </script>
 
      <script>

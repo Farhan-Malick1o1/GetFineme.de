@@ -727,6 +727,21 @@ $nearbyCities = SeoCategories::select('*', DB::raw("
                 // Log the total number of combined partners
                 // \Log::info("Total Combined Partners After Ranking: " . $totalCount);
                 // Render the view with the paginated combined partners
+
+               foreach ($currentItems as $partner) {
+    if (!empty($partner['is_partner']) && $partner['is_partner'] == 1) {
+
+        \DB::table('partners')
+            ->where('user_id', $partner['user_id'])
+            ->increment('impression_count');
+    } else {
+
+        \DB::table('seo_non_register_partners')
+            ->where('id', $partner['user_id'])
+            ->increment('impression_count');
+    }
+}
+
                 $view = view('includes.search-combine-partners-list', [
                     'partners' => $paginatedCombinedPartners,
                     'totalCount' => $totalCount,
@@ -866,9 +881,9 @@ $nearbyCities = SeoCategories::select('*', DB::raw("
     $lat = $request->latitude;
     $lng = $request->longitude;
     $merged = collect(); // Initialize empty collection
-    
+
     $nonRegistered= SeoNonRegisterPartners::select([
-        'username','city' ,'whatsapp_count', 'call_count', 'image_url', 'impression_count',
+        'username','city','whatsapp_count', 'call_count', 'image_url', 'impression_count',
         'is_verified_partner', 'id as user_id', 'cover_photo', 'shop_name', 'slug',
         'address', 'latitude', 'longitude', 'google_ratings', 'google_total_user_rate',
         'main_category_id', 'main_category_name', 'minimum_booking_price', 'service_for',
