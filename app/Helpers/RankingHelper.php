@@ -176,7 +176,9 @@ class RankingHelper
 
     // === LOGIC FOR REGISTERED PARTNERS ===
     $distance = isset($partner->distance) ? $partner->distance : 0;
-    $distanceFactor = exp(-$distanceDecay * $distance);
+    // $distanceFactor = exp(-$distanceDecay * $distance);
+    $maxDistance = 20000; // 20km max distance score range
+$distanceFactor = max(0, 1 - ($distance / $maxDistance));
 
     $totalInquiries = ($partner->whatsapp_count ?? 0) + ($partner->call_count ?? 0);
     $maxMonthlyInquiries = config('ranking.max_monthly_inquiries', 10);
@@ -216,107 +218,107 @@ class RankingHelper
     return round($finalScore, 2);
 }
 
-    public static function calculateDistance($provider, $userLocation)
-    {
-        // Log the user location for debugging
-        \Log::info('Calculating distance with user location:', $userLocation);
+    // public static function calculateDistance($provider, $userLocation)
+    // {
+    //     // Log the user location for debugging
+    //     \Log::info('Calculating distance with user location:', $userLocation);
 
-        $earthRadius = 6371; // Radius of Earth in km
+    //     $earthRadius = 6371; // Radius of Earth in km
 
-        // Get latitude and longitude of the provider
-        $lat1 = deg2rad($provider->latitude);
-        $lon1 = deg2rad($provider->longitude);
+    //     // Get latitude and longitude of the provider
+    //     $lat1 = deg2rad($provider->latitude);
+    //     $lon1 = deg2rad($provider->longitude);
 
-        // Get latitude and longitude of the user
-        $lat2 = deg2rad($userLocation['latitude']);
-        $lon2 = deg2rad($userLocation['longitude']);
+    //     // Get latitude and longitude of the user
+    //     $lat2 = deg2rad($userLocation['latitude']);
+    //     $lon2 = deg2rad($userLocation['longitude']);
 
-        // Calculate the differences
-        $dLat = $lat2 - $lat1;
-        $dLon = $lon2 - $lon1;
+    //     // Calculate the differences
+    //     $dLat = $lat2 - $lat1;
+    //     $dLon = $lon2 - $lon1;
 
-        // Apply the Haversine formula
-        $a = sin($dLat / 2) * sin($dLat / 2) +
-             cos($lat1) * cos($lat2) *
-             sin($dLon / 2) * sin($dLon / 2);
+    //     // Apply the Haversine formula
+    //     $a = sin($dLat / 2) * sin($dLat / 2) +
+    //          cos($lat1) * cos($lat2) *
+    //          sin($dLon / 2) * sin($dLon / 2);
 
-        $c = 2 * atan2(sqrt($a), sqrt(1 - $a));
+    //     $c = 2 * atan2(sqrt($a), sqrt(1 - $a));
 
-        // Distance in km
-        return $earthRadius * $c;
-    }
-    public static function calculateProviderScore($provider, $userLocation, $phase = 'initial')
-    {
-        // Fetch configuration for the given phase with defaults
-        $config = config("ranking.{$phase}_phase", [
-            'distance_weight' => 0.5,
-            'inquiry_weight' => 0.3,
-            'rotation_weight' => 0.2,
-            'profile_weight' => 0.2,
-            'premium_boost' => 1.0,
-            'distance_decay' => 0.05,
-            'max_rotation_days' => 14,
-        ]);
+    //     // Distance in km
+    //     return $earthRadius * $c;
+    // }
+    // public static function calculateProviderScore($provider, $userLocation, $phase = 'initial')
+    // {
+    //     // Fetch configuration for the given phase with defaults
+    //     $config = config("ranking.{$phase}_phase", [
+    //         'distance_weight' => 0.5,
+    //         'inquiry_weight' => 0.3,
+    //         'rotation_weight' => 0.2,
+    //         'profile_weight' => 0.2,
+    //         'premium_boost' => 1.0,
+    //         'distance_decay' => 0.05,
+    //         'max_rotation_days' => 14,
+    //     ]);
 
-        // Validate configuration keys
-        $distanceWeight = $config['distance_weight'] ?? 0.5;
-        $inquiryWeight = $config['inquiry_weight'] ?? 0.3;
-        $rotationWeight = $config['rotation_weight'] ?? 0.2;
-        $profileWeight = $config['profile_weight'] ?? 0.2;
-        $premiumBoost = $config['premium_boost'] ?? 1.0;
-        $distanceDecay = $config['distance_decay'] ?? 0.05;
-        $maxRotationDays = $config['max_rotation_days'] ?? 14;
+    //     // Validate configuration keys
+    //     $distanceWeight = $config['distance_weight'] ?? 0.5;
+    //     $inquiryWeight = $config['inquiry_weight'] ?? 0.3;
+    //     $rotationWeight = $config['rotation_weight'] ?? 0.2;
+    //     $profileWeight = $config['profile_weight'] ?? 0.2;
+    //     $premiumBoost = $config['premium_boost'] ?? 1.0;
+    //     $distanceDecay = $config['distance_decay'] ?? 0.05;
+    //     $maxRotationDays = $config['max_rotation_days'] ?? 14;
 
-        // Profile Quality Score
-        $profileQualityScore = $provider->profile_quality_score ?? 0;
+    //     // Profile Quality Score
+    //     $profileQualityScore = $provider->profile_quality_score ?? 0;
 
-        // Monthly Inquiries
-        $whatsappCount = $provider->whatsapp_count ?? 0;
-        $callCount = $provider->call_count ?? 0;
-        $totalInquiries = $whatsappCount + $callCount;
-        $inquiryFactor = 1 - min($totalInquiries / config('ranking.max_monthly_inquiries', 10), 1);
+    //     // Monthly Inquiries
+    //     $whatsappCount = $provider->whatsapp_count ?? 0;
+    //     $callCount = $provider->call_count ?? 0;
+    //     $totalInquiries = $whatsappCount + $callCount;
+    //     $inquiryFactor = 1 - min($totalInquiries / config('ranking.max_monthly_inquiries', 10), 1);
 
-        // Rotation Factor
-        $impressionCount = $provider->impression_count ?? 0;
-        $rotationFactor = $impressionCount > 0 ? ($impressionCount / $maxRotationDays) : 1.0;
+    //     // Rotation Factor
+    //     $impressionCount = $provider->impression_count ?? 0;
+    //     $rotationFactor = $impressionCount > 0 ? ($impressionCount / $maxRotationDays) : 1.0;
 
-        // Premium Multiplier
-        $premiumMultiplier = $provider->is_premium ? $premiumBoost : 1.0;
+    //     // Premium Multiplier
+    //     $premiumMultiplier = $provider->is_premium ? $premiumBoost : 1.0;
 
-        // Distance Factor
-        $distance = $provider->distance ?? 0;
-        $distanceFactor = exp(-$distanceDecay * $distance);
+    //     // Distance Factor
+    //     $distance = $provider->distance ?? 0;
+    //     $distanceFactor = exp(-$distanceDecay * $distance);
 
-        // Final Score Calculation
-        $finalScore = (
-            ($distanceWeight * $distanceFactor) +
-            ($inquiryWeight * $inquiryFactor) +
-            ($rotationWeight * $rotationFactor) +
-            ($profileWeight * $profileQualityScore)
-        ) * $premiumMultiplier;
+    //     // Final Score Calculation
+    //     $finalScore = (
+    //         ($distanceWeight * $distanceFactor) +
+    //         ($inquiryWeight * $inquiryFactor) +
+    //         ($rotationWeight * $rotationFactor) +
+    //         ($profileWeight * $profileQualityScore)
+    //     ) * $premiumMultiplier;
 
-        // Log the calculations for debugging
-        \Log::info('RankingHelper::calculateProviderScore Calculations', [
-            'provider_id' => $provider->user_id ?? null,
-            'profile_quality_score' => $profileQualityScore,
-            'monthly_inquiries' => [
-                'whatsapp_count' => $whatsappCount,
-                'call_count' => $callCount,
-                'total' => $totalInquiries,
-            ],
-            'inquiry_factor' => $inquiryFactor,
-            'rotation_factor' => [
-                'impression_count' => $impressionCount,
-                'rotation_factor' => $rotationFactor,
-            ],
-            'premium_multiplier' => [
-                'is_premium' => $provider->is_premium ?? 0,
-                'multiplier' => $premiumMultiplier,
-            ],
-            'final_score' => $finalScore,
-        ]);
+    //     // Log the calculations for debugging
+    //     \Log::info('RankingHelper::calculateProviderScore Calculations', [
+    //         'provider_id' => $provider->user_id ?? null,
+    //         'profile_quality_score' => $profileQualityScore,
+    //         'monthly_inquiries' => [
+    //             'whatsapp_count' => $whatsappCount,
+    //             'call_count' => $callCount,
+    //             'total' => $totalInquiries,
+    //         ],
+    //         'inquiry_factor' => $inquiryFactor,
+    //         'rotation_factor' => [
+    //             'impression_count' => $impressionCount,
+    //             'rotation_factor' => $rotationFactor,
+    //         ],
+    //         'premium_multiplier' => [
+    //             'is_premium' => $provider->is_premium ?? 0,
+    //             'multiplier' => $premiumMultiplier,
+    //         ],
+    //         'final_score' => $finalScore,
+    //     ]);
 
-        return $finalScore;
-    }
+    //     return $finalScore;
+    // }
 
 }

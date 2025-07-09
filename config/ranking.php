@@ -19,7 +19,7 @@ return [
         'rotation_weight' => 0.2,    // Rotation factor (wr)
         'profile_weight' => 0.2,     // Profile quality factor (wq)
         'premium_boost' => 1.3,      // Premium user multiplier
-        'distance_decay' => 0.05,    // Distance decay rate
+        'distance_decay' => 0.001,    // Distance decay rate
         'max_rotation_days' => 14,   // Maximum rotation period (R)
     ],
     
