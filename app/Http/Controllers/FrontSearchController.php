@@ -690,9 +690,12 @@ $nearbyCities = SeoCategories::select('*', DB::raw("
                     return $partner;
                 });
 
-                // Sort combined partners based on ranking score
-                $combined = $combined->sortByDesc('ranking_score')->values();
-
+             $combined = $combined
+    ->sortByDesc('ranking_score') // First, sort by ranking_score
+    ->sortByDesc(function ($item) {
+        return $item['is_premium'] ?? 0; // Then move all premium = 1 to the top
+    })
+    ->values();
                 // Limit non-registered partners to 5
                 $partnersOnly = $combined->where('is_partner', 1);
                 $nonPartnersOnly = $combined->where('is_partner', 0);  // Limit non-registered partners to 5
@@ -727,7 +730,6 @@ $nearbyCities = SeoCategories::select('*', DB::raw("
                 // Log the total number of combined partners
                 // \Log::info("Total Combined Partners After Ranking: " . $totalCount);
                 // Render the view with the paginated combined partners
-
                foreach ($currentItems as $partner) {
     if (!empty($partner['is_partner']) && $partner['is_partner'] == 1) {
 
@@ -787,7 +789,7 @@ $nearbyCities = SeoCategories::select('*', DB::raw("
 
 
         $partners = Partner::select([
-            'users.username', 'users.is_verified_partner', 'partners.user_id', 'partners.cover_photo', 'partners.shop_name', 'partners.slug', 'partners.address', 'partners.latitude', 'partners.longitude', 'partners.google_ratings', 'partners.google_total_user_rate',
+            'users.username', 'users.is_verified_partner','partners.is_premium' ,'partners.user_id', 'partners.cover_photo', 'partners.shop_name', 'partners.slug', 'partners.address', 'partners.latitude', 'partners.longitude', 'partners.google_ratings', 'partners.google_total_user_rate',
             'partners.category_id as main_category_id', 'partner_categories.name as main_category_name', 'partners.minimum_booking_price', 'partners.service_types as service_for',
             'partners.whatsapp_count',
             'partners.call_count',
@@ -906,8 +908,11 @@ $nearbyCities = SeoCategories::select('*', DB::raw("
         $q->whereRaw('LOWER(city) = ?', [strtolower($city)])
     )
     ->orderBy('distance')
-    ->get(); // ← Add get() if you want the data immediately
-
+    ->get()
+    ->map(function ($item) {
+    $item->is_premium = 0;
+    return $item;
+});
 
       return   $merged = $merged->merge($nonRegistered);
 
