@@ -81,8 +81,7 @@
      <section class="searchResult-wrapper" style="padding: 0px 0px 0px 0px;">
 
          <div class="row px-0 mx-0 partners-listing-page">
-             <input type="hidden" name="country_code" id="country_code" value="" />
-             <input type="hidden" name="country_name" id="country_name" value="" />
+
              <!-- Mobile Search Box (Initial View) -->
              <div class="d-sm-none d-block p-3 search-bg">
                  <!-- Search Input Box -->
@@ -190,8 +189,7 @@
                              <input type="text" class="form-control search-input" placeholder="26122, Oldenburg"
                                  id="SearchGoogleLocationMobile" value="{{ $loc ?? '' }}">
                          </div>
-                         <input type="hidden" name="country_code_mobile" id="country_code_mobile" value="" />
-                         <input type="hidden" name="country_name_mobile" id="country_name_mobile" value="" />
+
                      </div>
                  </form>
              </div>
@@ -1285,7 +1283,9 @@
                              $('#heading_h2').text('');
                              $('#long_text_h2').text('');
 
-                             var json_res = JSON.parse(response.seodata);
+                            //  var json_res = JSON.parse(response.seodata);
+                            var json_res = response.seodata;
+
                              // console.log("SEO Search Results : " + json_res);
                              $('#heading_h1').text(json_res.title_h1 || '');
                              $('#introduction_id').text(json_res.introduction || '');

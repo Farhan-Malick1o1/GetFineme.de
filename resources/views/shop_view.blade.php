@@ -1331,7 +1331,7 @@ $isLandline =
             </div>
         </div> --}}
         <div
-            class="position-fixed bottom-0 w-100 z-index-1 justify-content-center book_btn_section 
+            class="position-fixed bottom-0 w-100 z-index-1 justify-content-center book_btn_section
                 {{ count($cart_items) > 0 && $logged_userid !== null && $productsUserId !== $logged_userid ? 'book_btn_section_show' : '' }}">
 
             <div class="containerCart">

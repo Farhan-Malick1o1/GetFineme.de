@@ -575,6 +575,10 @@
                                     <input type="hidden" name="latitude" value="{{ $lat ?? '' }}" />
                                     <input type="hidden" name="longitude" value="{{ $long ?? '' }}" />
                                     <input type="hidden" name="city" id="cityid" value="{{ $city ?? '' }}" />
+                                    <input type="hidden" name="country_code_mobile" id="country_code_mobile" value="" />
+                                    <input type="hidden" name="country_name_mobile" id="country_name_mobile" value="" />
+                                       <input type="hidden" name="country_code" id="country_code" value="" />
+                                       <input type="hidden" name="country_name" id="country_name" value="" />
                                     <input type="hidden" id="category_id" name="category_id"
                                         value="{{ $cat_id ?? '' }}" />
                                     <input type="hidden" id="langSelect" value="de-DE">
