@@ -64,16 +64,16 @@
          }
 
          /* .badge-marker {
-                                    background-color: white;
-                                    width: 180px !important;
-                                    color: #333;
-                                    font-weight: 600;
-                                    text-align: center;
-                                    padding: 4px 10px;
-                                    border-radius: 12px;
-                                    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-                                    white-space: nowrap;
-                                } */
+                                        background-color: white;
+                                        width: 180px !important;
+                                        color: #333;
+                                        font-weight: 600;
+                                        text-align: center;
+                                        padding: 4px 10px;
+                                        border-radius: 12px;
+                                        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+                                        white-space: nowrap;
+                                    } */
      </style>
 
 
@@ -508,7 +508,7 @@
                      @php
                          // use Illuminate\Support\Str;
 
-                         $localeCode = request()->segment(1);
+                         $locale = request()->segment(1);
                      @endphp
 
                      <div class="mobile-bg d-sm-block d-none">
@@ -527,10 +527,10 @@
                                  @foreach ($largestCities->chunk(8) as $chunk)
                                      <div class="col-4 content-list">
                                          <ul class="p-0">
-                                             @foreach ($chunk as $largest_city)
+                                             {{-- @foreach ($chunk as $largest_city)
                                                  <?php
                                                  $cleanUrl = str_replace(['https://getfineme.com', 'https://fineme.de'], '', $largest_city->url);
-
+                                                 
                                                  // Check and replace 'mobiler-friseure' with 'mobiler-friseur'
                                                  if (strpos($cleanUrl, 'mobiler-friseure') !== false) {
                                                      $cleanUrl = str_replace('mobiler-friseure', 'mobiler-friseur', $cleanUrl);
@@ -541,8 +541,18 @@
                                                          {{ $largest_city->city }}
                                                      </a>
                                                  </li>
+                                             @endforeach --}}
+                                             @foreach ($chunk as $largest_City)
+                                                 @php
+                                                     $categorySlug = Str::slug($largest_City->category_name);
+                                                     $cityEncoded = rawurlencode($largest_City->city);
+                                                 @endphp
+                                                 <li>
+                                                     <a href="{{ url("/{$locale}/{$categorySlug}/{$cityEncoded}") }}">
+                                                         {{ $largest_City->city }}
+                                                     </a>
+                                                 </li>
                                              @endforeach
-
                                          </ul>
                                      </div>
                                  @endforeach
@@ -561,11 +571,11 @@
                                  @foreach ($nearbyCities->chunk(8) as $chunk)
                                      <div class="col-4 content-list">
                                          <ul class="p-0">
-                                             @foreach ($chunk as $Nearby_city)
+                                             {{-- @foreach ($chunk as $Nearby_city)
                                                  <li>
                                                      <?php
                                                      $cleanUrl = str_replace(['https://getfineme.com', 'https://fineme.de'], '', $Nearby_city->url);
-
+                                                     
                                                      // Fix the spelling if 'mobiler-friseure' is found
                                                      if (strpos($cleanUrl, 'mobiler-friseure') !== false) {
                                                          $cleanUrl = str_replace('mobiler-friseure', 'mobiler-friseur', $cleanUrl);
@@ -575,8 +585,18 @@
                                                          {{ $Nearby_city->city }}
                                                      </a>
                                                  </li>
+                                             @endforeach --}}
+                                             @foreach ($chunk as $Nearby_city)
+                                                 @php
+                                                     $categorySlug = Str::slug($Nearby_city->category_name);
+                                                     $cityEncoded = rawurlencode($Nearby_city->city);
+                                                 @endphp
+                                                 <li>
+                                                     <a href="{{ url("/{$locale}/{$categorySlug}/{$cityEncoded}") }}">
+                                                         {{ $Nearby_city->city }}
+                                                     </a>
+                                                 </li>
                                              @endforeach
-
                                          </ul>
                                      </div>
                                  @endforeach
@@ -621,7 +641,7 @@
                                          @foreach ($chunk as $largest_City)
                                              @php
                                                  $categorySlug = Str::slug($largest_City->category_name);
-                                                 $cityEncoded = urlencode($largest_City->city);
+                                                 $cityEncoded = rawurlencode($largest_City->city);
                                              @endphp
                                              <li>
                                                  <a href="{{ url("/{$locale}/{$categorySlug}/{$cityEncoded}") }}">
@@ -650,7 +670,7 @@
                                          @foreach ($chunk as $Nearby_city)
                                              @php
                                                  $categorySlug = Str::slug($Nearby_city->category_name);
-                                                 $cityEncoded = urlencode($Nearby_city->city);
+                                                 $cityEncoded = rawurlencode($Nearby_city->city);
                                              @endphp
                                              <li>
                                                  <a href="{{ url("/{$locale}/{$categorySlug}/{$cityEncoded}") }}">
@@ -1159,10 +1179,10 @@
                          window.partnersDataForMap = response.data.partnersdata; // Save globally for mobile map
                          //  setMap(centerLatlng, response.data.partnersdata);
                          setTimeout(() => {
-                            //  console.log("Calling setMap for page:", page, response.data.partnersdata);
+                             //  console.log("Calling setMap for page:", page, response.data.partnersdata);
                              setMap(centerLatlng, response.data.partnersdata);
                          }, 100);
-                        //  console.log("New partners for map:", response.data.partnersdata);
+                         //  console.log("New partners for map:", response.data.partnersdata);
 
                      }
 
@@ -1173,17 +1193,16 @@
                  console.error(error);
              }
          }
-        //  $(document).on('click', '.pagination a', function(e) {
-        //      e.preventDefault();
-        //      var url = $(this).attr('href');
-        //      var page = url.split('page=')[1];
-        //      console.log("Pagination clicked. Page:", page); // ✅
+         //  $(document).on('click', '.pagination a', function(e) {
+         //      e.preventDefault();
+         //      var url = $(this).attr('href');
+         //      var page = url.split('page=')[1];
+         //      console.log("Pagination clicked. Page:", page); // ✅
 
-        //      if (page) {
-        //          getAjaxPosts(page);
-        //      }
-        //  });
-
+         //      if (page) {
+         //          getAjaxPosts(page);
+         //      }
+         //  });
      </script>
 
      <script>
