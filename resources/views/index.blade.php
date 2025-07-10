@@ -1,10 +1,11 @@
 @php
-use Stichoza\GoogleTranslate\GoogleTranslate;
+    use Stichoza\GoogleTranslate\GoogleTranslate;
 
     $currentLocale = app()->getLocale();
     $tr = new GoogleTranslate($currentLocale);
 
     // dd($currentLocale);
+
 @endphp
 
 
@@ -83,12 +84,11 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
-    
-    .custom-input-group input{
-        width:260px !important;
-    }
-    
-    .withoutBGText {
+        .custom-input-group input {
+            width: 260px !important;
+        }
+
+        .withoutBGText {
             font-family: poppins;
             font-size: 3rem;
             font-weight: 550;
@@ -279,7 +279,7 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
     <link href="{{ asset('/frontend/css/index.css') }}?v={{ getOption('version') }}" rel="stylesheet" />
 
     {{-- Translation START --}}
-    
+
     {{-- Banner Section --}}
     <div class="container mt-5 mb-5">
         <div class="row">
@@ -330,8 +330,8 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                             </div>
                             <style>
                                 /* .custom-input-group {
-                                                                            width: fit-content;
-                                                                        } */
+                                                                                width: fit-content;
+                                                                            } */
 
                                 #langSelect {
                                     border: none;
@@ -395,8 +395,9 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                                 .bannerText {
                                     font-size: 32px !important;
                                 }
-                                .custom-input-group input{
-                                    width:100% !important;
+
+                                .custom-input-group input {
+                                    width: 100% !important;
                                 }
                             }
 
@@ -1300,6 +1301,14 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
         async></script>
 
     <script>
+        window.onload = function() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(showPosition, showError);
+            } else {
+                document.getElementById("SearchGoogleLocation").placeholder = "Geolocation not supported";
+            }
+        };
+
         function initMap() {
             currentLocation()
             //initAutocomplete()
@@ -1391,7 +1400,48 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
             //our action
             $('input[name="longitude"]').val(position.coords.longitude)
             $('input[name="latitude"]').val(position.coords.latitude)
+
+            const lat = position.coords.latitude;
+            const lng = position.coords.longitude;
+            document.getElementById("lat").value = lat;
+            document.getElementById("long").value = lng;
+
+            const latlng = new google.maps.LatLng(lat, lng);
+            const geocoder = new google.maps.Geocoder();
+
+            geocoder.geocode({
+                location: latlng
+            }, function(results, status) {
+                if (status === "OK" && results[0]) {
+                    const address = results[0].formatted_address;
+                    document.getElementById("SearchGoogleLocation").value = address;
+
+                    let city = '';
+                    let countryCode = '';
+                    let countryName = '';
+
+                    results[0].address_components.forEach(component => {
+                        if (component.types.includes('locality')) {
+                            city = component.long_name;
+                        }
+                        if (component.types.includes('country')) {
+                            countryCode = component.short_name;
+                            countryName = component.long_name;
+                        }
+                    });
+
+                    // Set hidden fields
+                    document.getElementById("city").value = city || "";
+                    document.getElementById("country_code").value = countryCode || "";
+                    document.getElementById("country_name").value = countryName || "";
+
+                } else {
+                    document.getElementById("SearchGoogleLocation").placeholder = "Address not found";
+                    console.error("Geocoding failed: " + status);
+                }
+            });
         }
+
 
         function getReverseGeocodingData(lat, lng) {
             var latlng = new google.maps.LatLng(parseFloat(lat), parseFloat(lng));

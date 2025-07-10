@@ -347,8 +347,17 @@
                                         In deiner Nähe
                                     </span>
                                 </div>
-                                <h6 class="fw-medium fs-sm mt-2 mb-1">{{ $nearbyPartner->username }}</h6>
-                                <p class="text-muted small mb-1">{{ $nearbyPartner->address }}</p>
+
+                                @php
+                                    $fullAddress = $nearbyPartner->address ?? '';
+                                    $streetPart = explode(',', $fullAddress)[0]; // Pehle comma tak
+                                    $streetWords = explode(' ', trim($streetPart)); // Space se split
+                                    $fullAddr = implode(' ', array_slice($streetWords, 0, 2)); // Pehle 2 lafz
+                                @endphp
+
+
+                                <h6 class="fw-medium fs-sm mt-2 mb-1">{{ \Illuminate\Support\str::limit($nearbyPartner->username, 20) }} </h6>
+                                <p class="text-muted small mb-1">{{ $fullAddr }}</p>
                                 <div class="card-footersa">
                                     <img src="{{ asset('/frontend/PartnersPage/icons/location.png') }}" alt="location">
                                     <span
