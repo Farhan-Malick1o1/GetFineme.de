@@ -306,7 +306,7 @@ $nearbyCities = collect();
     if ($current) {
 
         // dd($normalized_cat_slug , "=>" , $current->city, $localeSlug);
- if ($normalized_cat_slug == 'barbier') {
+    if ($normalized_cat_slug == 'barbier') {
         // Barbier ke liye search_vol nahi hai, toh city ke hisaab se top 24
         $largestCities = SeoCategories::where('category_name', $normalized_cat_slug)
             ->where(DB::raw("SUBSTRING_INDEX(SUBSTRING_INDEX(url, '/', 4), '/', -1)"), '=', $localeSlug)
@@ -659,7 +659,7 @@ $nearbyCities = SeoCategories::select('*', DB::raw("
 
                 // Re-fetch data for registered and non-registered partners
                 $partners = $this->registeredPartners($request)->get();
-                $nonRegisterPartners = $this->nonRegisterPartners($request);
+                $nonRegisterPartners = $this->nonRegisterPartners($request)->get();
 
                 // return $nonRegisterPartners;
 
@@ -691,38 +691,26 @@ $nearbyCities = SeoCategories::select('*', DB::raw("
                 });
                 // return dd($combined);
                $combined = $combined->sort(function ($a, $b) {
-    // First by ranking_score (DESC)
-    if ($a['ranking_score'] != $b['ranking_score']) {
-        return $b['ranking_score'] <=> $a['ranking_score'];
-    }
+                // First by ranking_score (DESC)
+                    if ($a['ranking_score'] != $b['ranking_score']) {
+                        return $b['ranking_score'] <=> $a['ranking_score'];
+                    }
 
-    // Then by is_premium (DESC)
-    if (($a['is_premium'] ?? 0) != ($b['is_premium'] ?? 0)) {
-        return ($b['is_premium'] ?? 0) <=> ($a['is_premium'] ?? 0);
-    }
+                    // Then by is_premium (DESC)
+                    if (($a['is_premium'] ?? 0) != ($b['is_premium'] ?? 0)) {
+                        return ($b['is_premium'] ?? 0) <=> ($a['is_premium'] ?? 0);
+                    }
 
-    // Finally by distance (ASC)
-    return $a['distance'] <=> $b['distance'];
-})->values();
-
-
-            //  $partnersOnly = $combined->where('is_partner', 1)
-            //         ->sortByDesc(function ($item) {
-            //             return $item['ranking_score'] ?? 0;
-            //         })
-            //         ->sortByDesc(function ($item) {
-            //             return $item['is_premium'] ?? 0;
-            //         });
-                    
-            //     $nonPartnersOnly = $combined->where('is_partner', 0)
-            //         ->sortBy(function ($item) {
-            //             return $item['distance'] ?? PHP_INT_MAX;
-            //         });
-            //         return dd($partnersOnly);
-            //     $finalCombined = $partnersOnly->merge($nonPartnersOnly)->values();
-
-                // return dd($finalCombined);
-
+                    // Finally by distance (ASC)
+                    return $a['distance'] <=> $b['distance'];
+                })->values();
+$top10Scores = $combined
+    ->pluck('ranking_score')
+    ->unique()
+    ->sortDesc()
+    ->take(10)
+    ->values()
+    ->all();
                 // return dd($combined);
                 // Limit non-registered partners to 5
                 $partnersOnly = $combined->where('is_partner', 1);
@@ -765,6 +753,7 @@ $nearbyCities = SeoCategories::select('*', DB::raw("
                     'partners' => $paginatedCombinedPartners,
                     'totalCount' => $totalCount,
                     'total' => $total,
+                    'top10Scores' => $top10Scores,
                 ])->render();
 
                 // Set pagination data
@@ -839,7 +828,7 @@ $nearbyCities = SeoCategories::select('*', DB::raw("
                     $query->having('distance', '<=', ((int)$request->max_distance * 1000));
                 } else {
                     // Log::info('Default max distance applied: 50km');
-                    $query->having('distance', '<=', 50000);
+                    $query->having('distance', '<=', 25000);
                 }
             }, function () {
                 // Log::info('Distance filter NOT applied');
@@ -894,51 +883,97 @@ $nearbyCities = SeoCategories::select('*', DB::raw("
         return $partners;
     }
 
-    public function nonRegisterPartners($request)
-{
-    $city = str_replace('-', ' ', $request->city ?? '');
-    $lat = $request->latitude;
-    $lng = $request->longitude;
-    $merged = collect(); // Initialize empty collection
+//     public function nonRegisterPartners($request)
+// {
+//     $city = str_replace('-', ' ', $request->city ?? '');
+//     $lat = $request->latitude;
+//     $lng = $request->longitude;
+//     $merged = collect(); // Initialize empty collection
 
-    $nonRegistered= SeoNonRegisterPartners::select([
-        'username','city','whatsapp_count', 'call_count', 'image_url', 'impression_count',
-        'is_verified_partner', 'id as user_id', 'cover_photo', 'shop_name', 'slug',
-        'address', 'latitude', 'longitude', 'google_ratings', 'google_total_user_rate',
-        'main_category_id', 'main_category_name', 'minimum_booking_price', 'service_for',
-        'total_reviews', 'average_ratings',
-        DB::raw("CASE WHEN is_self_service_provider = 1 THEN 'true' ELSE 'false' END as is_self_service_provider"),
-        DB::raw("1 as seo_partner"),
-        DB::raw("6371000 * acos(
-            cos(radians($lat)) * cos(radians(latitude)) *
-            cos(radians(longitude) - radians($lng)) +
-            sin(radians($lat)) * sin(radians(latitude))
-        ) AS distance")
-    ])
-    ->when($request->category_id && $request->category_id !== 'all', fn($q) =>
-        $q->where('main_category_id', $request->category_id)
-    )
-    ->when($request->is_self_service_provider, fn($q) =>
-        $q->where('is_self_service_provider', $request->is_self_service_provider)
-    )
-    ->when($city, fn($q) =>
-        $q->whereRaw('LOWER(city) = ?', [strtolower($city)])
-    )
-        // Add these lines to exclude null or empty lat/lng
-        ->whereNotNull('latitude')
-        ->whereNotNull('longitude')
-        ->where('latitude', '!=', '')
-        ->where('longitude', '!=', '')
-            ->orderBy('distance')
-            ->get()
-            ->map(function ($item) {
-            $item->is_premium = 0;
-            return $item;
-        });
+//     $nonRegistered= SeoNonRegisterPartners::select([
+//         'username','city','whatsapp_count', 'call_count', 'image_url', 'impression_count',
+//         'is_verified_partner', 'id as user_id', 'cover_photo', 'shop_name', 'slug',
+//         'address', 'latitude', 'longitude', 'google_ratings', 'google_total_user_rate',
+//         'main_category_id', 'main_category_name', 'minimum_booking_price', 'service_for',
+//         'total_reviews', 'average_ratings',
+//         DB::raw("CASE WHEN is_self_service_provider = 1 THEN 'true' ELSE 'false' END as is_self_service_provider"),
+//         DB::raw("1 as seo_partner"),
+//         DB::raw("6371000 * acos(
+//             cos(radians($lat)) * cos(radians(latitude)) *
+//             cos(radians(longitude) - radians($lng)) +
+//             sin(radians($lat)) * sin(radians(latitude))
+//         ) AS distance")
+//     ])
+    
+//     ->when($request->category_id && $request->category_id !== 'all', fn($q) =>
+//         $q->where('main_category_id', $request->category_id)
+//     )
+//     ->when($request->is_self_service_provider, fn($q) =>
+//         $q->where('is_self_service_provider', $request->is_self_service_provider)
+//     )
+//     ->when($city, fn($q) =>
+//         $q->whereRaw('LOWER(city) = ?', [strtolower($city)])
+//     )
+//         // Add these lines to exclude null or empty lat/lng
+//         ->whereNotNull('latitude')
+//         ->whereNotNull('longitude')
+//         ->where('latitude', '!=', '')
+//         ->where('longitude', '!=', '')
+//             ->orderBy('distance')
+//             ->get()
+//             ->map(function ($item) {
+//             $item->is_premium = 0;
+//             return $item;
+//         });
+        
+//         return $merged = $merged
+//     ->merge($nonRegistered)
+//     ->unique('address')
+//     ->values();
 
-      return   $merged = $merged->merge($nonRegistered);
+//     //   return   $merged = $merged->merge($nonRegistered);
+      
 
-}
+// }
+
+ public function nonRegisterPartners($request)
+    {
+
+        $nonRegisterPartners = SeoNonRegisterPartners::select([
+             'username','city','whatsapp_count', 'call_count', 'image_url', 'impression_count',
+                'is_verified_partner', 'id as user_id', 'cover_photo', 'shop_name', 'slug',
+                'address', 'latitude', 'longitude', 'google_ratings', 'google_total_user_rate',
+                'main_category_id', 'main_category_name', 'minimum_booking_price', 'service_for',
+                'total_reviews', 'average_ratings',
+            DB::raw("(CASE WHEN is_self_service_provider = '1' THEN 'true' ELSE 'false' END) as is_self_service_provider"),
+            DB::raw('1 as seo_partner'),
+            DB::raw("(6371000 * acos(
+            cos(radians($request->latitude)) * cos(radians(latitude)) * cos(radians(longitude) - radians($request->longitude)) +
+            sin(radians($request->latitude)) * sin(radians(latitude))
+        )) AS distance"),
+            'total_reviews',
+            'average_ratings'
+        ])
+            ->when($request->longitude && $request->latitude, function ($query) use ($request) {
+                if (isset($request->min_distance) && isset($request->max_distance)) {
+                    $query->having('distance', '>=', ((int)$request->min_distance * 1000));
+                    $query->having('distance', '<=', ((int)$request->max_distance * 1000));
+                } else {
+                    $query->having('distance', '<=', 25000);
+                }
+            })
+            ->when($request->category_id, function ($query, $category_id) {
+                if ($category_id != "all") {
+                    $query->where('main_category_id', $category_id);
+                }
+            })
+            ->when($request->is_self_service_provider, function ($query, $is_self_service_provider) {
+                $query->where('is_self_service_provider', $is_self_service_provider);
+            })
+            ->orderBy('distance');
+
+            return $nonRegisterPartners;
+    }
 
 
 

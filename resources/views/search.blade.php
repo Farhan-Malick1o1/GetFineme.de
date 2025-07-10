@@ -64,16 +64,16 @@
          }
 
          /* .badge-marker {
-                                        background-color: white;
-                                        width: 180px !important;
-                                        color: #333;
-                                        font-weight: 600;
-                                        text-align: center;
-                                        padding: 4px 10px;
-                                        border-radius: 12px;
-                                        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-                                        white-space: nowrap;
-                                    } */
+                                    background-color: white;
+                                    width: 180px !important;
+                                    color: #333;
+                                    font-weight: 600;
+                                    text-align: center;
+                                    padding: 4px 10px;
+                                    border-radius: 12px;
+                                    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+                                    white-space: nowrap;
+                                } */
      </style>
 
 
@@ -81,7 +81,8 @@
      <section class="searchResult-wrapper" style="padding: 0px 0px 0px 0px;">
 
          <div class="row px-0 mx-0 partners-listing-page">
-
+             <input type="hidden" name="country_code" id="country_code" value="" />
+             <input type="hidden" name="country_name" id="country_name" value="" />
              <!-- Mobile Search Box (Initial View) -->
              <div class="d-sm-none d-block p-3 search-bg">
                  <!-- Search Input Box -->
@@ -189,7 +190,8 @@
                              <input type="text" class="form-control search-input" placeholder="26122, Oldenburg"
                                  id="SearchGoogleLocationMobile" value="{{ $loc ?? '' }}">
                          </div>
-
+                         <input type="hidden" name="country_code_mobile" id="country_code_mobile" value="" />
+                         <input type="hidden" name="country_name_mobile" id="country_name_mobile" value="" />
                      </div>
                  </form>
              </div>
@@ -502,7 +504,7 @@
                              <!-- //ajax data load end -->
                          </div>
                      </div>
-                     {{-- Desktop largest and nearby cities --}}
+                   {{-- Desktop largest and nearby cities --}}
                      @php
                          // use Illuminate\Support\Str;
 
@@ -694,6 +696,7 @@
                  </div>
 
              </div>
+
              <!-- Right Side: Map (col-lg-6) -->
              <div class="col-lg-5 p-lg-0">
                  <div class="lisiting-map-wrapper">
@@ -1177,10 +1180,10 @@
                          window.partnersDataForMap = response.data.partnersdata; // Save globally for mobile map
                          //  setMap(centerLatlng, response.data.partnersdata);
                          setTimeout(() => {
-                             //  console.log("Calling setMap for page:", page, response.data.partnersdata);
+                            //  console.log("Calling setMap for page:", page, response.data.partnersdata);
                              setMap(centerLatlng, response.data.partnersdata);
                          }, 100);
-                         //  console.log("New partners for map:", response.data.partnersdata);
+                        //  console.log("New partners for map:", response.data.partnersdata);
 
                      }
 
@@ -1191,16 +1194,17 @@
                  console.error(error);
              }
          }
-         //  $(document).on('click', '.pagination a', function(e) {
-         //      e.preventDefault();
-         //      var url = $(this).attr('href');
-         //      var page = url.split('page=')[1];
-         //      console.log("Pagination clicked. Page:", page); // ✅
+        //  $(document).on('click', '.pagination a', function(e) {
+        //      e.preventDefault();
+        //      var url = $(this).attr('href');
+        //      var page = url.split('page=')[1];
+        //      console.log("Pagination clicked. Page:", page); // ✅
 
-         //      if (page) {
-         //          getAjaxPosts(page);
-         //      }
-         //  });
+        //      if (page) {
+        //          getAjaxPosts(page);
+        //      }
+        //  });
+
      </script>
 
      <script>
@@ -1283,9 +1287,7 @@
                              $('#heading_h2').text('');
                              $('#long_text_h2').text('');
 
-                            //  var json_res = JSON.parse(response.seodata);
-                            var json_res = response.seodata;
-
+                             var json_res = JSON.parse(response.seodata);
                              // console.log("SEO Search Results : " + json_res);
                              $('#heading_h1').text(json_res.title_h1 || '');
                              $('#introduction_id').text(json_res.introduction || '');

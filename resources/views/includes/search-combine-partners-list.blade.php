@@ -1,6 +1,6 @@
 <div class="row g-lg-4 g-2">
 
-    @forelse ($partners as $partner)
+    @forelse ($partners as $index => $partner)
         @php
 
             //dd($partner,$partner['user_id']);
@@ -275,6 +275,15 @@
                         </script>
 
                         <div class="partners-content p-3">
+                            <div class="">
+                            @if ($index < 7)
+                                <span class="badge bg-success badge-custom">Beliebt</span>
+                            @endif
+
+                            <span class="badge btn-outline-light badgeCus badge-custom text-dark">
+                                In deiner Nähe
+                            </span>
+                        </div>
                             <p class="text-dark fw-5 fs-sm m-0 textSeoSize">
                                 {{-- {{  $service_name ?? '' }}  --}}
                                 {{ \Illuminate\Support\Str::limit($partner['username'] ?? 'Username not available', 20, '..') }}
