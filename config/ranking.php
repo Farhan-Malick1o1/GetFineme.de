@@ -16,7 +16,8 @@ return [
     'initial_phase' => [
         'distance_weight' => 0.5,    // Distance factor (wd)
         'inquiry_weight' => 0.3,     // Recent inquiries factor (wi)
-        'rotation_weight' => 0.2,    // Rotation factor (wr)
+        // 'rotation_weight' => 0.2,    // Rotation factor (wr)
+        'rotation_weight' => 0.15,  // 🧠 Try 0.1 to 0.2
         'profile_weight' => 0.2,     // Profile quality factor (wq)
         'premium_boost' => 1.3,      // Premium user multiplier
         'distance_decay' => 0.001,    // Distance decay rate

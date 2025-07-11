@@ -670,30 +670,67 @@ $nearbyCities = SeoCategories::select('*', DB::raw("
                 ));
 
                 // Add a flag to prioritize partners
-                // $combined = $combined->map(function ($partner) {
-                //                 $partner['is_partner'] = isset($partner['seo_partner']) && $partner['seo_partner'] == 1 ? 0 : 1; // 1 for partners, 0 for non-partners
-                //                 return $partner;
-                //             });
                 $combined = $combined->map(function ($partner) {
-    $partner['is_premium_partner'] = isset($partner['is_premium']) && $partner['is_premium'] == 1 ? 1 : 0;
-    return $partner;
-});
-
+                                $partner['is_partner'] = isset($partner['seo_partner']) && $partner['seo_partner'] == 1 ? 0 : 1; // 1 for partners, 0 for non-partners
+                                return $partner;
+                            });
 
                 // Implement ranking logic based on inquiries and distance
                 $combined = $combined->map(function ($partner) use ($request) {
-                    $partner['id'] = $partner['id'] ?? null;
-                    $partner['profile_quality_score'] = $partner['profile_quality_score'] ?? 0;
-                    $partner['distance'] = $partner['distance'] ?? 0;
+    $partner['id'] = $partner['id'] ?? null;
+    $partner['profile_quality_score'] = $partner['profile_quality_score'] ?? 0;
+    $partner['distance'] = $partner['distance'] ?? 0;
 
-                    // Calculate ranking score using RankingHelper
-                    $partner['ranking_score'] = \App\Helpers\RankingHelper::calculateRankingScore((object) $partner, 'initial_phase', [
-                        'latitude' => $request->latitude,
-                        'longitude' => $request->longitude,
-                    ]);
+    // Ranking Score
+    $partner['ranking_score'] = \App\Helpers\RankingHelper::calculateRankingScore((object) $partner, 'initial_phase', [
+        'latitude' => $request->latitude,
+        'longitude' => $request->longitude,
+    ]);
 
-                    return $partner;
-                });
+    // Tag partner vs non-partner
+    $partner['is_partner'] = isset($partner['seo_partner']) && $partner['seo_partner'] == 1 ? 0 : 1;
+
+    // Add a random buffer for smooth tie-breaking (optional)
+    $partner['rotation_buffer'] = mt_rand(0, 1000);
+
+    return $partner;
+});
+
+// 🧠 Soft swap-like sorting: Ranking first, then premium, then random buffer (avoid bottom sinking)
+$combined = $combined->sort(function ($a, $b) {
+    if ($a['ranking_score'] != $b['ranking_score']) {
+        return $b['ranking_score'] <=> $a['ranking_score'];
+    }
+
+    if (($a['is_premium'] ?? 0) != ($b['is_premium'] ?? 0)) {
+        return ($b['is_premium'] ?? 0) <=> ($a['is_premium'] ?? 0);
+    }
+
+    return $a['rotation_buffer'] <=> $b['rotation_buffer']; // not distance
+})->values();
+
+                //                 // return dd($combined);
+                //                $combined = $combined->sort(function ($a, $b) {
+                //                 // First by ranking_score (DESC)
+                //                     if ($a['ranking_score'] != $b['ranking_score']) {
+                //                         return $b['ranking_score'] <=> $a['ranking_score'];
+                //                     }
+
+                //                     // Then by is_premium (DESC)
+                //                     if (($a['is_premium'] ?? 0) != ($b['is_premium'] ?? 0)) {
+                //                         return ($b['is_premium'] ?? 0) <=> ($a['is_premium'] ?? 0);
+                //                     }
+
+                //                     // Finally by distance (ASC)
+                //                     return $a['distance'] <=> $b['distance'];
+                //                 })->values();
+                // $top10Scores = $combined
+                //     ->pluck('ranking_score')
+                //     ->unique()
+                //     ->sortDesc()
+                //     ->take(10)
+                //     ->values()
+                //     ->all();
 
                 // Step 1: Properly sort the combined collection
                 // $combined = $combined->sort(function ($a, $b) {
@@ -707,21 +744,6 @@ $nearbyCities = SeoCategories::select('*', DB::raw("
 
                 //     return $a['distance'] <=> $b['distance'];
                 // })->values();
-                $combined = $combined->sort(function ($a, $b) {
-    // Premium partners on top
-    if (($a['is_premium'] ?? 0) != ($b['is_premium'] ?? 0)) {
-        return ($b['is_premium'] ?? 0) <=> ($a['is_premium'] ?? 0);
-    }
-
-    // Then ranking score
-    if ($a['ranking_score'] != $b['ranking_score']) {
-        return $b['ranking_score'] <=> $a['ranking_score'];
-    }
-
-    // Then shorter distance
-    return $a['distance'] <=> $b['distance'];
-})->values();
-
 
                 // Step 2: Get top 10 unique ranking_score values
                 $top10Scores = $combined
