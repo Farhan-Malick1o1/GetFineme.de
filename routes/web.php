@@ -138,7 +138,7 @@ Route::get('saloon/{partners:slug}', function ($slug) {
 Route::get('salon/{partners:slug}', 'FrontendController@shop_view')->where('slug', '[a-z0-9-]+')->name('shop_view');
 Route::post('/get-subcategories-by-parent', 'FrontendController@getSubcategoriesByParent');
 Route::get('salon-non-partners/{seo_non_register_partners:slug}/{city}', 'FrontendController@non_register_shop_view')->where('slug', '[a-z0-9-]+')->name('non_register_shop_view');
-Route::get('/salon-non-partners/{username}', 'FrontendController@non_register_shop_view_nearby')
+Route::get('/salon-non-partners/{username}/{city}', 'FrontendController@non_register_shop_view_nearby')
     ->name('non.register.shop.view.nearby');
 
 Route::post('/send-booking-email-nonpartner', 'FrontendController@send_booking_email_nonpartner')->name('send_booking_email_nonpartner');
@@ -523,6 +523,7 @@ Route::get('/manifest.json', function () {
 
     Route::any('{locale}/{cat_slug}/{city}', 'FrontSearchController@partner_search_new')
         ->name('localized.search');
+        
          Route::get('{locale}/{cat_slug}/{city}/mobiler-friseur/{categoryname?}/{cityname?}/{latitude?}/{longitude?}', 'FrontSearchController@fromHomeBookNow');
 
 

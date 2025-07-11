@@ -295,53 +295,11 @@ class FrontendController extends Controller
 
             $city = collect(request()->segments())->last(); // 'karachi'
 
-        // // Partner-Daten abrufen
-        // $partner = SeoNonRegisterPartners::where('slug', $username)->first();
-
-        // // Agar latitude & longitude NULL hain, to OpenAPI se fetch karo
-        // if ($partner && isset($partner->address) && is_null($partner->latitude) && is_null($partner->longitude)) {
-        //     $getRes = $this->getLatLongFromOpenAPiUsingAddress($partner->address);
-        //     if ($getRes && isset($getRes['latitude']) && isset($getRes['longitude'])) {
-        //         $partner->latitude = $getRes['latitude'];
-        //         $partner->longitude = $getRes['longitude'];
-        //         $partner->save();
-        //     }
-        // }
-
-        // // Nearby Partners ko fetch karna
-        // $nearbyPartners = collect();
-        // if ($partner && $partner->latitude && $partner->longitude) {
-        //     $nearbyPartners = DB::table('seo_non_register_partners')
-        //         ->select('seo_non_register_partners.*', DB::raw("
-        //             (6371 * acos(
-        //                 cos(radians(?)) * cos(radians(latitude)) *
-        //                 cos(radians(longitude) - radians(?)) +
-        //                 sin(radians(?)) * sin(radians(latitude))
-        //             )) AS distance
-        //         "))
-        //         ->whereNotNull('latitude')
-        //         ->whereNotNull('longitude')
-        //         ->where('id', '!=', $partner->id)
-        //         ->groupBy('username', 'address', 'latitude', 'longitude')
-        //         ->orderBy('distance')
-        //         ->limit(6)
-        //         ->addBinding([$partner->latitude, $partner->longitude, $partner->latitude], 'select')
-        //         ->get()
-        //         ->map(function ($nearbyPartner) {
-        //             // Random image assign karna
-        //             $images = [
-        //                 asset('/frontend/PartnersPage/image.png'),
-        //                 asset('/frontend/PartnersPage/image2.png'),
-        //                 asset('/frontend/PartnersPage/image3.png')
-        //             ];
-        //             $nearbyPartner->random_image = $images[array_rand($images)];
-        //             return $nearbyPartner;
-        //         });
-        // }
-
         // 1. Fetch partner
         $partner = SeoNonRegisterPartners::where('slug', $username)->where('city', $city)->first();
-
+        if ($partner) {
+    $partner->increment('visit_count');
+}
         $searchCategory = null;
         $cat_id = null;
 

@@ -689,28 +689,57 @@ $nearbyCities = SeoCategories::select('*', DB::raw("
 
                     return $partner;
                 });
-                // return dd($combined);
-               $combined = $combined->sort(function ($a, $b) {
-                // First by ranking_score (DESC)
-                    if ($a['ranking_score'] != $b['ranking_score']) {
-                        return $b['ranking_score'] <=> $a['ranking_score'];
-                    }
+//                 // return dd($combined);
+//                $combined = $combined->sort(function ($a, $b) {
+//                 // First by ranking_score (DESC)
+//                     if ($a['ranking_score'] != $b['ranking_score']) {
+//                         return $b['ranking_score'] <=> $a['ranking_score'];
+//                     }
 
-                    // Then by is_premium (DESC)
-                    if (($a['is_premium'] ?? 0) != ($b['is_premium'] ?? 0)) {
-                        return ($b['is_premium'] ?? 0) <=> ($a['is_premium'] ?? 0);
-                    }
+//                     // Then by is_premium (DESC)
+//                     if (($a['is_premium'] ?? 0) != ($b['is_premium'] ?? 0)) {
+//                         return ($b['is_premium'] ?? 0) <=> ($a['is_premium'] ?? 0);
+//                     }
 
-                    // Finally by distance (ASC)
-                    return $a['distance'] <=> $b['distance'];
-                })->values();
+//                     // Finally by distance (ASC)
+//                     return $a['distance'] <=> $b['distance'];
+//                 })->values();
+// $top10Scores = $combined
+//     ->pluck('ranking_score')
+//     ->unique()
+//     ->sortDesc()
+//     ->take(10)
+//     ->values()
+//     ->all();
+
+// Step 1: Properly sort the combined collection
+$combined = $combined->sort(function ($a, $b) {
+    if ($a['ranking_score'] != $b['ranking_score']) {
+        return $b['ranking_score'] <=> $a['ranking_score'];
+    }
+
+    if (($a['is_premium'] ?? 0) != ($b['is_premium'] ?? 0)) {
+        return ($b['is_premium'] ?? 0) <=> ($a['is_premium'] ?? 0);
+    }
+
+    return $a['distance'] <=> $b['distance'];
+})->values();
+
+// Step 2: Get top 10 unique ranking_score values
 $top10Scores = $combined
     ->pluck('ranking_score')
     ->unique()
     ->sortDesc()
     ->take(10)
     ->values()
-    ->all();
+    ->all(); // now you have top 10 distinct scores
+
+// Step 3: Assign 'show_popular_badge' to all partners matching those scores
+$combined = $combined->map(function ($partner) use ($top10Scores) {
+    $partner['show_popular_badge'] = in_array($partner['ranking_score'], $top10Scores);
+    return $partner;
+});
+
                 // return dd($combined);
                 // Limit non-registered partners to 5
                 $partnersOnly = $combined->where('is_partner', 1);
@@ -798,6 +827,7 @@ $top10Scores = $combined
             'users.username', 'users.is_verified_partner','partners.is_premium' ,'partners.user_id', 'partners.cover_photo', 'partners.shop_name', 'partners.slug', 'partners.address', 'partners.latitude', 'partners.longitude', 'partners.google_ratings', 'partners.google_total_user_rate',
             'partners.category_id as main_category_id', 'partner_categories.name as main_category_name', 'partners.minimum_booking_price', 'partners.service_types as service_for',
             'partners.whatsapp_count',
+            'partners.visit_count',
             'partners.call_count',
             'partners.profile_quality_score',
             'partners.impression_count',
@@ -944,7 +974,7 @@ $top10Scores = $combined
                 'is_verified_partner', 'id as user_id', 'cover_photo', 'shop_name', 'slug',
                 'address', 'latitude', 'longitude', 'google_ratings', 'google_total_user_rate',
                 'main_category_id', 'main_category_name', 'minimum_booking_price', 'service_for',
-                'total_reviews', 'average_ratings',
+                'total_reviews', 'average_ratings','visit_count',
             DB::raw("(CASE WHEN is_self_service_provider = '1' THEN 'true' ELSE 'false' END) as is_self_service_provider"),
             DB::raw('1 as seo_partner'),
             DB::raw("(6371000 * acos(
@@ -970,6 +1000,7 @@ $top10Scores = $combined
             ->when($request->is_self_service_provider, function ($query, $is_self_service_provider) {
                 $query->where('is_self_service_provider', $is_self_service_provider);
             })
+            ->groupBy('phone_number')
             ->orderBy('distance');
 
             return $nonRegisterPartners;

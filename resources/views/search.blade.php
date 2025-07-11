@@ -112,14 +112,19 @@
                              <input type="text" class="form-control search-input" id="categoryInputMobile"
                                  placeholder="Kategorie auswählen" autocomplete="off"
                                  value="{{ ucfirst($categoryname ?? ($normalized_cat_slug ?? '')) }}">
+                            @php
+                                        $allowedCategories = ['Barbier', 'Friseure', 'Mobiler Friseur'];
+                                    @endphp
 
                              <ul id="categoryListMobile" class="dropdown-menu mt-1"
-                                 style="display: none; margin: 0px 0px -260px -15px; max-height: 200px; overflow-y: auto; z-index: 1000; position: absolute; width: 100%;">
+                                 style="display: none; margin: 0px 0px -188px -15px; max-height: 200px; overflow-y: auto; z-index: 1000; position: absolute; width: 100%;">
                                  @foreach ($categories as $category)
+                                  @if (in_array($category->name, $allowedCategories))
                                      <li data-id-mobile="{{ $category->id }}"
                                          style="font-weight: 300; cursor: pointer; padding: 10px;">
                                          {{ $category->name }}
                                      </li>
+                                        @endif
                                  @endforeach
                              </ul>
                          </div>
@@ -184,7 +189,7 @@
                                  });
                              });
                          </script>
-
+                    
                          <div class="search-option">
                              <img src="{{ asset('/frontend/PartnersPage/icons/pin-location.png') }}" alt="Location">
                              <input type="text" class="form-control search-input" placeholder="26122, Oldenburg"

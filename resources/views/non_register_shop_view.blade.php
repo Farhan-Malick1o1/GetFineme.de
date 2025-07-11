@@ -127,13 +127,13 @@
                     }
                 </style>
                 <div class="d-flex align-items-center justify-content-center gap-2 mt-3">
-                    <a style="text-decoration: none" id="whatsapp-link" href="{{$whatsappLink}}"
-                        onclick="openWhatsAppChatForNonPartner()" class="whatsapp-link">
-                        <img src="{{ asset('frontend/PartnersPage/non-part-whtsapp-btn.svg') }}" class="btnSize desktop-img"
-                            alt="whatsapp">
-                        <img src="{{ asset('frontend/PartnersPage/non-part-whtsapp-btn-mob.svg') }}"
-                            class="btnSize mobile-img" alt="whatsapp">
-                    </a>
+                    <a style="text-decoration: none"
+   href="javascript:void(0);" {{-- removed default link --}}
+   onclick="openWhatsAppChatForNonPartner()"
+   class="whatsapp-link">
+    <img src="{{ asset('frontend/PartnersPage/non-part-whtsapp-btn.svg') }}" class="btnSize desktop-img" alt="whatsapp">
+    <img src="{{ asset('frontend/PartnersPage/non-part-whtsapp-btn-mob.svg') }}" class="btnSize mobile-img" alt="whatsapp">
+</a>
                     <a style="text-decoration: none" href="tel:{{ str_replace('+', '', $partner->phone_number??'') }}"
                         onclick="increaseCallCountforNonPartner('{{ $partner->id }}')">
                         <img src="{{ asset('frontend/PartnersPage/non-part-phone-btn.svg') }}" class="btnSize desktop-img"
@@ -332,7 +332,7 @@
                                 $random_image = $images[array_rand($images)];
                             @endphp
 
-                            <a href="{{ url('salon-non-partners/' . $nearbyPartner->slug) }}"
+                            <a href="{{ url('salon-non-partners/' . $nearbyPartner->slug .'/'. $nearbyPartner->city) }}"
                                 class="text-decoration-none">
                                 <!-- If cover_photo exists, use that, otherwise use the random image -->
                                 {{-- <img src="{{ $nearbyPartner->image_url ?? asset('/frontend/PartnersPage/' . $random_image) }}" --}}
