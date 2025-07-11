@@ -670,10 +670,15 @@ $nearbyCities = SeoCategories::select('*', DB::raw("
                 ));
 
                 // Add a flag to prioritize partners
+                // $combined = $combined->map(function ($partner) {
+                //                 $partner['is_partner'] = isset($partner['seo_partner']) && $partner['seo_partner'] == 1 ? 0 : 1; // 1 for partners, 0 for non-partners
+                //                 return $partner;
+                //             });
                 $combined = $combined->map(function ($partner) {
-                                $partner['is_partner'] = isset($partner['seo_partner']) && $partner['seo_partner'] == 1 ? 0 : 1; // 1 for partners, 0 for non-partners
-                                return $partner;
-                            });
+    $partner['is_premium_partner'] = isset($partner['is_premium']) && $partner['is_premium'] == 1 ? 1 : 0;
+    return $partner;
+});
+
 
                 // Implement ranking logic based on inquiries and distance
                 $combined = $combined->map(function ($partner) use ($request) {
@@ -689,56 +694,49 @@ $nearbyCities = SeoCategories::select('*', DB::raw("
 
                     return $partner;
                 });
-//                 // return dd($combined);
-//                $combined = $combined->sort(function ($a, $b) {
-//                 // First by ranking_score (DESC)
-//                     if ($a['ranking_score'] != $b['ranking_score']) {
-//                         return $b['ranking_score'] <=> $a['ranking_score'];
-//                     }
 
-//                     // Then by is_premium (DESC)
-//                     if (($a['is_premium'] ?? 0) != ($b['is_premium'] ?? 0)) {
-//                         return ($b['is_premium'] ?? 0) <=> ($a['is_premium'] ?? 0);
-//                     }
+                // Step 1: Properly sort the combined collection
+                // $combined = $combined->sort(function ($a, $b) {
+                //     if ($a['ranking_score'] != $b['ranking_score']) {
+                //         return $b['ranking_score'] <=> $a['ranking_score'];
+                //     }
 
-//                     // Finally by distance (ASC)
-//                     return $a['distance'] <=> $b['distance'];
-//                 })->values();
-// $top10Scores = $combined
-//     ->pluck('ranking_score')
-//     ->unique()
-//     ->sortDesc()
-//     ->take(10)
-//     ->values()
-//     ->all();
+                //     if (($a['is_premium'] ?? 0) != ($b['is_premium'] ?? 0)) {
+                //         return ($b['is_premium'] ?? 0) <=> ($a['is_premium'] ?? 0);
+                //     }
 
-// Step 1: Properly sort the combined collection
-$combined = $combined->sort(function ($a, $b) {
-    if ($a['ranking_score'] != $b['ranking_score']) {
-        return $b['ranking_score'] <=> $a['ranking_score'];
-    }
-
+                //     return $a['distance'] <=> $b['distance'];
+                // })->values();
+                $combined = $combined->sort(function ($a, $b) {
+    // Premium partners on top
     if (($a['is_premium'] ?? 0) != ($b['is_premium'] ?? 0)) {
         return ($b['is_premium'] ?? 0) <=> ($a['is_premium'] ?? 0);
     }
 
+    // Then ranking score
+    if ($a['ranking_score'] != $b['ranking_score']) {
+        return $b['ranking_score'] <=> $a['ranking_score'];
+    }
+
+    // Then shorter distance
     return $a['distance'] <=> $b['distance'];
 })->values();
 
-// Step 2: Get top 10 unique ranking_score values
-$top10Scores = $combined
-    ->pluck('ranking_score')
-    ->unique()
-    ->sortDesc()
-    ->take(10)
-    ->values()
-    ->all(); // now you have top 10 distinct scores
 
-// Step 3: Assign 'show_popular_badge' to all partners matching those scores
-$combined = $combined->map(function ($partner) use ($top10Scores) {
-    $partner['show_popular_badge'] = in_array($partner['ranking_score'], $top10Scores);
-    return $partner;
-});
+                // Step 2: Get top 10 unique ranking_score values
+                $top10Scores = $combined
+                    ->pluck('ranking_score')
+                    ->unique()
+                    ->sortDesc()
+                    ->take(10)
+                    ->values()
+                    ->all(); // now you have top 10 distinct scores
+
+                // Step 3: Assign 'show_popular_badge' to all partners matching those scores
+                $combined = $combined->map(function ($partner) use ($top10Scores) {
+                    $partner['show_popular_badge'] = in_array($partner['ranking_score'], $top10Scores);
+                    return $partner;
+                });
 
                 // return dd($combined);
                 // Limit non-registered partners to 5

@@ -225,7 +225,7 @@ $isPremium = DB::table('plan_subscriptions')
 $premiumMultiplier = $isPremium ? $premiumBoost : 1.0;
 
 $finalScore = (
-    ($distanceWeight * $distanceFactor) +
+    // ($distanceWeight * $distanceFactor) +
     ($inquiryWeight * $inquiryFactor) +
     ($rotationWeight * $rotationFactor) +
     ($profileWeight * $profileQualityScore)
