@@ -473,6 +473,7 @@ $isLandline =
 
                         <script>
                             function openWhatsAppChatForPartner() {
+
                                 const phoneNumber = "{{ $mobileNumber }}";
                                 const message = "Hallo ich komme von FineMe und würde gerne einen Termin ausmachen...";
                                 const whatsappUrl = "https://api.whatsapp.com/send/?phone=" + phoneNumber + "&text=" + message;
@@ -1346,7 +1347,7 @@ $isLandline =
                         </div>
 
                         <div class="w-100 w-md-50 text-center text-md-end">
-                            <a href="javascript:void(0);" class="whatsapp-inline whatsapp-btnImge">
+                            <a href="javascript:void(0);" class="whatsapp-inline whatsapp-btnImge whatsapp-btn">
                                 <img src="{{ asset('frontend/PartnersPage/w-Button.svg') }}" alt="">
                             </a>
                         </div>
@@ -1373,7 +1374,7 @@ $isLandline =
         </div>
 
         {{-- cart end --}}
-        <script>
+        {{-- <script>
             document.addEventListener("DOMContentLoaded", function() {
 
                 // Cart items from Laravel (make sure `name` and `price` are included in each item)
@@ -1411,7 +1412,39 @@ $isLandline =
                 });
 
             });
-        </script>
+        </script> --}}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const cartItems = @json($cart_items);
+    const phoneNumber = "{{ $mobileNumber }}".replace(/\D/g, ''); // make sure the phone number contains only digits
+
+    document.querySelectorAll('.whatsapp-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+            let message = "Hallo, ich komme von FineMe und möchte folgende Services buchen:\n";
+
+            if (!cartItems || cartItems.length === 0) {
+                message += "Keine Services ausgewählt.";
+            } else {
+                cartItems.forEach(item => {
+                    const itemName = item.name || 'Unbenannt';
+                    const itemPrice = item.price || 0;
+                    message += `- ${itemName} (${itemPrice}€)\n`;
+                });
+            }
+
+            const encodedMessage = encodeURIComponent(message);
+
+            // WhatsApp API URL (to work with both web and desktop apps)
+            const whatsappUrl = `https://web.whatsapp.com/send/?phone=${phoneNumber}&text=${encodedMessage}&type=phone_number&app_absent=0`;
+
+            // Open in new tab (works on both web and app)
+            window.open(whatsappUrl, "_blank");
+        });
+    });
+});
+
+</script>
+
 
     </div>
     <div id="serviceItemModalContent"></div>
