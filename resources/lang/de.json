@@ -1084,7 +1084,6 @@
   "Salon Rating": "Dienstleistung Bewertung",
   "Open": "geöffnet",
   "Your plan": "Dein Plan",
-  "Discount": "Rabatt",
   "Excuse me, surely a partner will soon come to your city. We hope to see you again": "Entschuldige, sicher kommt bald ein Partner in deine Stadt. Wir hoffen dich wieder zu sehen",
   "Sorry, a partner may be available in your city soon. We look forward to a reunion! Would you like to find out immediately when the time comes? Then click here.": "Entschuldigung, bald könnte ein Partner in deiner Stadt verfügbar sein. Wir freuen uns auf ein Wiedersehen! Möchtest du sofort erfahren, wenn es soweit ist? Dann klicke hier.",
   "persons": "Personen",
@@ -1526,27 +1525,16 @@
   "We have answers.": "Wir haben Antworten.",
   "Find mobile beauty professionals all across Germany": "Finden Sie mobile Beauty Dienstleister überall in Deutschland",
   "Book beauty appointments easily. Directly via WhatsApp.": "Beauty-Termine einfach buchen. Direkt per WhatsApp.",
-  
   "Be a part of FineMe": "Sei ein Teil von FineMe",
   "More revenue. Less cost.": "Mehr Umsatz. Weniger Kosten.",
-  "Sign up with Google": "Mit Google anmelden",
-  "OR": "ODER",
-  "Full Name": "Vollständiger Name",
   "Enter your name": "Gib deinen Namen ein",
-  "Email": "E-Mail",
-  "Enter your email": "Gib deine E-Mail ein",
-  "Enter Password": "Passwort eingeben",
   "Enter your password": "Gib dein Passwort ein",
   "By signing up, you agree to our": "Mit deiner Anmeldung stimmst du unseren",
   "Terms of Service": "Servicebedingungen",
-  "and": "und",
-  "Privacy Policy": "Datenschutzrichtlinien",
   "Register for free now": "Jetzt kostenlos registrieren",
   "The email has already been taken.": "Die E-Mail-Adresse wird bereits verwendet.",
-  "Already have an account?": "Du hast bereits ein Konto?",
   "Log in": "Anmelden",
   "Use the power of artificial intelligence to achieve even more!": "Nutze die Power der Künstlichen Intelligenz, um noch mehr zu erreichen!",
-  "Your benefits": "Deine Vorteile",
   "More clients through the online booking system": "mehr Kunden durch das Online-Buchungssystem",
   "Become more visible with AI marketing": "Sichtbarer werden mit KI-Marketing",
   "Your own mini-website": "Deine eigene Mini-Webseite",
@@ -1586,7 +1574,6 @@
   "Perfect for emerging beauty professionals who want to start and gain new clients without risk.": "Perfekt für aufstrebende Beauty-Profis, die starten und ohne Risiko neue Kunden gewinnen möchten.",
   "Ideal for established beauty experts looking to expand their reach and grow their customer base.": "Ideal für etablierte Beauty-Experten, die ihre Reichweite vergrößern und ihren Kundenstamm ausbauen wollen.",
   "Optimal for expanding studios and beauty chains needing custom solutions and maximum flexibility.": "Optimal für expandierende Studios und Beauty-Ketten, die maßgeschneiderte Lösungen und maximale Flexibilität benötigen.",
-  "Register now": "Jetzt registrieren",
    "It’s Time For A Change!": "Es Ist Zeit Für Veränderung!",
   "Without FineMe": "Ohne FineMe",
   "Missed growth opportunities": "Verpasste Wachstumschancen",
@@ -1615,7 +1602,10 @@
   "And Mobile": "Und Mobile",
   "Beauty Experts": "Beauty-Experten",
   "FineMe supports you and your salons or mobile beauty providers to work more sustainably and efficiently. With our sustainability dashboard, you can track all CO₂ savings and reduce your environmental footprint. We rely on eco-friendly products and paperless processes to conserve resources while boosting your efficiency.": "FineMe unterstützt dich und deine Salons oder mobilen Beauty-Dienstleister dabei, umweltfreundlicher und effizienter zu arbeiten. Mit unserem Nachhaltigkeits-Dashboard hast du alle CO₂-Einsparungen im Blick und reduzierst deinen ökologischen Fußabdruck. Wir setzen auf umweltfreundliche Produkte und papierlose Prozesse, um Ressourcen zu schonen und gleichzeitig deine Effizienz zu steigern.",
-  "Thanks to intelligent route optimization for mobile experts, unnecessary trips are avoided. FineMe makes it easy to run your business sustainably – whether mobile or stationary.": "Durch intelligente Routenoptimierung für mobile Experten werden unnötige Fahrten vermieden. FineMe macht es dir einfach, dein Geschäft nachhaltig zu führen – egal, ob mobil oder stationär."
+  "Thanks to intelligent route optimization for mobile experts, unnecessary trips are avoided. FineMe makes it easy to run your business sustainably – whether mobile or stationary.": "Durch intelligente Routenoptimierung für mobile Experten werden unnötige Fahrten vermieden. FineMe macht es dir einfach, dein Geschäft nachhaltig zu führen – egal, ob mobil oder stationär.",
+  "Hello, I come from FineMe and would like to book the following services:": "Hallo, ich komme von FineMe und möchte folgende Services buchen:",
+  "Hello, I come from FineMe and would like to make an appointment...": "Hallo, ich komme von FineMe und würde gerne einen Termin ausmachen..."
+
 
 
 }

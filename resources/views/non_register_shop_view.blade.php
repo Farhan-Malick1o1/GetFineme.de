@@ -78,12 +78,13 @@
                 if ($partner && !empty($partner->phone_number))
                  {   // Mobile number check (Germany)
 
+             $message = __('Hello, I come from FineMe and would like to make an appointment...');
 
                     // WhatsApp Link
                     $whatsappLink =
-                        'https://api.whatsapp.com/send/?phone=' .
+                        'https://web.whatsapp.com/send/?phone=' .
                         str_replace('+', '', $partner->phone_number) .
-                        '&text=Hallo ich komme von FineMe und würde gerne einen Termin ausmachen...';
+                        '&text=' . urlencode($message);
 
                     // Mobile number check (Germany)
                     $isGermanMobile =
@@ -146,9 +147,9 @@
                 <script>
                     function openWhatsAppChatForNonPartner() {
                         const phoneNumber = "{{ $partner->phone_number ?? '' }}";
-                        console.log('WhatsApp phone number:', phoneNumber);
-                        const message = "Hallo ich komme von FineMe und würde gerne einen Termin ausmachen...";
-                        const whatsappUrl = "https://api.whatsapp.com/send/?phone=" + phoneNumber + "&text=" + encodeURIComponent(
+                        // console.log('WhatsApp phone number:', phoneNumber);
+                        const message = "{{__('Hello, I come from FineMe and would like to make an appointment...')}}";
+                        const whatsappUrl = "https://web.whatsapp.com/send/?phone=" + phoneNumber + "&text=" + encodeURIComponent(
                             message);
 
                         fetch('/increase-whatsapp-count-non-partner', {

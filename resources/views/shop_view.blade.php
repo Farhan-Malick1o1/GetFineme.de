@@ -474,8 +474,8 @@ $isLandline =
                         <script>
                             function openWhatsAppChatForPartner() {
 
-                                const phoneNumber = "{{ $mobileNumber }}";
-                                const message = "Hallo ich komme von FineMe und würde gerne einen Termin ausmachen...";
+                                const phoneNumber ="+"+ "{{ $mobileNumber }}";
+                                const message = "{{__('Hello, I come from FineMe and would like to make an appointment...')}}";
                                 const whatsappUrl = "https://web.whatsapp.com/send/?phone=" + phoneNumber + "&text=" + message;
 
                                 fetch('/increase-whatsapp-count', {
@@ -1416,17 +1416,17 @@ $isLandline =
 <script>
 document.addEventListener("DOMContentLoaded", function () {
     const cartItems = @json($cart_items);
-    const phoneNumber = "{{ $mobileNumber }}".replace(/\D/g, ''); // make sure the phone number contains only digits
+    const phoneNumber = "+"+"{{ $mobileNumber }}".replace(/\D/g, ''); // make sure the phone number contains only digits
 
     document.querySelectorAll('.whatsapp-btn').forEach(btn => {
         btn.addEventListener('click', function () {
-            let message = "Hallo, ich komme von FineMe und möchte folgende Services buchen:\n";
+            let message = "{{__('Hello, I come from FineMe and would like to book the following services:')}}\n";
 
             if (!cartItems || cartItems.length === 0) {
-                message += "Keine Services ausgewählt.";
+                message += "{{__('No services selected.')}}";
             } else {
                 cartItems.forEach(item => {
-                    const itemName = item.name || 'Unbenannt';
+                    const itemName = item.name || "{{__('Untitled')}}";
                     const itemPrice = item.price || 0;
                     message += `- ${itemName} (${itemPrice}€)\n`;
                 });

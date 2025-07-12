@@ -44,7 +44,6 @@
   "Today": "Aujourd'hui",
   "Tomorrow": "Demain",
   "Term Of Service": "Conditions d'utilisation",
-  "Privacy Policy": "Politique de confidentialité",
   "Filter by date": "Filtrer par date",
   "Copyright ": "Droits d’auteur ",
   "All Rights Reserved": "Tous droits réservés",
@@ -1418,7 +1417,6 @@
   "Are you a beauty expert?": "Vous êtes un expert beauté ?",
   "Discover online appointment booking!": "Découvrez la prise de rendez-vous en ligne !",
   "Become part of FineMe and gain new customers – all through a simple app!": "Rejoignez FineMe et gagnez de nouveaux clients – tout cela via une simple application !",
-  "Register now": "Inscrivez-vous maintenant",
   "Thanks to FineMe I finally found the perfect mobile hairdresser! No more stress, just book online and she comes to my home. So easy and convenient – I highly recommend it!": "Grâce à FineMe, j’ai enfin trouvé la coiffeuse à domicile parfaite ! Plus de stress, je réserve en ligne et elle vient chez moi. Tellement simple et pratique – je recommande vivement !",
   "With FineMe I save so much time! As a family, we can stay relaxed because our mobile hairdresser comes straight to us. That gives us more shared moments and less stress!": "Avec FineMe, je gagne tellement de temps ! En famille, nous restons détendus car notre coiffeur vient directement chez nous. Plus de moments partagés et moins de stress !",
   "FineMe has revolutionized my everyday life. I can book my hair appointment quickly and easily – exactly according to my schedule. A professional service that fits perfectly into my work life!": "FineMe a révolutionné mon quotidien. Je peux réserver mon rendez-vous coiffure rapidement et facilement – selon mon emploi du temps. Un service professionnel parfaitement adapté à ma vie professionnelle !",
@@ -1535,7 +1533,6 @@
   "Yearly payment": "Paiement annuel",
   "Save 33%": "Économisez 33%",
   "Discount": "Remise",
-  "Register now": "Inscrivez-vous maintenant",
   "Free": "Gratuit",
   "Perfect for aspiring beauty professionals who want to start and gain new customers without risk.": "Parfait pour les professionnels de la beauté débutants qui veulent démarrer et acquérir de nouveaux clients sans risque.",
   "Business": "Business",
@@ -1570,6 +1567,11 @@
   "And Mobile": "Et les mobiles",
   "Beauty Experts": "Experts en beauté",
   "FineMe supports you and your salons or mobile beauty providers to work more sustainably and efficiently. With our sustainability dashboard, you can track all CO₂ savings and reduce your environmental footprint. We rely on eco-friendly products and paperless processes to conserve resources while boosting your efficiency.": "FineMe vous aide, ainsi que vos salons ou prestataires de beauté mobiles, à travailler de manière plus durable et efficace. Avec notre tableau de bord de durabilité, vous pouvez suivre toutes vos économies de CO₂ et réduire votre empreinte écologique. Nous misons sur des produits écologiques et des processus sans papier pour préserver les ressources tout en améliorant votre efficacité.",
-  "Thanks to intelligent route optimization for mobile experts, unnecessary trips are avoided. FineMe makes it easy to run your business sustainably – whether mobile or stationary.": "Grâce à l’optimisation intelligente des itinéraires pour les experts mobiles, les déplacements inutiles sont évités. FineMe facilite la gestion durable de votre activité, que vous soyez mobile ou sédentaire."
-  
+  "Thanks to intelligent route optimization for mobile experts, unnecessary trips are avoided. FineMe makes it easy to run your business sustainably – whether mobile or stationary.": "Grâce à l’optimisation intelligente des itinéraires pour les experts mobiles, les déplacements inutiles sont évités. FineMe facilite la gestion durable de votre activité, que vous soyez mobile ou sédentaire.",
+  "Hello, I come from FineMe and would like to book the following services:": "Bonjour, je viens de FineMe et je souhaite réserver les services suivants :",
+   "Hello, I come from FineMe and would like to make an appointment...": "Bonjour, je viens de FineMe et j’aimerais prendre un rendez-vous..."
+
+
+
+
 }
