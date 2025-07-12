@@ -476,7 +476,7 @@ $isLandline =
 
                                 const phoneNumber = "{{ $mobileNumber }}";
                                 const message = "Hallo ich komme von FineMe und würde gerne einen Termin ausmachen...";
-                                const whatsappUrl = "https://api.whatsapp.com/send/?phone=" + phoneNumber + "&text=" + message;
+                                const whatsappUrl = "https://web.whatsapp.com/send/?phone=" + phoneNumber + "&text=" + message;
 
                                 fetch('/increase-whatsapp-count', {
                                     method: 'POST',
