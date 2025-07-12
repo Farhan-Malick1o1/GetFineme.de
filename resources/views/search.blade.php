@@ -189,7 +189,7 @@
                                  });
                              });
                          </script>
-                    
+
                          <div class="search-option">
                              <img src="{{ asset('/frontend/PartnersPage/icons/pin-location.png') }}" alt="Location">
                              <input type="text" class="form-control search-input" placeholder="26122, Oldenburg"
@@ -535,7 +535,7 @@
                                              {{-- @foreach ($chunk as $largest_city)
                                                  <?php
                                                  $cleanUrl = str_replace(['https://getfineme.com', 'https://fineme.de'], '', $largest_city->url);
-                                                 
+
                                                  // Check and replace 'mobiler-friseure' with 'mobiler-friseur'
                                                  if (strpos($cleanUrl, 'mobiler-friseure') !== false) {
                                                      $cleanUrl = str_replace('mobiler-friseure', 'mobiler-friseur', $cleanUrl);
@@ -554,7 +554,7 @@
                                                  @endphp
                                                  <li>
                                                      <a href="{{ url("/{$locale}/{$categorySlug}/{$cityEncoded}") }}">
-                                                         {{ $largest_City->city }}
+                                                         {{ ucfirst($largest_City->city) }}
                                                      </a>
                                                  </li>
                                              @endforeach
@@ -580,7 +580,7 @@
                                                  <li>
                                                      <?php
                                                      $cleanUrl = str_replace(['https://getfineme.com', 'https://fineme.de'], '', $Nearby_city->url);
-                                                     
+
                                                      // Fix the spelling if 'mobiler-friseure' is found
                                                      if (strpos($cleanUrl, 'mobiler-friseure') !== false) {
                                                          $cleanUrl = str_replace('mobiler-friseure', 'mobiler-friseur', $cleanUrl);
@@ -598,7 +598,7 @@
                                                  @endphp
                                                  <li>
                                                      <a href="{{ url("/{$locale}/{$categorySlug}/{$cityEncoded}") }}">
-                                                         {{ $Nearby_city->city }}
+                                                         {{ ucfirst($Nearby_city->city) }}
                                                      </a>
                                                  </li>
                                              @endforeach
@@ -650,7 +650,8 @@
                                              @endphp
                                              <li>
                                                  <a href="{{ url("/{$locale}/{$categorySlug}/{$cityEncoded}") }}">
-                                                     {{ $largest_City->city }}
+                                                    {{ ucfirst($largest_City->city) }}
+
                                                  </a>
                                              </li>
                                          @endforeach
@@ -679,7 +680,8 @@
                                              @endphp
                                              <li>
                                                  <a href="{{ url("/{$locale}/{$categorySlug}/{$cityEncoded}") }}">
-                                                     {{ $Nearby_city->city }}
+                                                     {{ ucfirst($Nearby_city->city) }}
+
                                                  </a>
                                              </li>
                                          @endforeach
