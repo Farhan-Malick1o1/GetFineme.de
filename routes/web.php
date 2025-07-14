@@ -523,7 +523,7 @@ Route::get('/manifest.json', function () {
 
     Route::any('{locale}/{cat_slug}/{city}', 'FrontSearchController@partner_search_new')
         ->name('localized.search');
-        
+
          Route::get('{locale}/{cat_slug}/{city}/mobiler-friseur/{categoryname?}/{cityname?}/{latitude?}/{longitude?}', 'FrontSearchController@fromHomeBookNow');
 
 
@@ -534,6 +534,12 @@ Route::get('/change-language/{locale}', function ($locale) {
 
     return redirect()->back();
 });
+
+
+Route::get('/instagram/login', [InstagramController::class, 'redirectToFacebook'])->name('instagram.login');
+Route::get('/instagram/callback', [InstagramController::class, 'handleFacebookCallback'])->name('instagram.callback');
+Route::get('/instagram/import', [InstagramController::class, 'import'])->name('instagram.import');
+Route::get('/instagram/fetch', [InstagramController::class, 'fetch'])->name('instagram.fetch');
 
 // Route::any('/{partner_categories:cat_slug}/{city?}', 'FrontSearchController@partner_search_new')->name('partner_search');
 

@@ -2,59 +2,61 @@
 
 namespace App\Http\Controllers\Partner;
 
-use App\Http\Controllers\Controller;
-use App\Models\AdminOwe;
-use App\Models\ChangeEmail;
-use App\Models\PaymentMethod;
-use App\Models\Transaction;
-use App\Models\WithdrawalMethod;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Artisan;
-use Illuminate\Support\Facades\Auth;
-use App\Http\Controllers\Partner\StripeController;
-use App\Models\Plan;
-use App\Models\PlanSubscription;
-use Illuminate\Support\Facades\Log;
 use File;
-use Illuminate\Http\Request;
-use App\Models\Partner;
-use App\Models\Address;
-use App\Models\Category;
-use App\Models\Setting;
-use App\Models\User;
-use App\Models\Admin;
-use App\Models\Booking;
-use App\Events\NotificationMailSend;
-use App\Notifications\AdminNotification;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
-use Carbon\Carbon,Validator,Session;
-use App\Models\BookingItem;
-use App\Models\Cart;
-use App\Models\Product;
-use App\Models\Schedule;
-use App\Models\NewCategory;
-use App\Models\NewSubCategory;
-use App\Models\RescheduleBooking;
-use App\Models\Review;
-use App\Models\PortfolioImage;
-use App\Models\Employee;
-use App\Models\Schedules;
-use App\Models\LevelInfo;
-use App\Models\UserTransaction;
-use App\Models\Withdrawal;
-use App\Models\Instruction;
-use App\Models\UserInstruction;
-// use Cartalyst\Stripe\Stripe;
-use Illuminate\Support\Facades\URL;
-use Srmklive\PayPal\Services\PayPal as PayPalClient;
+use Stripe\Token;
 use Stripe\Charge;
 use Stripe\Stripe;
-use Stripe\Token;
+use App\Models\Cart;
+use App\Models\Plan;
+use App\Models\User;
 use Stripe\Customer;
-use Stripe\Exception\CardException;
+use App\Models\Admin;
+use App\Models\Review;
+use App\Models\Address;
+use App\Models\Booking;
+use App\Models\Partner;
+use App\Models\Product;
+use App\Models\Setting;
+use App\Models\AdminOwe;
+use App\Models\Category;
+use App\Models\Employee;
+use App\Models\Schedule;
 use Stripe\StripeClient;
+use App\Models\LevelInfo;
+use App\Models\Schedules;
 use Stripe\PaymentIntent;
+use App\Models\Withdrawal;
+use App\Models\BookingItem;
+use App\Models\ChangeEmail;
+use App\Models\Instruction;
+use App\Models\NewCategory;
+use App\Models\Transaction;
+use Illuminate\Http\Request;
+use App\Models\PaymentMethod;
+use App\Models\InstagramImage;
+use App\Models\NewSubCategory;
+use App\Models\PortfolioImage;
+use App\Models\UserInstruction;
+use App\Models\UserTransaction;
+use App\Models\PlanSubscription;
+use App\Models\WithdrawalMethod;
+use App\Models\RescheduleBooking;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\URL;
+use Stripe\Exception\CardException;
+// use Cartalyst\Stripe\Stripe;
+use App\Events\NotificationMailSend;
+use App\Http\Controllers\Controller;
+use Carbon\Carbon,Validator,Session;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Artisan;
+use App\Notifications\AdminNotification;
+use App\Http\Controllers\Partner\StripeController;
+use Srmklive\PayPal\Services\PayPal as PayPalClient;
+
 class PartnerController extends Controller
 {
 
@@ -63,7 +65,7 @@ class PartnerController extends Controller
     //     // Retrieve necessary data for the settings page
     //     $categories = \DB::table('partner_categories')->orderBy('name', 'asc')->where('status', 1)->get();
     //     $plans = Plan::with('user_subscription')->get();
-    
+
     //     $user_id = Auth::user()->id;
     //     $excluded_categories = [
     //         'Kosmetik',
@@ -75,27 +77,27 @@ class PartnerController extends Controller
     //         'Hundefriseur',
     //         'Mobiler Friseur'
     //     ];
-        
+
     //     $parent_categories = Category::where('user_id', $user_id)
     //         ->where('status', 1)
     //         ->whereNotIn('super_category', $excluded_categories)
     //         ->select('id', 'super_category')
     //         ->groupBy('super_category')
     //         ->get();
-        
-        
+
+
     //     $sub_categories = Category::where('user_id', $user_id)
     //         ->where('status', 1)
     //         ->select('id', 'name', 'super_category', 'parent_id')
     //         ->get();
-    
+
     //     $categoriesForService = Category::where('user_id', Auth::id())
     //         ->select('id', 'super_category')
     //         ->groupBy('super_category')
     //         ->get();
-    
+
     //     $employees = Auth::user()->employees;
-    
+
     //     // Schedule Initialization if not exists
     //     if (Schedule::where('user_id', $user_id)->count() == 0) {
     //         $schedule_data = '[{"day":"Monday","open_time":"8:00","close_time":"22:00","closed":0},{"day":"Tuesday","open_time":"8:00","close_time":"22:00","closed":0},{"day":"Wednesday","open_time":"8:00","close_time":"22:00","closed":0},{"day":"Thursday","open_time":"8:00","close_time":"22:00","closed":0},{"day":"Friday","open_time":"8:00","close_time":"22:00","closed":1},{"day":"Saturday","open_time":"8:00","close_time":"22:00","closed":1},{"day":"Sunday","open_time":"8:00","close_time":"22:00","closed":0}]';
@@ -105,7 +107,7 @@ class PartnerController extends Controller
     //         $sch->created_at = Carbon::now();
     //         $sch->save();
     //     }
-    
+
     //     // Adjust user_id based on role (employee case)
     //     if (isset(Auth::user()->role_name) && (Auth::user()->role_name == "employee" || Auth::user()->role_name == "Employee")) {
     //         $employeeDetails = Employee::where('user_id', Auth::user()->id)->first();
@@ -113,24 +115,24 @@ class PartnerController extends Controller
     //             $user_id = $employeeDetails->partner_id;
     //         }
     //     }
-    
+
     //     // Fetch user schedule
     //     $data = Schedule::where('user_id', Auth::user()->id)->first();
     //     $data = json_decode($data->json_data);
-    
+
     //     // Fetch portfolio data
     //     $portfolio_data = PortfolioImage::where('user_id', Auth::user()->id)->orderBy('image_order', 'asc')->get();
     //     $last_order_data = PortfolioImage::where('user_id', Auth::user()->id)->orderBy('image_order', 'desc')->first();
     //     $new_image_order = isset($last_order_data) ? $last_order_data->image_order + 1 : 1;
-    
+
     //     // User and Partner info
     //     $user = auth()->user();
     //     $partner = $user->partner_info;
-    
+
     //     // Calculate field completion
     //     $filled = 0;
     //     $totalFields = 12; // Increased total from 10 to 12
-    
+
     //     if ($user->name) $filled++;
     //     if ($user->email) $filled++;
     //     if ($user->mobile) $filled++;
@@ -141,10 +143,10 @@ class PartnerController extends Controller
     //     if ($partner && $partner->longitude) $filled++;
     //     if ($partner && $partner->website) $filled++;
     //     if ($partner && $partner->instagram) $filled++;
-    
+
     //     // Portfolio check
     //     if (\App\Models\PortfolioImage::where('user_id', $user->id)->count() > 0) $filled++;
-    
+
     //     // Schedule check
     //     $scheduleUserId = $user->id;
     //     if ($user->role_name === 'employee' || $user->role_name === 'Employee') {
@@ -153,22 +155,22 @@ class PartnerController extends Controller
     //             $scheduleUserId = $employee->partner_id;
     //         }
     //     }
-    
+
     //     $schedule = \App\Models\Schedule::where('user_id', $scheduleUserId)->first();
     //     if ($schedule && $schedule->json_data && json_decode($schedule->json_data)) {
     //         $filled++;
     //     }
-    
+
     //     // Completion percentage
     //     $completion = round(($filled / $totalFields) * 100);
-    
+
     //     // Return the settings page view
     //     return view('partner.settings', compact(
     //         'user', 'completion', 'categoriesForService', 'categories', 'employees', 'plans',
     //         'parent_categories', 'sub_categories', 'data', 'schedule', 'portfolio_data', 'new_image_order'
     //     ));
     // }
-    
+
    public function settingsPage()
 {
     // Retrieve necessary data for the settings page
@@ -204,7 +206,7 @@ class PartnerController extends Controller
 
     // Merge NewCategory data into parent_categories
     foreach ($parent_categories as &$parent_category) {
-        $parent_category->new_category = $Cat->where('name', $parent_category->super_category)->first(); 
+        $parent_category->new_category = $Cat->where('name', $parent_category->super_category)->first();
         $parent_category->subcategories = $SubCat->get($parent_category->new_category->id ?? 0) ?? [];
     }
 
@@ -281,24 +283,25 @@ class PartnerController extends Controller
     $partnersQuery = Partner::select([
         'partners.user_id',
         'partners.slug',
-      
+
     ])
-    ->where('partners.user_id', Auth::user()->id);  
+    ->where('partners.user_id', Auth::user()->id);
     $partner = $partnersQuery->first();
     $hasActivePlan = \App\Models\PlanSubscription::where('user_id', auth()->id())
     ->where('status', 'captured')
     ->exists();
+    $images = InstagramImage::where('user_id', auth()->id())->latest()->get();
 
     // Return the settings page view
     return view('partner.settings', compact(
-        'partner', 'hasActivePlan',
+        'partner', 'hasActivePlan','images',
         'Cat','SubCat','complete_profile',
         'user', 'completion', 'categoriesForService', 'categories', 'employees', 'plans',
         'parent_categories', 'sub_categories', 'data', 'schedule', 'portfolio_data', 'new_image_order'
     ));
 }
 
-   
+
     public function storeParentCategory(Request $request)
     {
         // Validate the request
@@ -334,22 +337,22 @@ class PartnerController extends Controller
             'super_category' => 'required|string',
             'name' => 'required|string|max:255',
         ]);
-    
+
         $userId = auth()->id();
-    
+
         // Step 1: Try to find latest parent category with empty name
         $categoryToUpdate = Category::where('super_category', $request->super_category)
             ->where('name', '')
             ->where('user_id', $userId)
             ->latest()
             ->first();
-    
+
         if ($categoryToUpdate) {
             // Update existing empty name row
             $categoryToUpdate->name = $request->name;
             $categoryToUpdate->status = 1;
             $categoryToUpdate->save();
-    
+
             return response()->json([
                 'status' => true,
                 'message' => 'Sub-Kategorie erfolgreich gespeichert (bestehender Parent aktualisiert).',
@@ -362,14 +365,14 @@ class PartnerController extends Controller
             $parent->status = 1;
             $parent->user_id = $userId;
             $parent->save();
-    
+
             return response()->json([
                 'status' => true,
                 'message' => 'Eine neue Subkategorie wurde zur übergeordneten Kategorie ' . $request->super_category . ' hinzugefügt.',
             ]);
         }
     }
-    
+
 
     public function deleteSuperCategory($id)
     {
@@ -392,7 +395,7 @@ class PartnerController extends Controller
     //partnerVerification
     public function partnerVerification(Request $request){
         $stripeKeys     =   PaymentMethod::where('name', 'Stripe')->select('key','key_secret')->first();
-        
+
         if($request->ajax()){
             if($request->step == '1'){
                 $validator = Validator::make($request->all(),[
@@ -454,7 +457,7 @@ class PartnerController extends Controller
                     'message' => $validator->errors()->first(),
                 ], 200);
             }
-            
+
             else if($validator->fails()){
                 return response()->json([
                     'success' => false,
@@ -483,38 +486,38 @@ class PartnerController extends Controller
             if($request->step == '2') {
                 $user->name = isset($request->name) ? $request->name : '';
                 $user->mobile = isset($request->mobile) ? $request->mobile : '';
-            
+
                 if(isset($request->contact_via_whatsapp) && $request->contact_via_whatsapp == 1) {
                     $user->contact_via_whatsapp = $request->contact_via_whatsapp;
                 }
-            
+
                 if(isset($request->shop_name)) {
                     $partner->shop_name = trim($request->shop_name);
                     $shopname = $request->shop_name;
-            
+
                     // Replace German umlauts with their alternatives and convert to lowercase
                     $shopname = strtolower(str_replace(['ä','Ä','ö','Ö','ü','Ü','ß'], ['ae','ae', 'oe','oe', 'ue','ue', 'ss'], $shopname));
-            
+
                     // Replace spaces with hyphens to create a slug
                     $slug = str_replace(' ', '-', $shopname);
                     $partner->slug = $slug;
                 }
-            
+
                 $partner->website = isset($request->website) ? $request->website : '';
                 $partner->description = isset($request->description) ? $request->description : '';
-            
+
                 // Step 3 fields
                 $partner->experience = isset($request->experience) ? $request->experience : 0;
                 $partner->minimum_booking_price = isset($request->minimum_booking_price) ? $request->minimum_booking_price : 0;
                 $partner->legal_representative = isset($request->legal_representative) ? $request->legal_representative : '';
                 $partner->company_register = isset($request->company_register) ? $request->company_register : '';
                 $partner->company_register_no = isset($request->company_register_no) ? $request->company_register_no : '';
-            
+
                 // ⛳️ Important: Manually skip to step 5
                 $user->signup_steps = 4;
                 $user->save();
             }
-            
+
 
             if($request->step == "4") {
                  //dd($request->step);
@@ -570,32 +573,32 @@ class PartnerController extends Controller
                 $user->signup_steps = 5;
             }
 
-          
+
             if($request->step == '6') {
                 if($request->new_account_type == 'mobile') {
                     $partner->is_self_service_provider = 1;
-                    $user->is_verified_partner = 1; 
+                    $user->is_verified_partner = 1;
                 } else {
                     $partner->is_self_service_provider = 0;
-                    $user->is_verified_partner = 1; 
+                    $user->is_verified_partner = 1;
                 }
-            
+
                 $user->signup_steps = 7;
                 $partner->update();
                 $user->save();
-            
+
                 // Stripe redirect only if mobile account
                 if($request->new_account_type == 'mobile') {
                     $stripe_controller = new StripeController();
                     $url = $stripe_controller->stripeConnect($request);
-            
+
                     return response()->json([
                         'success' => true,
                         'message' => __('Redirecting to stripe'),
                         'redircet_url' => $url
                     ]);
                 }
-            
+
                 return response()->json([
                     'success' => true,
                     'message' => __('Skipping payment step'),
@@ -626,8 +629,8 @@ class PartnerController extends Controller
 
             //     $user->signup_steps = $request->step;
             // }
-           
-            
+
+
                 // cover image
 
             if (isset($request->price_list)) {
@@ -825,7 +828,7 @@ class PartnerController extends Controller
     //         'mobile.integer' => 'Die Handynummer muss eine gültige Zahl sein.', // Custom error message
     //     ]);
 
-        
+
 
 
     //     //dd($request->allow_google_ratings, $request->all());
@@ -902,7 +905,7 @@ class PartnerController extends Controller
     //     $partner->facebook = isset($request->facebook) ? $request->facebook : '';
     //     $partner->instagram = isset($request->instagram) ? $request->instagram : '';
     //     $partner->tiktok = isset($request->tiktok) ? $request->tiktok : '';
-        
+
     //     $partner->profile_quality_score = \App\Helpers\RankingHelper::calculateProfileQuality($partner);
     //     \Log::info('Profile Quality Score:', ['score' => $partner->profile_quality_score]);
     //     $partner->update();
@@ -924,24 +927,24 @@ class PartnerController extends Controller
         ], [
             'mobile.integer' => 'Die Handynummer muss eine gültige Zahl sein.', // Custom error message
         ]);
-    
+
         // Update User fields
         $user = User::find(Auth::user()->id);
         $user->name = $request->name;
         $user->mobile = $request->mobile; // Save mobile in the users table
         $user->email = $request->email;   // Save email in the users table
-    
+
         if (isset($request->allow_google_ratings) && ($request->allow_google_ratings == "on" || $request->allow_google_ratings == "1")) {
             $user->allow_google_ratings = 1;
         } else {
             $user->allow_google_ratings = 0;
         }
-    
+
         $user->update();
-    
+
         // Update Partner fields
         $partner = Partner::where('user_id', Auth::user()->id)->first();
-    
+
         if (!isset($partner->address_id)) {
             $address = new Address();
             $address->name = $request->search_address;
@@ -967,7 +970,7 @@ class PartnerController extends Controller
             $address->updated_at = Carbon::now();
             $address->update();
         }
-    
+
         $partner->experience = $request->experience;
         $partner->legal_representative = $request->legal_representative;
         $partner->company_register = $request->company_register ?? '';
@@ -975,21 +978,21 @@ class PartnerController extends Controller
         $partner->address = $request->search_address;
         $partner->latitude = $request->latitude;
         $partner->longitude = $request->longitude;
-    
+
         if (isset($request->shop_name)) {
             $partner->shop_name = $request->shop_name;
             $shopname = strtolower(str_replace(['ä', 'Ä', 'ö', 'Ö', 'ü', 'Ü', 'ß'], ['ae', 'ae', 'oe', 'oe', 'ue', 'ue', 'ss'], $request->shop_name));
             $slug = str_replace(' ', '-', $shopname);
             $partner->slug = $slug;
         }
-    
+
         $partner->description = $request->description ?? '';
         $partner->enable_auto_accept = $request->enable_auto_accept ?? 0;
         $partner->category_id = $request->category_id;
         $partner->website = $request->website ?? '';
         $partner->instagram = $request->instagram ?? '';
         $partner->tiktok = $request->tiktok ?? '';
-    
+
         // Log the contact fields for debugging
         \Log::info('Partner Contact Fields:', [
             'mobile' => $user->mobile, // Log from the users table
@@ -997,11 +1000,11 @@ class PartnerController extends Controller
             'website' => $partner->website,
             'instagram' => $partner->instagram,
         ]);
-    
+
         // Calculate and update profile quality score
         $partner->profile_quality_score = \App\Helpers\RankingHelper::calculateProfileQuality($partner);
         \Log::info('Profile Quality Score:', ['score' => $partner->profile_quality_score]);
-    
+
         $partner->update();
         // session()->flash('active_tab', 'v-pills-contact');
         return back()->with(['success' => __("Updated Successfully!")]);
@@ -1306,7 +1309,7 @@ class PartnerController extends Controller
          // Calculate field completion
          $filled = 0;
          $totalFields = 12; // Increased total from 10 to 12
- 
+
          if ($user->name) $filled++;
          if ($user->email) $filled++;
          if ($user->mobile) $filled++;
@@ -1324,9 +1327,9 @@ class PartnerController extends Controller
         $partnersQuery = Partner::select([
             'partners.user_id',
             'partners.slug',
-          
+
         ])
-        ->where('partners.user_id', Auth::user()->id);  
+        ->where('partners.user_id', Auth::user()->id);
         $partner = $partnersQuery->first();
         return view('partner.plans', compact( 'partner', 'completion','complete_profile','plans','planPrices','planDiscounts','stripeKeys','user_active_plan'));
     }
@@ -1421,24 +1424,24 @@ class PartnerController extends Controller
             'plan' => ['required'],
             'payment_channel' => ['required']
         ]);
-    
+
         if ($validator->fails()) {
             return response()->json([
                 'success' => false,
                 'message' => __('Something wrong! Fill up all fields.') . ' ' . $validator->errors()->first()
             ], 200);
         }
-    
+
         $user =  Auth::user();
         $plan = Plan::find($request->plan);
-    
+
         try {
             DB::beginTransaction();
-    
+
             if ($plan->price != 0) {
                 $duration = $request->plan_duration;
                 $expiry_time = null;
-    
+
                 if ($duration == 'Monthly') {
                     $price = $plan->price;
                     $expiry_time = now()->addMonths(1)->format('Y-m-d H:i:s');
@@ -1446,7 +1449,7 @@ class PartnerController extends Controller
                     $price = $plan->yearly_price;
                     $expiry_time = now()->addYear()->format('Y-m-d H:i:s');
                 }
-    
+
                 $obj = new PlanSubscription();
                 $obj->user_id = auth()->user()->id;
                 $obj->plan_id = $plan->id;
@@ -1454,23 +1457,23 @@ class PartnerController extends Controller
                 $obj->duration = $duration;
                 $obj->expiry_time = $expiry_time;
                 $obj->save();
-    
+
                 if($user->signup_steps == 3) {
                     $user->signup_steps = 4;
                     $user->save();
                 }
-    
+
                 if ($request->payment_channel == "paypal") {
                     $paymentWithPaypal = $this->paymentWithPaypalPlans($request, $price);
-    
+
                     if ($paymentWithPaypal['status'] === true) {
                         $obj->pay_with = 'paypal';
                         $obj->payer_id = $paymentWithPaypal['payer_id'];
                         $obj->status = 'pending';
                         $obj->save();
-    
+
                         DB::commit();
-    
+
                         return response()->json([
                             'success' => true,
                             'message' => 'Weiterleitung zum Zahlungsbildschirm',
@@ -1483,7 +1486,7 @@ class PartnerController extends Controller
                         ], 200);
                     }
                 }
-    
+
                 // Stripe Payment Code (commented out for now)
                 // ...
             }
@@ -1518,7 +1521,7 @@ class PartnerController extends Controller
                 DB::beginTransaction();
 
                 // Get the selected duration; adjust as needed
-                $duration = $request->plan_duration; 
+                $duration = $request->plan_duration;
                 $selectedDuration = $duration['FineMe Gold'] ?? null; // Example access to specific duration
                 $expiry_time = null;
 

@@ -12,8 +12,10 @@
                     </div>
                     <div class="card-toolbar flex-row-fluid justify-content-end gap-5"
                         data-select2-id="select2-data-123-0tix">
-                        <a href="javascript:;" class="btn btn-sm btn-dark me-3"
-                            onclick="addNew()">@lang('Add Portfolio')</a>
+                        <a href="{{ route('instagram.login') }}" class="btn btn-sm btn-dark me-3">
+                            @lang('Import image from instagram')
+                        </a>
+                        <a href="javascript:;" class="btn btn-sm btn-dark me-3" onclick="addNew()">@lang('Add Portfolio')</a>
                     </div>
                 </div>
 
@@ -55,6 +57,38 @@
                         font-size: 14px;
                     }
                 </style>
+              @if ($images->count())
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Caption</th>
+                    <th>Media</th>
+                    <th>Type</th>
+                    <th>Posted At</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ($images as $item)
+                    <tr>
+                        <td>{{ $item->caption ?? 'No Caption' }}</td>
+                        <td>
+                            @if ($item->media_type === 'IMAGE' || $item->media_type === 'CAROUSEL_ALBUM')
+                                <img src="{{ $item->media_url }}" alt="Instagram Image" width="120">
+                            @elseif($item->media_type === 'VIDEO')
+                                <video width="120" controls>
+                                    <source src="{{ $item->media_url }}" type="video/mp4">
+                                </video>
+                            @endif
+                        </td>
+                        <td>{{ $item->media_type }}</td>
+                        <td>{{ $item->posted_at }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    @else
+        <p>No media imported yet.</p>
+    @endif
                 <div class="card-body pt-0" id="kt_table_users_card">
                     <div class="mt-3">
                         <div class="row" id="sortable">
@@ -63,8 +97,7 @@
                                     style="border: none !important; background: transparent !important;"
                                     id="{{ $portfolio->id }}">
                                     <div class="drag-card-wrapper position-relative">
-                                        <img src="{{ asset($portfolio->image) }}"
-                                            id="image_id{{ $portfolio->id }}"
+                                        <img src="{{ asset($portfolio->image) }}" id="image_id{{ $portfolio->id }}"
                                             class="progress-field card-img-top img-fluid" alt="...">
                                         <div class="image-desc mt-4 mb-4">
                                             <p class="mb-0 progress-field">{{ $portfolio->description ?? '' }}</p>
@@ -84,8 +117,7 @@
                                                     </svg>
                                                 </span>
                                             </a>
-                                            <a href="javascript:;"
-                                                onclick="deletePortfolio({{ $portfolio->id }})"
+                                            <a href="javascript:;" onclick="deletePortfolio({{ $portfolio->id }})"
                                                 title="Delete" class="deleteRecord">
                                                 <span class="svg-icon svg-icon-3">
                                                     <svg xmlns="http://www.w3.org/2000/svg" width="24"
@@ -105,10 +137,10 @@
                                         </div>
                                     </div>
                                 </div>
-                            @endforeach 
+                            @endforeach
                             {{-- @foreach ($portfolio_data as $portfolio)
                                 <div class="col-lg-4 mb-4 ui-state-default" id="{{ $portfolio->id }}" style="border: none !important; background: transparent !important;">
-                                    
+
                                     <!-- Wrapper with flexbox layout -->
                                     <div class="portfolio-item">
                                         <div class="drag-card-wrapper position-relative">
@@ -170,10 +202,10 @@
                 <div class="btn btn-sm btn-icon btn-active-color-primary" data-bs-dismiss="modal">
                     <!--begin::Svg Icon | path: icons/duotune/arrows/arr061.svg-->
                     <span class="svg-icon svg-icon-1">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                            viewBox="0 0 24 24" fill="none">
-                            <rect opacity="0.5" x="6" y="17.3137" width="16" height="2"
-                                rx="1" transform="rotate(-45 6 17.3137)" fill="black" />
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none">
+                            <rect opacity="0.5" x="6" y="17.3137" width="16" height="2" rx="1"
+                                transform="rotate(-45 6 17.3137)" fill="black" />
                             <rect x="7.41422" y="6" width="16" height="2" rx="1"
                                 transform="rotate(45 7.41422 6)" fill="black" />
                         </svg>
@@ -208,8 +240,7 @@
                         <!--begin::Label-->
                         <label class="col-12 col-form-label fw-bold fs-6">
                             <span class="">@lang('Portfolio Name')</span>
-                            <i class="fas fa-exclamation-circle ms-1 fs-7" data-bs-toggle="tooltip"
-                                title=""
+                            <i class="fas fa-exclamation-circle ms-1 fs-7" data-bs-toggle="tooltip" title=""
                                 data-bs-original-title="Name wird nicht veröffentlicht. Lediglich zu Ihrer Orientierung"
                                 aria-label="Name wird nicht veröffentlicht. Lediglich zu Ihrer Orientierung"></i>
                         </label>
@@ -239,8 +270,8 @@
                                 <!--begin::Label-->
                                 <label
                                     class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
-                                    data-kt-image-input-action="change" data-bs-toggle="tooltip"
-                                    title="" data-bs-original-title="@lang('Change icon')">
+                                    data-kt-image-input-action="change" data-bs-toggle="tooltip" title=""
+                                    data-bs-original-title="@lang('Change icon')">
                                     <i class="fa fa-pencil-alt fs-7"></i>
                                     <!--begin::Inputs-->
                                     <input type="file" name="icon" accept=".png, .jpg, .jpeg">
@@ -251,16 +282,16 @@
                                 <!--begin::Cancel-->
                                 <span
                                     class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
-                                    data-kt-image-input-action="cancel" data-bs-toggle="tooltip"
-                                    title="" data-bs-original-title="Cancel icon">
+                                    data-kt-image-input-action="cancel" data-bs-toggle="tooltip" title=""
+                                    data-bs-original-title="Cancel icon">
                                     <i class="fa fa-times fs-2"></i>
                                 </span>
                                 <!--end::Cancel-->
                                 <!--begin::Remove-->
                                 <span
                                     class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
-                                    data-kt-image-input-action="remove" data-bs-toggle="tooltip"
-                                    title="" data-bs-original-title="Remove icon">
+                                    data-kt-image-input-action="remove" data-bs-toggle="tooltip" title=""
+                                    data-bs-original-title="Remove icon">
                                     <i class="fa fa-times fs-2"></i>
                                 </span>
                                 <!--end::Remove-->

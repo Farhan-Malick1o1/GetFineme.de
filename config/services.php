@@ -33,11 +33,17 @@ return [
         'redirect' =>'/auth/google/callback',
     ],
     'facebook' => [
-        'client_id' => env('FACEBOOK_CLIENT_ID'),
-        'client_secret' => env('FACEBOOK_CLIENT_SECRET'),
-        'redirect' =>'/auth/facebook/callback',
-        // 'redirect' =>' /facebook/callback',
-    ],
+                'client_id' => '',
+                'client_secret' => '',
+                 'redirect' => '',
+],
+
+    // 'facebook' => [
+    //     'client_id' => env('FACEBOOK_CLIENT_ID'),
+    //     'client_secret' => env('FACEBOOK_CLIENT_SECRET'),
+    //     'redirect' =>'/auth/facebook/callback',
+    //     // 'redirect' =>' /facebook/callback',
+    // ],
     // 'stripe' => [
     //     'secret' => env('STRIPE_SECRET'),
     // ],
