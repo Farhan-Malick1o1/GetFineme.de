@@ -290,7 +290,7 @@ class PartnerController extends Controller
     $hasActivePlan = \App\Models\PlanSubscription::where('user_id', auth()->id())
     ->where('status', 'captured')
     ->exists();
-    $images = InstagramImage::where('user_id', auth()->id())->latest()->get();
+    $images = PortfolioImage::where('user_id', auth()->id())->latest()->get();
 
     // Return the settings page view
     return view('partner.settings', compact(

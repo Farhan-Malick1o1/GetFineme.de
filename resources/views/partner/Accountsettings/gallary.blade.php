@@ -70,13 +70,13 @@
             <tbody>
                 @foreach ($images as $item)
                     <tr>
-                        <td>{{ $item->caption ?? 'No Caption' }}</td>
+                        {{-- <td>{{ $item->caption ?? 'No Caption' }}</td> --}}
                         <td>
                             @if ($item->media_type === 'IMAGE' || $item->media_type === 'CAROUSEL_ALBUM')
-                                <img src="{{ $item->media_url }}" alt="Instagram Image" width="120">
+                                <img src="{{ $item->image }}" alt="Instagram Image" width="120">
                             @elseif($item->media_type === 'VIDEO')
                                 <video width="120" controls>
-                                    <source src="{{ $item->media_url }}" type="video/mp4">
+                                    <source src="{{ $item->image }}" type="video/mp4">
                                 </video>
                             @endif
                         </td>
