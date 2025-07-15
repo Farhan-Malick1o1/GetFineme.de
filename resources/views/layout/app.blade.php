@@ -609,7 +609,6 @@
                                             <input type="text" id="categoryInput" autocomplete="off"
                                                 placeholder="Barbier"
                                                 value="{{ strtolower(str_replace('-', ' ', $categoryname ?? $normalized_cat_slug ?? ''))}} ">
-
                                             <ul id="categoryList" class="dropdown-menu">
                                                 @foreach ($categories as $category)
                                                     @if (in_array($category->name, $allowedCategories))
@@ -660,7 +659,8 @@
                                         <label for="wo">Wo?</label>
                                         <input type="text" id="SearchGoogleLocation"
                                             placeholder="26122, Oldenburg" name="location"
-                                            value="{{ str_replace('+', ' ', ucfirst(strtolower(str_replace('-', ' ', $loc ?? $lastSegment)))) }}" />
+                                            value="{{ $loc ?? $lastSegment }}" />
+                                            {{-- value="{{ str_replace('+', ' ', ucfirst(strtolower(str_replace('-', ' ', $loc ?? $lastSegment)))) }}" /> --}}
                                     </div>
                                 </div>
                             </form>
@@ -678,7 +678,7 @@
                                     // === CATEGORY SLUG CONVERSION ===
                                     function generateCategorySlug(category, locale) {
                                         category = category.toLowerCase().trim();
-
+                                        //  alert(category  );
                                         if (category === 'friseure' || category === 'Friseur') {
                                             switch (locale) {
                                                 case 'de':
