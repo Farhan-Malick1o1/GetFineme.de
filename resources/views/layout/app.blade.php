@@ -581,11 +581,11 @@
                                     <input type="hidden" name="city" id="cityid" value="{{ $city ?? '' }}" />
                                     <input type="hidden" name="country_code_mobile" id="country_code_mobile" value="" />
                                     <input type="hidden" name="country_name_mobile" id="country_name_mobile" value="" />
-                                       <input type="hidden" name="country_code" id="country_code" value="" />
+                                       <input type="hidden" name="country_code" id="country_code" value="{{$locale = request()->segment(1)}}" />
                                        <input type="hidden" name="country_name" id="country_name" value="" />
                                     <input type="hidden" id="category_id" name="category_id"
                                         value="{{ $cat_id ?? '' }}" />
-                                    <input type="hidden" id="langSelect" value="de-DE">
+                                    <input type="hidden" id="langSelect" value="{{$locale = request()->segment(1)}}">
                                     <!-- Was? -->
                                     <div class="search-section">
                                         <label for="was">Was?</label>
@@ -678,7 +678,8 @@
                                     // === CATEGORY SLUG CONVERSION ===
                                     function generateCategorySlug(category, locale) {
                                         category = category.toLowerCase().trim();
-                                        if (category === 'friseure') {
+                                        //  alert(category  );
+                                        if (category === 'friseure' || category === 'Friseur') {
                                             switch (locale) {
                                                 case 'de':
                                                 case 'de-DE':
