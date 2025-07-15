@@ -37,33 +37,38 @@ class FrontSearchController extends Controller
              $city = str_replace('-', ' ', strtolower($city));
 
             // Find the canonical cat_slug for internal use
+$locale_2 = request()->segment(1);
+$category_2 = str_replace(' ', '', request()->segment(2)); // remove spaces
+$city_2 = request()->segment(3);
 
+// Normalize for case-insensitive checks
+$categoryLower = strtolower($category_2);
+$localeLower = strtolower($locale_2);
 
-if (request()->segment(1) === 'nl-NL' || request()->segment(1) === 'nl' && request()->segment(2) === 'friseure' || request()->segment(2) === 'Friseure') {
+// Redirection based on locale and category
+if (in_array($localeLower, ['nl', 'nl-NL']) && in_array($categoryLower, ['friseure', 'friseur'])) {
     return redirect()->route('localized.search', [
-        'locale'   => request()->segment(1),
+        'locale'   => $locale_2,
         'cat_slug' => 'kapper',
-        'city'     => request()->segment(3),
+        'city'     => $city_2,
     ]);
 }
 
-if (request()->segment(1) === 'de-Ch' || request()->segment(1) === 'fr-CH' || request()->segment(1) === 'ch' || request()->segment(1) === 'fr' && request()->segment(2) === 'friseure' || request()->segment(2) === 'Friseure') {
-
+if (in_array($localeLower, ['de-ch', 'fr-ch', 'ch', 'fr']) && in_array($categoryLower, ['friseure', 'friseur'])) {
     return redirect()->route('localized.search', [
-        'locale'   => request()->segment(1),
+        'locale'   => $locale_2,
         'cat_slug' => 'coiffeur',
-        'city'     => request()->segment(3),
+        'city'     => $city_2,
     ]);
 }
-if (request()->segment(2) === 'mobiler friseur') {
 
+if ($categoryLower === 'mobiler friseur') {
     return redirect()->route('localized.search', [
-        'locale'   => request()->segment(1),
+        'locale'   => $locale_2,
         'cat_slug' => 'mobiler-friseur',
-        'city'     => request()->segment(3),
+        'city'     => $city_2,
     ]);
 }
-
             $normalized_cat_slug = \DB::table('partner_categories')
                 ->where('status', 1)
                 ->get()
