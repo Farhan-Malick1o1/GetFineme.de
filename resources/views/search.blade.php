@@ -195,7 +195,7 @@
                              <input type="text" class="form-control search-input" placeholder="26122, Oldenburg"
                                  id="SearchGoogleLocationMobile" value="{{ $loc ?? '' }}">
                          </div>
-                         <input type="hidden" name="country_code_mobile" id="country_code_mobile" value="" />
+                         <input type="hidden" name="country_code_mobile" id="country_code_mobile" value="{{$locale = request()->segment(1)}}" />
                          <input type="hidden" name="country_name_mobile" id="country_name_mobile" value="" />
                      </div>
                  </form>
@@ -208,7 +208,7 @@
                      const categoryIdField = $('#category_idMobile');
                      const cityInput = $('#cityidMobile');
                      const locationInput = $('#SearchGoogleLocationMobile');
-                     const lang = 'de-DE'; // Adjust dynamically if needed
+                     const lang = "{{$locale = request()->segment(1)}}";
 
                      // === CATEGORY SLUG CONVERSION ===
                      function generateCategorySlug(category, locale) {
