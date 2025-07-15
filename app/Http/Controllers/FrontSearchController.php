@@ -38,6 +38,15 @@ class FrontSearchController extends Controller
 
             // Find the canonical cat_slug for internal use
 
+
+if (request()->segment(1) === 'nl-NL' && request()->segment(2) === 'friseure' || request()->segment(2) === 'Friseure') {
+    return redirect()->route('localized.search', [
+        'locale'   => request()->segment(1),
+        'cat_slug' => 'kapper',
+        'city'     => request()->segment(3),
+    ]);
+}
+
             $normalized_cat_slug = \DB::table('partner_categories')
                 ->where('status', 1)
                 ->get()
@@ -954,7 +963,7 @@ $combined = $combined->sort(function ($a, $b) {
 //             sin(radians($lat)) * sin(radians(latitude))
 //         ) AS distance")
 //     ])
-    
+
 //     ->when($request->category_id && $request->category_id !== 'all', fn($q) =>
 //         $q->where('main_category_id', $request->category_id)
 //     )
@@ -975,14 +984,14 @@ $combined = $combined->sort(function ($a, $b) {
 //             $item->is_premium = 0;
 //             return $item;
 //         });
-        
+
 //         return $merged = $merged
 //     ->merge($nonRegistered)
 //     ->unique('address')
 //     ->values();
 
 //     //   return   $merged = $merged->merge($nonRegistered);
-      
+
 
 // }
 

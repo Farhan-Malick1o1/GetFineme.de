@@ -81,7 +81,7 @@
      <section class="searchResult-wrapper" style="padding: 0px 0px 0px 0px;">
 
          <div class="row px-0 mx-0 partners-listing-page">
-             <input type="hidden" name="country_code" id="country_code" value="" />
+             <input type="hidden" name="country_code" id="country_code" value="{{$locale = request()->segment(1)}}" />
              <input type="hidden" name="country_name" id="country_name" value="" />
              <!-- Mobile Search Box (Initial View) -->
              <div class="d-sm-none d-block p-3 search-bg">

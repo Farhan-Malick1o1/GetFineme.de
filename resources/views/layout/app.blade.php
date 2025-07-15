@@ -608,7 +608,7 @@
                                         <div class="category-dropdown">
                                             <input type="text" id="categoryInput" autocomplete="off"
                                                 placeholder="Barbier"
-                                                value="{{ ucfirst(strtolower(str_replace('-', ' ', $categoryname ?? $normalized_cat_slug ?? '')))}} ">
+                                                value="{{ strtolower(str_replace('-', ' ', $categoryname ?? $normalized_cat_slug ?? ''))}} ">
 
                                             <ul id="categoryList" class="dropdown-menu">
                                                 @foreach ($categories as $category)
@@ -678,7 +678,7 @@
                                     // === CATEGORY SLUG CONVERSION ===
                                     function generateCategorySlug(category, locale) {
                                         category = category.toLowerCase().trim();
-                                        //  alert(category  );
+                                          alert(category  );
                                         if (category === 'friseure' || category === 'Friseur') {
                                             switch (locale) {
                                                 case 'de':
