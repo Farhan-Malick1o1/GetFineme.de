@@ -106,8 +106,8 @@
                                       $pages_name[4]['slug'] = 'imprint ';
                                       $pages_name[5]['name'] = 'AGB';
                                       $pages_name[5]['slug'] = 'agb ';
-                                      $pages_name[5]['name'] = 'Partner AGB';
-                                      $pages_name[5]['slug'] = 'partner-agb ';
+                                      $pages_name[6]['name'] = 'Partner AGB';
+                                      $pages_name[6]['slug'] = 'partner-agb ';
 
                                     @endphp
 

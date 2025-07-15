@@ -566,7 +566,11 @@
                                 <img src="{{ asset(App\Models\Setting::getOption('logo')) }}" style="height: 40px;"
                                     alt="{{ getOption('site_name') }}">
                             </a>
+                            @php
+    $segments = request()->segments();
+@endphp
 
+@if(count($segments) === 3)
                             <form class="row justify-content-center" method="post" id="searchFormNew" action="#"
                                 autocomplete="off">
                                 @csrf
@@ -660,6 +664,7 @@
                                     </div>
                                 </div>
                             </form>
+                            @endif
                             <script>
                                 document.addEventListener('DOMContentLoaded', function() {
                                     const form = document.getElementById('searchFormNew');

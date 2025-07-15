@@ -59,14 +59,14 @@
                 </style>
               @if ($images->count())
         <table class="table table-striped">
-            <thead>
+            {{-- <thead>
                 <tr>
                     <th>Caption</th>
                     <th>Media</th>
                     <th>Type</th>
                     <th>Posted At</th>
                 </tr>
-            </thead>
+            </thead> --}}
             <tbody>
                 @foreach ($images as $item)
                     <tr>

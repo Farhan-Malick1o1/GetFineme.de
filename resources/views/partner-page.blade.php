@@ -618,7 +618,7 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
 
                 <div class="pricing-table">
                     <div class="pricing-options">
-                        @foreach ($plans as $plan)
+                        @foreach ($plans->take(2) as $plan)
                             @php
                                 if (isset($plan->data)) {
                                     $description = json_decode($plan->data);
@@ -645,7 +645,7 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                                 <p class="plan-description ">
                                     @if ($plan->name == 'Free')
                                         {{ __('Perfect for emerging beauty professionals who want to start and gain new clients without risk.') }}
-                                    @elseif ($plan->name == 'Business')
+                                    @elseif ($plan->name == 'Premium')
                                         {{ __('Ideal for established beauty experts looking to expand their reach and grow their customer base.') }}
                                     @elseif ($plan->name == 'Enterprise')
                                         {{ __('Optimal for expanding studios and beauty chains needing custom solutions and maximum flexibility.') }}
