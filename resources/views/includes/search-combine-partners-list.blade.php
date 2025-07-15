@@ -258,13 +258,18 @@
 
                             $isUsingImagePath = empty($image_url) || in_array($image_url, $googleBlockedImages);
                         @endphp
-
                         <img src="{{ $isUsingImagePath ? $image_path : $image_url }}"
+                            data-image-url="{{ $image_url }}"
+                            alt="{{ $image }}"
+                            class="mb-2 card-img"
+                            style="object-fit: {{ $isUsingImagePath ? 'scale-down' : 'cover' }};
+                                {{ $image_path ? 'object-fit: scale-down;' : '' }}">
+                        {{-- <img src="{{ $isUsingImagePath ? $image_path : $image_url }}"
                             data-image-url="{{ $image_url }}" alt="{{ $image }}"
                             class="mb-2 card-img {{ $isUsingImagePath ? 'custom-style-class' : '' }}"
                             style="{{ $isUsingImagePath ? 'object-fit: scale-down;' : '' }} 
                                 {{ $image_path ? 'object-fit: scale-down;' : '' }}
-                            ">
+                            "> --}}
 
                         <script>
                             $(document).ready(function() {

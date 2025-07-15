@@ -611,7 +611,7 @@
                          <!-- Nach Dienstleistung -->
                          <div class="row">
                              <div class="col-12">
-                                 <p class="fs-sm fw-bold">{{ $title_h2 ?? 'Default H2 Title' }}</p>
+                                 <h2 class="fs-sm fw-bold">{{ $title_h2 ?? 'Default H2 Title' }}</h2>
                                  <p class="fs-sm text-grey lh-18px">
                                      {{ $end_long_text ?? 'Default long text content goes here.' }}
                                  </p>
@@ -694,7 +694,7 @@
                      <!-- content: Nach Dienstleistung -->
                      <div class="row">
                          <div class="col-12">
-                             <h2 class="fs-sm fw-bold">{{ $title_h2 ?? '' }}</h2>
+                             <p class="fs-sm fw-bold">{{ $title_h2 ?? '' }}</p>
                              <p class="fs-sm text-grey lh-18px">
                                  {{ $end_long_text ?? 'Default long text content goes here.' }}
                              </p>
