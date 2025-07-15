@@ -678,7 +678,7 @@
                                     // === CATEGORY SLUG CONVERSION ===
                                     function generateCategorySlug(category, locale) {
                                         category = category.toLowerCase().trim();
-                                          alert(category  );
+
                                         if (category === 'friseure' || category === 'Friseur') {
                                             switch (locale) {
                                                 case 'de':

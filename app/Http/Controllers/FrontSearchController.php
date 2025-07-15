@@ -39,10 +39,27 @@ class FrontSearchController extends Controller
             // Find the canonical cat_slug for internal use
 
 
-if (request()->segment(1) === 'nl-NL' && request()->segment(2) === 'friseure' || request()->segment(2) === 'Friseure') {
+if (request()->segment(1) === 'nl-NL' || request()->segment(1) === 'nl' && request()->segment(2) === 'friseure' || request()->segment(2) === 'Friseure') {
     return redirect()->route('localized.search', [
         'locale'   => request()->segment(1),
         'cat_slug' => 'kapper',
+        'city'     => request()->segment(3),
+    ]);
+}
+
+if (request()->segment(1) === 'de-Ch' || request()->segment(1) === 'fr-CH' || request()->segment(1) === 'ch' || request()->segment(1) === 'fr' && request()->segment(2) === 'friseure' || request()->segment(2) === 'Friseure') {
+
+    return redirect()->route('localized.search', [
+        'locale'   => request()->segment(1),
+        'cat_slug' => 'coiffeur',
+        'city'     => request()->segment(3),
+    ]);
+}
+if (request()->segment(2) === 'mobiler friseur') {
+
+    return redirect()->route('localized.search', [
+        'locale'   => request()->segment(1),
+        'cat_slug' => 'mobiler-friseur',
         'city'     => request()->segment(3),
     ]);
 }
