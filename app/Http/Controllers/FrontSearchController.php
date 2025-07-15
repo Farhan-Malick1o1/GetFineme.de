@@ -36,39 +36,6 @@ class FrontSearchController extends Controller
             $original_cat_slug = $cat_slug;
              $city = str_replace('-', ' ', strtolower($city));
 
-            // Find the canonical cat_slug for internal use
-$locale_2 = request()->segment(1);
-$category_2 = str_replace(' ', '', request()->segment(2)); // remove spaces
-$city_2 = request()->segment(3);
-
-// Normalize for case-insensitive checks
-$categoryLower = strtolower($category_2);
-$localeLower = strtolower($locale_2);
-
-// Redirection based on locale and category
-if (in_array($localeLower, ['nl', 'nl-NL']) && in_array($categoryLower, ['friseure', 'friseur'])) {
-    return redirect()->route('localized.search', [
-        'locale'   => $locale_2,
-        'cat_slug' => 'kapper',
-        'city'     => $city_2,
-    ]);
-}
-
-if (in_array($localeLower, ['de-ch', 'fr-ch', 'ch', 'fr']) && in_array($categoryLower, ['friseure', 'friseur'])) {
-    return redirect()->route('localized.search', [
-        'locale'   => $locale_2,
-        'cat_slug' => 'coiffeur',
-        'city'     => $city_2,
-    ]);
-}
-
-if ($categoryLower === 'mobiler friseur') {
-    return redirect()->route('localized.search', [
-        'locale'   => $locale_2,
-        'cat_slug' => 'mobiler-friseur',
-        'city'     => $city_2,
-    ]);
-}
             $normalized_cat_slug = \DB::table('partner_categories')
                 ->where('status', 1)
                 ->get()
