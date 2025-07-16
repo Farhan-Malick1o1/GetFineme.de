@@ -2061,7 +2061,38 @@
              city = city.toLowerCase();
 
              var url = '/';
-
+if (
+  categoryInput === 'friseure' ||
+  categoryInput === 'friseur'
+) {
+  switch (catName) {
+    case 'de':
+    case 'de-DE':
+    case 'de-AT':
+      categoryInput = 'friseure';
+      break;
+    case 'nl':
+    case 'nl-NL':
+      categoryInput = 'kapper';
+      break;
+    case 'fr':
+    case 'ch':
+    case 'de-CH':
+    case 'fr-CH':
+      categoryInput = 'coiffeur';
+      break;
+    default:
+      // Do nothing; fall through
+      break;
+  }
+} else if (categoryInput === 'barbier') {
+  categoryInput = 'barbier';
+} else if (categoryInput === 'mobiler friseur') {
+  categoryInput = 'mobiler-friseur';
+} else {
+  // Replace spaces with hyphens
+  categoryInput = categoryInput.replace(/\s+/g, '-');
+}
 
              url += `${catName}/${encodeURIComponent(categoryInput)}/${encodeURIComponent(city)}`;
 
