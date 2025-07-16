@@ -608,12 +608,12 @@
                                         <div class="category-dropdown">
                                             <input type="text" id="categoryInput" autocomplete="off"
                                                 placeholder="Barbier"
-                                                value="{{ strtolower(str_replace('-', ' ', $categoryname ?? $normalized_cat_slug ?? ''))}} ">
+                                                value="{{ strtolower(str_replace('-', ' ', $categoryname ?? $normalized_cat_slug ?? ''))}}">
                                             <ul id="categoryList" class="dropdown-menu">
                                                 @foreach ($categories as $category)
                                                     @if (in_array($category->name, $allowedCategories))
                                                         <li data-id="{{ $category->id }}" style="font-weight: 300">
-                                                            {{ $category->name }}
+                                                          {{ trim($category->name) }}
                                                         </li>
                                                     @endif
                                                 @endforeach
@@ -660,12 +660,13 @@
                                         <input type="text" id="SearchGoogleLocation"
                                             placeholder="26122, Oldenburg" name="location"
                                             value="{{ $loc ?? $lastSegment }}" />
-                                            {{-- value="{{ str_replace('+', ' ', ucfirst(strtolower(str_replace('-', ' ', $loc ?? $lastSegment)))) }}" /> --}}
+
                                     </div>
                                 </div>
                             </form>
                             @endif
                             <script>
+
                                 document.addEventListener('DOMContentLoaded', function() {
                                     const form = document.getElementById('searchFormNew');
                                     const categoryInput = document.getElementById('categoryInput');
@@ -694,7 +695,7 @@
                                                 case 'fr-CH':
                                                     return 'coiffeur';
                                                 default:
-                                                    return 'friseure';
+                                                    return category;
                                             }
                                         } else if (category === 'barbier') {
                                             return 'barbier';
@@ -732,6 +733,7 @@
                                     // === FORM SUBMIT HANDLER ===
                                     form.addEventListener('submit', function(e) {
                                         e.preventDefault();
+
                                         redirectToSearch();
                                     });
 
@@ -818,8 +820,19 @@
                                                 if (cityComponent) {
                                                     const cityName = cityComponent.long_name.toLowerCase();
                                                     document.getElementById('cityid').value = cityName;
-                                                    redirectToSearch();
+
                                                 }
+                                                 const countryComponent = place.address_components.find(component =>
+        component.types.includes("country")
+    );
+    if (countryComponent) {
+        const countryCode = countryComponent.short_name; // e.g. "US"
+        const countryName = countryComponent.long_name;  // e.g. "United States"
+        document.getElementById('country_code').value = countryCode;
+        document.getElementById('country_name').value = countryName;
+    }
+
+    redirectToSearch();
                                             }
                                         });
                                     }
