@@ -732,9 +732,11 @@
                                     }
                                     // === FORM SUBMIT HANDLER ===
                                     form.addEventListener('submit', function(e) {
+
                                         e.preventDefault();
 
-                                        redirectToSearch();
+
+                                         redirectToSearch();
                                     });
 
                                     // === CATEGORY DROPDOWN CLICK HANDLER ===

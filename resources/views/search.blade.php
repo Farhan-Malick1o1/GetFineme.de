@@ -2056,12 +2056,12 @@
                  }
              }
 
-
              categoryInput = $("#categoryInput").val();
              city = city.toLowerCase();
 
              var url = '/';
-if (
+
+            if (
   categoryInput === 'friseure' ||
   categoryInput === 'friseur'
 ) {
