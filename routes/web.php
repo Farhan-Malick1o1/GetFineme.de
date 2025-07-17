@@ -537,10 +537,9 @@ Route::get('/change-language/{locale}', function ($locale) {
 
 
 Route::get('/instagram/login', [InstagramController::class, 'redirectToFacebook'])->name('instagram.login');
-Route::get('/instagram/callback', [InstagramController::class, 'handleFacebookCallback'])->name('instagram.callback');
+Route::get('/auth/instagram/callback', [InstagramController::class, 'handleFacebookCallback'])->name('instagram.callback');
 Route::get('/instagram/import', [InstagramController::class, 'import'])->name('instagram.import');
 Route::get('/instagram/fetch', [InstagramController::class, 'fetch'])->name('instagram.fetch');
-
 // Route::any('/{partner_categories:cat_slug}/{city?}', 'FrontSearchController@partner_search_new')->name('partner_search');
 
 Route::fallback(function () {

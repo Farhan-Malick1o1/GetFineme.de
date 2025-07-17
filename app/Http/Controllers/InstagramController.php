@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\InstagramImage;
-use App\Models\Setting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
@@ -13,31 +12,39 @@ use Laravel\Socialite\Two\FacebookProvider;
 class InstagramController extends Controller
 {
     /**
-     * Build dynamic Facebook provider using DB settings.
+     * Build Facebook provider directly with hardcoded keys or .env
      */
     private function getFacebookProvider(): FacebookProvider
     {
         $config = [
-            'client_id' => Setting::getOption('INSTAGRAM_ID'),
-            'client_secret' => Setting::getOption('INSTAGRAM_SECRET'),
-            'redirect' => Setting::getOption('INSTAGRAM_CALLBACK_URL'),
+            'client_id' =>  '1143784744454454',
+            'client_secret' => '77ddf507045b78341cb008d15049b532',
+            'redirect' => 'https://localhost:8000/auth/instagram/callback',
         ];
 
         return Socialite::buildProvider(FacebookProvider::class, $config);
     }
 
     /**
-     * Step 1: Redirect to Facebook for login
+     * Step 1: Redirect to Facebook (Instagram Business API)
      */
     public function redirectToFacebook()
     {
         return $this->getFacebookProvider()
-            ->scopes(['pages_show_list', 'instagram_basic'])
+            ->scopes([
+                'pages_show_list',
+                'instagram_basic',
+                'instagram_content_publish',
+                'instagram_manage_insights',
+                'pages_read_engagement',
+                'pages_read_user_content',
+                'pages_manage_metadata'
+            ])
             ->redirect();
     }
 
     /**
-     * Step 2: Handle Facebook OAuth callback
+     * Step 2: Handle OAuth callback
      */
     public function handleFacebookCallback()
     {
@@ -47,18 +54,17 @@ class InstagramController extends Controller
 
             return redirect()->route('instagram.import', ['token' => $accessToken]);
         } catch (\Exception $e) {
-            return redirect()->route('instagram.index')->with('error', 'Facebook login failed.');
+            return redirect()->route('instagram.index')->with('error', 'Facebook login failed: ' . $e->getMessage());
         }
     }
 
     /**
-     * Step 3: Import Instagram business account from linked Facebook page
+     * Step 3: Import Instagram Business Account
      */
     public function import(Request $request)
     {
         $token = $request->get('token');
 
-        // Get user's Facebook pages
         $pages = Http::get('https://graph.facebook.com/me/accounts', [
             'access_token' => $token,
         ])->json();
@@ -69,7 +75,6 @@ class InstagramController extends Controller
 
         $pageId = $pages['data'][0]['id'];
 
-        // Get Instagram business account ID
         $instagramAccount = Http::get("https://graph.facebook.com/{$pageId}", [
             'fields' => 'instagram_business_account',
             'access_token' => $token,
@@ -85,7 +90,7 @@ class InstagramController extends Controller
     }
 
     /**
-     * Step 4: Fetch Instagram media and save to DB
+     * Step 4: Fetch Instagram media
      */
     public function fetch(Request $request)
     {
@@ -118,7 +123,7 @@ class InstagramController extends Controller
     }
 
     /**
-     * Show user's imported images (gallery)
+     * Show Instagram media
      */
     public function index()
     {
