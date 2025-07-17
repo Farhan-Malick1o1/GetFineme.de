@@ -26,6 +26,7 @@ class FrontSearchController extends Controller
 
     public function partner_search_new(Request $request, $locale, $cat_slug, $city, PartnerCategory $partner_categories, $categoryname = null, $cityname = null)
     {
+
         // \Log::info("FrontSearchController@partner_search_new called with locale: $locale, cat_slug: $cat_slug, city: $city");
         set_time_limit(3600);
           $locale = $this->mapCountryCodeToLocale2($locale);

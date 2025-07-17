@@ -306,7 +306,7 @@
                                     <i class="fas fa-map-marker-alt"></i>
                                 </span>
                                 <input type="text" name="location" class="form-control"
-                                    placeholder="{{ __('Adresse z.B. Oldenburg') }}" aria-label="Location"
+                                    placeholder="{{ __('Adresse z.B. Oldenburg') }}" aria-label="Location" value=""
                                     id="SearchGoogleLocation">
                                 <input type="hidden" name="latitude" id="lat" />
                                 <input type="hidden" name="longitude" id="long" />
@@ -1396,6 +1396,87 @@
 //                 });
 //             });
 //         }
+// function initAutocomplete() {
+//     const center = {
+//         lat: 50.064192,
+//         lng: -130.605469
+//     };
+
+//     const defaultBounds = {
+//         north: center.lat + 0.1,
+//         south: center.lat - 0.1,
+//         east: center.lng + 0.1,
+//         west: center.lng - 0.1,
+//     };
+
+//     const input = document.getElementById("SearchGoogleLocation");
+
+//     const options = {
+//         bounds: defaultBounds,
+//         componentRestrictions: { country: "de" }, // restrict to Germany
+//         fields: ["address_components", "geometry"],
+//         strictBounds: false,
+//         types: ["establishment"] // can be "geocode" or "address" if needed
+//     };
+
+//     const autocomplete = new google.maps.places.Autocomplete(input, options);
+
+//     // Optional: Also attach a SearchBox listener
+//     const searchBox = new google.maps.places.SearchBox(input);
+
+//     searchBox.addListener("places_changed", () => {
+//         const places = searchBox.getPlaces();
+//         if (!places || places.length === 0) return;
+
+//         const place = places[0];
+//         if (!place.geometry || !place.geometry.location) {
+//             console.warn("Returned place contains no geometry");
+//             return;
+//         }
+
+//         // Set lat/lng
+//         const lat = place.geometry.location.lat();
+//         const lng = place.geometry.location.lng();
+//         $('input[name="latitude"]').val(lat);
+//         $('input[name="longitude"]').val(lng);
+//         $('#lat').val(lat);
+//         $('#long').val(lng);
+
+//         // Extract address components
+//         let city = '';
+//         let countryCode = '';
+//         let countryName = '';
+
+//         if (place.address_components) {
+//             place.address_components.forEach(component => {
+//                 const types = component.types;
+
+//                 if (!city && types.includes("locality")) {
+//                     city = component.long_name;
+//                 } else if (!city && types.includes("postal_town")) {
+//                     city = component.long_name;
+//                 } else if (!city && types.includes("administrative_area_level_1")) {
+//                     city = component.long_name;
+//                 }
+
+//                 if (types.includes("country")) {
+//                     countryCode = component.short_name;
+//                     countryName = component.long_name;
+//                 }
+//             });
+//         }
+
+//         if (city) {
+//             $('#city').val(city.toLowerCase());
+//         }
+
+//         if (countryCode) $('#country_code').val(countryCode);
+//         if (countryName) $('#country_name').val(countryName);
+
+//         updateFormUrl(); // trigger URL logic
+//         $('.submitBtn').removeClass('disabled');
+//     });
+// }
 function initAutocomplete() {
     const center = {
         lat: 50.064192,
@@ -1416,7 +1497,7 @@ function initAutocomplete() {
         componentRestrictions: { country: "de" }, // restrict to Germany
         fields: ["address_components", "geometry"],
         strictBounds: false,
-        types: ["establishment"] // can be "geocode" or "address" if needed
+        types: ["establishment"]
     };
 
     const autocomplete = new google.maps.places.Autocomplete(input, options);
@@ -1442,39 +1523,62 @@ function initAutocomplete() {
         $('#lat').val(lat);
         $('#long').val(lng);
 
-        // Extract address components
-        let city = '';
-        let countryCode = '';
-        let countryName = '';
+        // Do reverse geocoding
+        const latlng = new google.maps.LatLng(lat, lng);
+        const geocoder = new google.maps.Geocoder();
 
-        if (place.address_components) {
-            place.address_components.forEach(component => {
-                const types = component.types;
+        geocoder.geocode({ 'latLng': latlng }, (results, status) => {
+            if (status === google.maps.GeocoderStatus.OK && results[0]) {
+                const address = results[0].formatted_address;
+                const addressComponents = results[0].address_components;
 
-                if (!city && types.includes("locality")) {
-                    city = component.long_name;
-                } else if (!city && types.includes("postal_town")) {
-                    city = component.long_name;
-                } else if (!city && types.includes("administrative_area_level_1")) {
-                    city = component.long_name;
+                let city = '';
+                let countryCode = '';
+                let countryName = '';
+
+                if (addressComponents) {
+                    addressComponents.forEach(component => {
+                        const types = component.types;
+
+                        if (!city && types.includes("locality")) {
+                            city = component.long_name;
+                        } else if (!city && types.includes("postal_town")) {
+                            city = component.long_name;
+                        } else if (!city && types.includes("administrative_area_level_1")) {
+                            city = component.long_name;
+                        }
+
+                        if (types.includes("country")) {
+                            countryCode = component.short_name;
+                            countryName = component.long_name;
+                        }
+                    });
                 }
 
-                if (types.includes("country")) {
-                    countryCode = component.short_name;
-                    countryName = component.long_name;
-                }
-            });
-        }
+                if (city) $('#city').val(city.toLowerCase());
+                if (countryCode) $('#country_code').val(countryCode);
+                if (countryName) $('#country_name').val(countryName);
 
-        if (city) {
-            $('#city').val(city.toLowerCase());
-        }
+                // ✅ Final combined address object
+                const searchgoogleLocation = {
+                    fullAddress: address,
+                    city: city,
+                    countryCode: countryCode,
+                    countryName: countryName,
+                    latitude: lat,
+                    longitude: lng
+                };
 
-        if (countryCode) $('#country_code').val(countryCode);
-        if (countryName) $('#country_name').val(countryName);
+                // Optional: store it globally or send it somewhere
+                console.log("SearchGoogleLocation", searchgoogleLocation);
 
-        updateFormUrl(); // trigger URL logic
-        $('.submitBtn').removeClass('disabled');
+                // Continue your logic
+                updateFormUrl(); // trigger URL logic
+                $('.submitBtn').removeClass('disabled');
+            } else {
+                console.error("Geocoder failed due to: " + status);
+            }
+        });
     });
 }
 
@@ -1504,6 +1608,7 @@ function initAutocomplete() {
             }, function(results, status) {
                 if (status === "OK" && results[0]) {
                     const address = results[0].formatted_address;
+
                     document.getElementById("SearchGoogleLocation").value = address;
 
                     let city = '';
@@ -1553,6 +1658,7 @@ function initAutocomplete() {
                 if (status == google.maps.GeocoderStatus.OK) {
                     //console.log(results[0]);
                     var address = (results[0].formatted_address);
+
                     var city = "";
                     for (var i = 0; i < results[0].address_components.length; i++) {
                         var addressType = results[0].address_components[i].types[0];
@@ -1562,7 +1668,7 @@ function initAutocomplete() {
                         }
                     }
                     // Log the city name
-                    $('#SearchGoogleLocation').val(address);
+
 
                     //console.log("City Before save " + city);
                     if (city != "" || city != null) {
@@ -1578,6 +1684,8 @@ function initAutocomplete() {
                     if (categoryName) {
                         categoryName = categoryName.toLowerCase();
                     }
+
+                     $('#SearchGoogleLocation').val(address);
 
                     updateFormUrl();
 
