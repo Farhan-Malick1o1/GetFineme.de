@@ -254,6 +254,8 @@
                                 'https://lh5.googleusercontent.com/p/AF1QipODmbwfzHkubss8kSLAqYujLWNVQegxqrI8QTG4=w426-h240-k-no',
                                 'https://lh5.googleusercontent.com/p/AF1QipOjPqmR-B9hD7O3HCaE2aI7R61K1ab0ycMN74yI=w425-h240-k-no',
                                 'https://lh5.googleusercontent.com/p/AF1QipM_PnxiZ5NI_bF_QkJnXpuAzWveXdvdeX59QxE-=w408-h408-k-no',
+                                    'https://lh5.googleusercontent.com/p/AF1QipPlf7HdMm6R9EqCMDjTeYaLTFapfSQV7jo7TbeQ=w408-h544-k-no',
+                                    'https://lh5.googleusercontent.com/p/AF1QipMzuQd2_1mGYGsQtlT1-Q-N5WjE_4ueM_FWEZ0U=w408-h306-k-no',
                             ];
 
                             $isUsingImagePath = empty($image_url) || in_array($image_url, $googleBlockedImages);
