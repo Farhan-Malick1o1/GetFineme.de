@@ -30,7 +30,7 @@
                             style="background: transparent;border: none;">Änderungen vorschlagen / löschen</button>
                     </span>
 
-                    <h1 style="font-weight:600">{{ $partner->username ?? '' }}</h1>
+                    <h1 style="font-weight:600">{{ \Illuminate\Support\Str::title($partner->username ?? '') }}</h1>
                     <div class="d-flex align-items-center justify-content-center gap-2">
                         {{-- <span class="fs-sm fw-medium">
                             Nicht übernommen
@@ -55,13 +55,13 @@
                             8:30-18:00
                         </span>
                     </div>
-                    <h4>{{ $partner->username ?? '' }}</h4>
+                    <h3 style="font-weight: 500;">{{ \Illuminate\Support\Str::title($partner->username ?? '') }} <span class="fs-sm fw-medium" style="font-size: 17px !important">({{ $partner->main_category_name ?? '' }})</span></h3>
                     <span class="fw-medium fs-xs suggest-badge"> <button type="button" data-toggle="modal"
                             data-target="#suggestionModal" style="background: transparent;border: none;">Änderungen
                             vorschlagen / löschen</button></span>
 
                     <div class="d-flex align-items-center  gap-2 ml-1">
-                        <span class="fs-sm fw-medium">{{ $partner->main_category_name ?? '' }}</span>
+                        {{-- <span class="fs-sm fw-medium">{{ $partner->main_category_name ?? '' }}</span> --}}
                         {{-- <img src="{{ asset('/frontend/PartnersPage/icons/Ellipse.svg') }}" alt="stop"> --}}
                         {{-- <span class="fs-sm fw-medium">
                             Nicht übernommen
@@ -72,33 +72,34 @@
 
                 </div>
                 @php
-                $whatsappLink="";
-                $isGermanMobile = "";
-                $isLandline="";
-                if ($partner && !empty($partner->phone_number))
-                 {   // Mobile number check (Germany)
+                    $whatsappLink = '';
+                    $isGermanMobile = '';
+                    $isLandline = '';
+                    if ($partner && !empty($partner->phone_number)) {
+                        // Mobile number check (Germany)
 
-             $message = __('Hello, I come from FineMe and would like to make an appointment...');
+                        $message = __('Hello, I come from FineMe and would like to make an appointment...');
 
-                    // WhatsApp Link
-                    $whatsappLink =
-                        'https://web.whatsapp.com/send/?phone=' .
-                        str_replace('+', '', $partner->phone_number) .
-                        '&text=' . urlencode($message);
+                        // WhatsApp Link
+                        $whatsappLink =
+                            'https://web.whatsapp.com/send/?phone=' .
+                            str_replace('+', '', $partner->phone_number) .
+                            '&text=' .
+                            urlencode($message);
 
-                    // Mobile number check (Germany)
-                    $isGermanMobile =
-                        isset($partner->phone_number) &&
-                        preg_match('/^\+49(1[5-7]|71)\d{7,9}$/', $partner->phone_number);
+                        // Mobile number check (Germany)
+                        $isGermanMobile =
+                            isset($partner->phone_number) &&
+                            preg_match('/^\+49(1[5-7]|71)\d{7,9}$/', $partner->phone_number);
 
-                    // Landline number check (Germany)
-                    $isLandline =
-                        isset($partner->phone_number) &&
-                        preg_match(
-                            '/^\+49(2[0-9]{1,4}|3[0-9]{1,4}|4[0-9]{1,4}|5[0-9]{1,4}|6[0-9]{1,4}|7[0-9]{1,4}|8[0-9]{1,4}|9[0-9]{1,4})[0-9]{6,8}$/',
-                            $partner->phone_number,
-                        );
-            }
+                        // Landline number check (Germany)
+                        $isLandline =
+                            isset($partner->phone_number) &&
+                            preg_match(
+                                '/^\+49(2[0-9]{1,4}|3[0-9]{1,4}|4[0-9]{1,4}|5[0-9]{1,4}|6[0-9]{1,4}|7[0-9]{1,4}|8[0-9]{1,4}|9[0-9]{1,4})[0-9]{6,8}$/',
+                                $partner->phone_number,
+                            );
+                    }
                 @endphp
                 <style>
                     /* Default: Show desktop images and hide mobile images */
@@ -127,31 +128,34 @@
                         }
                     }
                 </style>
-                <div class="d-flex align-items-center justify-content-center gap-2 mt-3">
-                    <a style="text-decoration: none"
-   href="javascript:void(0);" {{-- removed default link --}}
-   onclick="openWhatsAppChatForNonPartner()"
-   class="whatsapp-link">
-    <img src="{{ asset('frontend/PartnersPage/non-part-whtsapp-btn.svg') }}" class="btnSize desktop-img" alt="whatsapp">
-    <img src="{{ asset('frontend/PartnersPage/non-part-whtsapp-btn-mob.svg') }}" class="btnSize mobile-img" alt="whatsapp">
-</a>
-                    <a style="text-decoration: none" href="tel:{{ str_replace('+', '', $partner->phone_number??'') }}"
-                        onclick="increaseCallCountforNonPartner('{{ $partner->id }}')">
-                        <img src="{{ asset('frontend/PartnersPage/non-part-phone-btn.svg') }}" class="btnSize desktop-img"
-                            alt="phone">
-                        <img src="{{ asset('frontend/PartnersPage/non-part-phone-btn-mob.svg') }}"
-                            class="btnSize mobile-img" alt="phone">
-                    </a>
-                </div>
+             @if (!empty($partner->phone_number))
+    <div class="d-flex align-items-center justify-content-center gap-2 mt-3">
+        <a style="text-decoration: none" href="javascript:void(0);"
+            onclick="openWhatsAppChatForNonPartner()" class="whatsapp-link">
+            <img src="{{ asset('frontend/PartnersPage/non-part-whtsapp-btn.svg') }}" class="btnSize desktop-img" alt="whatsapp">
+            <img src="{{ asset('frontend/PartnersPage/non-part-whtsapp-btn-mob.svg') }}" class="btnSize mobile-img" alt="whatsapp">
+        </a>
+        <a style="text-decoration: none" href="tel:{{ str_replace('+', '', $partner->phone_number) }}"
+            onclick="increaseCallCountforNonPartner('{{ $partner->id }}')">
+            <img src="{{ asset('frontend/PartnersPage/non-part-phone-btn.svg') }}" class="btnSize desktop-img" alt="phone">
+            <img src="{{ asset('frontend/PartnersPage/non-part-phone-btn-mob.svg') }}" class="btnSize mobile-img" alt="phone">
+        </a>
+    </div>
+@endif
+
 
                 <script>
                     function openWhatsAppChatForNonPartner() {
                         const phoneNumber = "{{ $partner->phone_number ?? '' }}";
-                        // console.log('WhatsApp phone number:', phoneNumber);
-                        const message = "{{__('Hello, I come from FineMe and would like to make an appointment...')}}";
-                        const whatsappUrl = "https://web.whatsapp.com/send/?phone=" + phoneNumber + "&text=" + encodeURIComponent(
-                            message);
+                        const message = "{{ __('Hello, I come from FineMe and would like to make an appointment...') }}";
+                        const encodedMessage = encodeURIComponent(message);
 
+                        const isMobile = /iPhone|Android|iPad|iPod/i.test(navigator.userAgent);
+                        const whatsappUrl = isMobile ?
+                            `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodedMessage}` :
+                            `https://web.whatsapp.com/send?phone=${phoneNumber}&text=${encodedMessage}`;
+
+                        // Log WhatsApp click
                         fetch('/increase-whatsapp-count-non-partner', {
                             method: 'POST',
                             headers: {
@@ -163,8 +167,10 @@
                             })
                         }).catch(error => console.error('WhatsApp count error:', error));
 
-                        window.open(whatsappUrl, "_blank");
+                        // Open WhatsApp in new tab or app
+                        window.open(whatsappUrl, '_blank');
                     }
+
 
                     function increaseCallCountforNonPartner(partnerId) {
                         fetch('/increase-call-count-non-partner', {
@@ -333,14 +339,13 @@
                                 $random_image = $images[array_rand($images)];
                             @endphp
 
-                            <a href="{{ url('salon-non-partners/' . $nearbyPartner->slug .'/'. $nearbyPartner->city) }}"
+                            <a href="{{ url('salon-non-partners/' . $nearbyPartner->slug . '/' . $nearbyPartner->city) }}"
                                 class="text-decoration-none">
                                 <!-- If cover_photo exists, use that, otherwise use the random image -->
                                 {{-- <img src="{{ $nearbyPartner->image_url ?? asset('/frontend/PartnersPage/' . $random_image) }}" --}}
-                               <img src="{{ $nearbyPartner->image_url ?? $image_path }}"
-                                style="object-fit: {{ !empty($nearbyPartner->image_url) ? 'cover' : 'scale-down' }};"
-                                alt="{{ $nearbyPartner->username }}"
-                                class="mb-2 card-img">
+                                <img src="{{ $nearbyPartner->image_url ?? $image_path }}"
+                                    style="object-fit: {{ !empty($nearbyPartner->image_url) ? 'cover' : 'scale-down' }};"
+                                    alt="{{ $nearbyPartner->username }}" class="mb-2 card-img">
                             </a>
 
                             <div class="p-2">
@@ -359,7 +364,8 @@
                                 @endphp
 
 
-                                <h6 class="fw-medium fs-sm mt-2 mb-1">{{ \Illuminate\Support\str::limit($nearbyPartner->username, 20) }} </h6>
+                                <h6 class="fw-medium fs-sm mt-2 mb-1">
+                                    {{ \Illuminate\Support\str::limit($nearbyPartner->username, 20) }} </h6>
                                 <p class="text-muted small mb-1">{{ $fullAddr }}</p>
                                 <div class="card-footersa">
                                     <img src="{{ asset('/frontend/PartnersPage/icons/location.png') }}" alt="location">
@@ -376,34 +382,39 @@
                 </div>
             </div>
         </div>
-<style>
-    .barber-scroll-wrapper {
-        position: relative;
-    }
-    .barber-scroll-container {
-        overflow-x: auto !important;
-        overflow-y: hidden;
-        white-space: nowrap;
-        scrollbar-color: #bbb #f5f5f5;
-        scrollbar-width: thin;
-        padding-bottom: 8px; /* Scrollbar ke liye space */
-    }
-    .barber-scroll-container::-webkit-scrollbar {
-        height: 8px;
-        background: #f5f5f5;
-        display: block;
-    }
-    .barber-scroll-container::-webkit-scrollbar-thumb {
-        background: #bbb;
-        border-radius: 4px;
-    }
-    .barber-card {
-        display: inline-block;
-        vertical-align: top;
-        min-width: 220px;
-        max-width: 240px;
-    }
-</style>
+        <style>
+            .barber-scroll-wrapper {
+                position: relative;
+            }
+
+            .barber-scroll-container {
+                overflow-x: auto !important;
+                overflow-y: hidden;
+                white-space: nowrap;
+                scrollbar-color: #bbb #f5f5f5;
+                scrollbar-width: thin;
+                padding-bottom: 8px;
+                /* Scrollbar ke liye space */
+            }
+
+            .barber-scroll-container::-webkit-scrollbar {
+                height: 8px;
+                background: #f5f5f5;
+                display: block;
+            }
+
+            .barber-scroll-container::-webkit-scrollbar-thumb {
+                background: #bbb;
+                border-radius: 4px;
+            }
+
+            .barber-card {
+                display: inline-block;
+                vertical-align: top;
+                min-width: 220px;
+                max-width: 240px;
+            }
+        </style>
         <div class="row mt-5 p-2">
             <div class="col-12">
                 <h4 class="fw-semibold">Rechtlicher Hinweis</h4>
