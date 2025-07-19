@@ -117,7 +117,15 @@ Route::post('verify-captcha', 'CaptchaController@verifyCaptcha');
 
 Route::any('/', 'FrontendController@index');
 
-Route::get('/{slug}', 'FrontendController@getPage')->where('slug', '(terms|about-us|privacy-policy|imprint|faq|agb|partner-agb)');
+// Route::get('/{slug}', 'FrontendController@getPage')->where('slug', '(terms|about-us|privacy-policy|imprint|faq|agb|partner-agb)');
+// Route with optional locale
+Route::get('{locale}/{slug}', 'FrontendController@getPage')
+    ->where([
+        'locale' => '[a-z]{2}(?:-[A-Z]{2})?', // Matches en, de, de-DE, etc.
+        'slug' => 'terms|about-us|privacy-policy|imprint|faq|agb|partner-agb',
+    ])
+    ->name('page');
+
 Route::get('profile/{username}', 'FrontendController@profile');
 Route::get('category/get-subcategory/{parent_id}', 'FrontendController@getSubCategory');
 Route::get('get/review/ajax', 'FrontendController@getReviewByAjax');

@@ -1623,7 +1623,8 @@ return response()->json([
     //get dynamic page
      public function getPage($slug)
     {
-        $local = \App::getLocale();
+
+
 
         // $language_id = Language::where('code', $local)->first()->id;
         $page = Page::where('slug', $slug)->first();

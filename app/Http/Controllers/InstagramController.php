@@ -12,21 +12,19 @@ use Laravel\Socialite\Two\FacebookProvider;
 class InstagramController extends Controller
 {
     /**
-     * Build Facebook provider directly with hardcoded keys or .env
+     * Get Facebook (Instagram Business) provider instance.
      */
     private function getFacebookProvider(): FacebookProvider
     {
-        $config = [
-            'client_id' =>  '1143784744454454',
-            'client_secret' => '77ddf507045b78341cb008d15049b532',
-            'redirect' => 'https://localhost:8000/auth/instagram/callback',
-        ];
-
-        return Socialite::buildProvider(FacebookProvider::class, $config);
+        return Socialite::buildProvider(FacebookProvider::class, [
+            'client_id' => config('services.instagram.client_id'),
+            'client_secret' => config('services.instagram.client_secret'),
+            'redirect' => config('services.instagram.redirect'),
+        ]);
     }
 
     /**
-     * Step 1: Redirect to Facebook (Instagram Business API)
+     * Step 1: Redirect user to Instagram login via Facebook.
      */
     public function redirectToFacebook()
     {
@@ -38,13 +36,13 @@ class InstagramController extends Controller
                 'instagram_manage_insights',
                 'pages_read_engagement',
                 'pages_read_user_content',
-                'pages_manage_metadata'
+                'pages_manage_metadata',
             ])
             ->redirect();
     }
 
     /**
-     * Step 2: Handle OAuth callback
+     * Step 2: Handle Instagram OAuth callback.
      */
     public function handleFacebookCallback()
     {
@@ -54,12 +52,12 @@ class InstagramController extends Controller
 
             return redirect()->route('instagram.import', ['token' => $accessToken]);
         } catch (\Exception $e) {
-            return redirect()->route('instagram.index')->with('error', 'Facebook login failed: ' . $e->getMessage());
+            return redirect()->route('instagram.index')->with('error', 'Instagram login failed: ' . $e->getMessage());
         }
     }
 
     /**
-     * Step 3: Import Instagram Business Account
+     * Step 3: Import Instagram Business Account.
      */
     public function import(Request $request)
     {
@@ -69,42 +67,42 @@ class InstagramController extends Controller
             'access_token' => $token,
         ])->json();
 
-        if (empty($pages['data'][0]['id'])) {
+        $pageId = $pages['data'][0]['id'] ?? null;
+
+        if (!$pageId) {
             return redirect()->route('instagram.index')->with('error', 'No Facebook pages found.');
         }
-
-        $pageId = $pages['data'][0]['id'];
 
         $instagramAccount = Http::get("https://graph.facebook.com/{$pageId}", [
             'fields' => 'instagram_business_account',
             'access_token' => $token,
         ])->json();
 
-        if (empty($instagramAccount['instagram_business_account']['id'])) {
+        $igUserId = $instagramAccount['instagram_business_account']['id'] ?? null;
+
+        if (!$igUserId) {
             return redirect()->route('instagram.index')->with('error', 'No Instagram Business account linked.');
         }
-
-        $igUserId = $instagramAccount['instagram_business_account']['id'];
 
         return redirect()->route('instagram.fetch', ['id' => $igUserId, 'token' => $token]);
     }
 
     /**
-     * Step 4: Fetch Instagram media
+     * Step 4: Fetch Instagram Media and Save to DB.
      */
     public function fetch(Request $request)
     {
-        $id = $request->get('id');
+        $igUserId = $request->get('id');
         $token = $request->get('token');
 
-        $mediaResponse = Http::get("https://graph.facebook.com/{$id}/media", [
+        $media = Http::get("https://graph.facebook.com/{$igUserId}/media", [
             'fields' => 'id,caption,media_type,media_url,timestamp',
             'access_token' => $token,
         ])->json();
 
         $user = Auth::user();
 
-        foreach ($mediaResponse['data'] ?? [] as $item) {
+        foreach ($media['data'] ?? [] as $item) {
             InstagramImage::updateOrCreate(
                 [
                     'user_id' => $user->id,
@@ -119,11 +117,11 @@ class InstagramController extends Controller
             );
         }
 
-        return redirect()->route('instagram.index')->with('success', 'Images imported successfully.');
+        return redirect()->route('instagram.index')->with('success', 'Instagram media imported successfully.');
     }
 
     /**
-     * Show Instagram media
+     * Step 5: Show all imported Instagram media.
      */
     public function index()
     {
