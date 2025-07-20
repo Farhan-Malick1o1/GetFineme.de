@@ -570,7 +570,9 @@
     $segments = request()->segments();
 @endphp
 
-@if(count($segments) === 3)
+{{-- @if(count($segments) === 3) --}}
+@if(Route::currentRouteName() === 'localized.search')
+
                             <form class="row justify-content-center" method="post" id="searchFormNew" action="#"
                                 autocomplete="off">
                                 @csrf

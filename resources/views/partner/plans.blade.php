@@ -646,7 +646,13 @@
                                         <input type="hidden" class="plan_id" value="{{ $plan->id }}">
         
                                         <p class="plan-description text-left small text-muted">
-                                            Perfekt für aufstrebende Beauty-Profis, die starten und ohne Risiko neue Kunden gewinnen möchten.
+                                        @if ($plan->name == 'Free')
+                                        {{ __('Perfect for newcomers and bargain hunters - start risk-free and receive your first customer inquiries for free.') }}
+                                    @elseif ($plan->name == 'Premium')
+                                        {{ __('For professionals who want more - more reach, more inquiries, more revenue.') }}
+                                    @elseif ($plan->name == 'Enterprise')
+                                        {{ __('Optimal for expanding studios and beauty chains needing custom solutions and maximum flexibility.') }}
+                                    @endif    
                                         </p>
         
                                         <div class="text-center mb-2">

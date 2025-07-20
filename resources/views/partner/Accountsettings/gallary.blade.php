@@ -70,7 +70,6 @@
             <tbody>
                 @foreach ($images as $item)
                     <tr>
-                        {{-- <td>{{ $item->caption ?? 'No Caption' }}</td> --}}
                         <td>
                             @if ($item->media_type === 'IMAGE' || $item->media_type === 'CAROUSEL_ALBUM')
                                 <img src="{{ $item->image }}" alt="Instagram Image" width="120">

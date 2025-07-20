@@ -643,10 +643,10 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                                 <h2 class="plan-title">{{ $plan->name }}</h2>
                                 <input type="hidden" class="plan_id" value="{{ $plan->id }}">
                                 <p class="plan-description ">
-                                    @if ($plan->name == 'Free')
-                                        {{ __('Perfect for emerging beauty professionals who want to start and gain new clients without risk.') }}
+                                     @if ($plan->name == 'Free')
+                                        {{ __('Perfect for newcomers and bargain hunters - start risk-free and receive your first customer inquiries for free.') }}
                                     @elseif ($plan->name == 'Premium')
-                                        {{ __('Ideal for established beauty experts looking to expand their reach and grow their customer base.') }}
+                                        {{ __('For professionals who want more - more reach, more inquiries, more revenue.') }}
                                     @elseif ($plan->name == 'Enterprise')
                                         {{ __('Optimal for expanding studios and beauty chains needing custom solutions and maximum flexibility.') }}
                                     @endif
