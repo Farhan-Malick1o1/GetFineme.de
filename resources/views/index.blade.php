@@ -96,6 +96,9 @@
             text-align: left;
             color: #000;
         }
+html {
+  scroll-behavior: smooth;
+}
 
         .tag {
             display: flex;
@@ -889,7 +892,7 @@
 
                         <!-- Book Now Button -->
                         <div class="button text-center">
-                            <a id="dynamic-btn" href="" class="btn btn-primary mt-4">{{ __('Book Now') }}</a>
+                            <a id="dynamic-btn" href="#searchTopic" class="btn btn-primary mt-4">{{ __('Book Now') }}</a>
                         </div>
                     </div>
 
@@ -1164,11 +1167,11 @@
                                 `${baseUrl}/${categoryName}/${encodeURIComponent(city)}/${lat}/${lon}`;
 
                             // Update the button's href attribute
-                            var btn = document.getElementById('dynamic-btn');
-                            btn.href = url;
-                            btn.addEventListener('click', function(e) {
-                                e.preventDefault();
-                                window.location.href = url;
+                            // var btn = document.getElementById('dynamic-btn');
+                            // btn.href = url;
+                            // btn.addEventListener('click', function(e) {
+                            //     e.preventDefault();
+                            //     window.location.href = url;
                             });
                         })
                         .catch(error => console.error('Error getting city', error));
