@@ -10,7 +10,7 @@ class SitemapController extends Controller
 {
 
 
-    public function index()
+ public function index()
 {
     // Domain name specification
     $domain = 'https://getfineme.com/';
@@ -18,19 +18,39 @@ class SitemapController extends Controller
     // Initialize XML structure
     $xml = new \SimpleXMLElement('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>');
 
+    // Add static pages
+    $staticPages = [
+        'partner/register',
+        'faq-contact',
+        'login',
+        'imprint',
+        'about-us',
+        'agb',
+        'register',
+        'privacy-policy',
+        'terms',
+    ];
 
+    foreach ($staticPages as $page) {
+        $urlElement = $xml->addChild('url');
+        $urlElement->addChild('loc', htmlspecialchars($domain . $page));
+    }
+
+    // SEO non-partner pages (only if slug and city are present)
     $seoPartners = DB::table('seo_non_register_partners')
-    ->select('slug', 'city')
-    ->whereNotNull('slug')
-    ->get();
+        ->select('slug', 'city')
+        ->whereNotNull('slug')
+        ->whereNotNull('city')
+        ->where('city', '!=', '')
+        ->get();
 
-foreach ($seoPartners as $partner) {
-    $fullUrl = $domain . 'salon-non-partners/' . $partner->slug. '/' . $partner->city;
-    $urlElement = $xml->addChild('url');
-    $urlElement->addChild('loc', htmlspecialchars($fullUrl));
-}
+    foreach ($seoPartners as $partner) {
+        $fullUrl = $domain . 'salon-non-partners/' . $partner->slug . '/' . $partner->city;
+        $urlElement = $xml->addChild('url');
+        $urlElement->addChild('loc', htmlspecialchars($fullUrl));
+    }
 
-    // Retrieve non-SEO partner URLs excluding the static ones
+    // Partners
     $nonSeoPartners = DB::table('partners')
         ->select('slug')
         ->whereNotNull('slug')
@@ -41,8 +61,12 @@ foreach ($seoPartners as $partner) {
         $urlElement = $xml->addChild('url');
         $urlElement->addChild('loc', htmlspecialchars($fullUrl));
     }
-   return response($xml->asXML(), 200)
+
+    // Return the XML
+    return response($xml->asXML(), 200)
         ->header('Content-Type', 'application/xml');
 }
+
+
 
 }
