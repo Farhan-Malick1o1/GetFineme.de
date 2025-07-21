@@ -13,7 +13,8 @@ class CookieConsentController extends Controller
     public function __invoke(Request $request)
     {
         Cookie::queue('cookie-consent', 1, 60 * 24 * 365 * 1);
-    
-        return redirect()->back();
+
+        return response()->json(['success' => true]);
     }
+
 }

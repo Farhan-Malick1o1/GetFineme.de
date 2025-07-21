@@ -9,6 +9,9 @@ use App\Http\Controllers\Partner\PartnerBookingController;
 use App\Http\Controllers\Partner\EmployeeController;
 use App\Http\Controllers\SocialAuthController;
     use App\Http\Controllers\InstagramController;
+use Illuminate\Support\Facades\Cookie;
+
+
 
 //################ IMPORTANT !!!!!!!!!!!!!!!!!
 // cron job . set this cron job for every minutes in cpanel
@@ -109,13 +112,23 @@ Route::get('/reset-password/{token}', 'AuthController@resetPasswordPageShow');
 Route::post('/reset-password/submit', 'AuthController@resetPasswordSubmit');
 //auth controller end
 
-Route::get('/cookie-consent', CookieConsentController::class)->name('cookieConsent');
+// Route::post('/cookie-consent', CookieConsentController::class)->name('cookieConsent');
+// Route::get('/cookie-consent1', CookieConsentController::class, 'cookieConsent1'])->name('cookieConsent1');
 
+Route::post('/cookie-consent', CookieConsentController::class)->name('cookieConsent'); // uses __invoke()
+
+
+Route::get('/cookie-consent1', function () {
+   Cookie::queue('cookie-consent', 1, 60 * 24 * 365);
+        return redirect()->route('home');
+})->name('cookieConsent1');
+
+// specific method
 //frontend routes
 Route::get('verify-captcha', 'CaptchaController@showCaptchaForm')->name('verify.captcha');
 Route::post('verify-captcha', 'CaptchaController@verifyCaptcha');
 
-Route::any('/', 'FrontendController@index');
+Route::any('/', 'FrontendController@index')->name('home');
 
 // Route::get('/{slug}', 'FrontendController@getPage')->where('slug', '(terms|about-us|privacy-policy|imprint|faq|agb|partner-agb)');
 // Route with optional locale
