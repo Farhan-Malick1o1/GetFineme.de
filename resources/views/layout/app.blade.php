@@ -1146,10 +1146,10 @@
         <!-- WhatsApp Icon Rabia-->
         {{-- <a href="#" class="whatsapp-float" data-toggle="modal" data-target="#whatsappModal">
         <i class="fab fa-whatsapp my-float"></i>
-    </a>
+    </a> --}}
 
     <!-- WhatsApp Modal Rabia -->
-    <div class="modal fade" id="whatsappModal" tabindex="-1" role="dialog"
+    {{-- <div class="modal fade" id="whatsappModal" tabindex="-1" role="dialog"
         aria-labelledby="whatsappModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -1319,14 +1319,14 @@
 
 
     <!-- WhatsApp Modal Rabia -->
-    {{-- <script>
+    <script>
     $(document).ready(function() {
 
         $('.whatsapp-float').click(function() {
             $('#whatsappModal').modal('show');
         });
     });
-</script> --}}
+</script>
 
     <script>
         function openWhatsAppChat() {
