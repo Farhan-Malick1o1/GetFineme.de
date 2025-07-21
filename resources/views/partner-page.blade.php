@@ -525,7 +525,7 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
             <div class="quote-section">
                 <h1 class="quote-title">
                     {{ __('Either you move with the times') }} <br>
-                    – {{ __('Or you go with the') }}<span class="highlighted-textGehst">{{ __('times') }}</span> 
+                    – {{ __('Or you go with the') }}<span class="highlighted-textGehst">{{ __('times') }}</span>
                 </h1>
                 <p class="author">~ Carl Josef Neckermann</p>
             </div>
@@ -797,7 +797,7 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                                         '%'; // Update discount to monthly discount
                                 } else {
                                     monthlyDiscountElement.style.display = 'none';
-                                    changeDiscountElement.innerText = ''; // No discount to show
+                                   if (changeDiscountElement) changeDiscountElement.innerText = '';
                                 }
 
                                 yearlyDiscountElement.style.display = 'none'; // Ensure yearly discount is hidden
@@ -820,7 +820,7 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                                         '%'; // Update discount to yearly discount
                                 } else {
                                     yearlyDiscountElement.style.display = 'none';
-                                    changeDiscountElement.innerText = ''; // No discount to show
+                                    if (changeDiscountElement) changeDiscountElement.innerText = '';
                                 }
 
                                 monthlyDiscountElement.style.display = 'none'; // Ensure monthly discount is hidden

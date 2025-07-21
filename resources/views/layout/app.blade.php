@@ -1339,7 +1339,7 @@
 
     <!--Start of Tawk.to Script-->
 
-    {{-- <script>
+    <script>
     var Tawk_API = Tawk_API || {},
         Tawk_LoadStart = new Date();
 
@@ -1408,7 +1408,7 @@
     };
 
     checkWidgetVisibility();
-</script> --}}
+</script>
 
 
 </body>

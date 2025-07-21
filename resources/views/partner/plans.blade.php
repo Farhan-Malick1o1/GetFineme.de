@@ -285,13 +285,13 @@
                 margin: 0 auto;
                 padding: 10px 10px;
             }
-        
+
             .pricing-options {
                 display: flex;
                 justify-content: space-between;
                 gap: 20px;
             }
-        
+
             .pricing-option {
                 background-color: white;
                 border-radius: 10px;
@@ -301,42 +301,42 @@
                 flex: 1;
                 transition: transform 0.2s; /* Smooth transition for hover effect */
             }
-        
+
             .plan-title {
                 font-size: 28px;
                 font-weight: bold;
                 color: #222;
             }
-        
+
             .plan-description {
                 font-size: 13px;
                 color: #666;
                 /* margin-bottom: 20px;
                 height: 100px;  */
             }
-        
+
             .price {
                 font-size: 34px;
                 font-weight: bold;
                 margin: 20px 0;
                 color: #222;
             }
-        
+
             .price .currency {
                 font-size: 24px;
                 vertical-align: top;
             }
-        
+
             .price .amount {
                 font-size: 38px;
             }
-        
+
             .price .per {
                 font-size: 18px;
                 vertical-align: top;
                 color: #666;
             }
-        
+
             .cta-button {
                 width: 100%;
                 background-color: #000;
@@ -349,11 +349,11 @@
                 cursor: pointer;
                 margin-bottom: 10px;
             }
-        
+
             .cta-button:hover {
                 background: #ca9e3f;
             }
-        
+
             .cta-button2 {
                 width: 100%;
                 background-color: #ca9e3f;
@@ -366,41 +366,41 @@
                 margin-bottom: 10px;
                 text-decoration: none;
             }
-        
+
             .cta-button2:hover {
                 background: #8F702D;
                 color: white;
             }
-        
+
             #dynamicBTN:hover {
                 background-color: #8F702D;
                 border-radius: 8px; /* Color on hover */
             }
-        
+
             .fragenFont {
                 font-size: 21px;
             }
-        
+
             .cta-option {
                 font-size: 14px;
                 color: #666;
             }
-        
+
             .cta-option a {
                 color: #000;
                 text-decoration: underline;
             }
-        
+
             .green-border {
                 border: 2px solid rgb(67, 253, 67);
             }
-        
+
             /* Custom Navigation Styles */
             .custom-nav {
                 background-color: #f5f5f5;
                 padding: 15px;
             }
-        
+
             .nav-container {
                 max-width: 1200px;
                 margin: 0 auto;
@@ -408,13 +408,13 @@
                 justify-content: space-between;
                 align-items: center;
             }
-        
+
             .nav-left-section p {
                 display: inline-block;
                 margin-right: 10px;
                 font-weight: bold;
             }
-        
+
             .currency-dropdown {
                 padding: 5px;
                 border: none;
@@ -422,7 +422,7 @@
                 background-color: transparent;
                 font-size: 14px;
             }
-        
+
             .nav-right-section {
                 background-color: #f5f5f5;
                 border-radius: 25px;
@@ -430,7 +430,7 @@
                 align-items: center;
                 gap: 10px;
             }
-        
+
             .nav-btn {
                 background-color: #eaeaea;
                 color: #333;
@@ -442,45 +442,45 @@
                 font-weight: bold;
                 flex: 1; /* Allow buttons to take full width */
             }
-        
+
             .nav-btn-monthly.active {
                 margin: 5px;
                 background-color: #ca9e3f;
                 color: white;
             }
-        
+
             .nav-btn-yearly {
                 background-color: #f5f5f5;
             }
-        
+
             .nav-btn-yearly .yearly-discount {
                 color: black;
                 font-size: 11px;
                 margin-left: 5px;
             }
-        
+
             .nav-btn.active {
                 background-color: #ca9e3f; /* Active background color */
                 color: #fff; /* Active text color */
             }
-        
+
             .nav-btn:hover {
                 background-color: #ca9e3f;
                 color: #fff;
                 transition: 0.3s;
             }
-        
+
             .nav-btn .yearly-discount:hover {
                 color: black;
                 transition: 0.3s;
             }
-        
+
             .nav-btn-yearly .yearly-discount:hover {
                 color: black;
                 font-size: 14px;
                 margin-left: 5px;
             }
-        
+
             .hero-section {
                 background-color: #ca9e3f; /* Mustard yellow background */
                 padding: 20px;
@@ -516,66 +516,66 @@
         margin-left: 0;
         /* No margin on the first image */
     }
-        
+
             /* Responsive Styles */
             @media (max-width: 768px) {
                 .pricing-options {
                     flex-direction: column; /* Stack options vertically on mobile */
                     gap: 15px; /* Smaller gap between options */
                 }
-        
+
                 .pricing-option {
                     padding: 15px; /* Reduce padding for mobile */
                     margin: 0 10px; /* Add margin to avoid sticking to the edges */
                 }
-        
+
                 .plan-title {
                     font-size: 24px; /* Smaller title font */
                 }
-        
+
                 .plan-description {
                     font-size: 14px; /* Smaller description font */
                     margin-bottom: 15px; /* Adjust bottom margin */
                     height: auto; /* Allow height to adjust based on content */
                 }
-        
+
                 .price {
                     font-size: 28px; /* Smaller price font */
                     margin: 15px 0; /* Reduce margin */
                 }
-        
+
                 .price .amount {
                     font-size: 32px; /* Smaller amount font */
                 }
-        
+
                 .cta-button,
                 .cta-button2 {
                     padding: 8px 15px; /* Adjust button padding */
                     font-size: 14px; /* Smaller button font */
                 }
-        
+
                 .nav-container {
                     flex-direction: column; /* Stack navigation items */
                     align-items: flex-start; /* Align items to the start */
                 }
-        
+
                 .nav-left-section,
                 .nav-right-section {
                     width: 100%; /* Full width for nav sections */
                     margin-bottom: 10px; /* Space between sections */
                 }
-        
+
                 .currency-dropdown {
                     width: 100%; /* Full width for dropdown */
                 }
-        
+
                 .nav-btn {
                     width: 100%; /* Full width for buttons */
                     margin: 5px 0; /* Space between buttons */
                 }
             }
         </style>
-        
+
         <div id="kt_content_container" class="container-xxl">
             <div class="container-fluid bg-white conFluid">
                 <div class="container containerQuote conFluid">
@@ -596,7 +596,7 @@
                             </div>
                         </div>
                     </div>
-        
+
                     <nav class="custom-nav bg-white mt-4">
                         <div class="nav-container d-flex justify-content-between align-items-center flex-wrap">
                             <div class="nav-left-section d-flex align-items-center gap-2">
@@ -615,23 +615,23 @@
                             </div>
                         </div>
                     </nav>
-        
+
                     <div class="pricing-table mt-4">
                         <div class="row">
                             @foreach ($plans->take(2) as $plan)
                                 @php
                                     $description = isset($plan->data) ? json_decode($plan->data) : [];
                                     $isPaid = isset($user_active_plan) && $user_active_plan != null && $user_active_plan->plan_id == $plan->id && $user_active_plan->status == 'captured';
-        
+
                                     // Monthly
                                     $afterdiscount_percentage_monthly = 100 - intval($plan->monthly_discount ?? 0);
                                     $discount_val_monthly = $afterdiscount_percentage_monthly > 0 ? ($plan->price * 100) / $afterdiscount_percentage_monthly : 0;
-        
+
                                     // Yearly
                                     $afterdiscount_percentage_yearly = 100 - intval($plan->yearly_discount ?? 0);
                                     $discount_val_yearly = $afterdiscount_percentage_yearly > 0 ? ($plan->yearly_price * 100) / $afterdiscount_percentage_yearly : 0;
                                 @endphp
-        
+
                                 <div class="col-12 col-md-6 col-lg-4 mb-4 d-flex">
                                     <div class="pricing-option basic box w-100  border rounded shadow-sm"
                                         id="pricingSection"
@@ -644,7 +644,7 @@
                                     >
                                         <h2 class="plan-title text-left">{{ $plan->name }}</h2>
                                         <input type="hidden" class="plan_id" value="{{ $plan->id }}">
-        
+
                                         <p class="plan-description text-left small text-muted">
                                         @if ($plan->name == 'Free')
                                         {{ __('Perfect for newcomers and bargain hunters - start risk-free and receive your first customer inquiries for free.') }}
@@ -652,9 +652,9 @@
                                         {{ __('For professionals who want more - more reach, more inquiries, more revenue.') }}
                                     @elseif ($plan->name == 'Enterprise')
                                         {{ __('Optimal for expanding studios and beauty chains needing custom solutions and maximum flexibility.') }}
-                                    @endif    
+                                    @endif
                                         </p>
-        
+
                                         <div class="text-center mb-2">
                                             @if ($plan->price != 0 && $plan->monthly_discount > 0)
                                                 <div class="text-dark py-1 px-3 rounded-pill bg-light">
@@ -667,7 +667,7 @@
                                                 </div>
                                             @endif
                                         </div>
-        
+
                                         <div class="price d-flex justify-content-center align-items-center gap-2 mb-2">
                                             <div class="discounts">
                                                 <span class="monthly-discount d-none">
@@ -685,9 +685,9 @@
                                             <span class="amount">{{ $plan->price }}</span>
                                             <span id="durationText" class="per duration-text">/{{ __($plan->duration) }}</span>
                                         </div>
-        
-                                       
-        
+
+
+
                                         <ul class="features list-unstyled">
                                             @foreach ($description as $desc)
                                                 <li class="d-flex gap-2 align-items-start mb-2 small">
@@ -702,12 +702,12 @@
                             @endforeach
                         </div>
                     </div>
-        
+
                     <script>
                         const monthlyButton = document.querySelector('.nav-btn-monthly');
                         const yearlyButton = document.querySelector('.nav-btn-yearly');
                         const pricingSections = document.querySelectorAll('#pricingSection');
-        
+
                         function toggleButtons(activeButton) {
                             if (activeButton === 'monthly') {
                                 monthlyButton.classList.add('active');
@@ -719,7 +719,7 @@
                                 switchPricesAndLinks('yearly');
                             }
                         }
-        
+
                         function switchPricesAndLinks(paymentType) {
                             pricingSections.forEach(section => {
                                 const monthlyPrice = section.dataset.monthlyPrice;
@@ -732,7 +732,7 @@
                                 const monthlyDiscountElement = section.querySelector('.monthly-discount');
                                 const yearlyDiscountElement = section.querySelector('.yearly-discount');
                                 const changeDiscountElement = section.querySelector('.change_discount');
-        
+
                                 if (paymentType === 'monthly') {
                                     section.querySelector('.amount').innerText = monthlyPrice;
                                     durationElement.innerText = '/monatlich';
@@ -742,9 +742,9 @@
                                         changeDiscountElement.innerText = monthlyDiscount + '%';
                                     } else {
                                         monthlyDiscountElement.classList.add('d-none');
-                                        changeDiscountElement.innerText = '';
+                                        if (changeDiscountElement) changeDiscountElement.innerText = '';
                                     }
-        
+
                                     section.querySelector('.cta-button').onclick = () => {
                                         window.location.href = monthlyLink;
                                     };
@@ -757,26 +757,26 @@
                                         changeDiscountElement.innerText = yearlyDiscount + '%';
                                     } else {
                                         yearlyDiscountElement.classList.add('d-none');
-                                        changeDiscountElement.innerText = '';
+                                        if (changeDiscountElement) changeDiscountElement.innerText = '';
                                     }
-        
+
                                     section.querySelector('.cta-button').onclick = () => {
                                         window.location.href = yearlyLink;
                                     };
                                 }
                             });
                         }
-        
+
                         monthlyButton.addEventListener('click', () => toggleButtons('monthly'));
                         yearlyButton.addEventListener('click', () => toggleButtons('yearly'));
-        
+
                         // Load default
                         switchPricesAndLinks('monthly');
                     </script>
                 </div>
             </div>
         </div>
-        
+
 
     </div>
 @endsection
