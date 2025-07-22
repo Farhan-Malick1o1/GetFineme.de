@@ -476,7 +476,11 @@ $isLandline =
 
                                 const phoneNumber ="+"+ "{{ $mobileNumber }}";
                                 const message = "{{__('Hello, I come from FineMe and would like to make an appointment...')}}";
-                                const whatsappUrl = "https://web.whatsapp.com/send/?phone=" + phoneNumber + "&text=" + message;
+                                const encodedMessage = encodeURIComponent(message);
+                                       const isMobile = /iPhone|Android|iPad|iPod/i.test(navigator.userAgent);
+                        const whatsappUrl = isMobile ?
+                            `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodedMessage}` :
+                            `https://web.whatsapp.com/send?phone=${phoneNumber}&text=${encodedMessage}`;
 
                                 fetch('/increase-whatsapp-count', {
                                     method: 'POST',
