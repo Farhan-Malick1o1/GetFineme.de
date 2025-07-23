@@ -255,37 +255,69 @@
 });
 
 //edit
-    $('#dataTable').on('click','.editBtn',function(){
-        var user_id = $(this).data('user_id');
-        var percentage = $(this).data('percentage');
-        editPartner(user_id,percentage)
-    })
+    // $('#dataTable').on('click','.editBtn',function(){
+    //     var user_id = $(this).data('user_id');
+    //     var percentage = $(this).data('percentage');
+    //     editPartner(user_id,percentage)
+    // })
 
-	async function editPartner(user_id,percentage){
-        const { value: text } = await Swal.fire({
-                input: 'text',
-                inputLabel: 'PARTNER RECEIVED PARCENTAGE',
-                inputValue: percentage,
-                confirmButtonText: 'Save',
-                inputPlaceholder: 'Type your percentage here...',
-                inputAttributes: {
-                    'aria-label': 'Type your percentage here'
-                },
-                showCancelButton: true
-            })
+$(document).on('click', '.editBtn', function () {
+    const data = {
+        user_id: $(this).data('user_id'),
+        username: $(this).data('username'),
+        phone_number: $(this).data('phone_number'),
+        address: $(this).data('address'),
+        city: $(this).data('city'),
+        zip_code: $(this).data('zip_code'),
+        is_self_service_provider: $(this).data('is_self_service_provider')
+    };
+    editRow(data);
+});
 
-            if (text) {
-                $.ajax({
-                    type: "POST",
-                    url: "{{ url('admin/seo_partner/edit_partner') }}",
-                    data: {user_id:user_id,PARTNER_RECEIVED_PARCENTAGE: text,_token: "{{ csrf_token() }}"},
-                    success: function (res)
-                    {
-                        $('#dataTable').DataTable().ajax.reload();
-                    }
-                });
-            }
+async function editRow(data) {
+    const { value: formValues } = await Swal.fire({
+        title: 'Edit Partner Info',
+        html: `
+            <input id="swal-username" class="swal2-input" placeholder="Username" value="${data.username || ''}">
+            <input id="swal-phone" class="swal2-input" placeholder="Phone Number" value="${data.phone_number || ''}">
+            <input id="swal-address" class="swal2-input" placeholder="Address" value="${data.address || ''}">
+            <input id="swal-city" class="swal2-input" placeholder="City" value="${data.city || ''}">
+            <input id="swal-zip" class="swal2-input" placeholder="ZIP Code" value="${data.zip_code || ''}">
+            <select id="swal-partner-type" class="swal2-input">
+                <option value="1" ${data.is_self_service_provider == 1 ? 'selected' : ''}>Mobile</option>
+                <option value="0" ${data.is_self_service_provider == 0 ? 'selected' : ''}>Saloon</option>
+            </select>
+        `,
+        showCancelButton: true,
+        confirmButtonText: 'Save',
+        cancelButtonText: 'Cancel',
+        focusConfirm: false,
+        preConfirm: () => {
+            return {
+                user_id: data.user_id,
+                username: document.getElementById('swal-username').value,
+                phone_number: document.getElementById('swal-phone').value,
+                address: document.getElementById('swal-address').value,
+                city: document.getElementById('swal-city').value,
+                zip_code: document.getElementById('swal-zip').value,
+                is_self_service_provider: document.getElementById('swal-partner-type').value
+            };
         }
+    });
+
+    if (formValues) {
+        $.post("{{ url('admin/seo_partner/edit_partner') }}", {
+            _token: "{{ csrf_token() }}",
+            ...formValues
+        }, function (res) {
+                   Swal.fire('Aktualisiert!', '', 'success'); // "Updated!"
+            $('#dataTable').DataTable().ajax.reload(null, false);
+        }).fail(function () {
+                    Swal.fire('Fehler!', 'Aktualisierung fehlgeschlagen.', 'error'); // "Error! Update failed."
+
+        });
+    }
+}
 
 
    //deletePartner

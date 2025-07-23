@@ -538,14 +538,19 @@ $stats = $stats_register->merge($stats_non_register)
     } else {
         $percentage = $row->PARTNER_RECEIVED_PARCENTAGE ?? getOption('PARTNER_RECEIVED_PARCENTAGE');
 
-        $btn .= '<a href="' . url('/admin/user/secret_login', $row->id) . '" target="_blank" class="btn btn-danger btn-sm me-1">Secret Login</a>';
-        $btn .= '<a href="javascript:;" data-id="' . $row->partner_id . '" data-note="' . $row->note . '" class="btn btn-info btn-sm me-1 noteBtn">Note</a>';
-        $btn .= '<a href="javascript:;" data-user_id="' . $row->id . '" data-percentage="' . $percentage . '" class="btn btn-success btn-sm me-1 editBtn">Edit</a>';
-        $btn .= '<a href="' . url('/admin/users/partner/details', $row->id) . '" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1" title="Details anzeigen">
-                    <span class="svg-icon svg-icon-2x">
-                        <svg ...>...</svg>
-                    </span>
-                </a>';
+
+     $btn .= '<a href="javascript:;"
+    class="btn btn-success btn-sm editBtn"
+    data-user_id="' . $row->id . '"
+    data-username="' . e($row->username) . '"
+    data-phone_number="' . e($row->phone_number) . '"
+    data-address="' . e($row->address) . '"
+    data-city="' . e($row->city) . '"
+    data-zip_code="' . e($row->zip_code) . '"
+    data-is_self_service_provider="' . $row->is_self_service_provider . '"
+>Edit</a>';
+
+
         $btn .= '<a href="javascript:;" onclick="deleteSeoPartner(' . $row->id . ')" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm" title="Löschen">
                     <span class="svg-icon svg-icon-3">
                         <svg ...>...</svg>
@@ -1371,20 +1376,35 @@ $stats = DB::table('seo_non_register_partners')
 
     //editSEOPartner
     public function updateSEOPartners(Request $request)
-    {
-        $user = SeoNonRegisterPartners::find($request->user_id);
-        if($request->name)
-        $user->name = $request->name;
-        if($request->phone_number)
-        $user->phone_number = $request->phone_number;
-        if($request->address)
-        $user->address = $request->address;
-        if($request->city)
-        $user->city = $request->city;
-        if($request->zip_code)
-        $user->zip_code = $request->zip_code;
-        $user->save();
-        return response()->json('success');
+{
+    $user = SeoNonRegisterPartners::find($request->user_id);
+
+    if (!$user) {
+        return response()->json(['error' => 'User not found'], 404);
     }
+
+    if ($request->username)
+        $user->username = $request->username;
+
+    if ($request->phone_number)
+        $user->phone_number = $request->phone_number;
+
+    if ($request->address)
+        $user->address = $request->address;
+
+    if ($request->city)
+        $user->city = $request->city;
+
+    if ($request->zip_code)
+        $user->zip_code = $request->zip_code;
+
+    if ($request->has('is_self_service_provider'))
+        $user->is_self_service_provider = $request->is_self_service_provider;
+
+    $user->save();
+
+    return response()->json('success');
+}
+
 
 }

@@ -219,7 +219,7 @@ Route::middleware('auth:admin')->group(function () {
     Route::get('/seo_partners/numbers', 'UserController@seoAllPartnerAndNumbers');
     Route::get('/seo_partners/LandLinenumbers', 'UserController@seoAllPartnerAndLandLineNumbers');
 
-    Route::get('/seo_partner/edit_partner', 'UserController@updateSEOPartners')->name('admin.seo.updateSEOPartners');
+    Route::post('/seo_partner/edit_partner', 'UserController@updateSEOPartners')->name('admin.seo.updateSEOPartners');
     Route::get('/seo_partner/delete-partner/{id}', 'UserController@deleteSeoPartner')->name('admin.seo.deletePartner');
     Route::any('/seo_partner/delete-multi-seo-partners', 'UserController@multiDeleteSeoPartners')->name('admin.seo.multiDeleteSeoPartners');
 
