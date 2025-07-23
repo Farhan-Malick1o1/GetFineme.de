@@ -213,6 +213,8 @@ Route::middleware('auth:admin')->group(function () {
     ############# Partner #############
     Route::get('/seo_partners/partner_list', 'UserController@seoAllPartner')->name('admin.seo.partners');
     Route::get('/seo_partners/stats', 'UserController@seoPartnersStats')->name('admin.seo.partners.stats');
+    Route::get('/seo-partners-stats-ajax','UserController@seoPartnersStatsAjax')->name('seo.partners.stats.ajax');
+
 
     Route::get('/seo_partners/numbers', 'UserController@seoAllPartnerAndNumbers');
     Route::get('/seo_partners/LandLinenumbers', 'UserController@seoAllPartnerAndLandLineNumbers');

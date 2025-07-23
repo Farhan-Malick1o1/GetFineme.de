@@ -2,34 +2,36 @@
 
 namespace App\Http\Controllers\Admin;
 
+use DB;
+use Auth;
+use DataTables;
+use Carbon\Carbon;
+use App\Models\Cart;
+use App\Models\Plan;
+use App\Models\User;
+use App\Models\Review;
+use App\Models\Address;
+use App\Models\Booking;
+use App\Models\Partner;
+use App\Models\Product;
+use App\Models\AdminOwe;
+use App\Models\Employee;
+use App\Models\Schedule;
+use App\Models\LevelInfo;
+use App\Models\Withdrawal;
+use App\Models\BookingItem;
+use App\Models\Transaction;
+use Illuminate\Http\Request;
+use App\Models\PortfolioImage;
+use App\Models\UserTransaction;
+use App\Models\WithdrawalMethod;
+use App\Models\RescheduleBooking;
 use App\Events\NotificationMailSend;
 use App\Http\Controllers\Controller;
-use App\Models\Partner;
-use App\Models\Plan;
 use App\Models\SeoNonRegisterPartners;
-use App\Models\Transaction;
-use App\Models\User;
-use App\Models\UserTransaction;
-use App\Models\Withdrawal;
-use App\Models\WithdrawalMethod;
-use DB;
-use App\Models\Employee;
-use App\Models\LevelInfo;
-use App\Models\AdminOwe;
 use App\Notifications\UserNotification;
-use Auth;
-use Carbon\Carbon;
-use DataTables;
-use Illuminate\Http\Request;
-use App\Models\Booking;
-use App\Models\BookingItem;
-use App\Models\Cart;
-use App\Models\Product;
-use App\Models\Schedule;
-use App\Models\Address;
-use App\Models\RescheduleBooking;
-use App\Models\Review;
-use App\Models\PortfolioImage;
+use Illuminate\Pagination\LengthAwarePaginator;
+
 
 class UserController extends Controller
 {
@@ -366,27 +368,117 @@ class UserController extends Controller
         $plans = Plan::where('status',1)->get();
         return view('admin.user.partners',compact('plans','stats'));
     }
+
     public function seoPartnersStats()
 {
-    $stats = DB::table('partners')
+    $stats_register = DB::table('partners')
         ->join('users', 'partners.user_id', '=', 'users.id')
         ->leftJoin('addresses', 'users.address_id', '=', 'addresses.id')
         ->select(
-            'partners.id as partner_id',
-            'partners.shop_name as partner_name',
-            'addresses.city',
-            'addresses.country',
-            'partners.impression_count as impressions',
-            'partners.visit_count as visits',
-            'partners.whatsapp_count',
-            'partners.call_count'
+            'addresses.city as city',
+            'addresses.country as country',
         )
         ->orderBy('partners.id', 'desc')
+        ->get(15);
+
+    $stats_non_register = DB::table('seo_non_register_partners')
+        ->select(
+
+            'city as city'
+        )
+        ->orderBy('id', 'desc')
         ->get();
-        // dd($stats);
+
+
+    $stats = $stats_register->merge($stats_non_register);
 
     return view('admin.seo.partners.stats', compact('stats'));
 }
+    public function seoPartnersStatsAjax(Request $request)
+{
+  $stats_register = DB::table('partners')
+        ->join('users', 'partners.user_id', '=', 'users.id')
+        ->leftJoin('addresses', 'users.address_id', '=', 'addresses.id')
+        ->select(
+            'partners.id as id',
+            'partners.shop_name as name',
+            'addresses.city as city',
+            'addresses.country as country',
+            'partners.impression_count as impressions',
+            'partners.visit_count as visit_count',
+            'partners.whatsapp_count as whatsapp_count',
+            'partners.call_count as call_count',
+            'users.mobile as phone_number',
+            'partners.created_at as created_at',
+            DB::raw('"Partner" as type')
+        );
+
+    $stats_non_register = DB::table('seo_non_register_partners')
+        ->select(
+            'id',
+            'username as name',
+            'city',
+            DB::raw('city as country'),
+            'impression_count as impressions',
+            'visit_count',
+            'whatsapp_count',
+            'call_count',
+            'phone_number',
+            'created_at',
+            DB::raw('"Non-Registered Partner" as type')
+        );
+
+    $query = DB::query()->fromSub(
+        $stats_register->unionAll($stats_non_register),
+        'combined_stats'
+    );
+
+    // 🔍 Filter: Search
+    if ($request->filled('search_input')) {
+        $query->where(function ($q) use ($request) {
+            $q->where('name', 'like', '%' . $request->search_input . '%')
+              ->orWhere('phone_number', 'like', '%' . $request->search_input . '%')
+              ->orWhere('city', 'like', '%' . $request->search_input . '%')
+              ->orWhere('country', 'like', '%' . $request->search_input . '%');
+        });
+    }
+
+    // 🌍 Filter: Country
+    if ($request->filled('country')) {
+        $query->where('country', $request->country);
+    }
+
+    // 🏙️ Filter: City
+    if ($request->filled('city')) {
+        $query->where('city', $request->city);
+    }
+
+    // 📅 Filter: Date range
+    if ($request->filled('fromDate')) {
+        $query->whereDate('created_at', '>=', $request->fromDate);
+    }
+
+    if ($request->filled('toDate')) {
+        $query->whereDate('created_at', '<=', $request->toDate);
+    }
+
+    // 🔢 Filter: Interactions (call_count + whatsapp_count)
+    if ($request->filled('interactions')) {
+        $val = (int) $request->interactions;
+
+        if ($val === 0) {
+            $query->whereRaw('(call_count + whatsapp_count) = 0');
+        } elseif ($val === 1) {
+            $query->whereRaw('(call_count + whatsapp_count) >= 1');
+        } elseif ($val === 5) {
+            $query->whereRaw('(call_count + whatsapp_count) >= 5');
+        }
+    }
+
+    return DataTables::of($query)->make(true);
+}
+
+
 
 
     public function seoAllPartner(Request $request)

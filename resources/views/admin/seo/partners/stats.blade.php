@@ -46,7 +46,9 @@
                                 <th>Country</th>
                                 <th>City</th>
                                 <th>Partner Name</th>
+                                <th>Type</th>
                                 <th>Impressions</th>
+                                <th>Phone number</th>
                                 <th>Visits</th>
                                 <th>Interactions</th>
                                 <th>Call</th>
@@ -54,19 +56,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach($stats as $stat)
-                                <tr>
-                                    <td>{{ $stat->partner_id ?? '-' }}</td>
-                                    <td>{{ $stat->country ?? '-' }}</td>
-                                    <td>{{ $stat->city ?? '-' }}</td>
-                                    <td>{{ $stat->partner_name ?? '-'  }}</td>
-                                    <td>{{ $stat->impressions ?? 0 }}</td>
-                                    <td>{{ $stat->visits ?? '-' }}</td>
-                                    <td>{{ $stat->call_count + $stat->whatsapp_count }}</td>
-                                    <td>{{ $stat->call_count ?? '-' }}</td>
-                                    <td>{{ $stat->whatsapp_count ?? '-' }}</td>
-                                </tr>
-                            @endforeach
+
                         </tbody>
                     </table>
                 </div>
@@ -81,69 +71,52 @@
 
 <script>
     $(document).ready(function () {
-        var table = $('#dataTable').DataTable({
-            language: {
-                url: "{{ asset('/datatable.de.json') }}"
+        let table = $('#dataTable').DataTable({
+            processing: true,
+            serverSide: true,
+            ajax: {
+                url: "{{ route('seo.partners.stats.ajax') }}",
+                data: function (d) {
+                    d.search_input = $('#searchInput').val();
+                    d.interactions = $('#interactionsFilter').val();
+                    d.country = $('#countryFilter').val();
+                    d.city = $('#cityFilter').val();
+                    d.fromDate = $('#fromDate').val();
+                    d.toDate = $('#toDate').val();
+                }
             },
-            responsive: true,
-            pageLength: 25,
-            order: [[0, 'desc']], // Order by ID desc
+            columns: [
+    { data: 'id', name: 'id' },                       // ID
+    { data: 'country', name: 'country' },             // Country
+    { data: 'city', name: 'city' },                   // City
+    { data: 'name', name: 'name' },                   // Partner Name
+    { data: 'type', name: 'type' },                   // Type (Partner or Non-Registered Partner)
+    { data: 'impressions', name: 'impressions' },     // Impressions
+    { data: 'phone_number', name: 'phone_number' },   // Phone number
+    { data: 'visit_count', name: 'visit_count' },     // Visits
+    {
+        data: null,
+        name: 'interactions',
+        orderable: false,
+        searchable: false,
+        render: function (data, type, row) {
+            return (parseInt(row.call_count) || 0) + (parseInt(row.whatsapp_count) || 0);
+        }
+    },                                               // Interactions (call_count + whatsapp_count)
+    { data: 'call_count', name: 'call_count' },       // Call
+    { data: 'whatsapp_count', name: 'whatsapp_count' } // WhatsApp
+]
         });
 
-        // Global search
-        $('#searchInput').on('keyup', function () {
-            table.search(this.value).draw();
-        });
-
-        // Filter by interactions
-        $('#interactionsFilter').on('change', function () {
-            let val = this.value;
-
-            if (val === "0") {
-                // show rows with exactly 0
-                table.column(6).search('^0$', true, false).draw();
-            } else if (val === "1") {
-                // show rows with 1 or more
-                table.column(6).search('^[1-9][0-9]*$', true, false).draw();
-            } else if (val === "5") {
-                // show rows with 5 or more
-                table.column(6).search('^([5-9]|[1-9][0-9]+)$', true, false).draw();
-            } else {
-                table.column(6).search('').draw(); // reset filter
-            }
-        });
-
-
-        // Filter by country
-        $('#countryFilter').on('change', function () {
-            table.column(1).search(this.value).draw();
-        });
-
-        // Filter by city
-        $('#cityFilter').on('change', function () {
-            table.column(2).search(this.value).draw();
-        });
-
-        // Date filter logic
-        $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
-            let from = $('#fromDate').val();
-            let to = $('#toDate').val();
-            let dateStr = data[0]; // change if you use a real date column
-
-            if (!from && !to) return true;
-
-            let date = new Date(dateStr);
-            if (from && date < new Date(from)) return false;
-            if (to && date > new Date(to)) return false;
-
-            return true;
-        });
-
-        $('#fromDate, #toDate').on('change', function () {
-            table.draw();
-        });
+        // Redraw table on filter changes
+        $('#searchInput, #interactionsFilter, #countryFilter, #cityFilter, #fromDate, #toDate')
+            .on('keyup change', function () {
+                table.draw();
+            });
     });
 </script>
+
+
 
 
 @endsection
