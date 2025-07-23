@@ -65,7 +65,7 @@
                 <h1>Count of Landline Numbers: {{ $landlineCount }}</h1>
             </div>
         </div> --}}
-        
+
 
         <!--begin::Post-->
         <div class="post d-flex flex-column-fluid" id="kt_post">
@@ -93,6 +93,23 @@
                                 <!--end::Svg Icon-->
                                 <input type="text" data-kk-product-table-filter="search"
                                     class="form-control form-control-solid w-250px ps-14 kk_searchInput" placeholder="@lang('Search Partner')">
+                                     <select id="interactionsFilter" class="form-select w-150px">
+                        <option value="">Interactions</option>
+                        <option value="0">0</option>
+                        <option value="1">1+</option>
+                        <option value="5">5+</option>
+                    </select>
+
+
+                    <select id="cityFilter" class="form-select w-150px">
+                        <option value="">City</option>
+                        @foreach($stats->pluck('city')->unique() as $city)
+                            <option value="{{ $city }}">{{ $city }}</option>
+                        @endforeach
+                    </select>
+
+                    <input type="date" id="fromDate" class="form-control w-150px" />
+                    <input type="date" id="toDate" class="form-control w-150px" />
                             </div>
                             <!--end::Search-->
                         </div>
@@ -187,11 +204,55 @@
             "order": [[ 2, 'asc' ]]
 
         })
-	})
+         $('.kk_searchInput').on('keyup',function(){
 
-   $('.kk_searchInput').on('keyup',function(){
         table.search(this.value).draw()
     })
+
+
+    $('#interactionsFilter').on('change', function () {
+        let val = this.value;
+
+        if (val === "0") {
+            // show rows with exactly 0
+            table.column(6).search('^0$', true, false).draw();
+        } else if (val === "1") {
+            // show rows with 1 or more
+            table.column(6).search('^[1-9][0-9]*$', true, false).draw();
+        } else if (val === "5") {
+            // show rows with 5 or more
+            table.column(6).search('^([5-9]|[1-9][0-9]+)$', true, false).draw();
+        } else {
+            table.column(6).search('').draw(); // reset filter
+        }
+    });
+
+
+
+    // Filter by city
+    $('#cityFilter').on('change', function () {
+        table.column(9).search(this.value).draw();
+    });
+
+    // Date filter logic
+    $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
+        let from = $('#fromDate').val();
+        let to = $('#toDate').val();
+
+            let dateStr = data[2];
+
+        if (!from && !to) return true;
+
+        let date = new Date(dateStr);
+        if (from && date < new Date(from)) return false;
+        if (to && date > new Date(to)) return false;
+
+        return true;
+    });
+
+  $('#fromDate, #toDate').on('change', function () {
+    table.draw();
+});
 
 //edit
     $('#dataTable').on('click','.editBtn',function(){
@@ -279,7 +340,7 @@
 
         }))
     }
-
+});
 
 </script>
 

@@ -127,10 +127,10 @@ class UserController extends Controller
 
 
    //
-    
+
     public function seoPartners(Request $request){
         $seo_partners = User::where('role_name', 'partner')->get();
-    } 
+    }
     public function allPartner(Request $request)
     {
 
@@ -198,17 +198,17 @@ class UserController extends Controller
                         <img src="' . $image_path . '" onerror="imageError(this)">
                     </div>
                     <div class="d-flex justify-content-start flex-column">';
-        
+
         if ($row->partner_info) {
             $html .= '<a href="' . url('salon/' . $row->partner_info->slug) . '" target="_blank" class="text-dark fw-bolder text-hover-primary fs-6">' . $row->partner_info->shop_name . '</a>';
         } else {
             $html .= '<span class="text-muted">No partner info available</span>';
         }
-        
+
         $html .= '</div>
                 </div>';
         return $html;
-        
+
                 })
                 ->editColumn('created_at', function ($row) {
                     $val = strftime('%d %B %Y %H:%M:%S', strtotime($row->created_at));
@@ -256,10 +256,10 @@ class UserController extends Controller
                     } else {
                         $html = '<div class="badge badge-light-danger fw-bolder">' . __("Unpublished") . '</div>';
                     }
-                
+
                     return $html;
                 })
-                
+
                 ->editColumn('PARTNER_RECEIVED_PARCENTAGE', function ($row) {
                     if ($row->PARTNER_RECEIVED_PARCENTAGE > 0) {
                         return $row->PARTNER_RECEIVED_PARCENTAGE . '%';
@@ -347,9 +347,24 @@ class UserController extends Controller
                 ->rawColumns(['combined', 'action', 'checkbox', 'active_plan','shop_name', 'status', 'is_self_service_provider', 'is_verified_partner', 'email_verified_at', 'isPublished', 'PARTNER_RECEIVED_PARCENTAGE'])
                 ->make(true);
         }
+         $stats = DB::table('partners')
+        ->join('users', 'partners.user_id', '=', 'users.id')
+        ->leftJoin('addresses', 'users.address_id', '=', 'addresses.id')
+        ->select(
+            'partners.id as partner_id',
+            'partners.shop_name as partner_name',
+            'addresses.city',
+            'addresses.country',
+            'partners.impression_count as impressions',
+            'partners.visit_count as visits',
+            'partners.whatsapp_count',
+            'partners.call_count'
+        )
+        ->orderBy('partners.id', 'desc')
+        ->get();
 
         $plans = Plan::where('status',1)->get();
-        return view('admin.user.partners',compact('plans'));
+        return view('admin.user.partners',compact('plans','stats'));
     }
     public function seoPartnersStats()
 {
@@ -374,95 +389,6 @@ class UserController extends Controller
 }
 
 
-
-    //
-    // public function seoAllPartner(Request $request)
-    // {
-
-    //     if ($request->ajax()) {
-    //         $data = SeoNonRegisterPartners::select('id', 'username', 'phone_number', 'address', 'city', 'zip_code', 'is_self_service_provider', 'email');
-    //         return DataTables::of($data)
-    //             ->addIndexColumn()
-    //             ->addColumn('checkbox', function ($row) {
-    //                 return '<input type="checkbox" name="user_ids[]" class="user_ids selectItem" value="'.$row->id.'" />';
-    //             })
-    //             ->editColumn('username', fn($row) => $row->username)
-    //             ->editColumn('phone_number', fn($row) => $row->phone_number ?? "")
-    //             ->editColumn('address', fn($row) => $row->address ?? "")
-    //             ->editColumn('city', fn($row) => $row->city ?? "")
-    //             ->editColumn('zip_code', fn($row) => $row->zip_code ?? "")
-    //             ->editColumn('is_self_service_provider', function ($row) {
-    //                 $badgeClass = $row->is_self_service_provider == 1 ? 'badge-light-danger' : 'badge-light-success';
-    //                 $partnerType = $row->is_self_service_provider == 1 ? __("Mobile") : __("Saloon");
-    //                 return '<div class="badge '.$badgeClass.' fw-bolder">' . $partnerType . '</div>';
-    //             })
-    //             ->addColumn('action', function ($row) {
-    //                 /*<a href="javascript:;" data-user_id="' . $row->id . '"  class="btn btn-warning btn-sm me-1 editBtn">
-    //                 ' . __('Edit') . '
-    //                 </a>*/
-    //                 return '<div class="d-flex justify-content-end flex-shrink-0">
-
-    //                         <a href="javascript:;" onclick="deleteSeoPartner(' . $row->id . ')" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm" title="' . __('Jetzt Löschen') . '">
-    //                             <span class="svg-icon svg-icon-3">
-    //                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-    //                                     <path d="M5 9C5 8.44772 5.44772 8 6 8H18C18.5523 8 19 8.44772 19 9V18C19 19.6569 17.6569 21 16 21H8C6.34315 21 5 19.6569 5 18V9Z" fill="black"></path>
-    //                                     <path opacity="0.5" d="M5 5C5 4.44772 5.44772 4 6 4H18C18.5523 4 19 4.44772 19 5V5C19 5.55228 18.5523 6 18 6H6C5.44772 6 5 5.55228 5 5V5Z" fill="black"></path>
-    //                                     <path opacity="0.5" d="M9 4C9 3.44772 9.44772 3 10 3H14C14.5523 3 15 3.44772 15 4V4H9V4Z" fill="black"></path>
-    //                                 </svg>
-    //                             </span>
-    //                         </a>
-    //                     </div>';
-    //             })
-    //             ->rawColumns(['action','checkbox', 'username','phone_number','address','city', 'zip_code', 'is_self_service_provider'])
-    //             ->make(true);
-    //     }
-
-    //     return view('admin.seo_partners.partners');
-    // }
-
-    // public function seoAllPartner(Request $request)
-    // {
-    //     // Count missing phone numbers at the start
-    //     $count = SeoNonRegisterPartners::whereNull('phone_number')->count();
-    //     $count2 = SeoNonRegisterPartners::whereNotNull('phone_number')->count();
-    
-    //     if ($request->ajax()) {
-    //         $data = SeoNonRegisterPartners::select('id', 'username', 'phone_number', 'address', 'city', 'zip_code', 'is_self_service_provider', 'email');
-    
-    //         return DataTables::of($data)
-    //             ->addIndexColumn()
-    //             ->addColumn('checkbox', function ($row) {
-    //                 return '<input type="checkbox" name="user_ids[]" class="user_ids selectItem" value="'.$row->id.'" />';
-    //             })
-    //             ->editColumn('username', fn($row) => $row->username)
-    //             ->editColumn('phone_number', fn($row) => $row->phone_number ?? "")
-    //             ->editColumn('address', fn($row) => $row->address ?? "")
-    //             ->editColumn('city', fn($row) => $row->city ?? "")
-    //             ->editColumn('zip_code', fn($row) => $row->zip_code ?? "")
-    //             ->editColumn('is_self_service_provider', function ($row) {
-    //                 $badgeClass = $row->is_self_service_provider == 1 ? 'badge-light-danger' : 'badge-light-success';
-    //                 $partnerType = $row->is_self_service_provider == 1 ? __("Mobile") : __("Saloon");
-    //                 return '<div class="badge '.$badgeClass.' fw-bolder">' . $partnerType . '</div>';
-    //             })
-    //             ->addColumn('action', function ($row) {
-    //                 return '<div class="d-flex justify-content-end flex-shrink-0">
-    //                         <a href="javascript:;" onclick="deleteSeoPartner(' . $row->id . ')" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm" title="' . __('Jetzt Löschen') . '">
-    //                             <span class="svg-icon svg-icon-3">
-    //                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-    //                                     <path d="M5 9C5 8.44772 5.44772 8 6 8H18C18.5523 8 19 8.44772 19 9V18C19 19.6569 17.6569 21 16 21H8C6.34315 21 5 19.6569 5 18V9Z" fill="black"></path>
-    //                                     <path opacity="0.5" d="M5 5C5 4.44772 5.44772 4 6 4H18C18.5523 4 19 4.44772 19 5V5C19 5.55228 18.5523 6 18 6H6C5.44772 6 5 5.55228 5 5V5Z" fill="black"></path>
-    //                                     <path opacity="0.5" d="M9 4C9 3.44772 9.44772 3 10 3H14C14.5523 3 15 3.44772 15 4V4H9V4Z" fill="black"></path>
-    //                                 </svg>
-    //                             </span>
-    //                         </a>
-    //                     </div>';
-    //             })
-    //             ->rawColumns(['action','checkbox', 'username','phone_number','address','city', 'zip_code', 'is_self_service_provider'])
-    //             ->make(true);
-    //     }
-    
-    //     return view('admin.seo_partners.partners', compact('count','count2'));
-    // }
     public function seoAllPartner(Request $request)
 {
     // Count total missing and present phone numbers
@@ -480,7 +406,7 @@ class UserController extends Controller
         ->count();
 
     if ($request->ajax()) {
-        $data = SeoNonRegisterPartners::select('id', 'created_at', 'whatsapp_count', 'call_count', 'username', 'phone_number', 'address', 'city', 'zip_code', 'is_self_service_provider', 'email')->inRandomOrder();
+        $data = SeoNonRegisterPartners::select('id', 'created_at', 'whatsapp_count','impression_count', 'call_count', 'username', 'phone_number', 'address', 'city', 'zip_code', 'is_self_service_provider', 'email')->inRandomOrder();
 
         return DataTables::of($data)
             ->addIndexColumn()
@@ -500,97 +426,137 @@ class UserController extends Controller
             ->editColumn('created_at', function ($row) {
                 return $row->created_at ? $row->created_at->format('d.m.Y H:i') : '';
             })
-            ->addColumn('interaction', function ($row) {
-                $whatsapp = (int) $row->whatsapp_count;
-                $call = (int) $row->call_count;
-                return $whatsapp + $call;
-            })
-            ->addColumn('action', function ($row) {
-                return '<div class="d-flex justify-content-end flex-shrink-0">
-                        <a href="javascript:;" onclick="deleteSeoPartner(' . $row->id . ')" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm" title="' . __('Jetzt Löschen') . '">
-                            <span class="svg-icon svg-icon-3">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                    <path d="M5 9C5 8.44772 5.44772 8 6 8H18C18.5523 8 19 8.44772 19 9V18C19 19.6569 17.6569 21 16 21H8C6.34315 21 5 19.6569 5 18V9Z" fill="black"></path>
-                                    <path opacity="0.5" d="M5 5C5 4.44772 5.44772 4 6 4H18C18.5523 4 19 4.44772 19 5V5C19 5.55228 18.5523 6 18 6H6C5.44772 6 5 5.55228 5 5V5Z" fill="black"></path>
-                                    <path opacity="0.5" d="M9 4C9 3.44772 9.44772 3 10 3H14C14.5523 3 15 3.44772 15 4V4H9V4Z" fill="black"></path>
-                                </svg>
-                            </span>
-                        </a>
-                    </div>';
-            })
-            ->rawColumns([
-                'action', 'checkbox', 'username', 'phone_number',
-                'address', 'city', 'zip_code', 'is_self_service_provider', 'interaction'
-            ])
-            ->make(true);
+           ->addColumn('interaction', function ($row) {
+    $whatsapp = (int) $row->whatsapp_count;
+    $call = (int) $row->call_count;
+    if ($whatsapp == 0 && $call == 0) {
+        return $row->impression_count;
+    }
+    return $whatsapp + $call;
+})
+           ->addColumn('impression', fn($row) => $row->impression_count ?? 0)
+           ->addColumn('action', function ($row) {
+    $btn = '<div class="d-flex justify-content-end flex-shrink-0">';
+
+    if ($row->deleted_at) {
+        $btn .= '<a href="javascript:;" onclick="restoreUser(' . $row->id . ')" class="btn btn-danger btn-sm">Restore</a>';
+    } else {
+        $percentage = $row->PARTNER_RECEIVED_PARCENTAGE ?? getOption('PARTNER_RECEIVED_PARCENTAGE');
+
+        $btn .= '<a href="' . url('/admin/user/secret_login', $row->id) . '" target="_blank" class="btn btn-danger btn-sm me-1">Secret Login</a>';
+        $btn .= '<a href="javascript:;" data-id="' . $row->partner_id . '" data-note="' . $row->note . '" class="btn btn-info btn-sm me-1 noteBtn">Note</a>';
+        $btn .= '<a href="javascript:;" data-user_id="' . $row->id . '" data-percentage="' . $percentage . '" class="btn btn-success btn-sm me-1 editBtn">Edit</a>';
+        $btn .= '<a href="' . url('/admin/users/partner/details', $row->id) . '" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1" title="Details anzeigen">
+                    <span class="svg-icon svg-icon-2x">
+                        <svg ...>...</svg>
+                    </span>
+                </a>';
+        $btn .= '<a href="javascript:;" onclick="deleteSeoPartner(' . $row->id . ')" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm" title="Löschen">
+                    <span class="svg-icon svg-icon-3">
+                        <svg ...>...</svg>
+                    </span>
+                </a>';
     }
 
+    $btn .= '</div>';
+
+    return $btn;
+
+                })
+              ->rawColumns(['action','checkbox',
+    'id',
+    'application_country_id',
+    'is_self_service_provider',
+    'city',
+    'impression',
+    'interaction',
+    'created_at',
+    'username',
+    'phone_number',
+    'address',
+    'zip_code',
+    'whatsapp_count',
+    'call_count',
+    'email',
+
+])
+->make(true);
+
+    }
+
+$stats = DB::table('seo_non_register_partners')
+    ->select('city')
+    ->distinct()
+    ->orderBy('city', 'asc') // or 'desc' if needed
+    ->get();
+
+
     // Return view with counts
-    return view('admin.seo_partners.partners', compact('count2', 'count', 'mobileCount', 'landlineCount'));
+    return view('admin.seo_partners.partners', compact('count2','stats', 'count', 'mobileCount', 'landlineCount'));
 }
 
-    
+
     public function seoAllPartnerAndNumbers(Request $request)
     {
         // Count of phone numbers which are null (missing numbers)
         $count = SeoNonRegisterPartners::whereNull('phone_number')->count();
-    
+
         // Count of phone numbers which are not null
         $count2whereNotNull = SeoNonRegisterPartners::whereNotNull('phone_number')->count();
-    
+
         // Count of mobile numbers (for German mobile numbers with the +49 prefix)
         $mobileCount = SeoNonRegisterPartners::whereNotNull('phone_number')
             ->where('phone_number', 'REGEXP', '^\+49(15|16|17)[0-9]{8}$')
             ->count();
-    
+
         // Count of landline numbers (for German landline numbers with the +49 prefix)
         $landlineCount = SeoNonRegisterPartners::whereNotNull('phone_number')
             ->where('phone_number', 'REGEXP', '^\+49(2[0-9]{1,4}|3[0-9]{1,4}|4[0-9]{1,4}|5[0-9]{1,4}|6[0-9]{1,4}|7[0-9]{1,4}|8[0-9]{1,4}|9[0-9]{1,4})[0-9]{6,8}$')
             ->count();
-    
+
         // Count of numbers that do not have the +49 prefix (missing the German country code)
         $countWithoutPlus49 = SeoNonRegisterPartners::whereNotNull('phone_number')
             ->where('phone_number', 'NOT LIKE', '+49%')
             ->count();
-    
+
         // Count of phone numbers with invalid formats or other prefixes (non-German)
         // Query to count numbers that are not matching valid mobile or landline formats
         $otherInvalidNumbersCount = SeoNonRegisterPartners::whereNotNull('phone_number')
             ->whereRaw("phone_number NOT REGEXP '^\\\\+49(15|16|17)[0-9]{8}$'") // Excluding mobile numbers
             ->whereRaw("phone_number NOT REGEXP '^\\\\+49(2[0-9]{1,4}|3[0-9]{1,4}|4[0-9]{1,4}|5[0-9]{1,4}|6[0-9]{1,4}|7[0-9]{1,4}|8[0-9]{1,4}|9[0-9]{1,4})[0-9]{6,8}$'") // Excluding landline numbers
             ->count();
-    
+
         // Count of missing phone numbers (with no phone number)
         $missingNumbersCount = SeoNonRegisterPartners::whereNull('phone_number')->count();
-    
+
         // Count of phone numbers that are either incorrectly formatted or missing
         $otherInvalidAndMissingNumbersCount = SeoNonRegisterPartners::whereNotNull('phone_number')
             ->whereRaw("phone_number NOT REGEXP '^\\\\+49(15|16|17)[0-9]{8}$'") // Exclude mobile numbers
             ->whereRaw("phone_number NOT REGEXP '^\\\\+49(2[0-9]{1,4}|3[0-9]{1,4}|4[0-9]{1,4}|5[0-9]{1,4}|6[0-9]{1,4}|7[0-9]{1,4}|8[0-9]{1,4}|9[0-9]{1,4})[0-9]{6,8}$'") // Exclude landline numbers
             ->orWhereNull('phone_number')
             ->count();
-    
+
         // Fetch the partners with valid mobile phone numbers
         $partnersWithMobile = SeoNonRegisterPartners::whereNotNull('phone_number')
             ->where('phone_number', 'REGEXP', '^\+49(15|16|17)[0-9]{8}$')
             ->select('username', 'phone_number')
             ->get();
-    
+
         // Return the counts to the view
         return view('admin.seo_partners.seoAllPartnerAndNumbers', compact(
             'partnersWithMobile',
-            'count', 
-            'count2whereNotNull', 
-            'mobileCount', 
-            'landlineCount', 
-            'countWithoutPlus49', 
+            'count',
+            'count2whereNotNull',
+            'mobileCount',
+            'landlineCount',
+            'countWithoutPlus49',
             // 'otherInvalidNumbersCount',
             'missingNumbersCount', // Added this variable
             'otherInvalidAndMissingNumbersCount' // Added this variable
         ));
     }
-    
-    
+
+
     public function seoAllPartnerAndLandLineNumbers(Request $request)
     {
         // Retrieve all partners with phone numbers
@@ -606,210 +572,7 @@ class UserController extends Controller
 
         return view('admin.seo_partners.seoAllPartnerAndLandLineNumbers', compact('partners', 'LandlineCount'));
     }
-    // public function registeredPartnerNumbers(Request $request)
-    // {
 
-    //     return view('admin.seo_partners.registeredPartnerNumbers', compact());
-    // }
-
-
-    /* public function allPartner(Request $request)
-     {
-
-         if ($request->ajax()) {
-             //$data = User::with('partner_info','planSubscription')->where('role_name','partner')->get();
-             $data = User::join('partners', 'partners.user_id', '=', 'users.id')
-                 ->select(['users.*', 'partners.id as partner_id', 'partners.shop_name','partners.slug','partners.cover_photo', 'partners.note','partners.isPublished','partners.is_self_service_provider'])
-                 ->orderBy('partners.id', 'DESC');
-             //filter
-             if (isset($request->status) && $request->status != "all") {
-                 if ($request->status == 3) {
-                     $data->where('partners.isPublished', 1);
-                 } else {
-                     $data->where('is_verified_partner', $request->status);
-                 }
-             }
-
-             return DataTables::of($data)
-                 ->addIndexColumn()
-                 ->editColumn('checkbox', function ($row) {
-                     $html   =   '<input type="checkbox" name="user_ids[]" class="user_ids selectItem" value="'.$row->id.'" />';
-                     return $html;
-                 })
- //             ->addColumn('checkbox', '<input type="checkbox" name="user_ids[]" class="user_ids selectItem" value="'.$row->id.'" />')
-
-                 //     ->addColumn('combined', function($row) {
- //                    // Combining the index and a checkbox
- //                    return '<div>
- //                        <input type="checkbox" name="user_ids[]" class="user_ids selectItem" value="'.$row->id.'" />
- //                        <span class="index-span"></span>
- //                    </div>';
- //                })
-                 ->editColumn('shop_name', function ($row) {
-
-                     $image_path = asset("assets/logo/fineme_default_logo.png");
-
-                     if (isset($row->avatar) && $row->avatar !== null) {
-                         $path = $row->avatar;
-                         $photo_path = base_path() . '/public/' . $path;
-                         //remove domain because of api added domain with path
-                         $photo_path = str_replace(url('/'), '', $photo_path);
-                         if (file_exists($photo_path)) {
-                             $image_path = asset($path);
-                         }
-                     }
-                     else if (isset($row->partner->cover_photo) && $row->partner->cover_photo !== null) {
-                         $path = $row->partner->cover_photo;
-                         $photo_path = base_path() . '/public/' . $path;
-                         //remove domain because of api added domain with path
-                         $photo_path = str_replace(url('/'), '', $photo_path);
-                         if (file_exists($photo_path)) {
-                             $image_path = asset($path);
-                         }
-                     }
-
-                     $html   =   '<div class="d-flex align-items-center">
-                                     <div class="symbol symbol-45px me-5">
-                                         <img src="' . $image_path . '" onerror="imageError(this)">
-                                     </div>
-                                     <div class="d-flex justify-content-start flex-column">
-                                         <a href="' . url('salon/' . $row->slug) . '" target="_blank" class="text-dark fw-bolder text-hover-primary fs-6">' . $row->shop_name . '</a>
-
-                                     </div>
-                                 </div>';
-                     return $html;
-
-                 })
-                 ->editColumn('created_at', function ($row) {
-                     $val = strftime('%d %B %Y %H:%M:%S', strtotime($row->created_at));
-                     return $val;
-                 })
-                 ->editColumn('status', function ($row) {
-                     if($row->deleted_at){
-                         $html = '<div class="badge badge-light-danger fw-bolder">' . __("Deleted") . '</div>';
-                     }
-                     else if ($row->status == 1) {
-                         $html = '<div class="badge badge-light-success fw-bolder">' . __("Verified") . '</div>';
-                     } else if ($row->status == 2) {
-                         $html = '<div class="badge badge-light-danger fw-bolder">' . __("Disable") . '</div>';
-                     } else {
-                         $html = '<div class="badge badge-light-danger fw-bolder">' . __("Unverified") . '</div>';
-                     }
-
-                     return $html;
-                 })
-                 ->editColumn('is_self_service_provider', function ($row) {
-
-                     if($row->is_self_service_provider==1){
-                         $html = '<div class="badge badge-light-danger fw-bolder">' . __("Mobile") . ' </div>';
-                     }else {
-                         $html = '<div class="badge badge-light-danger fw-bolder">' . __("Saloon") . '</div>';
-                     }
-
-                     return $html;
-                 })
-
-                 ->editColumn('isPublished', function ($row) {
-                     if($row->isPublished){
-                         $html = '<div class="badge badge-light-success fw-bolder">' . __("Published") . '</div>';
-                     } else {
-                         $html = '<div class="badge badge-light-danger fw-bolder">' . __("Unpublised") . '</div>';
-                     }
-
-                     return $html;
-                 })
-                 ->editColumn('PARTNER_RECEIVED_PARCENTAGE', function ($row) {
-                     if ($row->PARTNER_RECEIVED_PARCENTAGE > 0) {
-                         return $row->PARTNER_RECEIVED_PARCENTAGE . '%';
-                     } else {
-                         return getOption('PARTNER_RECEIVED_PARCENTAGE') . '%';
-                     }
-                 })
-                 ->editColumn('is_verified_partner', function ($row) {
-                     if($row->deleted_at){
-                         $html = '<div class="badge badge-light-danger fw-bolder">' . __("Deleted") . '</div>';
-                     }
-                     else if ($row->is_verified_partner == 0) {
-                         $html = '<span class="badge badge-light-warning fw-bolder">' . __("Waiting") . '</span>';
-                     }
-                     else if ($row->is_verified_partner == 1) {
-                         $html = '<span class="badge badge-light-success fw-bolder">' . __("Active") . '</span>';
-                     } else if ($row->is_verified_partner == 2) {
-                         $html = '<span  class="badge badge-light-danger fw-bolder">' . __("Rejected") . '</span>';
-                     } else {
-                         $html = '<div class="d-flex justify-content-end flex-shrink-0">
-                             <button data-id="' . $row->id . '" data-status="1" class="partnerStatusUpdate badge badge-light-success btn">' . __("Accept") . '</button>
-                             <button data-id="' . $row->id . '" data-status="2" class="partnerStatusUpdate badge mx-2 badge-light-danger btn">' . __("Reject") . '</button>
-                             </div>';
-                     }
-
-                     return $html;
-                 })
-                 ->editColumn('email_verified_at', function ($row) {
-                     if ($row->email_verified_at == null) {
-                         $html = '<a href="javascript:;" onclick="changeStatus(' . $row->id . ')" class="badge badge-light-danger fw-bolder">' . __("Unverified") . '</a>';
-                     } else {
-                         $html = '<a href="javascript:;" onclick="changeStatus(' . $row->id . ')" class="badge badge-light-success fw-bolder">' . __("Verified") . '</a>';
-                     }
-
-                     return $html;
-                 })
-                 ->addColumn('action', function ($row) {
-                     $percentage = getOption('PARTNER_RECEIVED_PARCENTAGE');
-                     if ($row->PARTNER_RECEIVED_PARCENTAGE > 0) {
-                         $percentage = $row->PARTNER_RECEIVED_PARCENTAGE;
-                     }
-                     if($row->deleted_at){
-                         $btn = '<div class="d-flex justify-content-end flex-shrink-0">
-                         <a href="javascript:;" onclick="restoreUser(' . $row->id . ')" class="btn btn-danger btn-sm">  ' . __('Restore') . '  </a>
-                     </div>';
-
-                     }else{
-                         $btn = '<div class="d-flex justify-content-end flex-shrink-0">
-                         <a href="' . url('/admin/user/secret_login', $row->id) . '" target="_blank"  title="' . __('Secret Login') . '" class="btn btn-danger btn-sm me-1">
-                         ' . __('Secret Login') . '
-                         </a>
-
-                          <a href="' . url('/admin/partner_plans', $row->id) . '" target="_blank"  title="' . __('Plans') . '" class="btn btn-warning btn-sm me-1">
-                         ' . __('Plans') . '
-                         </a>
-                         <a href="javascript:;" data-id="' . $row->partner_id . '" data-note="' . $row->note . '"  class="btn btn-info btn-sm me-1 noteBtn">
-                         ' . __('Note') . '
-                         </a>
-                         <a href="javascript:;" data-user_id="' . $row->id . '" data-percentage="' . $percentage . '"  class="btn btn-success btn-sm me-1 editBtn">
-                         ' . __('Edit') . '
-                         </a>
-                         <a href="' . url('/admin/users/partner/details', $row->id) . '"  title="' . __('Details anzeigen') . '" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1">
-                         <span class="svg-icon svg-icon svg-icon-2x"><!--begin::Svg Icon | path:/var/www/preview.keenthemes.com/metronic/releases/2021-05-14-112058/theme/html/demo2/dist/../src/media/svg/icons/General/Visible.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
-                         <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                             <rect x="0" y="0" width="24" height="24"/>
-                             <path d="M3,12 C3,12 5.45454545,6 12,6 C16.9090909,6 21,12 21,12 C21,12 16.9090909,18 12,18 C5.45454545,18 3,12 3,12 Z" fill="#000000" fill-rule="nonzero" opacity="0.3"/>
-                             <path d="M12,15 C10.3431458,15 9,13.6568542 9,12 C9,10.3431458 10.3431458,9 12,9 C13.6568542,9 15,10.3431458 15,12 C15,13.6568542 13.6568542,15 12,15 Z" fill="#000000" opacity="0.3"/>
-                         </g>
-                         </svg><!--end::Svg Icon--></span>
-                         </a>
-                         <a href="javascript:;" onclick="deletePartner(' . $row->id . ')" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm" title="' . __('Jetzt Löschen') . '">
-                             <!--begin::Svg Icon | path: icons/duotune/general/gen027.svg-->
-                             <span class="svg-icon svg-icon-3">
-                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                     <path d="M5 9C5 8.44772 5.44772 8 6 8H18C18.5523 8 19 8.44772 19 9V18C19 19.6569 17.6569 21 16 21H8C6.34315 21 5 19.6569 5 18V9Z" fill="black"></path>
-                                     <path opacity="0.5" d="M5 5C5 4.44772 5.44772 4 6 4H18C18.5523 4 19 4.44772 19 5V5C19 5.55228 18.5523 6 18 6H6C5.44772 6 5 5.55228 5 5V5Z" fill="black"></path>
-                                     <path opacity="0.5" d="M9 4C9 3.44772 9.44772 3 10 3H14C14.5523 3 15 3.44772 15 4V4H9V4Z" fill="black"></path>
-                                 </svg>
-                             </span>
-                             <!--end::Svg Icon-->
-                         </a>
-                     </div>';
-                     }
-
-
-                     return $btn;
-                 })
-                 ->rawColumns(['action','checkbox', 'shop_name', 'status','is_self_service_provider', 'is_verified_partner', 'email_verified_at','isPublished', 'PARTNER_RECEIVED_PARCENTAGE'])
-                 ->make(true);
-         }
-         return view('admin.user.partners');
-     }*/
 
 
     public function newPartner(Request $request)

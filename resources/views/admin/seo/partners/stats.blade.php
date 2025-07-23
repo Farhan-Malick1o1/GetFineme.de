@@ -6,38 +6,38 @@
     <!--begin::Container-->
     <div id="kt_content_container mt-5" class="container-xxl">
         <!--begin::Row-->
-    
+
         <div class="g-5 gx-xxl-8">
             <div class="card p-4 mt-6">
                 <h4 class="mb-4">Interaction Stats</h4>
                 <div class="d-flex flex-wrap gap-3 align-items-center mb-4">
                     <input type="text" id="searchInput" class="form-control w-200px" placeholder="Filter lines..." />
-                
+
                     <select id="interactionsFilter" class="form-select w-150px">
                         <option value="">Interactions</option>
                         <option value="0">0</option>
                         <option value="1">1+</option>
                         <option value="5">5+</option>
                     </select>
-                
+
                     <select id="countryFilter" class="form-select w-150px">
                         <option value="">Country</option>
                         @foreach($stats->pluck('country')->unique() as $country)
                             <option value="{{ $country }}">{{ $country }}</option>
                         @endforeach
                     </select>
-                
+
                     <select id="cityFilter" class="form-select w-150px">
                         <option value="">City</option>
                         @foreach($stats->pluck('city')->unique() as $city)
                             <option value="{{ $city }}">{{ $city }}</option>
                         @endforeach
                     </select>
-                
+
                     <input type="date" id="fromDate" class="form-control w-150px" />
                     <input type="date" id="toDate" class="form-control w-150px" />
                 </div>
-                
+
                 <div class="table-responsive">
                     <table id="dataTable" class="table align-middle table-row-dashed fs-6 gy-5">
                         <thead>
@@ -72,7 +72,7 @@
                 </div>
             </div>
         </div>
-        
+
         <!--end::Row-->
     </div>
     <!--end::Container-->
@@ -98,7 +98,7 @@
         // Filter by interactions
         $('#interactionsFilter').on('change', function () {
             let val = this.value;
-            
+
             if (val === "0") {
                 // show rows with exactly 0
                 table.column(6).search('^0$', true, false).draw();
