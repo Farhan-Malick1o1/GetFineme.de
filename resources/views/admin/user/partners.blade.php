@@ -662,6 +662,55 @@
                     });
                     */
 
+
+
+                      $('#interactionsFilter').on('change', function () {
+            let val = this.value;
+
+            if (val === "0") {
+                // show rows with exactly 0
+                table.column(6).search('^0$', true, false).draw();
+            } else if (val === "1") {
+                // show rows with 1 or more
+                table.column(6).search('^[1-9][0-9]*$', true, false).draw();
+            } else if (val === "5") {
+                // show rows with 5 or more
+                table.column(6).search('^([5-9]|[1-9][0-9]+)$', true, false).draw();
+            } else {
+                table.column(6).search('').draw(); // reset filter
+            }
+        });
+
+
+        // Filter by country
+        $('#countryFilter').on('change', function () {
+            table.column(1).search(this.value).draw();
+        });
+
+        // Filter by city
+        $('#cityFilter').on('change', function () {
+            table.column(2).search(this.value).draw();
+        });
+
+        // Date filter logic
+        $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
+            let from = $('#fromDate').val();
+            let to = $('#toDate').val();
+            let dateStr = data[0]; // change if you use a real date column
+
+            if (!from && !to) return true;
+
+            let date = new Date(dateStr);
+            if (from && date < new Date(from)) return false;
+            if (to && date > new Date(to)) return false;
+
+            return true;
+        });
+
+        $('#fromDate, #toDate').on('change', function () {
+            table.draw();
+        });
+
 </script>
 @endpush
 
