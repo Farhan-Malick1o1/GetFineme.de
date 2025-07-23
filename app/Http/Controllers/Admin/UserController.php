@@ -372,25 +372,28 @@ class UserController extends Controller
     public function seoPartnersStats()
 {
     $stats_register = DB::table('partners')
-        ->join('users', 'partners.user_id', '=', 'users.id')
-        ->leftJoin('addresses', 'users.address_id', '=', 'addresses.id')
-        ->select(
-            'addresses.city as city',
-            'addresses.country as country',
-        )
-        ->orderBy('partners.id', 'desc')
-        ->get(15);
+    ->join('users', 'partners.user_id', '=', 'users.id')
+    ->leftJoin('addresses', 'users.address_id', '=', 'addresses.id')
+    ->select(
+        'addresses.city as city',
+        'addresses.country as country'
+    )
+    ->orderBy('partners.id', 'desc')
+    ->get();
 
-    $stats_non_register = DB::table('seo_non_register_partners')
-        ->select(
+$stats_non_register = DB::table('seo_non_register_partners')
+    ->select('city')
+    ->orderBy('id', 'desc')
+    ->get();
 
-            'city as city'
-        )
-        ->orderBy('id', 'desc')
-        ->get();
+// Merge and clean the result
+$stats = $stats_register->merge($stats_non_register)
+    ->filter(function ($item) {
+        return !empty($item->city); // remove null/empty cities
+    })
+    ->unique('city')   // remove duplicates by city
+    ->values();        // reindex the collection
 
-
-    $stats = $stats_register->merge($stats_non_register);
 
     return view('admin.seo.partners.stats', compact('stats'));
 }
