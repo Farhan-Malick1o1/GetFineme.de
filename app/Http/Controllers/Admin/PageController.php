@@ -17,7 +17,7 @@ class PageController extends Controller
      public function index(Request $request){
         if ($request->ajax()) {
             $local = \App::getLocale();
-            $language_id = Language::where('code', $local)->first()->id;
+            // $language_id = Language::where('code', $local)->first()->id;
             $data = Page::get();
 
             return DataTables::of($data)
