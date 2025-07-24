@@ -482,38 +482,12 @@ Route::post('newsletter', 'NewsletterController@subscriber');
 // Farhan Commented this Notification Controllers
 
 Route::patch('/fcm-token', '\App\Http\Controllers\NotificationController@updateToken')->name('fcmToken');
-// Route::get('/send-notification', '\App\Http\Controllers\NotificationController@sendNotification')->name('notification');
 
-// seo search route
 Route::get('/searchtwo', 'FrontSearchController@searchTwo');
 
-//Route::any('/find/{partner_categories:name}/{city?}', 'FrontendController@partner_search_new');
-//Route::any('/{partner_categories:cat_slug}/{city?}', 'FrontendController@partner_search_new');
-
-// Route::get('mobiler-friseur/{categoryname?}/{cityname?}/{latitude?}/{longitude?}', 'FrontSearchController@fromHomeBookNow');
 
 Route::get('{locale}/{cat_slug}/{city}/mobiler-friseur/{categoryname?}/{cityname?}/{latitude?}/{longitude?}', 'FrontSearchController@fromHomeBookNow');
 
-// Route::any('/{partner_categories:cat_slug}/{city?}', 'FrontSearchController@partner_search_new');
-
-
-// ======================================================================
-
-// Route::post('/change-language', function (Illuminate\Http\Request $request) {
-//     $locale = $request->input('locale');
-//     $supportedLocales = ['de-DE', 'de-AT', 'nl-NL', 'de-CH'];
-
-//     if (in_array($locale, $supportedLocales)) {
-//         session(['locale' => $locale]);
-//         app()->setLocale($locale);
-//         return response()->json(['success' => true]);
-//     }
-
-//     return response()->json(['success' => false, 'message' => 'Unsupported locale'], 400);
-// });
-
-// ======================================================================
-// Put this above the {locale}/{cat_slug}/{city} route
 Route::get('/favicon.ico', function () {
     abort(404);
 });Route::get('/favicon.ico', function () {
@@ -532,14 +506,6 @@ Route::get('/manifest.json', function () {
     abort(404);
 });
 
-// Route::group(['prefix' => '{locale}', 'middleware' => 'setlocale'], function () {
-//     Route::get('/{cat_slug}/{city}', 'FrontSearchController@partner_search_new')
-//         ->where([
-//             'cat_slug' => '[a-z0-9\-]+',
-//             'city' => '[a-z0-9\-]+'
-//         ])
-//         ->name('localized.search');
-// });
 
 
     Route::any('{locale}/{cat_slug}/{city}', 'FrontSearchController@partner_search_new')

@@ -43,7 +43,7 @@ class FrontendController extends Controller
     public function index()
     {
         $local = \App::getLocale();
-        //dd($local);
+       
         // $language_id = Language::where('code', $local)->first()->id;
         $langu = Language::where('code', $local)->first();
         $language_id = $langu ? $langu->id : 1; // fallback to 1 or default
