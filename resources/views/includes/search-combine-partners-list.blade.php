@@ -264,7 +264,8 @@
                         <img src="{{ $isUsingImagePath ? $image_path : $image_url }}"
                             data-image-url="{{ $image_url }}" alt="{{ $image }}"
                             class="mb-2 card-img {{ $isUsingImagePath ? 'custom-style-class' : '' }}"
-                            style="{{ $isUsingImagePath ? 'object-fit: scale-down;' : '' }}; 
+                            style="{{ $isUsingImagePath ? 'object-fit: scale-down;' : '' }};
+                            {{ $image_path ? 'object-fit: scale-down;' : '' }} ;
                             {{ !empty($image_url) ? 'object-fit: cover;' : '' }}">
 
                         <script>
