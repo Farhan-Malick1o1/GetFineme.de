@@ -18,7 +18,7 @@ class PageController extends Controller
         if ($request->ajax()) {
             $local = \App::getLocale();
             $language_id = Language::where('code', $local)->first()->id;
-            $data = Page::select()->where('language_id',$language_id);
+            $data = Page::get();
 
             return DataTables::of($data)
                     ->addIndexColumn()
