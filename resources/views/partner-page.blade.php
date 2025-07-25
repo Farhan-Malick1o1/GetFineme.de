@@ -7,7 +7,9 @@
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <link href="{{ url('lib/slidercaptcha.css') }}" rel="stylesheet" />
-
+@if (!Str::contains(request()->getHost(), 'getfineme.com'))
+    <meta name="robots" content="noindex, nofollow">
+@endif
     <link href="{{ asset('/frontend/css/partnerPage.css') }}?v={{ getOption('version') }}" rel="stylesheet" />
     <style>
         .brushHighFirstSec {

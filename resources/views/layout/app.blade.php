@@ -48,6 +48,9 @@
     <meta name="author" content="{{ getOption('site_name', 'Fineme') }}" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="facebook-domain-verification" content="3tdi1rv4k0wcephcreas260bbbu11e" />
+    @if (!Str::contains(request()->getHost(), 'getfineme.com'))
+    <meta name="robots" content="noindex, nofollow">
+@endif
     <!-- Title -->
     <title>@yield('title', getOption('site_name', 'Fineme') . ' - ' . __('Mobiler Beauty Service'))</title>
 
