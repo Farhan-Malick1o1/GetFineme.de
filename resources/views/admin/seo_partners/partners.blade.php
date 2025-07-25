@@ -51,20 +51,7 @@
         </div>
         <!--end::Toolbar-->
 
-        {{-- <div class="count row">
-            <div class="col-12">
-                <h1>Count of Missing Phone Numbers: {{ $count }}</h1>
-                <h1>Count of Phone Numbers: {{ $count2 }}</h1>
-            </div>
-        </div> --}}
-        {{-- <div class="count row">
-            <div class="col-12">
-                <h1>Count of Missing Phone Numbers: {{ $count }}</h1>
-                <h1>Count of Phone Numbers: {{ $count2 }}</h1>
-                <h1>Count of Mobile Numbers: {{ $mobileCount }}</h1>
-                <h1>Count of Landline Numbers: {{ $landlineCount }}</h1>
-            </div>
-        </div> --}}
+
 
 
         <!--begin::Post-->
@@ -171,6 +158,55 @@
         </div>
         <!--end::Post-->
     </div>
+
+    <div class="modal" id="modal-edit" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">@lang('Edit Partner')</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editPartnerForm">
+                        <div class="mb-3">
+                            <label for="username" class="form-label">@lang('Username')</label>
+                            <input type="text" class="form-control" id="username" name="username" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone_number" class="form-label">@lang('Phone Number')</label>
+                            <input type="text" class="form-control" id="phone_number" name="phone_number" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="address" class="form-label">@lang('Address')</label>
+                            <input type="text" class="form-control" id="address" name="address">
+                        </div>
+                        <div class="mb-3">
+                            <label for="city" class="form-label">@lang('City')</label>
+                            <input type="text" class="form-control" id="city" name="city">
+                        </div>
+                        <div class="mb-3">
+                            <label for="zip_code" class="form-label">@lang('Zip Code')</label>
+                            <input type="text" class="form-control" id="zip_code" name="zip_code">
+                        </div>
+                        <div class="mb-3">
+                            <label for="is_self_service_provider"
+                                class="form-label">@lang('Self Service Provider')</label>
+                            <select id="is_self_service_provider"
+                                class="form-select form-select-solid form-select-lg mb-3"
+                                name='is_self_service_provider'>
+                                <option value='1'>@lang('Mobile')</option>
+                                <option value='0'>@lang('Saloon')</option>
+                            </select>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@lang('Close')</button>
+                            <button type="submit" class="btn btn-primary">@lang('Save changes')</button>
+                        </div>
+                    </form>
+
+
+</div>
 @endsection
 
 
@@ -178,6 +214,9 @@
 <script type="text/javascript">
 
     $(document).ready(function(){
+
+
+
         var table = $('#dataTable').DataTable({
             language: {
                 url: "{{asset('/datatable.de.json')}}"
@@ -254,129 +293,45 @@
     table.draw();
 });
 
-//edit
-    // $('#dataTable').on('click','.editBtn',function(){
-    //     var user_id = $(this).data('user_id');
-    //     var percentage = $(this).data('percentage');
-    //     editPartner(user_id,percentage)
-    // })
 
-$(document).on('click', '.editBtn', function () {
-    const data = {
-        user_id: $(this).data('user_id'),
-        username: $(this).data('username'),
-        phone_number: $(this).data('phone_number'),
-        address: $(this).data('address'),
-        city: $(this).data('city'),
-        zip_code: $(this).data('zip_code'),
-        is_self_service_provider: $(this).data('is_self_service_provider')
-    };
-    editRow(data);
-});
+    $(document).on('click', '.editBtn', function () {
+        const button = $(this);
 
-async function editRow(data) {
-    const { value: formValues } = await Swal.fire({
-        title: 'Edit Partner Info',
-        html: `
-            <input id="swal-username" class="swal2-input" placeholder="Username" value="${data.username || ''}">
-            <input id="swal-phone" class="swal2-input" placeholder="Phone Number" value="${data.phone_number || ''}">
-            <input id="swal-address" class="swal2-input" placeholder="Address" value="${data.address || ''}">
-            <input id="swal-city" class="swal2-input" placeholder="City" value="${data.city || ''}">
-            <input id="swal-zip" class="swal2-input" placeholder="ZIP Code" value="${data.zip_code || ''}">
-            <select id="swal-partner-type" class="swal2-input">
-                <option value="1" ${data.is_self_service_provider == 1 ? 'selected' : ''}>Mobile</option>
-                <option value="0" ${data.is_self_service_provider == 0 ? 'selected' : ''}>Saloon</option>
-            </select>
-        `,
-        showCancelButton: true,
-        confirmButtonText: 'Save',
-        cancelButtonText: 'Cancel',
-        focusConfirm: false,
-        preConfirm: () => {
-            return {
-                user_id: data.user_id,
-                username: document.getElementById('swal-username').value,
-                phone_number: document.getElementById('swal-phone').value,
-                address: document.getElementById('swal-address').value,
-                city: document.getElementById('swal-city').value,
-                zip_code: document.getElementById('swal-zip').value,
-                is_self_service_provider: document.getElementById('swal-partner-type').value
-            };
-        }
+        $('#editPartnerForm').trigger("reset"); // Clear old data
+
+        $('#username').val(button.data('username'));
+        $('#phone_number').val(button.data('phone_number'));
+        $('#address').val(button.data('address'));
+        $('#city').val(button.data('city'));
+        $('#zip_code').val(button.data('zip_code'));
+        $('#is_self_service_provider').val(button.data('is_self_service_provider'));
+
+        // If you're using this later on submit
+        $('#editPartnerForm').data('user-id', button.data('user_id'));
     });
 
-    if (formValues) {
-        $.post("{{ url('admin/seo_partner/edit_partner') }}", {
-            _token: "{{ csrf_token() }}",
-            ...formValues
-        }, function (res) {
-                   Swal.fire('Aktualisiert!', '', 'success'); // "Updated!"
-            $('#dataTable').DataTable().ajax.reload(null, false);
-        }).fail(function () {
-                    Swal.fire('Fehler!', 'Aktualisierung fehlgeschlagen.', 'error'); // "Error! Update failed."
 
-        });
-    }
-}
+$('#editPartnerForm').on('submit', function (e) {
+    e.preventDefault();
 
 
-   //deletePartner
-    function deleteSeoPartner(id){
-        Swal.fire({
-            text: "{{__('Are you sure you want delete this')}}?",
-            icon: "warning",
-            showCancelButton: !0,
-            buttonsStyling: !1,
-            confirmButtonText: "{{__('Confirm')}}",
-            cancelButtonText: "{{__('No, cancel')}}",
-            customClass: {
-                confirmButton: "btn fw-bold btn-danger",
-                cancelButton: "btn fw-bold btn-active-light-primary"
-            }
-        }).then((function (o) {
-            if(o.value){ //if agree
-                $.ajax({
-                    type: "GET",
-                    url: "{{ url('admin/seo_partner/delete-partner') }}"+'/'+id,
-                    data: {},
-                    success: function (res)
-                    {
-                        if(res.success){
-                            Swal.fire({
-                                text: res.message,
-                                icon: "success",
-                                buttonsStyling: !1,
-                                confirmButtonText: "{{__('Ok, got it')}}!",
-                                customClass: {
-                                    confirmButton: "btn fw-bold btn-primary"
-                                }
-                            }).then((function () {
-                                //refresh datatable
-                                $('#dataTable').DataTable().ajax.reload();
-                            }))
-                        }
-                    }
-                });
+    const userId = $(this).data('user-id');
+    const formData = $(this).serialize();
 
-            }else{ //if cancel
-                Swal.fire({
-                    text: "{{__('Item has not been deleted')}}",
-                    icon: "error",
-                    buttonsStyling: !1,
-                    confirmButtonText: "{{__('Ok, got it')}}!",
-                    customClass: {
-                        confirmButton: "btn fw-bold btn-primary"
-                    }
-                })
-            }
+    $.post("{{ url('admin/seo_partner/edit_partner') }}", formData + '&user_id=' + userId + '&_token={{ csrf_token() }}', function (res) {
+        Swal.fire('Aktualisiert!', 'Partnerinfo gespeichert.', 'success');
+        $('#dataTable').DataTable().ajax.reload(null, false);
+        $('#modal-edit').modal('hide');
+    }).fail(function () {
+       Swal.fire('Fehler!', 'Aktualisierung fehlgeschlagen.', 'error');
 
-        }))
-    }
+    });
 });
 
-</script>
 
-<script>
+
+});
+
 
    document.getElementById('selectAll').addEventListener('click', function(event) {
         let checkboxes = document.querySelectorAll('.selectItem');
@@ -477,6 +432,36 @@ async function editRow(data) {
 
 
 </script>
+<script>
+    function deleteSeoPartner(id) {
+        Swal.fire({
+            text: "Are you sure you want to delete this?",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "Yes, delete it!",
+            cancelButtonText: "Cancel",
+            customClass: {
+                confirmButton: "btn btn-danger",
+                cancelButton: "btn btn-secondary"
+            }
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    url: '/admin/seo_partner/delete-partner/' + id,
+                    type: 'GET',
+                    success: function (response) {
+                        Swal.fire("{{ __('Deleted') }}", response.message, "success");
+                        $('#dataTable').DataTable().ajax.reload();
+                    },
+                    error: function () {
+                        Swal.fire("Error!", "Deletion failed.", "error");
+                    }
+                });
+            }
+        });
+    }
+</script>
+
 @endpush
 
 

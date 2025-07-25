@@ -539,23 +539,26 @@ $stats = $stats_register->merge($stats_non_register)
         $percentage = $row->PARTNER_RECEIVED_PARCENTAGE ?? getOption('PARTNER_RECEIVED_PARCENTAGE');
 
 
-     $btn .= '<a href="javascript:;"
+  $btn .= '<a href="javascript:;"
     class="btn btn-success btn-sm editBtn"
+    data-bs-toggle="modal"
+    data-bs-target="#modal-edit"
     data-user_id="' . $row->id . '"
     data-username="' . e($row->username) . '"
     data-phone_number="' . e($row->phone_number) . '"
     data-address="' . e($row->address) . '"
     data-city="' . e($row->city) . '"
     data-zip_code="' . e($row->zip_code) . '"
-    data-is_self_service_provider="' . $row->is_self_service_provider . '"
->Edit</a>';
+    data-is_self_service_provider="' . e($row->is_self_service_provider) . '">
+    Edit
+</a>';
 
-
-        $btn .= '<a href="javascript:;" onclick="deleteSeoPartner(' . $row->id . ')" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm" title="Löschen">
-                    <span class="svg-icon svg-icon-3">
-                        <svg ...>...</svg>
-                    </span>
-                </a>';
+$btn .= '<a href="javascript:;"
+    onclick="deleteSeoPartner(' . $row->id . ')"
+    class="btn btn-danger btn-sm"
+    title="Delete">
+    <i class="fa fa-trash"></i> Delete
+</a>';
     }
 
     $btn .= '</div>';
