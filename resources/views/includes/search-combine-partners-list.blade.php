@@ -2,6 +2,20 @@
 
     @forelse ($partners as $index => $partner)
         @php
+ 
+    $locale1 = app()->getLocale(); // or session('locale')
+   
+    switch ($locale1) {
+         case 'de': $locale = 'de-DE';
+         case 'at': $locale = 'de-AT';
+         case 'ch': $locale = 'de-CH';
+         case 'nl': $locale = 'nl-NL';
+         case 'fr': $locale = 'fr-CH';
+         case 'en': $locale = 'en';
+        default:   $locale = 'de-DE';
+    }
+   
+
 
             //dd($partner,$partner['user_id']);
             if (isset($partner['user_id'])) {
@@ -189,7 +203,7 @@
         @if (!isset($seo_partner) || (isset($seo_partner) && $seo_partner != 1))
             <div class="col-6 col-lg-4">
                 <div class="barber-cardlist  bg-white  rounded shadow-sm">
-                    <a href="{{ url('salon/' . $slug) }}" class="track-visit"
+                    <a href="{{ url($locale . '/salon/' . $slug) }}" class="track-visit"
                         data-user-id="{{ $partner['user_id'] ?? '' }}" style="text-decoration: none">
                         <img src="{{ $image_path }}" alt="{{ $image }}" class="card-img">
                     </a>
@@ -242,10 +256,11 @@
                 </div>
             </div>
         @endif
+    
         {{-- non partners  --}}
         @if (isset($seo_partner) && $seo_partner == 1)
             <div class="col-6 col-lg-4">
-                <a href="{{ url('salon-non-partners/' . $slug.'/'. $city) }}" class="text-decoration-none">
+                <a href="{{ url($locale.'/salon-non-partners/' . $slug) }}" class="text-decoration-none">
                     <div class="barber-cardlist bg-white rounded shadow-sm">
                         {{-- <img src="{{ $image_url ?: $image_path }}" data-image-url="{{ $image_url }}"
                             alt="{{ $image }}" class="mb-2 card-img "> --}}

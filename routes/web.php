@@ -152,11 +152,10 @@ Route::get('saloon/{partners:slug}', function ($slug) {
     return redirect()->route('shop_view', ['partners' => $slug]);
 })->where('slug', '[a-z0-9-]+');
 
-Route::get('salon/{partners:slug}', 'FrontendController@shop_view')->where('slug', '[a-z0-9-]+')->name('shop_view');
+
 Route::post('/get-subcategories-by-parent', 'FrontendController@getSubcategoriesByParent');
-Route::get('salon-non-partners/{seo_non_register_partners:slug}/{city}', 'FrontendController@non_register_shop_view')->where('slug', '[a-z0-9-]+')->name('non_register_shop_view');
-Route::get('/salon-non-partners/{username}/{city}', 'FrontendController@non_register_shop_view_nearby')
-    ->name('non.register.shop.view.nearby');
+Route::get('{locale}/salon-non-partners/{slug}', 'FrontendController@non_register_shop_view')
+    ->name('non.register.shop.view');
 
 Route::post('/send-booking-email-nonpartner', 'FrontendController@send_booking_email_nonpartner')->name('send_booking_email_nonpartner');
 Route::post('/is_favourite', 'FrontendController@is_favourite')->name('save.is_favourite');
@@ -502,7 +501,7 @@ Route::get('/manifest.json', function () {
     abort(404);
 });
 
-
+Route::get('{locale}/salon/{partners:slug}', 'FrontendController@shop_view')->where('slug', '[a-z0-9-]+')->name('shop_view');
 
     Route::any('{locale}/{cat_slug}/{city}', 'FrontSearchController@partner_search_new')
         ->name('localized.search');
@@ -591,3 +590,5 @@ Route::get('{locale}/{slug}', 'FrontendController@getPage')
 
     return redirect("/{$locale}/");
 });
+
+// Route::get('salon-non-partners/{seo_non_register_partners:slug}', 'FrontendController@non_register_shop_view')->where('slug', '[a-z0-9-]+')->name('non_register_shop_view');

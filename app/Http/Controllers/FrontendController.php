@@ -98,7 +98,7 @@ class FrontendController extends Controller
         return $slug;
     }
     // shopView
-    public function shop_view( Request $request , $username, $categoryname = null, $cityname = null)
+    public function shop_view( Request $request ,$slug, $username, $categoryname = null, $cityname = null)
     {
         //dd($username);
         $partnerData = Partner::join('users', 'partners.user_id', '=', 'users.id')
@@ -290,13 +290,14 @@ class FrontendController extends Controller
         return response()->json(['services' => $services]);
     }
 
-    public function non_register_shop_view(Request $request, $username, $categoryname = null, $cityname = null,)
+    public function non_register_shop_view(Request $request, $username,$slug ,$categoryname = null, $cityname = null,)
     {
 
-            $city = collect(request()->segments())->last(); // 'karachi'
+            
 
         // 1. Fetch partner
-        $partner = SeoNonRegisterPartners::where('slug', $username)->where('city', $city)->first();
+        $partner = SeoNonRegisterPartners::where('slug', $slug)->first();
+
         if ($partner) {
     $partner->increment('visit_count');
 }
