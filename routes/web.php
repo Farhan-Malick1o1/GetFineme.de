@@ -1,15 +1,16 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Str;
-use App\Models\User;
 use Carbon\Carbon;
-use App\Http\Controllers\ExcelImportController;
-use App\Http\Controllers\Partner\PartnerBookingController;
-use App\Http\Controllers\Partner\EmployeeController;
-use App\Http\Controllers\SocialAuthController;
-    use App\Http\Controllers\InstagramController;
+use App\Models\User;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Cookie;
+use App\Http\Controllers\FrontendController;
+use App\Http\Controllers\SocialAuthController;
+use App\Http\Controllers\ExcelImportController;
+    use App\Http\Controllers\InstagramController;
+use App\Http\Controllers\Partner\EmployeeController;
+use App\Http\Controllers\Partner\PartnerBookingController;
 
 
 
@@ -128,16 +129,11 @@ Route::get('/cookie-consent1', function () {
 Route::get('verify-captcha', 'CaptchaController@showCaptchaForm')->name('verify.captcha');
 Route::post('verify-captcha', 'CaptchaController@verifyCaptcha');
 
-Route::any('/', 'FrontendController@index')->name('home');
+
 
 // Route::get('/{slug}', 'FrontendController@getPage')->where('slug', '(terms|about-us|privacy-policy|imprint|faq|agb|partner-agb)');
 // Route with optional locale
-Route::get('{locale}/{slug}', 'FrontendController@getPage')
-    ->where([
-        'locale' => '[a-z]{2}(?:-[A-Z]{2})?', // Matches en, de, de-DE, etc.
-        'slug' => 'terms|about-us|privacy-policy|imprint|faq|agb|partner-agb',
-    ])
-    ->name('page');
+
 
 Route::get('profile/{username}', 'FrontendController@profile');
 Route::get('category/get-subcategory/{parent_id}', 'FrontendController@getSubCategory');
@@ -534,3 +530,64 @@ Route::fallback(function () {
 });
 
 
+
+
+
+
+
+
+
+
+function mapCountryToLocale($country)
+{
+    switch ($country) {
+         case 'de': return 'de-DE';
+         case 'at': return 'de-AT';
+         case 'ch': return 'de-CH';
+         case 'nl': return 'nl-NL';
+         case 'fr': return 'fr-CH';
+         case 'en': return 'en';
+        default:   return 'de-DE';
+    }
+}
+
+// List of slugs to apply locale-based redirection for
+$slugsToRedirect = [
+    'imprint',
+    'about-us',
+    'privacy-policy',
+    'terms',
+    'faq',
+    'agb',
+    'partner-agb',
+];
+
+// Register redirect routes for those slugs
+foreach ($slugsToRedirect as $slug) {
+    Route::get($slug, function () use ($slug) {
+        // You could get this from session, browser, IP, etc.
+        $shortLocale = substr(config('app.locale', 'de-DE'), 0, 2);
+        $locale = mapCountryToLocale($shortLocale);
+
+        return redirect("/{$locale}/{$slug}");
+    });
+}
+
+// Localized route handling (after redirect)
+Route::get('{locale}/{slug}', 'FrontendController@getPage')
+    ->where([
+        'locale' => '[a-z]{2}(?:-[A-Z]{2})?', // e.g., de-DE, nl-NL
+        'slug' => implode('|', $slugsToRedirect), // use same list for safety
+    ])
+    ->name('page');
+
+    Route::get('{locale}/', [FrontendController::class, 'index'])
+    ->where(['locale' => '[a-z]{2}(?:-[A-Z]{2})?'])
+    ->name('home');
+
+    Route::get('/', function () {
+    $shortLocale = substr(config('app.locale', 'de'), 0, 2);
+    $locale = mapCountryToLocale($shortLocale);
+
+    return redirect("/{$locale}/");
+});

@@ -40,10 +40,10 @@ class FrontendController extends Controller
 {
 
     //index method
-    public function index()
+    public function index($local)
     {
         $local = \App::getLocale();
-       
+
         // $language_id = Language::where('code', $local)->first()->id;
         $langu = Language::where('code', $local)->first();
         $language_id = $langu ? $langu->id : 1; // fallback to 1 or default
@@ -1621,7 +1621,8 @@ return response()->json([
 
 
     //get dynamic page
-     public function getPage($slug)
+         public function getPage($locale, $slug)
+
     {
 
 
