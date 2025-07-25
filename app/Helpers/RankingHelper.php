@@ -188,31 +188,31 @@ public static function calculateRankingScore($partner, $phase = 'initial_phase',
         );
 
         // ✅ JSON Log for Non-Partner
-        Log::channel('daily')->info(json_encode([
-            'type' => 'NON_PARTNER_RANKING',
-            'slug' => $partner->slug ?? null,
-            'weights' => [
-                'distance' => $distanceWeight,
-                'inquiry' => $inquiryWeight,
-                'rotation' => $rotationWeight,
-            ],
-            'inputs' => [
-                'distance' => $distance,
-                'distanceRawFactor' => round($rawDistanceFactor, 4),
-                'distanceFactor' => round($distanceFactor, 4),
-                'visitCount' => $visitCount,
-                'whatsappCount' => $whatsappCount,
-                'callCount' => $callCount,
-                'impressionCount' => $impressionCount,
-                'totalInquiries' => $totalInquiries,
-                'totalRotations' => $totalRotations,
-            ],
-            'factors' => [
-                'inquiryFactor' => round($inquiryFactor, 4),
-                'rotationFactor' => round($rotationFactor, 4),
-            ],
-            'ranking_score' => round($rankingScore, 2),
-        ]));
+        // Log::channel('daily')->info(json_encode([
+        //     'type' => 'NON_PARTNER_RANKING',
+        //     'slug' => $partner->slug ?? null,
+        //     'weights' => [
+        //         'distance' => $distanceWeight,
+        //         'inquiry' => $inquiryWeight,
+        //         'rotation' => $rotationWeight,
+        //     ],
+        //     'inputs' => [
+        //         'distance' => $distance,
+        //         'distanceRawFactor' => round($rawDistanceFactor, 4),
+        //         'distanceFactor' => round($distanceFactor, 4),
+        //         'visitCount' => $visitCount,
+        //         'whatsappCount' => $whatsappCount,
+        //         'callCount' => $callCount,
+        //         'impressionCount' => $impressionCount,
+        //         'totalInquiries' => $totalInquiries,
+        //         'totalRotations' => $totalRotations,
+        //     ],
+        //     'factors' => [
+        //         'inquiryFactor' => round($inquiryFactor, 4),
+        //         'rotationFactor' => round($rotationFactor, 4),
+        //     ],
+        //     'ranking_score' => round($rankingScore, 2),
+        // ]));
 
         return round($rankingScore, 2);
     }

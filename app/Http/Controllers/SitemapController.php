@@ -8,65 +8,94 @@ use Illuminate\Support\Facades\Log;
 
 class SitemapController extends Controller
 {
+    public function index()
+    {
+        $baseDomain = 'https://getfineme.com/';
 
+        $xml = new \SimpleXMLElement('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>');
 
- public function index()
-{
-    // Domain name specification
-    $domain = 'https://getfineme.com/';
+        // Static pages (assumed for Germany)
+        $staticPages = [
+            'partner/register',
+            'faq-contact',
+            'login',
+            'imprint',
+            'about-us',
+            'agb',
+            'register',
+            'privacy-policy',
+            'terms',
+        ];
 
-    // Initialize XML structure
-    $xml = new \SimpleXMLElement('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>');
+        foreach ($staticPages as $page) {
+            $url = $baseDomain . 'de-DE/' . ltrim($page, '/');
+            $urlElement = $xml->addChild('url');
+            $urlElement->addChild('loc', htmlspecialchars($url));
+        }
 
-    // Add static pages
-    $staticPages = [
-        'partner/register',
-        'faq-contact',
-        'login',
-        'imprint',
-        'about-us',
-        'agb',
-        'register',
-        'privacy-policy',
-        'terms',
-    ];
+        // === Non-Partner SEO Pages (dynamic locale based on city) ===
+        $seoPartners = DB::table('seo_non_register_partners')
+            ->select('slug', 'city')
+            ->whereNotNull('slug')
+            ->whereNotNull('city')
+            ->where('city', '!=', '')
+            ->get();
 
-    foreach ($staticPages as $page) {
-        $urlElement = $xml->addChild('url');
-        $urlElement->addChild('loc', htmlspecialchars($domain . $page));
+        foreach ($seoPartners as $partner) {
+            $locale = $this->getLocaleFromCity($partner->city);
+            $fullUrl = $baseDomain . $locale . '/salon-non-partners/' . $partner->slug;
+            $urlElement = $xml->addChild('url');
+            $urlElement->addChild('loc', htmlspecialchars($fullUrl));
+        }
+
+        // === Registered Partners (always de-DE) ===
+        $partners = DB::table('partners')
+            ->select('slug')
+            ->whereNotNull('slug')
+            ->get();
+
+        foreach ($partners as $partner) {
+            $fullUrl = $baseDomain . 'de-DE/salon/' . ltrim($partner->slug, '/');
+            $urlElement = $xml->addChild('url');
+            $urlElement->addChild('loc', htmlspecialchars($fullUrl));
+        }
+
+        return response($xml->asXML(), 200)
+            ->header('Content-Type', 'application/xml');
     }
 
-    // SEO non-partner pages (only if slug and city are present)
-    $seoPartners = DB::table('seo_non_register_partners')
-        ->select('slug', 'city')
-        ->whereNotNull('slug')
-        ->whereNotNull('city')
-        ->where('city', '!=', '')
-        ->get();
+    // Determine locale based on city name
+    private function getLocaleFromCity($city)
+    {
+        $city = strtolower(trim($city));
+        $city = str_replace(['ß', 'ä', 'ö', 'ü'], ['ss', 'ae', 'oe', 'ue'], $city);
+        $city = preg_replace('/[^a-z]/', '', $city); // remove non-letters
 
-    foreach ($seoPartners as $partner) {
-        $fullUrl = $domain . 'salon-non-partners/' . $partner->slug . '/' . $partner->city;
-        $urlElement = $xml->addChild('url');
-        $urlElement->addChild('loc', htmlspecialchars($fullUrl));
+        $germanyCities = ['berlin', 'hamburg', 'munich', 'frankfurt', 'cologne', 'stuttgart', 'dresden', 'leipzig', 'nuremberg', 'duesseldorf', 'bochum', 'essen', 'bremen', 'hannover'];
+        $netherlandsCities = ['amsterdam', 'rotterdam', 'utrecht', 'thehague', 'eindhoven', 'groningen', 'tilburg'];
+        $austriaCities = ['vienna', 'wien', 'salzburg', 'graz', 'innsbruck', 'linz'];
+        $swissFrenchCities = ['lausanne', 'geneva', 'neuchatel', 'fribourg', 'montreux', 'sion', 'yverdon'];
+
+        if (in_array($city, $this->normalizeArray($germanyCities))) {
+            return 'de-DE';
+        } elseif (in_array($city, $this->normalizeArray($netherlandsCities))) {
+            return 'nl-NL';
+        } elseif (in_array($city, $this->normalizeArray($austriaCities))) {
+            return 'de-AT';
+        } elseif (in_array($city, $this->normalizeArray($swissFrenchCities))) {
+            return 'fr-CH';
+        } else {
+            return 'de-DE'; // fallback default
+        }
     }
 
-    // Partners
-    $nonSeoPartners = DB::table('partners')
-        ->select('slug')
-        ->whereNotNull('slug')
-        ->get();
-
-    foreach ($nonSeoPartners as $partner) {
-        $fullUrl = $domain . 'salon/' . ltrim($partner->slug, '/');
-        $urlElement = $xml->addChild('url');
-        $urlElement->addChild('loc', htmlspecialchars($fullUrl));
+    // Normalize all cities in array
+    private function normalizeArray(array $cities)
+    {
+        return array_map(function ($c) {
+            $c = strtolower(trim($c));
+            $c = str_replace(['ß', 'ä', 'ö', 'ü'], ['ss', 'ae', 'oe', 'ue'], $c);
+            return preg_replace('/[^a-z]/', '', $c);
+        }, $cities);
     }
-
-    // Return the XML
-    return response($xml->asXML(), 200)
-        ->header('Content-Type', 'application/xml');
-}
-
-
-
 }
