@@ -23,6 +23,24 @@ function getOption($option_name){
     return $data->value;
 }
 
+
+
+if (!function_exists('getUpdatedLocale')) {
+    function getUpdatedLocale($country)
+    {
+        switch ($country) {
+            case 'de': return 'de-DE';
+            case 'at': return 'de-AT';
+            case 'ch': return 'de-CH';
+            case 'nl': return 'nl-NL';
+            case 'fr': return 'fr-CH';
+            case 'en': return 'en';
+            default:   return 'de-DE';
+        }
+    }
+}
+
+
 function getStatusClass($status){
     if($status == 'pending'){
         return 'warning';

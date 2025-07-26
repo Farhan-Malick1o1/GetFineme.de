@@ -2,6 +2,7 @@
 @section('title', __('Login'))
 @section('content')
 
+<?php $locale = App::getLocale();  ?>
 <link href="{{url('lib/slidercaptcha.css')}}" rel="stylesheet" />
 <style>
  .slidercaptcha {
@@ -64,7 +65,7 @@
                                         <input type="checkbox" id="check2" name="remember" value="1">
                                         <label for="check2">@lang('Remember me')</label>
                                     </div>
-                                    <a href="{{ url('forget/password') }}">@lang('Forgot Password')?</a>
+                                    <a href="{{ url(getupdatedlocale($locale).'/forget/password') }}">@lang('Forgot Password')?</a>
                                 </div>
                             </div>
                             @php

@@ -1,5 +1,6 @@
 @php
     $local = \App::getLocale();
+    $locale = \App::getLocale();
     $language = App\Models\Language::where('code', $local)->first();
     $language_id = $language ? $language->id : 1; // fallback to 1 or default
 
@@ -376,7 +377,7 @@
         {{-- <header class="site-header p-4">
             <div class="container">
                 <nav class="navbar navbar-expand-lg navbar-light">
-                    
+
                     <a class="navbar-brand" href="{{ url('/') }}">
                         <img src="{{ asset(App\Models\Setting::getOption('logo')) }}" alt="FineMe"
                             style="height: 40px;">
@@ -404,7 +405,7 @@
                         @endif
                         </ul>
                         <ul class="navbar-nav mr-auto bg-secondary">
-                        
+
                             @if (Auth::check())
                                 <li class="nav-item {{ request()->is('/account-settings') ? 'active' : '' }}">
                                     <a href="{{ url(Auth::user()->role_name . '/account-settings') }}" class="nav-link"
@@ -436,7 +437,7 @@
                                     href="{{ url('/register') }}">@lang('register')</a>
                             @endif
                         </ul>
-                     
+
                     </div>
                 </nav>
 
@@ -470,9 +471,9 @@
                             </li>
 
                             @if (!Auth::check())
-                                <li class="nav-item {{ request()->is('partner/register') ? 'active' : '' }}">
-                                    <a href="{{ url('partner/register') }}"
-                                        class="nav-link text-dark {{ request()->is('partner/register') ? 'active-link' : '' }}"
+                                <li class="nav-item {{ request()->is(getUpdatedLocale($locale) .'/partner/register') ? 'active' : '' }}">
+                                    <a href="{{ url(getUpdatedLocale($locale) .'/partner/register') }}"
+                                        class="nav-link text-dark {{ request()->is(getUpdatedLocale($locale) .'/partner/register') ? 'active-link' : '' }}"
                                         style="text-transform: unset; color: #0000008C;">
                                         @lang('Become a partner')
                                     </a>
@@ -484,7 +485,7 @@
                                 </style>
                             @endif
 
-                            @if (request()->is('partner/register'))
+                            @if (request()->is(getUpdatedLocale($locale) .'/partner/register'))
                                 <li class="nav-item">
                                     <a class="nav-link text-dark" href="#"
                                         onclick="redirectToPricing()">Preise</a>
@@ -523,8 +524,8 @@
                                 </li>
                                 <li class="nav-item">
                                     <a style="border-radius:8px"
-                                        class="nav-link btn btn-primary d-sm-block d-lg-none text-capitalize {{ request()->is('/partner/register') ? 'active' : '' }}"
-                                        href="{{ url('/partner/register') }}">@lang('register')</a>
+                                        class="nav-link btn btn-primary d-sm-block d-lg-none text-capitalize {{ request()->is(getUpdatedLocale($locale) .'/partner/register') ? 'active' : '' }}"
+                                        href="{{ url(getUpdatedLocale($locale) .'/partner/register') }}">@lang('register')</a>
                                 </li>
                                 <ul class="navbar-nav ml-auto align-items-center">
                                     @php
@@ -571,7 +572,7 @@
                             @endif
                             </li>
                             <div class="collapse navbar-collapse" id="navbarNav">
-                                
+
                             </div>
                             <script>
                                 function changeLanguage(locale) {
@@ -598,7 +599,7 @@
                                     style="text-transform: unset;" href="{{ url('/login') }}">@lang('login')</a>
 
                                 <a style="border-radius:8px" class="btn btn-primary d-none d-lg-block text-capitalize"
-                                    href="{{ url('/partner/register') }}">@lang('register')</a>
+                                    href="{{ url(getUpdatedLocale($locale) .'/partner/register') }}">@lang('register')</a>
                             @endif
                         </ul>
                     </div>
@@ -613,7 +614,7 @@
 
         <div class="container-fluid bg-light text-center py-5">
             <div class="container bg-light text-center">
-                @if (!request()->is('partner/register'))
+                @if (!request()->is(getUpdatedLocale($locale) .'/partner/register'))
                     <!--newsletter start-->
                     <section class="">
                         <div class="container">
@@ -706,7 +707,7 @@
                                 <p class="pt-3 pr-5 text-light">
                                     {{ __('Book beauty appointments easily. Directly via WhatsApp.') }}</p>
                             @endif
-                            @if (Request::is('partner/register'))
+                            @if (Request::is(getUpdatedLocale($locale) .'/partner/register'))
                                 <p class="pt-3 pr-5 text-light">FineMe: Dein Beauty-Booster!</p>
                             @endif
                             @foreach ($app_section as $app_data)
@@ -845,7 +846,7 @@
                                     @if (!Auth::check())
                                         <li class="mb-3 footer-nav-item">
                                             <a class="footer-nav-link" style="text-transform: unset;"
-                                                href="{{ url('/partner/register') }}">@lang('Become a partner')</a>
+                                                href="{{ url(getUpdatedLocale($locale) .'/partner/register') }}">@lang('Become a partner')</a>
                                         </li>
                                     @endif
                                     <li class="mb-3 footer-nav-item">
@@ -934,7 +935,7 @@
                                         <a class="footer-nav-link"
                                             href="{{ url('/imprint') }}">@lang('Imprint')</a>
                                     </li>
-                                    @if (Request::is('partner/register'))
+                                    @if (Request::is(getUpdatedLocale($locale) . '/partner/register'))
                                         <li class="mb-3 footer-nav-item">
                                             <a class="footer-nav-link"
                                                 href="{{ url('/partner-agb') }}">@lang('Partner AGB')</a>
@@ -995,7 +996,7 @@
                 </div>
             </div>
         </div> --}}
-        @if (!request()->is('partner/register'))
+        @if (!request()->is(getUpdatedLocale($locale) . '/partner/register'))
             @include('includes.cookie-consent-banner')
         @endif
 
@@ -1123,7 +1124,7 @@
     <script>
         var Tawk_API = Tawk_API || {},
             Tawk_LoadStart = new Date();
-    
+
         // Create the Tawk.to script element with the new widget ID
         (function() {
             var s1 = document.createElement("script"),
@@ -1134,11 +1135,11 @@
             s1.setAttribute('crossorigin', '*');
             s0.parentNode.insertBefore(s1, s0);
         })();
-    
+
         // Initialize Tawk_API
         window.Tawk_API = window.Tawk_API || {};
         window.Tawk_LoadStart = new Date();
-    
+
         // Function to show the widget and set attributes
         function showTawkWidget() {
             Tawk_API.setAttributes({
@@ -1147,22 +1148,22 @@
                 phone: '{{ @Auth::user()->mobile }}',
                 hash: '{{ @Auth::user()->email }}',
             }, function(error) {});
-    
+
             Tawk_API.maximize(); // Open the Tawk.to chat widget
         }
-    
+
         // Add click event listener to the button
         document.querySelector('.tawk-toggle').addEventListener('click', function() {
             showTawkWidget();
         });
-    
+
         // Hide the widget on load
         var hideWidgetOnLoad = function() {
             if (Tawk_API.hideWidget) {
                 Tawk_API.hideWidget(); // Hide the widget initially
             }
         };
-    
+
         // Set the widget's position using xOffset and yOffset
         function setPosition(xOffset, yOffset) {
             if (Tawk_API.setPosition) {
@@ -1172,7 +1173,7 @@
                 });
             }
         }
-    
+
         // Ensure the widget is hidden initially and check its visibility
         var checkWidgetVisibility = function() {
             if (Tawk_API && typeof Tawk_API.hideWidget === 'function') {
@@ -1181,13 +1182,13 @@
                 setTimeout(checkWidgetVisibility, 100); // Check again after 100ms
             }
         };
-    
+
         // Call to set the position after widget loads
         Tawk_API.onLoad = function() {
             setPosition(20, 50); // Set widget 20px from right and 50px from bottom
             console.log("Widget loaded and position set");
         };
-    
+
         checkWidgetVisibility();
     </script>
 

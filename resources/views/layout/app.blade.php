@@ -4,7 +4,7 @@
      $lastSegment = end($segments); // gets the last segment
 
     $local = \App::getLocale();
-
+ $locale = \App::getLocale();
     $language = App\Models\Language::where('code', $local)->first();
     $language_id = $language ? $language->id : 1; // fallback to 1 or default
 
@@ -912,7 +912,7 @@
                                                 <a class="btn btn-outline-primary rounded-pill mb-3 d-sm-block d-lg-none text-capitalize"
                                                     href="{{ url('/login') }}">@lang('Login')</a>
                                                 <a class="btn btn-primary rounded-pill d-sm-block d-lg-none text-capitalize"
-                                                    href="{{ url('/register') }}">@lang('Register')</a>
+                                                    href="{{ url(getUpdatedLocale($locale) .'/register') }}">@lang('Register')</a>
                                             @endif
                                         </li>
                                     </ul>
@@ -930,8 +930,8 @@
                             @endif
 
                             @if (!Auth::check())
-                                <a href="{{ url('partner/register') }}"
-                                    class="nav-item seller-btn {{ request()->is('partner/register') ? 'active' : '' }}">
+                                <a href="{{ url(getUpdatedLocale($locale) .'/partner/register') }}"
+                                    class="nav-item seller-btn {{ request()->is(getUpdatedLocale($locale) . '/partner/register') ? 'active' : '' }}">
                                     @lang('Become a partner')
                                 </a>
                             @else
@@ -1042,7 +1042,7 @@
                                     @if (!Auth::check())
                                         <li class="mb-3 footer-nav-item">
                                             <a class="footer-nav-link" style="text-transform: unset;"
-                                                href="{{ url('/partner/register') }}">@lang('Become a partner')</a>
+                                                href="{{ url(getUpdatedLocale($locale) .'/partner/register') }}">@lang('Become a partner')</a>
                                         </li>
                                     @endif
                                     <li class="mb-3 footer-nav-item">
@@ -1119,15 +1119,15 @@
                                         <a class="footer-nav-link"
                                             href="{{ url('/imprint') }}">@lang('Imprint')</a>
                                     </li>
-                                    @if (Request::is('partner/register'))
+                                    @if (Request::is(getUpdatedLocale($locale) .'/partner/register'))
                                         <li class="mb-3 footer-nav-item">
                                             <a class="footer-nav-link"
-                                                href="{{ url('/partner-agb') }}">@lang('Partner AGB')</a>
+                                                href="{{ url(getUpdatedLocale($locale) .'/partner-agb') }}">@lang('Partner AGB')</a>
                                         </li>
                                     @else
                                         <li class="mb-3 footer-nav-item">
                                             <a class="footer-nav-link"
-                                                href="{{ url('/agb') }}">@lang('AGB')</a>
+                                                href="{{ url(getUpdatedLocale($locale) .'/agb') }}">@lang('AGB')</a>
                                         </li>
                                     @endif
                                 </ul>

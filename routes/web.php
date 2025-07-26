@@ -92,8 +92,10 @@ Route::post('request-for-seo-data', 'FrontendController@request_for_seo_data')->
 
 //auth controller start
 Route::get('/register', 'AuthController@registerFormShow');
+Route::get('{locale}/register', 'AuthController@registerFormShow');
 Route::get('partner', 'FrontendController@partnerPage');
 Route::get('partner/register', 'AuthController@partnerRegisterFormShow');
+Route::get('{locale}/partner/register', 'AuthController@partnerRegisterFormShow');
 Route::get('partner/thank-you', 'AuthController@partnerRegisterSuccess');
 Route::post('/register-submit', 'AuthController@registerSubmit');
 // Route::get('/login', 'AuthController@loginFormShow')->name('user.login');
@@ -112,7 +114,7 @@ Route::post('/forget/password/submit', 'AuthController@forgetSubmit');
 Route::get('/reset-password/{token}', 'AuthController@resetPasswordPageShow');
 Route::post('/reset-password/submit', 'AuthController@resetPasswordSubmit');
 //auth controller end
-
+Route::get('{locale}/forget/password', 'AuthController@forgetPasswordPage')->name('user.forget.password');
 // Route::post('/cookie-consent', CookieConsentController::class)->name('cookieConsent');
 // Route::get('/cookie-consent1', CookieConsentController::class, 'cookieConsent1'])->name('cookieConsent1');
 
