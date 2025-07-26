@@ -27,8 +27,10 @@ class SitemapController extends Controller
         $urlCount = 0;
 
         foreach ($entries as $entry) {
-            $category = trim($entry->category_name, '/');
-            $city = trim($entry->city, '/');
+            // $category = trim($entry->category_name, '/');
+            // $city = trim($entry->city, '/');
+             $category = strtolower(trim(preg_replace('/\s+/', '-', $entry->category_name), '/'));
+             $city = strtolower(trim(preg_replace('/\s+/', '-', $entry->city), '/'));
             $locale = $this->getLocaleFromCity($city);
 
             $url = "{$baseDomain}{$locale}/{$category}/{$city}";
