@@ -8,71 +8,58 @@ use Illuminate\Support\Facades\Log;
 
 class SitemapController extends Controller
 {
-    public function index()
+   public function index()
     {
         $baseDomain = 'https://getfineme.com/';
+        $dom = new \DOMDocument('1.0', 'UTF-8');
+        $dom->formatOutput = true;
 
-        $xml = new \SimpleXMLElement('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>');
+        $urlset = $dom->createElement('urlset');
+        $urlset->setAttribute('xmlns', 'http://www.sitemaps.org/schemas/sitemap/0.9');
+        $dom->appendChild($urlset);
 
-        // Static pages (assumed for Germany)
-        $staticPages = [
-            'partner/register',
-            'faq-contact',
-            'login',
-            'imprint',
-            'about-us',
-            'agb',
-            'register',
-            'privacy-policy',
-            'terms',
-        ];
-
-        foreach ($staticPages as $page) {
-            $url = $baseDomain . 'de-DE/' . ltrim($page, '/');
-            $urlElement = $xml->addChild('url');
-            $urlElement->addChild('loc', htmlspecialchars($url));
-        }
-
-        // === Non-Partner SEO Pages (dynamic locale based on city) ===
-        $seoPartners = DB::table('seo_non_register_partners')
-            ->select('slug', 'city')
-            ->whereNotNull('slug')
+        $entries = DB::table('seo_cities_categories')
+            ->select('category_name', 'city')
+            ->whereNotNull('category_name')
             ->whereNotNull('city')
-            ->where('city', '!=', '')
             ->get();
 
-        foreach ($seoPartners as $partner) {
-            $locale = $this->getLocaleFromCity($partner->city);
-            $fullUrl = $baseDomain . $locale . '/salon-non-partners/' . $partner->slug;
-            $urlElement = $xml->addChild('url');
-            $urlElement->addChild('loc', htmlspecialchars($fullUrl));
+        $urlCount = 0;
+
+        foreach ($entries as $entry) {
+            $category = trim($entry->category_name, '/');
+            $city = trim($entry->city, '/');
+            $locale = $this->getLocaleFromCity($city);
+
+            $url = "{$baseDomain}{$locale}/{$category}/{$city}";
+
+            $urlElement = $dom->createElement('url');
+            $locElement = $dom->createElement('loc', htmlspecialchars($url));
+            $urlElement->appendChild($locElement);
+            $urlset->appendChild($urlElement);
+
+            $urlCount++;
         }
 
-        // === Registered Partners (always de-DE) ===
-        $partners = DB::table('partners')
-            ->select('slug')
-            ->whereNotNull('slug')
-            ->get();
+        // Add count as comment
+        $comment = $dom->createComment("Total URLs: $urlCount");
+        $urlset->appendChild($comment);
 
-        foreach ($partners as $partner) {
-            $fullUrl = $baseDomain . 'de-DE/salon/' . ltrim($partner->slug, '/');
-            $urlElement = $xml->addChild('url');
-            $urlElement->addChild('loc', htmlspecialchars($fullUrl));
-        }
+        // Log the count
+        Log::info("Sitemap generated with {$urlCount} URLs.");
 
-        return response($xml->asXML(), 200)
-            ->header('Content-Type', 'application/xml');
+        return response($dom->saveXML(), 200)
+            ->header('Content-Type', 'application/xml')
+            ->header('X-Sitemap-Count', $urlCount);
     }
+// Determine locale based on city name
+private function getLocaleFromCity($city)
+{
+    $city = strtolower(trim($city));
+    $city = str_replace(['ß', 'ä', 'ö', 'ü'], ['ss', 'ae', 'oe', 'ue'], $city);
+    $city = preg_replace('/[^a-z]/', '', $city); // remove non-letters
 
-    // Determine locale based on city name
-    private function getLocaleFromCity($city)
-    {
-        $city = strtolower(trim($city));
-        $city = str_replace(['ß', 'ä', 'ö', 'ü'], ['ss', 'ae', 'oe', 'ue'], $city);
-        $city = preg_replace('/[^a-z]/', '', $city); // remove non-letters
-
-       
-        $germanyCities = [
+    $germanyCities = [
             "Berlin", "Hamburg", "Munich", "Cologne", "Frankfurt", "Stuttgart", "Düsseldorf", "Dresden", "Leipzig",
             "Nuremberg", "Bochum", "Essen", "Bremen", "Hannover", "Duisburg", "Wuppertal", "Bielefeld", "Bonn", "Mannheim",
             "Karlsruhe", "Wiesbaden", "Augsburg", "Gelsenkirchen", "Mönchengladbach", "Braunschweig", "Chemnitz",
@@ -131,27 +118,27 @@ class SitemapController extends Controller
             "Hermance", "Jongny", "Chexbres", "Préverenges", "Boncourt"
         ];
 
-
-        if (in_array($city, $this->normalizeArray($germanyCities))) {
-            return 'de-DE';
-        } elseif (in_array($city, $this->normalizeArray($netherlandsCities))) {
-            return 'nl-NL';
-        } elseif (in_array($city, $this->normalizeArray($austriaCities))) {
-            return 'de-AT';
-        } elseif (in_array($city, $this->normalizeArray($swissFrenchCities))) {
-            return 'fr-CH';
-        } else {
-            return 'de-DE'; // fallback default
-        }
+    if (in_array($city, $this->normalizeArray($germanyCities))) {
+        return 'de-DE';
+    } elseif (in_array($city, $this->normalizeArray($netherlandsCities))) {
+        return 'nl-NL';
+    } elseif (in_array($city, $this->normalizeArray($austriaCities))) {
+        return 'de-AT';
+    } elseif (in_array($city, $this->normalizeArray($swissFrenchCities))) {
+        return 'fr-CH';
+    } else {
+        return 'de-DE'; // fallback
     }
+}
 
-    // Normalize all cities in array
-    private function normalizeArray(array $cities)
-    {
-        return array_map(function ($c) {
-            $c = strtolower(trim($c));
-            $c = str_replace(['ß', 'ä', 'ö', 'ü'], ['ss', 'ae', 'oe', 'ue'], $c);
-            return preg_replace('/[^a-z]/', '', $c);
-        }, $cities);
-    }
+// Normalize all cities in array
+private function normalizeArray(array $cities)
+{
+    return array_map(function ($c) {
+        $c = strtolower(trim($c));
+        $c = str_replace(['ß', 'ä', 'ö', 'ü'], ['ss', 'ae', 'oe', 'ue'], $c);
+        return preg_replace('/[^a-z]/', '', $c);
+    }, $cities);
+}
+
 }
