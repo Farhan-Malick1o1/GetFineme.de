@@ -299,8 +299,8 @@ class FrontendController extends Controller
         $partner = SeoNonRegisterPartners::where('slug', $slug)->first();
 
         if ($partner) {
-    $partner->increment('visit_count');
-}
+            $partner->increment('visit_count');
+        }
         $searchCategory = null;
         $cat_id = null;
 

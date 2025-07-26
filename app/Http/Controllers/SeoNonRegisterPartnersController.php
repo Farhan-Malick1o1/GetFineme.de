@@ -42,7 +42,7 @@ class SeoNonRegisterPartnersController extends Controller
 
     //     return redirect()->back()->with('success', 'Partner Excel file imported successfully!');
     // }
-    public function import(Request $request)
+ public function import(Request $request)
 {
     Log::info('Import controller hit.');
 
@@ -50,11 +50,17 @@ class SeoNonRegisterPartnersController extends Controller
         'file' => 'required|mimes:xlsx,xls,csv',
     ]);
 
-    Excel::import(new SeoPartnersImport, $request->file('file'));
-
-    Log::info('Excel::import call finished.');
-
-    return back()->with('success', 'File imported successfully!');
+    try {
+        Excel::import(new SeoPartnersImport, $request->file('file'));
+        Log::info('✅ Excel import completed.');
+        return back()->with('success', 'File imported successfully!');
+    } catch (\Throwable $e) {
+        Log::error('❌ Excel import failed: ' . $e->getMessage());
+        return back()->with('error', 'File import failed: ' . $e->getMessage());
+    }
 }
+
+
+
 
 }
