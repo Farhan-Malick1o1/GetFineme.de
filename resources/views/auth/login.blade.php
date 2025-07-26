@@ -142,7 +142,7 @@
 
                         <div class="d-flex align-items-center text-center justify-content-center mt-4">
                             <span class="text-muted mr-1">@lang("Don't have an account")?</span>
-                            <a href="{{ url('partner/register') }}">@lang('Register')</a>
+                            <a href="{{ url(getUpdatedLocale($locale) . '/partner/register') }}">@lang('Register')</a>
                         </div>
                     </div>
                 </div>

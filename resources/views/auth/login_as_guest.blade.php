@@ -3,6 +3,7 @@
 @section('content')
     <!--login start-->
     @php
+    $locale = App::getLocale();
         $partner_id = '';
         $employee_id = '';
         $booking_date = '';
@@ -72,7 +73,7 @@
 
                         <div class="d-flex align-items-center text-center justify-content-center mt-4">
                             <span class="text-muted mr-1">@lang('Falls du noch kein Konto hast, kannst du dich hier anmelden') ?</span>
-                            <a href="{{ url('register') }}">@lang('Sign Up')</a>
+                            <a href="{{ url(getUpdatedLocale($locale) . '/register') }}">@lang('Sign Up')</a>
 
                              <!--<a href="{{ url('login') }}">@lang('Login')</a> -->
                         </div>

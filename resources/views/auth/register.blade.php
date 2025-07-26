@@ -2,7 +2,7 @@
 @section('title', __('Register'))
 @section('content')
 
-
+<?php $locale = App::getLocale(); ?>
 <link href="{{url('lib/slidercaptcha.css')}}" rel="stylesheet" />
 <style>
  .slidercaptcha {
@@ -143,7 +143,7 @@
 
                         <div class="d-flex align-items-center text-center justify-content-center mt-4">
                             <span class="text-muted mr-1">@lang('Become a partner?')</span>
-                            <a href="{{ url('partner/register')}}">@lang('Register Now')</a>
+                            <a href="{{ url(getUpdatedLocale($locale) . '/partner/register')}}">@lang('Register Now')</a>
                         </div>
                         <div class="d-flex align-items-center text-center justify-content-center mt-4">
                             <span class="text-muted mr-1">@lang('Already have an account?')</span>
