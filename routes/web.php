@@ -96,7 +96,7 @@ Route::get('partner', 'FrontendController@partnerPage');
 Route::get('partner/register', 'AuthController@partnerRegisterFormShow');
 Route::get('partner/thank-you', 'AuthController@partnerRegisterSuccess');
 Route::post('/register-submit', 'AuthController@registerSubmit');
-Route::get('/login', 'AuthController@loginFormShow')->name('user.login');
+// Route::get('/login', 'AuthController@loginFormShow')->name('user.login');
 
 Route::get('auth/{service_name}', 'SocialAuthController@redirectTo');
 Route::get('auth/{service_name}/callback', 'SocialAuthController@handleCallback');
@@ -164,10 +164,9 @@ Route::get('/get-ajax/partner-services', 'FrontendController@getPartnerServicesA
 Route::get('/get-ajax/partner-services-profile', 'FrontendController@getPartnerServicesAjaxForProfile');
 Route::get('/get-ajax/partner-service-details/{id}', 'FrontendController@getPartnerServicesDetailsAjax');
 Route::get('/get-ajax/partner-service-details-profile/{id}', 'FrontendController@getPartnerServicesDetailsAjaxProfile');
-Route::get('/faq-contact', 'FrontendController@faq_contact');
+
 Route::post('/faq-contact/contact-form-save', 'FrontendController@faq_contact_save');
-Route::get('/partner-faq-contact', 'FrontendController@partner_faq_contact');
-Route::get('/customer-faq-contact', 'FrontendController@customer_faq_contact');
+
 Route::get('cart', 'CartController@cart_view')->name('cart');
 Route::get('cart/clear', 'CartController@clearCart');
 Route::post('/cart/save', 'CartController@saveCartItem');
@@ -514,7 +513,7 @@ Route::get('/change-language/{locale}', function ($locale) {
 
         session(['locale' => $locale]);
 
-    return redirect()->back();
+     return redirect()->route('home.redirect', ['locale' => $locale]);
 });
 
 
@@ -530,65 +529,140 @@ Route::fallback(function () {
 
 
 
-
-
-
-
-
-
-
 function mapCountryToLocale($country)
 {
     switch ($country) {
-         case 'de': return 'de-DE';
-         case 'at': return 'de-AT';
-         case 'ch': return 'de-CH';
-         case 'nl': return 'nl-NL';
-         case 'fr': return 'fr-CH';
-         case 'en': return 'en';
+        case 'de': return 'de-DE';
+        case 'at': return 'de-AT';
+        case 'ch': return 'de-CH';
+        case 'nl': return 'nl-NL';
+        case 'fr': return 'fr-CH';
+        case 'en': return 'en';
         default:   return 'de-DE';
     }
 }
 
-// List of slugs to apply locale-based redirection for
 $slugsToRedirect = [
-    'imprint',
-    'about-us',
-    'privacy-policy',
-    'terms',
-    'faq',
-    'agb',
-    'partner-agb',
+    'imprint', 'about-us', 'privacy-policy', 'terms', 'faq', 'agb', 'partner-agb',
 ];
 
-// Register redirect routes for those slugs
+$extraSlugRoutes = [
+    'faq-contact' => 'faq_contact',
+    'partner-faq-contact' => 'partner_faq_contact',
+    'customer-faq-contact' => 'customer_faq_contact',
+];
+
+// Redirects
 foreach ($slugsToRedirect as $slug) {
     Route::get($slug, function () use ($slug) {
-        // You could get this from session, browser, IP, etc.
         $shortLocale = substr(config('app.locale', 'de-DE'), 0, 2);
         $locale = mapCountryToLocale($shortLocale);
-
         return redirect("/{$locale}/{$slug}");
     });
 }
 
-// Localized route handling (after redirect)
+foreach ($extraSlugRoutes as $slug => $controllerMethod) {
+    Route::get($slug, function () use ($slug) {
+        $shortLocale = substr(config('app.locale', 'de-DE'), 0, 2);
+        $locale = mapCountryToLocale($shortLocale);
+        return redirect("/{$locale}/{$slug}");
+    });
+}
+
+// Localized Pages
 Route::get('{locale}/{slug}', 'FrontendController@getPage')
     ->where([
-        'locale' => '[a-z]{2}(?:-[A-Z]{2})?', // e.g., de-DE, nl-NL
-        'slug' => implode('|', $slugsToRedirect), // use same list for safety
+        'locale' => '[a-z]{2}(?:-[A-Z]{2})?',
+        'slug' => implode('|', $slugsToRedirect),
     ])
     ->name('page');
 
-    Route::get('{locale}/', [FrontendController::class, 'index'])
+// Localized Controller Routes
+foreach ($extraSlugRoutes as $slug => $controllerMethod) {
+    Route::get('{locale}/' . $slug, [FrontendController::class, $controllerMethod])
+        ->where(['locale' => '[a-z]{2}(?:-[A-Z]{2})?']);
+}
+
+// Home & root redirect
+Route::get('{locale}/', [FrontendController::class, 'index'])
     ->where(['locale' => '[a-z]{2}(?:-[A-Z]{2})?'])
     ->name('home');
 
-    Route::get('/', function () {
+Route::get('/', function () {
     $shortLocale = substr(config('app.locale', 'de'), 0, 2);
     $locale = mapCountryToLocale($shortLocale);
-
     return redirect("/{$locale}/");
+})->name('home.redirect');
+
+
+   Route::get('/login', function () {
+    $shortLocale = substr(session('locale', config('app.locale', 'de')), 0, 2);
+    $locale = mapCountryToLocale($shortLocale); // Make sure this function exists
+
+    return redirect("/{$locale}/login");
 });
+
+Route::get('{locale}/login', 'AuthController@loginFormShow')
+    ->where(['locale' => '[a-z]{2}(?:-[A-Z]{2})?'])
+    ->name('user.login');
+
+// Route::get('/faq-contact', 'FrontendController@faq_contact');
+// Route::get('/partner-faq-contact', 'FrontendController@partner_faq_contact');
+// Route::get('/customer-faq-contact', 'FrontendController@customer_faq_contact');
+
+
+// function mapCountryToLocale($country)
+// {
+//     switch ($country) {
+//          case 'de': return 'de-DE';
+//          case 'at': return 'de-AT';
+//          case 'ch': return 'de-CH';
+//          case 'nl': return 'nl-NL';
+//          case 'fr': return 'fr-CH';
+//          case 'en': return 'en';
+//         default:   return 'de-DE';
+//     }
+// }
+
+// // List of slugs to apply locale-based redirection for
+// $slugsToRedirect = [
+//     'imprint',
+//     'about-us',
+//     'privacy-policy',
+//     'terms',
+//     'faq',
+//     'agb',
+//     'partner-agb',
+// ];
+
+// // Register redirect routes for those slugs
+// foreach ($slugsToRedirect as $slug) {
+//     Route::get($slug, function () use ($slug) {
+//         // You could get this from session, browser, IP, etc.
+//         $shortLocale = substr(config('app.locale', 'de-DE'), 0, 2);
+//         $locale = mapCountryToLocale($shortLocale);
+
+//         return redirect("/{$locale}/{$slug}");
+//     });
+// }
+
+// // Localized route handling (after redirect)
+// Route::get('{locale}/{slug}', 'FrontendController@getPage')
+//     ->where([
+//         'locale' => '[a-z]{2}(?:-[A-Z]{2})?', // e.g., de-DE, nl-NL
+//         'slug' => implode('|', $slugsToRedirect), // use same list for safety
+//     ])
+//     ->name('page');
+
+//     Route::get('{locale}/', [FrontendController::class, 'index'])
+//     ->where(['locale' => '[a-z]{2}(?:-[A-Z]{2})?'])
+//     ->name('home');
+
+//     Route::get('/', function () {
+//     $shortLocale = substr(config('app.locale', 'de'), 0, 2);
+//     $locale = mapCountryToLocale($shortLocale);
+
+//     return redirect("/{$locale}/");
+// });
 
 // Route::get('salon-non-partners/{seo_non_register_partners:slug}', 'FrontendController@non_register_shop_view')->where('slug', '[a-z0-9-]+')->name('non_register_shop_view');
