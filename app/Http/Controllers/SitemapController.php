@@ -10,49 +10,65 @@ class SitemapController extends Controller
 {
    public function index()
     {
-        $baseDomain = 'https://getfineme.com/';
-        $dom = new \DOMDocument('1.0', 'UTF-8');
-        $dom->formatOutput = true;
+     $baseDomain = 'https://getfineme.com/';
+$dom = new \DOMDocument('1.0', 'UTF-8');
+$dom->formatOutput = true;
 
-        $urlset = $dom->createElement('urlset');
-        $urlset->setAttribute('xmlns', 'http://www.sitemaps.org/schemas/sitemap/0.9');
-        $dom->appendChild($urlset);
+$urlset = $dom->createElement('urlset');
+$urlset->setAttribute('xmlns', 'http://www.sitemaps.org/schemas/sitemap/0.9');
+$dom->appendChild($urlset);
 
-        $entries = DB::table('seo_cities_categories')
-            ->select('category_name', 'city')
-            ->whereNotNull('category_name')
-            ->whereNotNull('city')
-            ->get();
+$entries = DB::table('seo_cities_categories')
+    ->select('category_name', 'city')
+    ->whereNotNull('category_name')
+    ->whereNotNull('city')
+    ->get();
 
-        $urlCount = 0;
+// Localized slugs for categories per locale
+$localizedCategories = [
+    'friseure' => [
+        'de-DE' => ['name' => 'Friseure', 'slug' => 'friseure'],
+        'de-AT' => ['name' => 'Friseure', 'slug' => 'friseure'],
+        'nl-NL' => ['name' => 'Kapper', 'slug' => 'kapper'],
+        'de-CH' => ['name' => 'Coiffeur', 'slug' => 'coiffeur'],
+        'fr-CH' => ['name' => 'Coiffeur', 'slug' => 'coiffeur'],
+    ],
+    // Add more categories as needed...
+    // 'arzt' => [...],
+];
 
-        foreach ($entries as $entry) {
-            // $category = trim($entry->category_name, '/');
-            // $city = trim($entry->city, '/');
-             $category = strtolower(trim(preg_replace('/\s+/', '-', $entry->category_name), '/'));
-             $city = strtolower(trim(preg_replace('/\s+/', '-', $entry->city), '/'));
-            $locale = $this->getLocaleFromCity($city);
+$urlCount = 0;
 
-            $url = "{$baseDomain}{$locale}/{$category}/{$city}";
+foreach ($entries as $entry) {
+    $categoryKey = strtolower(trim(preg_replace('/\s+/', '-', $entry->category_name), '/'));
+    $city = strtolower(trim(preg_replace('/\s+/', '-', $entry->city), '/'));
 
-            $urlElement = $dom->createElement('url');
-            $locElement = $dom->createElement('loc', htmlspecialchars($url));
-            $urlElement->appendChild($locElement);
-            $urlset->appendChild($urlElement);
+    $locale = $this->getLocaleFromCity($city); // e.g. returns 'de-DE'
 
-            $urlCount++;
-        }
+    // Find localized slug for category based on locale
+    $localizedSlug = $localizedCategories[$categoryKey][$locale]['slug'] ?? $categoryKey;
 
-        // Add count as comment
-        $comment = $dom->createComment("Total URLs: $urlCount");
-        $urlset->appendChild($comment);
+    $url = "{$baseDomain}{$locale}/{$localizedSlug}/{$city}";
 
-        // Log the count
-        Log::info("Sitemap generated with {$urlCount} URLs.");
+    $urlElement = $dom->createElement('url');
+    $locElement = $dom->createElement('loc', htmlspecialchars($url));
+    $urlElement->appendChild($locElement);
+    $urlset->appendChild($urlElement);
 
-        return response($dom->saveXML(), 200)
-            ->header('Content-Type', 'application/xml')
-            ->header('X-Sitemap-Count', $urlCount);
+    $urlCount++;
+}
+
+// Add count as comment
+$comment = $dom->createComment("Total URLs: $urlCount");
+$urlset->appendChild($comment);
+
+// Log the count
+Log::info("Sitemap generated with {$urlCount} URLs.");
+
+return response($dom->saveXML(), 200)
+    ->header('Content-Type', 'application/xml')
+    ->header('X-Sitemap-Count', $urlCount);
+
     }
 // Determine locale based on city name
 private function getLocaleFromCity($city)
