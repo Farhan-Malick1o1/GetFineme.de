@@ -15,30 +15,34 @@ use Illuminate\Support\Facades\Validator;
 
 class ThemeManagementController extends Controller
 {
-    public function index()
-    {
-        $local = \App::getLocale();
-        $language_id = Language::where('code', $local)->first()->id;
+   public function index()
+{
+    $local = \App::getLocale();
 
-        $hero_section = ThemeManagement::where('slug', 'hero-section')->where('language', $language_id)->first();
-        $hero_section = json_decode($hero_section->data);
+    $hero = ThemeManagement::where('slug', 'hero-section')->first();
+    $hero_section = $hero && $hero->data ? json_decode($hero->data) : [];
 
-        $app_section = ThemeManagement::where('slug', 'app-section')->where('language', $language_id)->first();
-        $app_section = json_decode($app_section->data);
+    $app = ThemeManagement::where('slug', 'app-section')->first();
+    $app_section = $app && $app->data ? json_decode($app->data) : [];
 
-        $partner_section = ThemeManagement::where('slug', 'partner-section')->where('language', $language_id)->first();
-        $partner_section = json_decode($partner_section->data);
+    $partner = ThemeManagement::where('slug', 'partner-section')->first();
+    $partner_section = $partner && $partner->data ? json_decode($partner->data) : [];
 
-        $booking_section = ThemeManagement::where('slug', 'booking-section')->where('language', $language_id)->first();
-        $booking_section = json_decode($booking_section->data);
+    $booking = ThemeManagement::where('slug', 'booking-section')->first();
+    $booking_section = $booking && $booking->data ? json_decode($booking->data) : [];
 
-        $footer_section = ThemeManagement::where('slug', 'footer-section')->where('language', $language_id)->first();
-        $footer_section = json_decode($footer_section->data);
+    $footer = ThemeManagement::where('slug', 'footer-section')->first();
+    $footer_section = $footer && $footer->data ? json_decode($footer->data) : [];
 
-        return view('admin.theme_management.index', compact([
-            'hero_section', 'app_section', 'partner_section', 'booking_section', 'footer_section'
-        ]));
-    }
+    return view('admin.theme_management.index', compact(
+        'hero_section',
+        'app_section',
+        'partner_section',
+        'booking_section',
+        'footer_section'
+    ));
+}
+
 
 
     public function saveSetting(Request $request, $type)
@@ -243,8 +247,8 @@ class ThemeManagementController extends Controller
     {
         if ($request->ajax()) {
             $local = \App::getLocale();
-            $language_id = Language::where('code', $local)->first()->id;
-            $data = Benifit::select()->where('language',$language_id);
+            // $language_id = Language::where('code', $local)->first()->id;
+            $data = Benifit::select()->get();
 
             return DataTables::of($data)
                     ->addIndexColumn()

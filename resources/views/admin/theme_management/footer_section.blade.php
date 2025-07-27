@@ -1,6 +1,7 @@
 <!--begin::Form-->
 <form action="{{ url('admin/theme/save-settings/footer') }}" method="POST" enctype="multipart/form-data" id="kt_project_settings_form" class="form fv-plugins-bootstrap5 fv-plugins-framework" novalidate="novalidate">
     @csrf
+  @if (!empty($footer_section))
     @foreach ($footer_section as $footer)
 
     <!--begin::Card body-->
@@ -119,6 +120,7 @@
     </div>
     <!--end::Card body-->
     @endforeach
+    @endif
 
     <!--begin::Card footer-->
     <div class="card-footer d-flex justify-content-end py-6 px-9">
