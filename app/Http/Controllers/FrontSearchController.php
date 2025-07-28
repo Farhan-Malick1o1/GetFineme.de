@@ -869,28 +869,16 @@ $combined = $combined->sort(function ($a, $b) {
                     cos(radians($request->latitude)) * cos(radians(latitude)) * cos(radians(longitude) - radians($request->longitude)) +
                     sin(radians($request->latitude)) * sin(radians(latitude))
                 )) AS distance"));
-                $query->orderBy('distance');
+                 $query->having('distance', '<=', 3100); // within 3.1 km
+            $query->orderBy('distance');
+    })
 
-                if (isset($request->min_distance) && isset($request->max_distance)) {
-                    // Log::info('Min/Max distance applied', ['min' => $request->min_distance, 'max' => $request->max_distance]);
-                    $query->having('distance', '>=', ((int)$request->min_distance * 1000));
-                    $query->having('distance', '<=', ((int)$request->max_distance * 1000));
-                } else {
-                    // Log::info('Default max distance applied: 50km');
-                    $query->having('distance', '<=', 25000);
-                }
-            }, function () {
-                // Log::info('Distance filter NOT applied');
-            })
-
-            // Category Filter
             ->when($request->category_id, function ($query, $category_id) {
                 // Log::info("Category filter applied", ['category_id' => $category_id]);
                 if ($category_id != "all") {
                     $query->where('categories.super_category', $category_id);
                 }
-            }, function () {
-                // Log::info("Category filter NOT applied");
+
             })
 
             // Service Name Filter
@@ -928,8 +916,7 @@ $combined = $combined->sort(function ($a, $b) {
             ->addSelect(DB::raw("(SELECT ROUND(AVG(star), 1) FROM reviews WHERE reviews.partner_id = partners.user_id AND reviews.type = 'customer') as average_ratings"))
             ->orderBy('total_reviews', 'desc');
 
-        $partners = $partners->distinct();
-        return $partners;
+        return $partners->distinct();
     }
 
 //     public function nonRegisterPartners($request)
@@ -1004,13 +991,8 @@ $combined = $combined->sort(function ($a, $b) {
             'average_ratings'
         ])
             ->when($request->longitude && $request->latitude, function ($query) use ($request) {
-                if (isset($request->min_distance) && isset($request->max_distance)) {
-                    $query->having('distance', '>=', ((int)$request->min_distance * 1000));
-                    $query->having('distance', '<=', ((int)$request->max_distance * 1000));
-                } else {
-                    $query->having('distance', '<=', 25000);
-                }
-            })
+        $query->having('distance', '<=', 3100); // restrict to within 3.1 km
+    })
             ->when($request->category_id, function ($query, $category_id) {
                 if ($category_id != "all") {
                     $query->where('main_category_id', $category_id);
