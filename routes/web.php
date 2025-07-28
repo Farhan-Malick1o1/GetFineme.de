@@ -604,9 +604,11 @@ Route::get('/', function () {
     return redirect("/{$locale}/login");
 });
 
-Route::get('{locale}/login', 'AuthController@loginFormShow')
+Route::get('{locale?}/login', 'AuthController@loginFormShow')
     ->where(['locale' => '[a-z]{2}(?:-[A-Z]{2})?'])
     ->name('user.login');
+
+
 
 // Route::get('/faq-contact', 'FrontendController@faq_contact');
 // Route::get('/partner-faq-contact', 'FrontendController@partner_faq_contact');

@@ -751,7 +751,7 @@
                                                 <!--end::Menu separator-->
                                                 <!--begin::Menu item-->
                                                 @if (Auth::user()->role_name == 'partner')
-                                                  
+
                                                 @endif
                                                 <!--end::Menu item-->
                                                 <!--begin::Menu item-->
@@ -766,7 +766,7 @@
                                                 </div>
                                                 <!--end::Menu item-->
                                                 <!--begin::Menu item-->
-                                                
+
                                                 <!--end::Menu item-->
                                                 <!--begin::Menu item-->
                                                 <div class="menu-item px-5 my-1">
@@ -794,13 +794,15 @@
                                                 data-kt-menu-placement="bottom-end">
 
                                                 @auth
-                                                    <a href="{{ url('salon/' . $partner->slug) }}" target="_blank"
+                                              <?php  if(isset($partner)): ?>
+                                                    <a href="{{ url('salon/' .$partner->slug  ?? '') }}" target="_blank"
                                                         class="inline-flex items-center border border-gray-400 text-gray-800 px-3 py-2 hover:bg-gray-100"
                                                         style="border-radius: 1.47rem; font-weight:500">
                                                         <img src="{{ asset('frontend/PartnersPage/icons/profileEye.svg') }}"
                                                             style="margin-right: 3px; margin-bottom: 1px;" alt="">
                                                         Profilvorschau
                                                     </a>
+                                                <?php endif ?>
                                                 @else
                                                     <a href="{{ route('login') }}"
                                                         class="inline-flex items-center border border-gray-400 text-gray-800 px-3 py-1 rounded hover:bg-gray-100">
