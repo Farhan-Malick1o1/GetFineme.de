@@ -212,7 +212,7 @@ class AuthController extends Controller
         $categoryname = null;
         $cityname = null;
         // Category ko handle karna
-       
+
             $partner_category = PartnerCategory::where('name', $searchCategory)->first();
             if ($partner_category) {
                 $cat_id = $partner_category->id;
@@ -223,7 +223,7 @@ class AuthController extends Controller
         if (app('router')->getRoutes()->match(app('request')->create(url()->previous()))->getName() == "checkout" || app('router')->getRoutes()->match(app('request')->create(url()->previous()))->getName() == "cart") {
             session()->put('login_redirect_url', url()->previous());
         }
-        
+
         // $terms = Page::where('slug','terms')->where('language_id',$this->language_id)->first();
         return view('auth.register',compact('categories','cat_id','categoryname','cityname'));
     }
@@ -265,7 +265,7 @@ class AuthController extends Controller
         $categoryname = null;
         $cityname = null;
         // Category ko handle karna
-       
+
             $partner_category = PartnerCategory::where('name', $searchCategory)->first();
             if ($partner_category) {
                 $cat_id = $partner_category->id;
@@ -510,6 +510,14 @@ class AuthController extends Controller
 
     public function registerSubmit(Request $request)
     {
+
+
+         if(isset($request->role_name) && $request->role_name == 'customer'){
+            $request->role_name = 'partner';
+
+         }
+
+        //   dd($request->role_name);
         // Validation rules
         $commonRules = [
             'name' => ['required', 'string', 'max:30'],
@@ -555,6 +563,7 @@ class AuthController extends Controller
                 'errors' => ['email' => __("The email has already been taken.")],
             ], 200);
         }
+
 
         // Create and save the user
         $user = new User();
@@ -636,8 +645,8 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             return response()->json([
                 'success' => true,
-                'redirect_page_url' => $request->role_name == "customer" 
-                    ? url('/customer/account-verification') 
+                'redirect_page_url' => $request->role_name == "customer"
+                    ? url('/customer/account-verification')
                     : url('partner/account-verification'),
                 'message' => $message
             ], 200);
@@ -665,7 +674,7 @@ class AuthController extends Controller
                 'success' => false,
                 'errors' => $validator->errors(),
             ], 200);
-        } 
+        }
         else {
             // if($request->verified==""){
 
