@@ -112,7 +112,7 @@
                         <div  class="align-items-center d-block d-sm-flex justify-content-center text-center" >
 
 
-                            <a href="{{ url('auth/google') }}"
+                            <a href="{{ url('auth/google?role_name=partner') }}"
                                 style="background: #eb5042;
                             padding: 10px;
                             color: white;

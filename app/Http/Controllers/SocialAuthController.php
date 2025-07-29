@@ -31,7 +31,9 @@ class SocialAuthController extends Controller
 
            Session::put('role_name', $request->role_name);
         }else{
-            Session::put('role_name', 'customer');
+            // Session::put('role_name', 'customer');
+            // Due client requirements make sure customer donot register with social login
+            Session::put('role_name', 'partner');
         }
         return Socialite::driver($service_name)->redirect();
     }
