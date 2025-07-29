@@ -3,17 +3,17 @@
     @forelse ($partners as $index => $partner)
         @php
  
-    $locale1 = app()->getLocale(); // or session('locale')
-   
-    switch ($locale1) {
-         case 'de': $locale = 'de-DE';
-         case 'at': $locale = 'de-AT';
-         case 'ch': $locale = 'de-CH';
-         case 'nl': $locale = 'nl-NL';
-         case 'fr': $locale = 'fr-CH';
-         case 'en': $locale = 'en';
-        default:   $locale = 'de-DE';
-    }
+                $locale1 = app()->getLocale(); // or session('locale')
+            
+                switch ($locale1) {
+                    case 'de': $locale = 'de-DE';
+                    case 'at': $locale = 'de-AT';
+                    case 'ch': $locale = 'de-CH';
+                    case 'nl': $locale = 'nl-NL';
+                    case 'fr': $locale = 'fr-CH';
+                    case 'en': $locale = 'en';
+                    default:   $locale = 'de-DE';
+                }
    
 
 
@@ -37,12 +37,13 @@
                 $is_self_service_provider = $partner->is_self_service_provider;
             }
 
-            $partner_distance = '';
-            if (isset($partner['distance'])) {
-                $partner_distance = $partner['distance'];
-            } elseif (isset($partner->distance)) {
-                $partner_distance = $partner->distance;
-            }
+            $partner_distance = null;
+if (!empty($partner['distance'])) {
+    $partner_distance = $partner['distance'];
+} elseif (!empty($partner->distance)) {
+    $partner_distance = $partner->distance;
+}
+
 
             $total_reviews = '';
             if (isset($partner['total_reviews'])) {
