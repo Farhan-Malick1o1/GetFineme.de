@@ -452,13 +452,13 @@
 
                         @php
                             // Check if partner's phone number matches the German mobile number format
-$isGermanMobile =
-    isset($partner->phone_number) &&
-    preg_match('/^\+49(1[5-7]|71)\d{7,9}$/', $partner->phone_number);
-$isLandline =
-    isset($partner->phone_number) &&
-    preg_match(
-        '/^\+49(2[0-9]{1,4}|3[0-9]{1,4}|4[0-9]{1,4}|5[0-9]{1,4}|6[0-9]{1,4}|7[0-9]{1,4}|8[0-9]{1,4}|9[0-9]{1,4})[0-9]{6,8}$/',
+                                $isGermanMobile =
+                                    isset($partner->phone_number) &&
+                                    preg_match('/^\+49(1[5-7]|71)\d{7,9}$/', $partner->phone_number);
+                                $isLandline =
+                                    isset($partner->phone_number) &&
+                                    preg_match(
+                                        '/^\+49(2[0-9]{1,4}|3[0-9]{1,4}|4[0-9]{1,4}|5[0-9]{1,4}|6[0-9]{1,4}|7[0-9]{1,4}|8[0-9]{1,4}|9[0-9]{1,4})[0-9]{6,8}$/',
                                     $partner->phone_number,
                                 );
                         @endphp
@@ -472,15 +472,35 @@ $isLandline =
                         @endif
 
                         <script>
+                            // For Mobile
+                            function openWhatsAppChatForPartnerMobile() {
+                                const phoneNumber = "+" + "{{ $mobileNumber }}";
+                                const message = encodeURIComponent("{{ __('Hello, I come from FineMe and would like to make an appointment...') }}");
+
+                                const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+                                const whatsappUrl = isMobile
+                                    ? `https://wa.me/${phoneNumber.replace('+', '')}?text=${message}`
+                                    : `https://web.whatsapp.com/send/?phone=${phoneNumber}&text=${message}`;
+
+                                // Increase WhatsApp click count
+                                fetch('/increase-whatsapp-count', {
+                                    method: 'POST',
+                                    headers: {
+                                        'Content-Type': 'application/json',
+                                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                                    },
+                                    body: JSON.stringify({
+                                        partner_id: '{{ $partner->user_id }}'
+                                    })
+                                });
+                                window.open(whatsappUrl, "_blank");
+                            }
+                            // For desktop
                             function openWhatsAppChatForPartner() {
 
                                 const phoneNumber ="+"+ "{{ $mobileNumber }}";
                                 const message = "{{__('Hello, I come from FineMe and would like to make an appointment...')}}";
-                                const encodedMessage = encodeURIComponent(message);
-                                       const isMobile = /iPhone|Android|iPad|iPod/i.test(navigator.userAgent);
-                        const whatsappUrl = isMobile ?
-                            `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodedMessage}` :
-                            `https://web.whatsapp.com/send?phone=${phoneNumber}&text=${encodedMessage}`;
+                                const whatsappUrl = "https://web.whatsapp.com/send/?phone=" + phoneNumber + "&text=" + message;
 
                                 fetch('/increase-whatsapp-count', {
                                     method: 'POST',
@@ -515,7 +535,7 @@ $isLandline =
                     <div class="d-flex d-sm-none align-items-center btnAlignment justify-content-center gap-1">
                         @if ($partnerData && $mobileNumber)
                             <!-- Show the WhatsApp button for mobile if partner data exists and whatsappNumber is available -->
-                            <a href="javascript:void(0);" class="whatsapp-inline" onclick="openWhatsAppChatForPartner()">
+                            <a href="javascript:void(0);" class="whatsapp-inline" onclick="openWhatsAppChatForPartnerMobile()">
                                 <img src="{{ asset('frontend/PartnersPage/whats-app-mobile.svg') }}" alt="whatsapp">
                             </a>
                         @endif
@@ -1259,7 +1279,8 @@ $isLandline =
 
                                 <a href="{{ url('salon/' . $partner->slug) }}" class="text-decoration-none">
                                     <img src="{{ $partner->cover_photo ?? $image_path }}" alt="{{ $image }}"
-                                        class="mb-2 card-img">
+                                        class="mb-2 card-img"
+                                        style="">
                                 </a>
 
                                 <div class="p-2">
