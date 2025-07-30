@@ -842,6 +842,7 @@ $combined = $combined->sort(function ($a, $b) {
         // Log::info('registeredPartners method called');
 
 
+
         $partners = Partner::select([
             'users.username', 'users.is_verified_partner','partners.is_premium' ,'partners.user_id', 'partners.cover_photo', 'partners.shop_name', 'partners.slug', 'partners.address', 'partners.latitude', 'partners.longitude', 'partners.google_ratings', 'partners.google_total_user_rate',
             'partners.category_id as main_category_id', 'partner_categories.name as main_category_name', 'partners.minimum_booking_price', 'partners.service_types as service_for',
@@ -869,17 +870,21 @@ $combined = $combined->sort(function ($a, $b) {
                     cos(radians($request->latitude)) * cos(radians(latitude)) * cos(radians(longitude) - radians($request->longitude)) +
                     sin(radians($request->latitude)) * sin(radians(latitude))
                 )) AS distance"));
-                 $query->having('distance', '<=', 3100); // within 3.1 km
+                 $query->having('distance', '<=', 25000); // within 3.1 km
             $query->orderBy('distance');
     })
 
-            ->when($request->category_id, function ($query, $category_id) {
-                // Log::info("Category filter applied", ['category_id' => $category_id]);
-                if ($category_id != "all") {
-                    $query->where('categories.super_category', $category_id);
-                }
+           ->when($request->category_id, function ($query, $category_id) {
+    if ($category_id !== "all") {
+        $ids = explode(',', $category_id);
 
-            })
+        $query->where(function ($q) use ($ids) {
+            foreach ($ids as $id) {
+                $q->orWhereRaw("FIND_IN_SET(?, partners.category_id)", [$id]);
+            }
+        });
+    }
+})
 
             // Service Name Filter
             ->when($request->service_name, function ($query, $service_name) {
@@ -991,7 +996,7 @@ $combined = $combined->sort(function ($a, $b) {
             'average_ratings'
         ])
             ->when($request->longitude && $request->latitude, function ($query) use ($request) {
-        $query->having('distance', '<=', 3100); // restrict to within 3.1 km
+        $query->having('distance', '<=', 25000); // restrict to within 3.1 km
     })
             ->when($request->category_id, function ($query, $category_id) {
                 if ($category_id != "all") {

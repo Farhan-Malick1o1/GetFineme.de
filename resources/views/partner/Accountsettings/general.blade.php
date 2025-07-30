@@ -18,35 +18,52 @@
           </textarea>
       </div>
       <!-- categories  -->
-      <div class="mb-3 badge-wrapper">
-          <span class="fs-xs fw-medium content-color">
-              Kategorie
-          </span>
-          <!-- Badges section  -->
-          <div class="d-flex overflow-scroll badge-scroll gap-2 my-1">
-              @foreach ($categories as $category)
-                  <span style="font-size:13px" value="{{ $category->id }}" name="category_id"
-                      onclick="selectedCategory(this, '{{ $category->id }}')"
-                      class="progress-field badge rounded-filter {{ $category->id == Auth::user()->partner_info->category_id ? 'active' : '' }}">
-                      {{ $category->name }}
-                  </span>
-              @endforeach
-              <input type="hidden" name="category_id" id="category_id"
-                  value="{{ Auth::user()->partner_info->category_id }}">
 
-          </div>
-      </div>
 
-      <script>
-          function selectedCategory(element, id) {
-              document.querySelectorAll('.rounded-filter').forEach(el => el.classList.remove('active'));
-              element.classList.add('active');
+    <div class="mb-3 badge-wrapper">
+    <span class="fs-xs fw-medium content-color">
+        Kategorie
+    </span>
+    <!-- Badges section -->
+    <div class="d-flex overflow-scroll badge-scroll gap-2 my-1">
+        @php
+            $selectedCategoryIds = explode(',', Auth::user()->partner_info->category_id); // assuming stored as "1,3,5"
+        @endphp
 
-              // Set selected category ID to hidden input
-              document.getElementById('category_id').value = id;
-              console.log(id);
-          }
-      </script>
+        @foreach ($categories as $category)
+            <span style="font-size:13px"
+                  data-id="{{ $category->id }}"
+                  onclick="toggleCategory(this, '{{ $category->id }}')"
+                  class="progress-field badge rounded-filter {{ in_array($category->id, $selectedCategoryIds) ? 'active' : '' }}">
+                {{ $category->name }}
+            </span>
+        @endforeach
+
+        <input type="hidden" name="category_id" id="category_id"
+               value="{{ implode(',', $selectedCategoryIds) }}">
+    </div>
+</div>
+
+<script>
+    function toggleCategory(element, id) {
+        element.classList.toggle('active');
+
+        const hiddenInput = document.getElementById('category_id');
+        let selectedIds = hiddenInput.value ? hiddenInput.value.split(',') : [];
+
+        if (selectedIds.includes(id)) {
+            // Remove if already selected
+            selectedIds = selectedIds.filter(i => i !== id);
+        } else {
+            // Add new selection
+            selectedIds.push(id);
+        }
+
+        hiddenInput.value = selectedIds.join(',');
+        console.log("Selected Categories:", hiddenInput.value);
+    }
+</script>
+
 
       <style>
           .badge.active {

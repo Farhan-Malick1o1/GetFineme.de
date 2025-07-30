@@ -1,0 +1,5 @@
+
+
+Multiple category selction
+FrontSearchController ( registeredPartners function)
+general blade = resources\views\partner\Accountsettings\general.blade.php
