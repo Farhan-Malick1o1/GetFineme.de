@@ -1,3 +1,4 @@
+<?php  $local=\App::getLocale();   ?>
 <!DOCTYPE html>
 <html lang="en">
 <!--begin::Head-->
@@ -795,7 +796,7 @@
 
                                                 @auth
                                               <?php  if(isset($partner)): ?>
-                                                    <a href="{{ url('salon/' .$partner->slug  ?? '') }}" target="_blank"
+                                                    <a href="{{ url(getUpdatedlocale($local).'/salon/' .$partner->slug  ?? '') }}" target="_blank"
                                                         class="inline-flex items-center border border-gray-400 text-gray-800 px-3 py-2 hover:bg-gray-100"
                                                         style="border-radius: 1.47rem; font-weight:500">
                                                         <img src="{{ asset('frontend/PartnersPage/icons/profileEye.svg') }}"
