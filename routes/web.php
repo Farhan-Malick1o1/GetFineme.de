@@ -462,6 +462,8 @@ Route::middleware(['auth', 'verified', 'role:employee'])->namespace('Employee')-
 
 //################# Employee Routes End
 Route::get('/sitemap.xml', '\App\Http\Controllers\SitemapController@index');
+Route::get('/sitemap-for-cities.xml', '\App\Http\Controllers\SitemapControllerCities@index');
+
 Route::get('/local/download-sitemap', '\App\Http\Controllers\SitemapController@download');
 
 ########### Feedback #############
