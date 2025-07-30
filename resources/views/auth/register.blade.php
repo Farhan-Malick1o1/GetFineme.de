@@ -37,14 +37,14 @@
             <div class="row justify-content-center">
                 <div class="col-lg-6 col-xl-6 col-11 p-lg-5 p-xl-6 p-5  login_form ">
                     <div class="">
-                        <h2 class="text-center mb-3">@lang("Registration as a customer!")</h2>
+                        <h2 class="text-center mb-3">@lang("Registration as a Partner!")</h2>
                         <p class="text-center text-small">@lang("Fill up the form and create a new account.")</p>
                     <form id="login-register-form" method="post" action="{{ url('register-submit')}}">
                         @csrf
                             <div class="messages"></div>
                             <div class="form-group">
                                 <label>@lang('Full Name')</label>
-                                <input type="hidden" name="role_name" value="customer">
+                                <input type="hidden" name="role_name" value="partner">
                                 <input id="form_name" type="text" name="name" class="form-control" placeholder="@lang("Enter your full name")"
                                     required="required" data-error="@lang('Full Name') {{ __('is required')}}.">
                                 <div class="help-block with-errors name-error"></div>
@@ -117,7 +117,7 @@
                         {{-- <h6 class="mt-3 text-center">@lang("OR")</h6> --}}
                         <div class="align-items-center d-block d-sm-flex justify-content-center text-center">
 
-                           <a href="{{ url('auth/google') }}" style="background: #eb5042;
+                           <a href="{{ url('auth/google?role_name=partner') }}" style="background: #eb5042;
                             padding: 10px;
                             color: white;
                             text-decoration: none;
@@ -141,10 +141,10 @@
                             </a> --}}
                         </div>
 
-                        <div class="d-flex align-items-center text-center justify-content-center mt-4">
+                        {{-- <div class="d-flex align-items-center text-center justify-content-center mt-4">
                             <span class="text-muted mr-1">@lang('Become a partner?')</span>
                             <a href="{{ url(getUpdatedLocale($locale) . '/partner/register')}}">@lang('Register Now')</a>
-                        </div>
+                        </div> --}}
                         <div class="d-flex align-items-center text-center justify-content-center mt-4">
                             <span class="text-muted mr-1">@lang('Already have an account?')</span>
                             <a href="{{ url('login')}}">@lang('Log In')</a>
