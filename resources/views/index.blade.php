@@ -412,12 +412,12 @@ html {
                         <br>
                         <div class="tag-container">
                             <div class="mt-1 pop">Popular</div>
-                            @php
+                            {{-- @php
                                 // Swap the first and second categories
                                 $temp = $categories[0];
                                 $categories[0] = $categories[5];
                                 $categories[5] = $temp;
-                            @endphp
+                            @endphp --}}
 
                             {{-- @foreach ($categories as $category)
                                 <div class="tag" data-id="{{ $category->id }}" data-name="{{ $category->name }}">
