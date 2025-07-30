@@ -38,11 +38,11 @@
             }
 
             $partner_distance = null;
-if (!empty($partner['distance'])) {
-    $partner_distance = $partner['distance'];
-} elseif (!empty($partner->distance)) {
-    $partner_distance = $partner->distance;
-}
+                if (!empty($partner['distance'])) {
+                    $partner_distance = $partner['distance'];
+                } elseif (!empty($partner->distance)) {
+                    $partner_distance = $partner->distance;
+                }
 
 
             $total_reviews = '';
@@ -217,9 +217,14 @@ if (!empty($partner['distance'])) {
                             @else
                                 <span class="badge bg-success badge-custom">Beliebt</span>
                             @endif
-                            <span class="badge btn-outline-light badgeCus badge-custom text-dark">
+                            @if (!is_null($distance_km) && $distance_km >= 0.1 && $distance_km <= 3.0)
+                                <span class="badge btn-outline-light badgeCus badge-custom text-dark">
                                 In deiner Nähe
                             </span>
+                            @endif
+                            {{-- <span class="badge btn-outline-light badgeCus badge-custom text-dark">
+                                In deiner Nähe
+                            </span> --}}
                         </div>
                         <p class="fw-medium fs-sm text-dark textSeoSize">
                             {{ \Illuminate\Support\Str::limit($partner['shop_name'] ?? 'Shop Name', 22, '..') }}
@@ -300,9 +305,12 @@ if (!empty($partner['distance'])) {
                                 <span class="badge bg-success badge-custom">Beliebt</span>
                             @endif
 
-                            <span class="badge btn-outline-light badgeCus badge-custom text-dark">
-                                In deiner Nähe
-                            </span>
+                            @if (!is_null($distance_km) && $distance_km >= 0.1 && $distance_km <= 3.0)
+                                <span class="badge btn-outline-light badgeCus badge-custom text-dark">
+                                    In deiner Nähe
+                                </span>
+                            @endif
+
                         </div>
                             <p class="text-dark fw-5 fs-sm m-0 textSeoSize">
                                 {{-- {{  $service_name ?? '' }}  --}}

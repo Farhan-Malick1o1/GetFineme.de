@@ -875,16 +875,16 @@ $combined = $combined->sort(function ($a, $b) {
     })
 
            ->when($request->category_id, function ($query, $category_id) {
-    if ($category_id !== "all") {
-        $ids = explode(',', $category_id);
+                if ($category_id !== "all") {
+                    $ids = explode(',', $category_id);
 
-        $query->where(function ($q) use ($ids) {
-            foreach ($ids as $id) {
-                $q->orWhereRaw("FIND_IN_SET(?, partners.category_id)", [$id]);
-            }
-        });
-    }
-})
+                    $query->where(function ($q) use ($ids) {
+                        foreach ($ids as $id) {
+                            $q->orWhereRaw("FIND_IN_SET(?, partners.category_id)", [$id]);
+                        }
+                    });
+                }
+            })
 
             // Service Name Filter
             ->when($request->service_name, function ($query, $service_name) {
