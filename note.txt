@@ -6,3 +6,4 @@ general blade = resources\views\partner\Accountsettings\general.blade.php
 
 
 Register page issue : auth/register.blade.php
+resources\views\user\layout.blade.php
