@@ -189,7 +189,7 @@ class PartnerController extends Controller
     // Fetch parent and subcategories for user
     $parent_categories = Category::where('user_id', $user_id)
         ->where('status', 1)
-        ->whereNotIn('super_category', $excluded_categories)
+        // ->whereNotIn('super_category', $excluded_categories)
         ->select('id', 'super_category')
         ->groupBy('super_category')
         ->get();

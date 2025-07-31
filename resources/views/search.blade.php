@@ -6,7 +6,7 @@
 
  @php
 
-     //dd($getSeoData);
+    //  dd($getSeoData);
      $introduction = '';
      if (isset($getSeoData->introduction) && $getSeoData->introduction != null) {
          $introduction = $getSeoData->introduction;
@@ -44,8 +44,8 @@
      if (isset($getSeoData->meta_description) && $getSeoData->meta_description != null) {
          $meta_description = $getSeoData->meta_description;
      }
-     //dd($getSeoData,$getSeoCityData);
-     // dd($title_h1,$title_h2,$city,$keywords,$meta_description);
+    //  dd($getSeoData,$getSeoCityData);
+    //  dd($title_h1,$title_h2,$city,$keywords,$meta_description);
  @endphp
 
  @section('search_meta_title', $title_h1)

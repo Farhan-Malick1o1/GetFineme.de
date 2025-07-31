@@ -176,11 +176,14 @@ class FrontSearchController extends Controller
         if ($normalized_cat_slug !== null && $normalized_cat_slug !== "all") {
             if ($normalized_cat_slug == "mobiler-friseur" || $normalized_cat_slug == "mobiler friseur" || $normalized_cat_slug == "Mobiler Friseur") {
                 $searchCategory = "Mobiler Friseur";
-            } else {
+
+            } 
+
+            else {
                 $searchCategory = Str::ucfirst($normalized_cat_slug);
             }
-
             $partner_category = PartnerCategory::where('name', $searchCategory)->first();
+            // dd($partner_category , $city);
             if (isset($partner_category) && $city !== null) {
                 $cat_id = $partner_category->id;
                 $getSeoData = SeoCategories::where('category_id', $partner_category->id)->where('city', $city)->first();
