@@ -337,9 +337,10 @@
                                 $images = ['image.png', 'pimage1.png', 'pimage2.png', 'pimage3.png'];
                                 // Pick a random image from the array
                                 $random_image = $images[array_rand($images)];
+$locale = app()->getLocale();
                             @endphp
 
-                            <a href="{{ url('salon-non-partners/' . $nearbyPartner->slug . '/' . $nearbyPartner->city) }}"
+                            <a href="{{ url(getUpdatedLocale($locale) .'/salon-non-partners/' . $nearbyPartner->slug) }}"
                                 class="text-decoration-none">
                                 <!-- If cover_photo exists, use that, otherwise use the random image -->
                                 {{-- <img src="{{ $nearbyPartner->image_url ?? asset('/frontend/PartnersPage/' . $random_image) }}" --}}
