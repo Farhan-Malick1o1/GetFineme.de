@@ -301,6 +301,36 @@ class PartnerController extends Controller
     ));
 }
 
+public function updateUserMainCategory(Request $request)
+{
+   $request->validate([
+    'category_id' => 'required',
+    'updated_category' => 'required|string|max:255',
+    'oldCategory' => 'required|string|max:255',
+]);
+
+try {
+    Category::where('super_category', $request->oldCategory)
+        ->where('user_id', auth()->id())
+        ->update(['super_category' => $request->updated_category]);
+
+    Product::where('p_cat', $request->oldCategory)
+        ->where('user_id', auth()->id())
+        ->update(['p_cat' => $request->updated_category]);
+
+    return response()->json([
+        'status' => true,
+           'message' => 'Kategorie wurde erfolgreich aktualisiert.',
+
+    ]);
+} catch (\Exception $e) {
+    return response()->json([
+        'status' => false,
+        'message' => 'Beim Aktualisieren der Kategorie ist ein Fehler aufgetreten.',
+        'error' => $e->getMessage(),
+    ], 500);
+}
+}
 
     public function storeParentCategory(Request $request)
     {

@@ -353,7 +353,7 @@
                                 <div class="help-block with-errors parent_cat_id-error"></div>
                             </div>
                             <!--end::Col-->
-                            
+
                             <!--begin::Col-->
                             <div class="col-md-6 fv-row">
                                 <label class="required fs-6 fw-bold mb-2">@lang('Sub-Category')</label>
@@ -372,21 +372,21 @@
                             document.addEventListener('DOMContentLoaded', function() {
                                 // Array of subcategories passed from the backend
                                 const subcategories = @json($subcategories);
-                                
+
                                 const categorySelect = document.getElementById('categorySelect');
                                 const subcategorySelect = document.getElementById('subcategorySelect');
-                        
+
                                 categorySelect.addEventListener('change', function() {
                                     const selectedCategory = this.value;
                                     console.log("Selected Category:", selectedCategory); // Log selected category
-                        
+
                                     // Clear previous subcategories
                                     subcategorySelect.innerHTML = '<option value="">@lang('Select a sub-category')...</option>';
-                        
+
                                     // Filter subcategories based on the selected category
                                     const filteredSubcategories = subcategories.filter(sub => sub.super_category === selectedCategory);
                                     console.log("Filtered Subcategories:", filteredSubcategories); // Log matched subcategories
-                        
+
                                     // Append each filtered subcategory to the dropdown
                                     filteredSubcategories.forEach(subcategory => {
                                         const option = document.createElement('option');

@@ -408,7 +408,7 @@
 
         // add new
         function addNew(){
-
+ $('#kk_modal_new_product').[0].reset();
             $('.with-errors').text('')
             $('#kk_modal_new_product_form')[0].reset();
             $('#kk_modal_new_product').modal('show')
@@ -416,6 +416,8 @@
         }
         //edit modal
         function edit(id){
+
+             $('#kk_modal_new_product_form')[0].reset();
             $.ajax({
                 type:"GET",
                 url: "{{ url('admin/payment-gateway/get')}}"+'/'+id,

@@ -30,12 +30,12 @@
                     </span>
                 </form>
             @endforeach
-            <img src="{{ asset('frontend/PartnersPage/icons/plus.svg') }}" alt="add" data-bs-toggle="modal"
+            <img id="iconSubcatgeory" src="{{ asset('frontend/PartnersPage/icons/plus.svg') }}" alt="add" data-bs-toggle="modal"
                 data-bs-target="#myModal" style="cursor: pointer;">
         </div>
     </div>
 
-    <!-- 🟢 Mobile New Filter Section -->
+    <!-- ðŸŸ¢ Mobile New Filter Section -->
     <div class="d-block d-sm-none mt-2" id="mobile-new-filter-section">
         <div class="d-flex overflow-scroll badge-scroll gap-2" id="mobile-sub-categories-new">
             @foreach ($SubCat as $categorySubCats)
@@ -57,13 +57,13 @@
             @endforeach
 
             <!-- Add Button -->
-            <img src="{{ asset('frontend/PartnersPage/icons/sub_plus.svg') }}" alt="add" data-bs-toggle="modal"
+            <img id="iconSubcatgeory2" src="{{ asset('frontend/PartnersPage/icons/sub_plus.svg') }}" alt="add" data-bs-toggle="modal"
                 data-bs-target="#subCategoryModal"
                 style="cursor: pointer; width: 60px; margin-top:15px; margin-bottom:15px; border-radius: 10px;">
         </div>
     </div>
 
-    <!-- 🟡 Mobile Old Filter Section -->
+    <!-- ðŸŸ¡ Mobile Old Filter Section -->
     <div class="d-block d-sm-none mt-2" id="mobile-old-filter-section">
         <div class="d-flex overflow-scroll badge-scroll gap-2" id="mobile-sub-categories-old">
             @foreach ($sub_categories as $index => $cat)
@@ -78,7 +78,7 @@
             @endforeach
 
             <!-- Add Button -->
-            <img src="{{ asset('frontend/PartnersPage/icons/sub_plus.svg') }}" alt="add" data-bs-toggle="modal"
+            <img id="iconSubcatgeory3" src="{{ asset('frontend/PartnersPage/icons/sub_plus.svg') }}" alt="add" data-bs-toggle="modal"
                 data-bs-target="#subCategoryModal"
                 style="cursor: pointer; width: 60px; margin-top:15px; margin-bottom:15px; border-radius: 10px;">
         </div>
@@ -86,9 +86,9 @@
 
     <div class="d-flex flex-column flex-sm-row  align-items-start my-3  border-bottom pb-5">
         <!-- Desktop sub-category sidebar (hidden on mobile) -->
-        <!-- 🟦 Shared Wrapper (1 Column) -->
+        <!-- ðŸŸ¦ Shared Wrapper (1 Column) -->
         <div class="sidebar-scroll-wrapper d-none d-sm-block">
-            <!-- 🟡 Old Filter Section -->
+            <!-- ðŸŸ¡ Old Filter Section -->
             <div id="old-filter-section">
                 <div class="nav flex-column flex-md-column flex-row flex-nowrap sidebar-tabs" id="v-pills-tab-old"
                     role="tablist" aria-orientation="vertical">
@@ -113,12 +113,12 @@
 
 
 
-                    <img src="{{ asset('frontend/PartnersPage/icons/sub_plus.svg') }}" alt="add"
+                    <img id="iconSubcatgeory4"  src="{{ asset('frontend/PartnersPage/icons/sub_plus.svg') }}" alt="add"
                         data-bs-toggle="modal" data-bs-target="#subCategoryModal"
                         style="cursor: pointer; width: 100%; margin-top:15px; margin-bottom:15px; border-radius:10px">
                 </div>
             </div>
-            <!-- 🟢 New Filter Section -->
+            <!-- ðŸŸ¢ New Filter Section -->
             <div id="new-filter-section" style="display: none;">
                 <div class="nav flex-column flex-md-column flex-row flex-nowrap sidebar-tabs" id="v-pills-tab"
                     role="tablist" aria-orientation="vertical">
@@ -138,7 +138,7 @@
                             </div>
                         @endforeach
                     @endforeach
-                    <img src="{{ asset('frontend/PartnersPage/icons/sub_plus.svg') }}" alt="add"
+                    <img id="iconSubcatgeory5" src="{{ asset('frontend/PartnersPage/icons/sub_plus.svg') }}" alt="add"
                         data-bs-toggle="modal" data-bs-target="#subCategoryModal"
                         style="cursor: pointer; width: 100%; margin-top:15px; margin-bottom:15px; border-radius:10px">
                 </div>
@@ -155,7 +155,7 @@
                         <!-- Services will be loaded here dynamically -->
                     </div>
                 </div>
-                <img src="{{ asset('frontend/PartnersPage/icons/ServicesBtn.svg') }}" alt="add"
+                <img id="iconSubcatgeory6" src="{{ asset('frontend/PartnersPage/icons/ServicesBtn.svg') }}" alt="add"
                     data-bs-toggle="modal" data-bs-target="#kk_modal_new_product"
                     style="cursor: pointer; width: 100%; margin-top:15px; margin-bottom:15px; border-radius:15px; margin-top:10px">
 
@@ -260,7 +260,7 @@
     <div class="modal-dialog">
         <div class="modal-content p-3">
             <div class="modal-header">
-                <h5 class="modal-title">Neue Sub-Kategorie hinzufügen</h5>
+                <h5 class="modal-title">Neue Sub-Kategorie hinzufÃ¼gen</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
 
@@ -269,12 +269,10 @@
                     @csrf
 
                     <div class="mb-3">
-                        <label for="superCategory" class="form-label">Super Kategorie wählen</label>
+                        <label for="superCategory" class="form-label">Super Kategorie wÃ¤hlen</label>
                         <select name="super_category" id="superCategory" class="form-select" required>
-                            <option value="">Bitte wählen</option>
-                            @foreach ($parent_categories as $super)
-                                <option value="{{ $super->super_category }}">{{ $super->super_category }}</option>
-                            @endforeach
+                            <option id="superCategoryOption" value="">Bitte wÃ¤hlen</option>
+                          
                         </select>
                     </div>
 
@@ -542,7 +540,7 @@
                             <label class="required fs-6 fw-bold mb-2">@lang('Gender')</label>
                             <select class="form-select form-select-solid" data-control="select2"
                                 data-hide-search="true" data-placeholder="@lang('Select gender')" name="gender_id">
-                                <option value="1" selected>Männlich</option>
+                                <option value="1" selected>MÃ¤nnlich</option>
                                 <option value="2" selected>Weiblich</option>
                                 <option value="3" selected>Andere</option>
                                 <option value="4" selected>Alle</option>
@@ -657,3 +655,13 @@
 </script>
   
  --}}
+
+<script>
+    ['iconSubcatgeory', 'iconSubcatgeory6', 'iconSubcatgeory5','iconSubcatgeory4','iconSubcatgeory3','iconSubcatgeory2'].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+    });
+</script>
+
+
+

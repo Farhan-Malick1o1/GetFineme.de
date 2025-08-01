@@ -296,6 +296,7 @@ Route::get('/facebook/callback', [InstagramController::class, 'handleFacebookCal
     Route::get('/change-email-view', 'PartnerController@changeEmailview')->name('partner.change-email-view');
     Route::post('/verify-email-otp', 'PartnerController@verifyEmailOtp')->name('partner.verify-email-otp');
     //End Change Email Request
+    Route::put('update-user-main-category', 'PartnerController@updateUserMainCategory')->name('partner.update-user-main-category');
 
     Route::get('/publish-shop', 'PartnerController@publishShop');
     Route::get('/plans', 'PartnerController@plans')->name('partner.plans');

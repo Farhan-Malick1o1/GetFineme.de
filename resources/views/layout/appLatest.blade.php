@@ -1125,7 +1125,7 @@
         var Tawk_API = Tawk_API || {},
             Tawk_LoadStart = new Date();
 
-        // Create the Tawk.to script element with the new widget ID
+
         (function() {
             var s1 = document.createElement("script"),
                 s0 = document.getElementsByTagName("script")[0];
@@ -1136,11 +1136,11 @@
             s0.parentNode.insertBefore(s1, s0);
         })();
 
-        // Initialize Tawk_API
+
         window.Tawk_API = window.Tawk_API || {};
         window.Tawk_LoadStart = new Date();
 
-        // Function to show the widget and set attributes
+
         function showTawkWidget() {
             Tawk_API.setAttributes({
                 name: '{{ @Auth::user()->name }}',
@@ -1149,43 +1149,43 @@
                 hash: '{{ @Auth::user()->email }}',
             }, function(error) {});
 
-            Tawk_API.maximize(); // Open the Tawk.to chat widget
+            Tawk_API.maximize();
         }
 
-        // Add click event listener to the button
+
         document.querySelector('.tawk-toggle').addEventListener('click', function() {
             showTawkWidget();
         });
 
-        // Hide the widget on load
+
         var hideWidgetOnLoad = function() {
             if (Tawk_API.hideWidget) {
-                Tawk_API.hideWidget(); // Hide the widget initially
+                Tawk_API.hideWidget();
             }
         };
 
-        // Set the widget's position using xOffset and yOffset
+
         function setPosition(xOffset, yOffset) {
             if (Tawk_API.setPosition) {
                 Tawk_API.setPosition({
-                    xOffset: xOffset, // Horizontal offset
-                    yOffset: yOffset  // Vertical offset
+                    xOffset: xOffset,
+                    yOffset: yOffset
                 });
             }
         }
 
-        // Ensure the widget is hidden initially and check its visibility
+
         var checkWidgetVisibility = function() {
             if (Tawk_API && typeof Tawk_API.hideWidget === 'function') {
                 hideWidgetOnLoad();
             } else {
-                setTimeout(checkWidgetVisibility, 100); // Check again after 100ms
+                setTimeout(checkWidgetVisibility, 100);
             }
         };
 
-        // Call to set the position after widget loads
+
         Tawk_API.onLoad = function() {
-            setPosition(20, 50); // Set widget 20px from right and 50px from bottom
+            setPosition(20, 50);
             console.log("Widget loaded and position set");
         };
 

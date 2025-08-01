@@ -31,12 +31,12 @@
                         <a href="javascript:;" class="text-primary editService" data-id="{{ $item->id }}">
                             <i class="fas fa-edit"></i>
                         </a>
-                        
+
                         </a>
                         <a href="javascript:;" class="text-danger deleteService" data-id="{{ $item->id }}">
                             <i class="fas fa-trash-alt"></i>
                         </a>
-                        
+
                     </span>
 
                     @if (in_array($item->id, $cart_item_ids))
@@ -63,7 +63,7 @@
     <div class="tab-pane fade" id="v-pills-profile" role="tabpanel" aria-labelledby="v-pills-profile-tab">
         <!-- Repeat similar loop for another category if needed -->
     </div>
-    
+
 </div>
 
 <script>
@@ -76,6 +76,7 @@
 });
 
 function edit(id) {
+    $('#kk_modal_new_product_form')[0].reset();
     $.ajax({
         type: "GET",
         url: "{{ url('partner/service/get') }}" + '/' + id,

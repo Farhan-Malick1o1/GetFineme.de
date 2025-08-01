@@ -324,25 +324,26 @@
             <input type="hidden" name="active_tab" value="services">
             <div class="row border-bottom ">
                 <div class="col-12 px-0 mx-0">
-                    @if(!$hasActivePlan)
-                    <div class="alert alert-success d-flex justify-content-between flex-wrap" role="alert">
-                        <div class="d-flex gap-4 flex-wrap align-items-center">
-                            <div class="d-flex gap-2 flex-wrap align-items-center">
-                                <span class="fw-medium fs-md">FineMe</span>
-                                <span class="plus-badge fs-xs fw-medium">PLUS</span>
-                            </div>
+                    @if (!$hasActivePlan)
+                        <div class="alert alert-success d-flex justify-content-between flex-wrap" role="alert">
+                            <div class="d-flex gap-4 flex-wrap align-items-center">
+                                <div class="d-flex gap-2 flex-wrap align-items-center">
+                                    <span class="fw-medium fs-md">FineMe</span>
+                                    <span class="plus-badge fs-xs fw-medium">PLUS</span>
+                                </div>
 
-                            <div>
-                                <span class="text-grey-dark fs-sm fw-medium">
-                                    Du hast nun den Profil maximal ausgefüllt. <br>
-                                    Um noch mehr Reichweite zu bekommen empfehlen wir dir unser FineMe Plus Paket anzusehen
-                                </span>
+                                <div>
+                                    <span class="text-grey-dark fs-sm fw-medium">
+                                        Du hast nun den Profil maximal ausgefüllt. <br>
+                                        Um noch mehr Reichweite zu bekommen empfehlen wir dir unser FineMe Plus Paket
+                                        anzusehen
+                                    </span>
+                                </div>
                             </div>
+                            <a href="{{ url('/partner/plans') }}" class="btn btn-Vorteile m-0">
+                                <span class="fs-sm fw-medium">Vorteile entdecken</span>
+                            </a>
                         </div>
-                        <a href="{{ url('/partner/plans') }}" class="btn btn-Vorteile m-0">
-                            <span class="fs-sm fw-medium">Vorteile entdecken</span>
-                        </a>
-                    </div>
                     @endif
                 </div>
             </div>
@@ -773,22 +774,87 @@
         }
 
         function confirmDelete(id, name) {
+
             Swal.fire({
-                title: `Möchtest du "${name}" löschen?`,
-                icon: 'warning',
+                title: `Was möchten Sie mit "${name}" machen?`,
+                icon: 'question',
+                showDenyButton: true,
                 showCancelButton: true,
+                confirmButtonText: 'Löschen',
+                denyButtonText: 'Bearbeiten',
+                cancelButtonText: 'Abbrechen',
                 confirmButtonColor: '#d33',
-                cancelButtonColor: '#3085d6',
-                confirmButtonText: 'Ja, löschen',
-                cancelButtonText: 'Abbrechen'
+                denyButtonColor: '#3085d6',
             }).then((result) => {
                 if (result.isConfirmed) {
-                    // Submit the form directly
+                    // Delete confirmed
                     document.getElementById(`delete-form-${id}`).submit();
+                } else if (result.isDenied) {
+                    let oldCategory = name;
+                    Swal.fire({
+                        title: `Bearbeiten von "${name}"`,
+                        input: 'text',
+                        inputValue: name,
+                        showCancelButton: true,
+                        confirmButtonText: 'Speichern',
+                        cancelButtonText: 'Abbrechen',
+                        preConfirm: (newName) => {
+                            if (!newName) {
+                                Swal.showValidationMessage('Name darf nicht leer sein');
+                            }
+                            return newName;
+                        }
+                    }).then((editResult) => {
+                        if (editResult.isConfirmed) {
+                            const updated_category = editResult.value;
+                            editMainUserCategory(id, updated_category, oldCategory);
+                        }
+                    });
+                }
+            });
+        }
+
+        function editMainUserCategory(category_id, updated_category, oldCategory) {
+            $.ajax({
+                type: "POST",
+                url: '{{ route('partner.update-user-main-category') }}',
+                data: {
+                    category_id: category_id,
+                    updated_category: updated_category,
+                    oldCategory: oldCategory,
+                    _method: 'PUT',
+                    _token: '{{ csrf_token() }}'
+                },
+                dataType: 'json',
+                success: function(data) {
+                    if (data.status) {
+                        Swal.fire({
+                            title: 'Erfolgreich!',
+                            text: data.message || 'Kategorie wurde erfolgreich aktualisiert.',
+                            icon: 'success',
+                            confirmButtonText: 'OK'
+                        });
+                    } else {
+                        Swal.fire({
+                            title: 'Fehler!',
+                            text: data.message || 'Kategorie konnte nicht aktualisiert werden.',
+                            icon: 'error',
+                            confirmButtonText: 'OK'
+                        });
+                    }
+                },
+                error: function(xhr) {
+                    Swal.fire({
+                        title: 'Serverfehler!',
+                        text: xhr.responseJSON?.message || 'Ein unerwarteter Fehler ist aufgetreten.',
+                        icon: 'error',
+                        confirmButtonText: 'OK'
+                    });
                 }
             });
         }
     </script>
+
     {{-- Add New Services Script --}}
     <script type="text/javascript">
         $(document).ready(function() {
@@ -1148,6 +1214,7 @@
 
         // add new
         function addNew() {
+            $('#kk_modal_new_category_form')[0].reset();
             $('input[name="portfolio_id"]').val('')
             $('.with-errors').text('')
             // $('.image-input').css('background-image', 'url({{ asset('admin/media/blank-image.svg') }})')
@@ -1300,6 +1367,7 @@
         let page = 0;
 
         getAjaxPosts();
+ // Hide the image
 
         async function getAjaxPosts() {
             if (total_page > page) {
@@ -1400,6 +1468,9 @@
         // Subcategory filter from badges
 
         function filterSubcategories(superCategory) {
+   
+
+
             document.querySelectorAll('.rounded-filter').forEach(el => el.classList.remove('active'));
             event.target.classList.add('active');
 
@@ -1412,14 +1483,33 @@
             document.querySelectorAll('#old-filter-section, #mobile-old-filter-section').forEach(el => {
                 el.style.display = 'block';
             });
+            const parentCategories = @json($parent_categories);
 
             if (superCategory === '') {
                 showAllSubcategories();
                 showAllAccordionSubcategories();
+
+
             } else {
+                const select = document.getElementById('superCategory');
+                select.innerHTML = '';
+                const option = document.createElement('option');
+                option.id = 'superCategoryOption';
+                option.text = superCategory || 'Bitte wählen';
+                option.value = superCategory || '';
+                option.selected = true;
+                select.appendChild(option);
                 showSubcategories(superCategory);
                 showAccordionSubcategories(superCategory);
+                        
+    ['iconSubcatgeory4', 'iconSubcatgeory6',].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'block';
+    });
             }
+
+
+
 
             p_cat = superCategory;
             sub_cat = 'all';
@@ -1427,7 +1517,21 @@
             getAjaxPosts();
         }
 
+
         function filterNewSubcategories(categoryName, categoryId, clickedElement) {
+
+            //  const select = document.getElementById('superCategory');
+            //     select.innerHTML = '';
+            //     const option = document.createElement('option');
+            //     option.id = 'superCategoryOption';
+            //     option.text = categoryName || 'Bitte wählen';
+            //     option.value = categoryName || '';
+            //     option.selected = true;
+            //     select.appendChild(option);
+
+            const img = document.querySelector('img[data-bs-target="#subCategoryModal"]');
+            img.style.display = 'none'; // Hide the image
+
             p_cat = categoryName; // ✅ Use name instead of ID
             sub_cat = 'all';
             page = 0;
@@ -1501,6 +1605,7 @@
                 item.closest('.accordion-item').style.display = 'block';
             });
         }
+
         function showSubcategories(superCategory) {
             document.querySelectorAll('.subcategory-item').forEach(item => {
                 item.style.display = 'none';
