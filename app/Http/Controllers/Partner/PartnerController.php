@@ -303,6 +303,7 @@ class PartnerController extends Controller
 
 public function updateUserMainCategory(Request $request)
 {
+    return dd($request->all());
    $request->validate([
     'category_id' => 'required',
     'updated_category' => 'required|string|max:255',
@@ -317,6 +318,41 @@ try {
     Product::where('p_cat', $request->oldCategory)
         ->where('user_id', auth()->id())
         ->update(['p_cat' => $request->updated_category]);
+
+    return response()->json([
+        'status' => true,
+           'message' => 'Kategorie wurde erfolgreich aktualisiert.',
+
+    ]);
+} catch (\Exception $e) {
+    return response()->json([
+        'status' => false,
+        'message' => 'Beim Aktualisieren der Kategorie ist ein Fehler aufgetreten.',
+        'error' => $e->getMessage(),
+    ], 500);
+}
+}
+
+public function updateUserSubCategory(Request $request)
+{
+
+  
+   $request->validate([
+    'category_id' => 'required',
+    'updated_category' => 'required|string|max:255',
+    'oldCategory' => 'required|string|max:255',
+]);
+
+
+
+try {
+   $cate= Category::where('name', $request->oldCategory)
+        ->where('user_id', auth()->id())->where('id',$request->category_id)
+        ->update(['name' => $request->updated_category]);
+
+    Product::where('sub_cat', $request->oldCategory)
+        ->where('user_id', auth()->id())
+        ->update(['sub_cat' => $request->updated_category]);
 
     return response()->json([
         'status' => true,
@@ -412,10 +448,32 @@ try {
             return back()->with('error', 'Kategorie nicht gefunden.');
         }
 
-        Category::where('super_category', $category->super_category)->delete();
+        Category::where('super_category', $category->super_category)->where('user_id', auth()->id())->delete();
 
         return back()->with('success', 'Kategorie erfolgreich gelöscht.');
     }
+
+   public function deleteSubCategory(Request $request, $id)
+{
+    $category = Category::find($id);
+
+
+    if (!$category) {
+        return back()->with('error', 'Kategorie nicht gefunden.');
+    }
+
+    // Delete products related to this subcategory
+    Product::where('p_cat', $request->super_category)
+        ->where('user_id', auth()->id())
+        ->where('sub_cat', $category->name) // ✅ correct syntax
+        ->delete();
+
+    // Delete the category
+    $category->delete();
+
+    return back()->with('success', 'Kategorie erfolgreich gelöscht.');
+}
+
 
     public function bookingSettingsPage(){
         $categories = \DB::table('partner_categories')->orderBy('name','asc')->where('status',1)->get();

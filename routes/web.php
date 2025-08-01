@@ -297,7 +297,7 @@ Route::get('/facebook/callback', [InstagramController::class, 'handleFacebookCal
     Route::post('/verify-email-otp', 'PartnerController@verifyEmailOtp')->name('partner.verify-email-otp');
     //End Change Email Request
     Route::put('update-user-main-category', 'PartnerController@updateUserMainCategory')->name('partner.update-user-main-category');
-
+Route::put('update-user-sub-category', 'PartnerController@updateUserSubCategory')->name('partner.update-user-sub-category');
     Route::get('/publish-shop', 'PartnerController@publishShop');
     Route::get('/plans', 'PartnerController@plans')->name('partner.plans');
     Route::post('/cancel-active-plan', 'PartnerController@partner_manual_plan_cancellation')->name('partner.cancel_active_plan');
@@ -362,6 +362,7 @@ Route::get('/facebook/callback', [InstagramController::class, 'handleFacebookCal
     Route::post('/parent-category/store', 'PartnerController@storeParentCategory')->name('parent-category.store');
     Route::post('/sub-category/store', 'PartnerController@storeSubCategory')->name('sub-category.store');
     Route::delete('/delete-super-category/{id}', 'PartnerController@deleteSuperCategory')->name('delete-super-category');
+    Route::delete('/delete-sub-category/{id}', 'PartnerController@deleteSubCategory')->name('delete-sub-category');
 
 
     ############## AI Generated Categories and Services #############

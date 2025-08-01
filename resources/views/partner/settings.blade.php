@@ -773,6 +773,46 @@
             document.getElementById(`delete-icon-${id}`).style.display = 'none';
         }
 
+        function confirmDeleteSub(id, name){
+              Swal.fire({
+                title: `Was möchten Sie mit "${name}" machen?`,
+                icon: 'question',
+                showDenyButton: true,
+                showCancelButton: true,
+                confirmButtonText: 'Löschen',
+                denyButtonText: 'Bearbeiten',
+                cancelButtonText: 'Abbrechen',
+                confirmButtonColor: '#d33',
+                denyButtonColor: '#3085d6',
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Delete confirmed
+                    document.getElementById(`delete-form-sub-${id}`).submit();
+                } else if (result.isDenied) {
+                    let oldCategory = name;
+                    Swal.fire({
+                        title: `Bearbeiten von "${name}"`,
+                        input: 'text',
+                        inputValue: name,
+                        showCancelButton: true,
+                        confirmButtonText: 'Speichern',
+                        cancelButtonText: 'Abbrechen',
+                        preConfirm: (newName) => {
+                            if (!newName) {
+                                Swal.showValidationMessage('Name darf nicht leer sein');
+                            }
+                            return newName;
+                        }
+                    }).then((editResult) => {
+                        if (editResult.isConfirmed) {
+                            const updated_category = editResult.value;
+                            editSubUserCategory(id, updated_category, oldCategory);
+                        }
+                    });
+                }
+            });
+        }
+
         function confirmDelete(id, name) {
 
             Swal.fire({
@@ -809,6 +849,45 @@
                             const updated_category = editResult.value;
                             editMainUserCategory(id, updated_category, oldCategory);
                         }
+                    });
+                }
+            });
+        }
+           function editSubUserCategory(category_id, updated_category, oldCategory) {
+            $.ajax({
+                type: "POST",
+                url: '{{ route('partner.update-user-sub-category') }}',
+                data: {
+                    category_id: category_id,
+                    updated_category: updated_category,
+                    oldCategory: oldCategory,
+                    _method: 'PUT',
+                    _token: '{{ csrf_token() }}'
+                },
+                dataType: 'json',
+                success: function(data) {
+                    if (data.status) {
+                        Swal.fire({
+                            title: 'Erfolgreich!',
+                            text: data.message || 'Kategorie wurde erfolgreich aktualisiert.',
+                            icon: 'success',
+                            confirmButtonText: 'OK'
+                        });
+                    } else {
+                        Swal.fire({
+                            title: 'Fehler!',
+                            text: data.message || 'Kategorie konnte nicht aktualisiert werden.',
+                            icon: 'error',
+                            confirmButtonText: 'OK'
+                        });
+                    }
+                },
+                error: function(xhr) {
+                    Swal.fire({
+                        title: 'Serverfehler!',
+                        text: xhr.responseJSON?.message || 'Ein unerwarteter Fehler ist aufgetreten.',
+                        icon: 'error',
+                        confirmButtonText: 'OK'
                     });
                 }
             });

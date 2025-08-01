@@ -97,7 +97,7 @@
                     @endphp
 
                     @forelse ($validSubCategories as $index => $cat)
-                        <button
+                        {{-- <button
                             class="progress-field fw-normal nav-link subcategory-item {{ $index === 0 ? 'active' : '' }} fs-sm"
                             id="v-pills-{{ $cat->id }}-tab" data-toggle="pill"
                             data-target="#v-pills-{{ $cat->id }}" type="button" role="tab"
@@ -106,7 +106,29 @@
                             data-parent-super-category="{{ $cat->super_category }}"
                             data-sub-cat-name="{{ $cat->name }}">
                             {{ $cat->name }}
-                        </button>
+                        </button> --}}
+                  <form action="{{ route('delete-sub-category', $cat->id) }}" method="POST"
+                    id="delete-form-sub-{{ $cat->id }}">
+                    @csrf
+                    @method('DELETE')
+                    <span class="badge rounded-filter position-relative progress-field
+                       fw-normal nav-link subcategory-item {{ $index === 0 ? 'active' : '' }} fs-sm"
+                            id="v-pills-{{ $cat->id }}-tab" data-toggle="pill"
+                            data-target="#v-pills-{{ $cat->id }}" type="button" role="tab"
+                            aria-controls="v-pills-{{ $cat->id }}"
+                            aria-selected="{{ $index === 0 ? 'true' : 'false' }}"
+                            data-parent-super-category="{{ $cat->super_category }}"
+                            data-sub-cat-name="{{ $cat->name }}"  onmouseenter="showDeleteIcon({{ $cat->id }})"
+                        onmouseleave="hideDeleteIcon({{ $cat->id }})">
+                        {{ $cat->name }}
+                        <span class="delete-icon"
+                            onclick="confirmDeleteSub('{{ $cat->id }}', '{{ $cat->name  }}')"
+                            id="delete-icon-{{ $cat->id }}">
+                            &times;
+                        </span>
+                    </span>
+                </form>
+
                     @empty
                         <p class="text-center">Unterkategorie</p>
                     @endforelse
