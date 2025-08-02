@@ -337,7 +337,7 @@
                                 $images = ['image.png', 'pimage1.png', 'pimage2.png', 'pimage3.png'];
                                 // Pick a random image from the array
                                 $random_image = $images[array_rand($images)];
-$locale = app()->getLocale();
+                                $locale = app()->getLocale();
                             @endphp
 
                             <a href="{{ url(getUpdatedLocale($locale) .'/salon-non-partners/' . $nearbyPartner->slug) }}"

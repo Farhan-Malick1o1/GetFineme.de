@@ -11,39 +11,6 @@ use Maatwebsite\Excel\Concerns\WithChunkReading;
 use Maatwebsite\Excel\Concerns\ToModel;
 use App\Models\SeoCategories;
 
-// class SeoDataImport implements ToCollection, WithHeadingRow, SkipsEmptyRows, WithChunkReading
-// {
-//     public function collection(Collection $rows)
-//     {
-//          set_time_limit(36000); // Set maximum execution time to 10 hours
-//         ini_set('memory_limit', '1024M'); // Increase memory limit to 1GB
-
-//         foreach ($rows as $row) {
-
-//             $city = $row['city'] ?? null;
-//             $searchVol = $row['search_vol'] ?? null;
-
-//             if ($city && $searchVol) {
-//                 $updated = DB::table('seo_cities_categories')
-//                     ->where('city', $city)
-//                     ->where('url', 'like', 'https://getfineme.com/nl-NL/barbier%')
-//                     ->update(['search_vol' => $searchVol]);
-
-//                 if (!$updated) {
-//                     Log::warning("No match for update — City: {$city}, URL starts with: /nl-NL/barbier");
-//                 }
-//             } else {
-//                 Log::warning("Missing city or search_vol. City: {$city}, SearchVol: {$searchVol}");
-//             }
-//         }
-//     }
-
-
-//     public function chunkSize(): int
-//     {
-//         return 500; // you can try 1000 too if memory allows
-//     }
-// }
 
 class SeoDataImport implements ToModel , WithHeadingRow, SkipsEmptyRows
 {

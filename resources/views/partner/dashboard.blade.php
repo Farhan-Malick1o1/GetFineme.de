@@ -483,6 +483,11 @@
             
             <div class="table-responsive">
                 <table id="dataTable" class="table align-middle table-row-dashed fs-6 gy-5">
+                    <style>
+                        .dtr-title{
+                            display: block !important;
+                        }
+                    </style>
                     <thead>
                         <tr class="text-start text-muted fw-bold fs-7 text-uppercase gs-0">
                             <th>ID</th>
