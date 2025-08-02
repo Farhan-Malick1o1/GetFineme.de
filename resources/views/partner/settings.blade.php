@@ -1070,7 +1070,7 @@
         let sub_cat_id = 0
 
         function edit(id) {
-           $('#kk_modal_new_product_form')[0].reset();
+            $('#kk_modal_new_product_form')[0].reset();
 
             $.ajax({
                 type: "GET",
@@ -1078,22 +1078,24 @@
                 dataType: 'json',
                 success: function(data) {
 
-                    sub_cat_id = data.category_id
-                    $('input[name="product_id"]').val(data.id)
-                    $('input[name="name"]').val(data.name)
-                    $('input[name="price"]').val(data.price)
-                    $('input[name="old_price"]').val(data.old_price)
-                    $('select[name="service_type"]').val(data.service_type).change()
-                    $('select[name="parent_cat_id_add"]').val(data.p_cat)
-                     $('select[name="sub_cat_id_add"]').val(data.sub_cat)
-                    $('select[name="service_for"]').val(data.service_for).change()
-                    $('select[name="duration_minutes"]').val(data.duration_minutes).change()
-                    $('select[name="duration_hours"]').val(data.duration_hours).change()
-                    $('select[name="status"]').val(data.status).change()
-                    $('.employees_select2').val(data.employees).change()
-                    $('textarea[name="details"]').val(data.details)
-                    $('.image-input').css('background-image', 'url(' + data.image + ')')
+                    sub_cat_id = data.category_id;
+
+                    $('input[name="product_id"]').val(data.id);
+                    $('#edit_service_name').val(data.name);
+                    $('input[name="price"]').val(data.price);
+                    $('input[name="old_price"]').val(data.old_price);
+                    $('select[name="service_type"]').val(data.service_type).change();
+                    $('select[name="parent_cat_id_add"]').val(data.p_cat);
+                    $('select[name="sub_cat_id_add"]').val(data.sub_cat);
+                    $('select[name="service_for"]').val(data.service_for).change();
+                    $('select[name="duration_minutes"]').val(data.duration_minutes).change();
+                    $('select[name="duration_hours"]').val(data.duration_hours).change();
+                    $('select[name="status"]').val(data.status).change();
+                    $('.employees_select2').val(data.employees).change();
+                    $('textarea[name="details"]').val(data.details);
+                    $('.image-input').css('background-image', 'url(' + data.image + ')');
                     $("#kk_modal_new_product").modal('show');
+
                 }
             });
         }
@@ -1467,19 +1469,13 @@
                         select2.innerHTML = '';
                         const option2 = document.createElement('option');
                         option2.id = 'add_category_option';
-                         option2.text = `${p_cat || 'Bitte wählen'}`;
+                        option2.text = `${p_cat || 'Bitte wählen'}`;
                         option2.value = `${p_cat || ''}`;
                         option2.selected = true;
                         select2.appendChild(option2);
 
-                        const select3 = document.getElementById('sub_cat_id_add');
-                        select3.innerHTML = '';
-                        const option3 = document.createElement('option');
-                        option3.id = 'add_subcategory_option';
-                        option3.text = `${sub_cat || 'Bitte wählen'}`;
-                        option3.value = `${sub_cat || ''}`;
-                        option3.selected = true;
-                        select3.appendChild(option3);
+
+
 
 
 
@@ -1499,6 +1495,30 @@
                         } else {
                             $('#resultDiv').append(response.data.html);
                         }
+
+                        const select3 = document.getElementById('sub_cat_id_add');
+                        select3.innerHTML = '';
+
+                        // Always add a default option
+                        const defaultOption = document.createElement('option');
+                        defaultOption.id = 'add_subcategory_option';
+                        defaultOption.text = sub_cat === 'all' ? 'Alle Unterkategorien' : (sub_cat || 'Bitte wählen');
+                        defaultOption.value = sub_cat === 'all' ? '' : (sub_cat || '');
+                        defaultOption.selected = true;
+                        select3.appendChild(defaultOption);
+
+                        if (sub_cat === 'all') {
+                            // Loop through all_sub_Categories
+                            response.data.all_sub_Categories.forEach(function(item) {
+                                const option = document.createElement('option');
+                                option.text = item.name;
+                                option.value = item.name;
+                                select3.appendChild(option);
+                            });
+                        }
+
+
+
                     }
                 } catch (error) {
                     console.error(error.response?.data || error);

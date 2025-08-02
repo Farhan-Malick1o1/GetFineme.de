@@ -362,7 +362,7 @@
                             <span class="required">@lang('Service Name')</span>
                         </label>
                         <!--end::Label-->
-                        <input type="text" class="form-control form-control-solid"
+                        <input id="edit_service_name" type="text" class="form-control form-control-solid"
                             placeholder="@lang('Enter Service Name')" name="name" />
                         <div class="help-block with-errors name-error"></div>
                     </div>
@@ -664,6 +664,14 @@
     ['iconSubcatgeory6', 'iconSubcatgeory5','iconSubcatgeory4','iconSubcatgeory3','iconSubcatgeory2'].forEach(function(id) {
         const el = document.getElementById(id);
         if (el) el.style.display = 'none';
+    });
+    document.getElementById('iconSubcatgeory4').addEventListener('click', function() {
+        document.getElementById('subCategoryName').value = '';
+    });
+    document.getElementById('iconSubcatgeory6').addEventListener('click', function() {
+        document.getElementById('edit_service_name').value = '';
+        document.getElementById('kk_modal_new_product_form').reset();
+
     });
 </script>
 
