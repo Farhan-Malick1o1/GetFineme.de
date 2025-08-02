@@ -1615,6 +1615,10 @@
                 showAllSubcategories();
                 showAllAccordionSubcategories();
 
+                ['iconSubcatgeory4', 'iconSubcatgeory6', ].forEach(function(id) {
+                    const el = document.getElementById(id);
+                    if (el) el.style.display = 'none';
+                });
 
             } else {
                 const select1 = document.getElementById('superCategory');
