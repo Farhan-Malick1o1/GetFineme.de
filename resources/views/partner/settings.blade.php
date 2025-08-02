@@ -773,8 +773,8 @@
             document.getElementById(`delete-icon-${id}`).style.display = 'none';
         }
 
-        function confirmDeleteSub(id, name){
-              Swal.fire({
+        function confirmDeleteSub(id, name) {
+            Swal.fire({
                 title: `Was möchten Sie mit "${name}" machen?`,
                 icon: 'question',
                 showDenyButton: true,
@@ -853,7 +853,8 @@
                 }
             });
         }
-           function editSubUserCategory(category_id, updated_category, oldCategory) {
+
+        function editSubUserCategory(category_id, updated_category, oldCategory) {
             $.ajax({
                 type: "POST",
                 url: '{{ route('partner.update-user-sub-category') }}',
@@ -1069,18 +1070,22 @@
         let sub_cat_id = 0
 
         function edit(id) {
+           $('#kk_modal_new_product_form')[0].reset();
+
             $.ajax({
                 type: "GET",
                 url: "{{ url('partner/service/get') }}" + '/' + id,
                 dataType: 'json',
                 success: function(data) {
+
                     sub_cat_id = data.category_id
                     $('input[name="product_id"]').val(data.id)
                     $('input[name="name"]').val(data.name)
                     $('input[name="price"]').val(data.price)
                     $('input[name="old_price"]').val(data.old_price)
                     $('select[name="service_type"]').val(data.service_type).change()
-                    $('select[name="parent_cat_id"]').val(data.parent_cat_id).change()
+                    $('select[name="parent_cat_id_add"]').val(data.p_cat)
+                     $('select[name="sub_cat_id_add"]').val(data.sub_cat)
                     $('select[name="service_for"]').val(data.service_for).change()
                     $('select[name="duration_minutes"]').val(data.duration_minutes).change()
                     $('select[name="duration_hours"]').val(data.duration_hours).change()
@@ -1446,7 +1451,7 @@
         let page = 0;
 
         getAjaxPosts();
- // Hide the image
+        // Hide the image
 
         async function getAjaxPosts() {
             if (total_page > page) {
@@ -1458,6 +1463,28 @@
                     );
 
                     if (response.data) {
+                        const select2 = document.getElementById('parent_cat_id_add');
+                        select2.innerHTML = '';
+                        const option2 = document.createElement('option');
+                        option2.id = 'add_category_option';
+                         option2.text = `${p_cat || 'Bitte wählen'}`;
+                        option2.value = `${p_cat || ''}`;
+                        option2.selected = true;
+                        select2.appendChild(option2);
+
+                        const select3 = document.getElementById('sub_cat_id_add');
+                        select3.innerHTML = '';
+                        const option3 = document.createElement('option');
+                        option3.id = 'add_subcategory_option';
+                        option3.text = `${sub_cat || 'Bitte wählen'}`;
+                        option3.value = `${sub_cat || ''}`;
+                        option3.selected = true;
+                        select3.appendChild(option3);
+
+
+
+
+
                         $('.totalItem').text(response.data.total);
                         total_page = response.data.total_page;
                         $('.loading').hide();
@@ -1547,7 +1574,7 @@
         // Subcategory filter from badges
 
         function filterSubcategories(superCategory) {
-   
+
 
 
             document.querySelectorAll('.rounded-filter').forEach(el => el.classList.remove('active'));
@@ -1570,21 +1597,27 @@
 
 
             } else {
-                const select = document.getElementById('superCategory');
-                select.innerHTML = '';
-                const option = document.createElement('option');
-                option.id = 'superCategoryOption';
-                option.text = superCategory || 'Bitte wählen';
-                option.value = superCategory || '';
-                option.selected = true;
-                select.appendChild(option);
+                const select1 = document.getElementById('superCategory');
+                select1.innerHTML = '';
+                const option1 = document.createElement('option');
+                option1.id = 'superCategoryOption';
+                option1.text = superCategory || 'Bitte wählen';
+                option1.value = superCategory || '';
+                option1.selected = true;
+                select1.appendChild(option1);
+
+
+
                 showSubcategories(superCategory);
                 showAccordionSubcategories(superCategory);
-                        
-    ['iconSubcatgeory4', 'iconSubcatgeory6',].forEach(function(id) {
-        const el = document.getElementById(id);
-        if (el) el.style.display = 'block';
-    });
+
+
+
+
+                ['iconSubcatgeory4', 'iconSubcatgeory6', ].forEach(function(id) {
+                    const el = document.getElementById(id);
+                    if (el) el.style.display = 'block';
+                });
             }
 
 

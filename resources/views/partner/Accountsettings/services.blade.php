@@ -294,7 +294,7 @@
                         <label for="superCategory" class="form-label">Super Kategorie wÃ¤hlen</label>
                         <select name="super_category" id="superCategory" class="form-select" required>
                             <option id="superCategoryOption" value="">Bitte wÃ¤hlen</option>
-                          
+
                         </select>
                     </div>
 
@@ -374,17 +374,10 @@
                         <!--begin::Col-->
                         <div class="col-md-6 fv-row">
                             <label class="required fs-6 fw-bold mb-2">@lang('Category')</label>
-                            <select class="form-select form-select-solid" data-placeholder="@lang('Select a category')"
+                            <select id="parent_cat_id_add" class="form-select form-select-solid" data-placeholder="@lang('Select a category')"
                                 name="parent_cat_id">
-                                <option value="">@lang('Select a category')...</option>
-                                @foreach ($Cat as $category)
-                                    <option value="{{ $category->category_name }}">{{ $category->category_name }}
-                                    </option>
-                                @endforeach
-                                @foreach ($categoriesForService as $category)
-                                    <option value="{{ $category->super_category }}">{{ $category->super_category }}
-                                    </option>
-                                @endforeach
+                                <option id="add_category_option" value="">@lang('Select a category')...</option>
+
                             </select>
                             <div class="help-block with-errors parent_cat_id-error"></div>
                         </div>
@@ -392,20 +385,9 @@
                         <!--begin::Col-->
                         <div class="col-md-6 fv-row">
                             <label class="required fs-6 fw-bold mb-2">@lang('Sub-Category')</label>
-                            <select class="form-select form-select-solid" data-placeholder="@lang('Select a category')"
+                            <select id="sub_cat_id_add" class="form-select form-select-solid" data-placeholder="@lang('Select a category')"
                                 name="category_id">
-                                <option value="">@lang('Select a category')...</option>
-                                @foreach ($SubCat as $categorySubCats)
-                                    @foreach ($categorySubCats as $sub_cat)
-                                        <option value="{{ $sub_cat->sub_category }}">{{ $sub_cat->sub_category }}
-                                        </option>
-                                    @endforeach
-                                @endforeach
-                                @foreach ($sub_categories as $category)
-                                    @if ($category->name !== 'zero' && $category->name !== 'null')
-                                        <option value="{{ $category->name }}">{{ $category->name }}</option>
-                                    @endif
-                                @endforeach
+                                <option id="add_subcategory_option" value="">@lang('Select a category')...</option>
 
                             </select>
                             <div class="help-block with-errors category_id-error"></div>
@@ -594,7 +576,7 @@
     </div>
     <!--end::Modal dialog-->
 </div>
-{{-- 
+{{--
 <input type="hidden" id="selectedCategory" value="">
 <input type="hidden" id="selectedSubCategory" value="">
 
@@ -604,61 +586,61 @@
       el.addEventListener('click', function(e) {
         // Try to get category name from data attribute or innerText
         let category = this.getAttribute('data-name') || this.textContent.trim();
-        
+
         // Update hidden input with category
         document.getElementById('selectedCategory').value = category;
-        
+
         // Reset subcategory selection on category change
         document.getElementById('selectedSubCategory').value = '';
-        
+
         console.log('Selected Category:', category);
       });
     });
-  
+
     // Subcategory buttons click (both mobile and desktop selectors)
     document.querySelectorAll('.new-subcategory-item, .subcategory-item, .progress-field.nav-link').forEach(el => {
       el.addEventListener('click', function(e) {
         // Get subcategory name from data attribute or text
         let subCategory = this.getAttribute('data-sub-cat-name') || this.getAttribute('data-subcategory') || this.textContent.trim();
-        
+
         // Also get parent category of this subcategory (optional, helps sync)
         let parentCat = this.getAttribute('data-parent-super-category') || '';
-  
+
         // Store selected subcategory
         document.getElementById('selectedSubCategory').value = subCategory;
-  
+
         // Optionally update selected category as well (if you want sync)
         if(parentCat){
           document.getElementById('selectedCategory').value = parentCat;
         }
-        
+
         console.log('Selected SubCategory:', subCategory);
       });
     });
-  
+
     // Function to open modal and set selects values
     function openModalAndSetSelected() {
       // Get stored values from hidden inputs
       const selectedCat = document.getElementById('selectedCategory').value;
       const selectedSubCat = document.getElementById('selectedSubCategory').value;
-  
+
       // Modal selects - adjust selectors as per your modal HTML structure
       const modalCategorySelect = document.querySelector('select[name="parent_cat_id"]');
       const modalSubCategorySelect = document.querySelector('select[name="category_id"]');
-  
+
       if(modalCategorySelect && selectedCat){
         modalCategorySelect.value = selectedCat;
       } else if(modalCategorySelect) {
         modalCategorySelect.value = "";
       }
-  
+
       if(modalSubCategorySelect && selectedSubCat){
         modalSubCategorySelect.value = selectedSubCat;
       } else if(modalSubCategorySelect) {
         modalSubCategorySelect.value = "";
       }
     }
-  
+
     // Attach openModalAndSetSelected to modal show event using Bootstrap 5 example
     const myModal = document.getElementById('myModal');
     if(myModal){
@@ -666,7 +648,7 @@
         openModalAndSetSelected();
       });
     }
-  
+
     // Same for subCategoryModal if needed
     const subCategoryModal = document.getElementById('subCategoryModal');
     if(subCategoryModal){
@@ -675,11 +657,11 @@
       });
     }
 </script>
-  
+
  --}}
 
 <script>
-    ['iconSubcatgeory', 'iconSubcatgeory6', 'iconSubcatgeory5','iconSubcatgeory4','iconSubcatgeory3','iconSubcatgeory2'].forEach(function(id) {
+    ['iconSubcatgeory6', 'iconSubcatgeory5','iconSubcatgeory4','iconSubcatgeory3','iconSubcatgeory2'].forEach(function(id) {
         const el = document.getElementById(id);
         if (el) el.style.display = 'none';
     });
