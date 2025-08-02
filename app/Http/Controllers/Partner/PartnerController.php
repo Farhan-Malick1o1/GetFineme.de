@@ -303,7 +303,7 @@ class PartnerController extends Controller
 
 public function updateUserMainCategory(Request $request)
 {
-    return dd($request->all());
+
    $request->validate([
     'category_id' => 'required',
     'updated_category' => 'required|string|max:255',
@@ -336,7 +336,7 @@ try {
 public function updateUserSubCategory(Request $request)
 {
 
-  
+
    $request->validate([
     'category_id' => 'required',
     'updated_category' => 'required|string|max:255',
