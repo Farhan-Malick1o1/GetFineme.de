@@ -1517,6 +1517,15 @@
                             });
                         }
 
+                        if (sub_cat !== 'all') {
+                            ['iconSubcatgeory6', ].forEach(function(id) {
+                                const el = document.getElementById(id);
+                                if (el) el.style.display = 'block';
+                            });
+
+                        }
+
+
 
 
                     }
