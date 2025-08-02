@@ -292,10 +292,13 @@ class PartnerController extends Controller
     ->exists();
     $images = PortfolioImage::where('user_id', auth()->id())->latest()->get();
 
+    $SubCatAll = NewSubCategory::with('category')->get();
+
+
     // Return the settings page view
     return view('partner.settings', compact(
         'partner', 'hasActivePlan','images',
-        'Cat','SubCat','complete_profile',
+        'Cat','SubCat','complete_profile','SubCatAll',
         'user', 'completion', 'categoriesForService', 'categories', 'employees', 'plans',
         'parent_categories', 'sub_categories', 'data', 'schedule', 'portfolio_data', 'new_image_order'
     ));

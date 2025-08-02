@@ -30,8 +30,8 @@
                     </span>
                 </form>
             @endforeach
-            <img id="iconSubcatgeory" src="{{ asset('frontend/PartnersPage/icons/plus.svg') }}" alt="add" data-bs-toggle="modal"
-                data-bs-target="#myModal" style="cursor: pointer;">
+            <img id="iconSubcatgeory" src="{{ asset('frontend/PartnersPage/icons/plus.svg') }}" alt="add"
+                data-bs-toggle="modal" data-bs-target="#myModal" style="cursor: pointer;">
         </div>
     </div>
 
@@ -57,8 +57,8 @@
             @endforeach
 
             <!-- Add Button -->
-            <img id="iconSubcatgeory2" src="{{ asset('frontend/PartnersPage/icons/sub_plus.svg') }}" alt="add" data-bs-toggle="modal"
-                data-bs-target="#subCategoryModal"
+            <img id="iconSubcatgeory2" src="{{ asset('frontend/PartnersPage/icons/sub_plus.svg') }}" alt="add"
+                data-bs-toggle="modal" data-bs-target="#subCategoryModal"
                 style="cursor: pointer; width: 60px; margin-top:15px; margin-bottom:15px; border-radius: 10px;">
         </div>
     </div>
@@ -78,8 +78,8 @@
             @endforeach
 
             <!-- Add Button -->
-            <img id="iconSubcatgeory3" src="{{ asset('frontend/PartnersPage/icons/sub_plus.svg') }}" alt="add" data-bs-toggle="modal"
-                data-bs-target="#subCategoryModal"
+            <img id="iconSubcatgeory3" src="{{ asset('frontend/PartnersPage/icons/sub_plus.svg') }}" alt="add"
+                data-bs-toggle="modal" data-bs-target="#subCategoryModal"
                 style="cursor: pointer; width: 60px; margin-top:15px; margin-bottom:15px; border-radius: 10px;">
         </div>
     </div>
@@ -107,36 +107,53 @@
                             data-sub-cat-name="{{ $cat->name }}">
                             {{ $cat->name }}
                         </button> --}}
-                  <form action="{{ route('delete-sub-category', $cat->id) }}" method="POST"
-                    id="delete-form-sub-{{ $cat->id }}">
-                    @csrf
-                    @method('DELETE')
-                    <span class="badge rounded-filter position-relative progress-field
+                        <form action="{{ route('delete-sub-category', $cat->id) }}" method="POST"
+                            id="delete-form-sub-{{ $cat->id }}">
+                            @csrf
+                            @method('DELETE')
+                            <span
+                                class="badge rounded-filter position-relative progress-field
                        fw-normal nav-link subcategory-item {{ $index === 0 ? 'active' : '' }} fs-sm"
-                            id="v-pills-{{ $cat->id }}-tab" data-toggle="pill"
-                            data-target="#v-pills-{{ $cat->id }}" type="button" role="tab"
-                            aria-controls="v-pills-{{ $cat->id }}"
-                            aria-selected="{{ $index === 0 ? 'true' : 'false' }}"
-                            data-parent-super-category="{{ $cat->super_category }}"
-                            data-sub-cat-name="{{ $cat->name }}"  onmouseenter="showDeleteIcon({{ $cat->id }})"
-                        onmouseleave="hideDeleteIcon({{ $cat->id }})">
-                        {{ $cat->name }}
-                        <span class="delete-icon"
-                            onclick="confirmDeleteSub('{{ $cat->id }}', '{{ $cat->name  }}')"
-                            id="delete-icon-{{ $cat->id }}">
-                            &times;
-                        </span>
-                    </span>
-                </form>
+                                id="v-pills-{{ $cat->id }}-tab" data-toggle="pill"
+                                data-target="#v-pills-{{ $cat->id }}" type="button" role="tab"
+                                aria-controls="v-pills-{{ $cat->id }}"
+                                aria-selected="{{ $index === 0 ? 'true' : 'false' }}"
+                                data-parent-super-category="{{ $cat->super_category }}"
+                                data-sub-cat-name="{{ $cat->name }}"
+                                onmouseenter="showDeleteIcon({{ $cat->id }})"
+                                onmouseleave="hideDeleteIcon({{ $cat->id }})">
+                                {{ $cat->name }}
+                                <span class="delete-icon"
+                                    onclick="confirmDeleteSub('{{ $cat->id }}', '{{ $cat->name }}')"
+                                    id="delete-icon-{{ $cat->id }}">
+                                    &times;
+                                </span>
+                            </span>
+                        </form>
 
                     @empty
                         <p class="text-center">Unterkategorie</p>
                     @endforelse
 
+                        @foreach ($SubCatAll as $index => $sub_cat)
+                            <div  class="subcategory-group1 subMainCatgeory2" data-category-id="{{ $sub_cat->new_category_id }}"
+                                style="display: block;">
+                                <button class="progress-field fw-normal nav-link new-subcategory-item fs-sm"
+                                    data-sub-cat-id="{{ $sub_cat->id }}" id="v-pills-{{ $sub_cat->id }}-tab"
+                                    data-toggle="pill" data-target="#v-pills-{{ $sub_cat->id }}" type="button"
+                                    role="tab" aria-controls="v-pills-{{ $sub_cat->id }}"
+                                    aria-selected="{{ $index === 0 ? 'true' : 'false' }}"
+                                    data-parent-super-category="{{ $sub_cat->category->category_name }}"
+                                    data-sub-cat-name="{{ $sub_cat->sub_category }}">
+                                    {{ $sub_cat->sub_category }}
+                                </button>
+                            </div>
+
+                    @endforeach
 
 
-                    <img id="iconSubcatgeory4"  src="{{ asset('frontend/PartnersPage/icons/sub_plus.svg') }}" alt="add"
-                        data-bs-toggle="modal" data-bs-target="#subCategoryModal"
+                    <img id="iconSubcatgeory4" src="{{ asset('frontend/PartnersPage/icons/sub_plus.svg') }}"
+                        alt="add" data-bs-toggle="modal" data-bs-target="#subCategoryModal"
                         style="cursor: pointer; width: 100%; margin-top:15px; margin-bottom:15px; border-radius:10px">
                 </div>
             </div>
@@ -160,8 +177,8 @@
                             </div>
                         @endforeach
                     @endforeach
-                    <img id="iconSubcatgeory5" src="{{ asset('frontend/PartnersPage/icons/sub_plus.svg') }}" alt="add"
-                        data-bs-toggle="modal" data-bs-target="#subCategoryModal"
+                    <img id="iconSubcatgeory5" src="{{ asset('frontend/PartnersPage/icons/sub_plus.svg') }}"
+                        alt="add" data-bs-toggle="modal" data-bs-target="#subCategoryModal"
                         style="cursor: pointer; width: 100%; margin-top:15px; margin-bottom:15px; border-radius:10px">
                 </div>
             </div>
@@ -177,8 +194,8 @@
                         <!-- Services will be loaded here dynamically -->
                     </div>
                 </div>
-                <img id="iconSubcatgeory6" src="{{ asset('frontend/PartnersPage/icons/ServicesBtn.svg') }}" alt="add"
-                    data-bs-toggle="modal" data-bs-target="#kk_modal_new_product"
+                <img id="iconSubcatgeory6" src="{{ asset('frontend/PartnersPage/icons/ServicesBtn.svg') }}"
+                    alt="add" data-bs-toggle="modal" data-bs-target="#kk_modal_new_product"
                     style="cursor: pointer; width: 100%; margin-top:15px; margin-bottom:15px; border-radius:15px; margin-top:10px">
 
                 <div class="loadMoreText row justify-content-center" style="display: none">
@@ -374,8 +391,8 @@
                         <!--begin::Col-->
                         <div class="col-md-6 fv-row">
                             <label class="required fs-6 fw-bold mb-2">@lang('Category')</label>
-                            <select id="parent_cat_id_add" class="form-select form-select-solid" data-placeholder="@lang('Select a category')"
-                                name="parent_cat_id">
+                            <select id="parent_cat_id_add" class="form-select form-select-solid"
+                                data-placeholder="@lang('Select a category')" name="parent_cat_id">
                                 <option id="add_category_option" value="">@lang('Select a category')...</option>
 
                             </select>
@@ -385,8 +402,8 @@
                         <!--begin::Col-->
                         <div class="col-md-6 fv-row">
                             <label class="required fs-6 fw-bold mb-2">@lang('Sub-Category')</label>
-                            <select id="sub_cat_id_add" class="form-select form-select-solid" data-placeholder="@lang('Select a category')"
-                                name="category_id">
+                            <select id="sub_cat_id_add" class="form-select form-select-solid"
+                                data-placeholder="@lang('Select a category')" name="category_id">
                                 <option id="add_subcategory_option" value="">@lang('Select a category')...</option>
 
                             </select>
@@ -661,10 +678,11 @@
  --}}
 
 <script>
-    ['iconSubcatgeory6', 'iconSubcatgeory5','iconSubcatgeory4','iconSubcatgeory3','iconSubcatgeory2'].forEach(function(id) {
-        const el = document.getElementById(id);
-        if (el) el.style.display = 'none';
-    });
+    ['iconSubcatgeory6', 'iconSubcatgeory5', 'iconSubcatgeory4', 'iconSubcatgeory3', 'iconSubcatgeory2'].forEach(
+        function(id) {
+            const el = document.getElementById(id);
+            if (el) el.style.display = 'none';
+        });
     document.getElementById('iconSubcatgeory4').addEventListener('click', function() {
         document.getElementById('subCategoryName').value = '';
     });
@@ -674,6 +692,3 @@
 
     });
 </script>
-
-
-

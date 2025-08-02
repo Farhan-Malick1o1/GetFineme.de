@@ -601,6 +601,8 @@ class FrontendController extends Controller
         })
         ->paginate($request->per_page);
 
+
+
         // Log fetched items in JSON format
         // Log::info('Fetched Items: ' . json_encode($items->toArray(), JSON_PRETTY_PRINT));
 
@@ -638,11 +640,14 @@ class FrontendController extends Controller
         // Return the response with HTML and pagination details
        $all_sub_Categories = Category::where('user_id', $request->user_id)
        ->where('super_category', '=',$request->p_cat)->where('status', 1)->get();
+
+
         return response([
             'html' => $view,
             'total' => $items->total(),
             'total_page' => $items->lastPage(),
-            'all_sub_Categories' => $all_sub_Categories
+            'all_sub_Categories' => $all_sub_Categories,
+
         ]);
     }
 

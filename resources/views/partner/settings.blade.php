@@ -1623,6 +1623,12 @@
             if (superCategory === '') {
                 showAllSubcategories();
                 showAllAccordionSubcategories();
+                let elements = document.getElementsByClassName('subMainCatgeory2');
+                for (let i = 0; i < elements.length; i++) {
+                    elements[i].style.display = 'block';
+                }
+
+
 
                 ['iconSubcatgeory4', 'iconSubcatgeory6', ].forEach(function(id) {
                     const el = document.getElementById(id);
@@ -1630,6 +1636,10 @@
                 });
 
             } else {
+                let elements = document.getElementsByClassName('subMainCatgeory2');
+                for (let i = 0; i < elements.length; i++) {
+                    elements[i].style.display = 'none';
+                };
                 const select1 = document.getElementById('superCategory');
                 select1.innerHTML = '';
                 const option1 = document.createElement('option');
@@ -1674,6 +1684,7 @@
             //     option.selected = true;
             //     select.appendChild(option);
 
+
             const img = document.querySelector('img[data-bs-target="#subCategoryModal"]');
             img.style.display = 'none'; // Hide the image
 
@@ -1697,7 +1708,7 @@
             });
 
             // Hide all new subcategories first
-            document.querySelectorAll('.subcategory-group, .mobile-subcategory-group').forEach(el => {
+            document.querySelectorAll('.subcategory-group,.subMainCatgeory2,.mobile-subcategory-group').forEach(el => {
                 el.style.display = 'none';
             });
 
