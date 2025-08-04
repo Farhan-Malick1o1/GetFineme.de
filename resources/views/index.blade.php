@@ -293,7 +293,7 @@ html {
                 </h2>
 
                 <h3 class="bannerText2">
-                    {{ __('Im Salon oder bequem bei dir zu Hause.') }}
+                    {{ __('In the salon or comfortably at your home.') }}
                     <br>
                     <form method="post" id="searchForm" action="#" autocomplete="off" class="">
                         @csrf
