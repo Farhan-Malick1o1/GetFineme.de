@@ -162,6 +162,7 @@
   "Categories": "Kategorien",
   "Add Service Type": "Dienstleistungstyp hinzufügen",
   "Service Management": "Dienstleistung-Verwaltung",
+  "Service Provider": "Dienstleister",
   "Google Auth Settings": "Google Auth Einstellungen",
   "General Settings": "Allgemeine Einstellungen",
   "Hero Section": "Titelbild Abschnitt",
@@ -314,6 +315,16 @@
   "Customers": "Kunden",
   "Partners": "Partner",
   "partner": "partner",
+  "Partner-FAQs": "Partner-FAQs",
+  "Customer-FAQs": "Kunden-FAQs",
+  "FAQs": "FAQs",
+  "what": "Was",
+  "who": "Wer",
+  "where": "Wo",
+  "when": "Wann",
+  "why": "Warum",
+  "how": "Wie",
+  "What is FineMe?": "Was ist FineMe?",
   "Employees": "Mitarbeiter",
   "Partner Status": "Partnerstatus",
   "Owner": "Eigentümer",
@@ -1607,5 +1618,6 @@
   "For professionals who want more - more reach, more inquiries, more revenue.": "Für Profis, die mehr wollen - mehr Reichweite, mehr Anfragen, mehr Umsatz.",
  "Perfect for newcomers and bargain hunters - start risk-free and receive your first customer inquiries for free.": "Perfekt für Newcomer & Sparfüchse – starte risikofrei und erhalte erste Kundenanfragen kostenlos.",
   "Optimal for expanding studios and beauty chains needing custom solutions and maximum flexibility.": "Optimal für wachsende Studios und Beauty-Ketten, die maßgeschneiderte Lösungen und maximale Flexibilität benötigen."
+
 
 }

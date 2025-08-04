@@ -560,7 +560,7 @@
 
                                 <img src="{{ asset('/frontend/Vector.png') }}" alt="Logo" height='10px'
                                     width='6px' class="me-2">
-                                <span>Dienstleister</span>
+                                <span>{{__('Service Provider')}}</span>
 
                             </div>
 
@@ -593,19 +593,9 @@
                                     <input type="hidden" id="langSelect" value="{{$locale = request()->segment(1)}}">
                                     <!-- Was? -->
                                     <div class="search-section">
-                                        <label for="was">Was?</label>
-                                        {{-- <div class="category-dropdown">
-                                            <input type="text" id="categoryInput" autocomplete="off"
-                                                placeholder="Barbier"
-                                                value="{{ $categoryname ?? $normalized_cat_slug ?? '' }}">
-                                            <ul id="categoryList" class="dropdown-menu">
-                                                @foreach ($categories as $category)
-                                                    <li data-id="{{ $category->id }}" style="font-weight: 300">
-                                                        {{ $category->name }}
-                                                    </li>
-                                                @endforeach
-                                            </ul>
-                                        </div> --}}
+                                        <label for="was">@lang('what?')</label>
+
+
                                         @php
                                             $allowedCategories = ['Barbier', 'Friseure', 'Mobiler Friseur'];
                                         @endphp

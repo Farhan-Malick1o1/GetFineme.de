@@ -1517,7 +1517,7 @@
   "Sustainable solutions": "Solutions durables",
   "Digitize your business for more comfort and sustainability.": "Numérisez votre entreprise pour plus de confort et de durabilité.",
   "Register now": "Inscrivez-vous maintenant",
-  "Plans & Pricing": "Plans et Tarifs", 
+  "Plans & Pricing": "Plans et Tarifs",
   "Price in": "Prix en",
   "Monthly payment": "Paiement mensuel",
   "Yearly payment": "Paiement annuel",
@@ -1560,8 +1560,17 @@
   "Hello, I come from FineMe and would like to make an appointment...": "Bonjour, je viens de FineMe et j’aimerais prendre un rendez-vous...",
   "Its time for a change!": "Il est temps de changer !",
   "Perfect for newcomers and bargain hunters - start risk-free and receive your first customer inquiries for free.": "Parfait pour les débutants et les chasseurs de bonnes affaires - commencez sans risque et recevez vos premières demandes de clients gratuitement.",
-  "For professionals who want more - more reach, more inquiries, more revenue.": "Pour les professionnels qui en veulent plus - plus de visibilité, plus de demandes, plus de chiffre d'affaires."
-  
+  "For professionals who want more - more reach, more inquiries, more revenue.": "Pour les professionnels qui en veulent plus - plus de visibilité, plus de demandes, plus de chiffre d'affaires.",
+  "Service Provider" : "Prestataire de services",
+  "Service Provider not found": "Prestataire de services introuvable",
+  "what": "Quoi",
+  "where": "Où",
+  "when": "Quand",
+  "searching": "Recherche en cours",
+  "searching for": "Recherche de",
+  "Partner-FAQs" : "FAQs des partenaires",
+  "Customer-FAQs" : "FAQs des clients"
+
 
 
 }

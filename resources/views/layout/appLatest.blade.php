@@ -464,10 +464,10 @@
                     <div class="collapse navbar-collapse" id="navbarSupportedContent">
                         <ul class="navbar-nav " style="justify-content: center">
                             <li class="nav-item ">
-                                <a class="nav-link text-dark" href="{{ url('/') }}">Startseite</a>
+                                <a class="nav-link text-dark" href="{{ url('/') }}">{{ __('Home') }}</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-dark" href="{{ url('/faq-contact') }}">Kontakt</a>
+                                <a class="nav-link text-dark" href="{{ url('/faq-contact') }}">{{ __('Contact') }}</a>
                             </li>
 
                             @if (!Auth::check())
