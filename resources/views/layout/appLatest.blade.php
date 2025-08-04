@@ -51,8 +51,8 @@
     <meta name="facebook-domain-verification" content="3tdi1rv4k0wcephcreas260bbbu11e" />
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @if (!Str::contains(request()->getHost(), 'getfineme.com'))
-    <meta name="robots" content="noindex, nofollow">
-@endif
+        <meta name="robots" content="noindex, nofollow">
+    @endif
 
     <!-- Title -->
     <title>@yield('title', getOption('site_name', 'Fineme') . ' - ' . __('Mobiler Beauty Service'))</title>
