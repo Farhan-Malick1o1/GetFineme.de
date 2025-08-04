@@ -75,6 +75,7 @@
                     $whatsappLink = '';
                     $isGermanMobile = '';
                     $isLandline = '';
+
                     if ($partner && !empty($partner->phone_number)) {
                         // Mobile number check (Germany)
 

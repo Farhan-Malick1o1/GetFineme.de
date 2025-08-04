@@ -31,6 +31,8 @@
     $mobileNumber = $partnerData->mobile ?? null;
     $countryCode = $partnerData->country_code ?? 'DE'; // Default to Germany
 
+
+
     // Country code mapping (expand as needed)
     $countryDialCodes = [
         'DE' => '49',
@@ -243,21 +245,21 @@
                 }
 
                 /* .carousel-item.active {
-                                    transition: opacity 1s ease-in-out !important;
-                                } */
+                                        transition: opacity 1s ease-in-out !important;
+                                    } */
                 /* .custom-carousel .carousel-indicators button {
-                            width: 7px;
-                            height: 7px;
-                            border-radius: 50%;
-                            background-color: transparent;
-                            border: 1px solid white;
-                            opacity: 1;
-                            margin: 0 5px;
-                        }
+                                width: 7px;
+                                height: 7px;
+                                border-radius: 50%;
+                                background-color: transparent;
+                                border: 1px solid white;
+                                opacity: 1;
+                                margin: 0 5px;
+                            }
 
-                        .custom-carousel .carousel-indicators .active {
-                            background-color: white;
-                        } */
+                            .custom-carousel .carousel-indicators .active {
+                                background-color: white;
+                            } */
                 .custom-carousel .carousel-indicators {
                     bottom: 10px;
                     /* or adjust spacing from image bottom */
@@ -452,13 +454,13 @@
 
                         @php
                             // Check if partner's phone number matches the German mobile number format
-                                $isGermanMobile =
-                                    isset($partner->phone_number) &&
-                                    preg_match('/^\+49(1[5-7]|71)\d{7,9}$/', $partner->phone_number);
-                                $isLandline =
-                                    isset($partner->phone_number) &&
-                                    preg_match(
-                                        '/^\+49(2[0-9]{1,4}|3[0-9]{1,4}|4[0-9]{1,4}|5[0-9]{1,4}|6[0-9]{1,4}|7[0-9]{1,4}|8[0-9]{1,4}|9[0-9]{1,4})[0-9]{6,8}$/',
+$isGermanMobile =
+    isset($partner->phone_number) &&
+    preg_match('/^\+49(1[5-7]|71)\d{7,9}$/', $partner->phone_number);
+$isLandline =
+    isset($partner->phone_number) &&
+    preg_match(
+        '/^\+49(2[0-9]{1,4}|3[0-9]{1,4}|4[0-9]{1,4}|5[0-9]{1,4}|6[0-9]{1,4}|7[0-9]{1,4}|8[0-9]{1,4}|9[0-9]{1,4})[0-9]{6,8}$/',
                                     $partner->phone_number,
                                 );
                         @endphp
@@ -475,12 +477,13 @@
                             // For Mobile
                             function openWhatsAppChatForPartnerMobile() {
                                 const phoneNumber = "+" + "{{ $mobileNumber }}";
-                                const message = encodeURIComponent("{{ __('Hello, I come from FineMe and would like to make an appointment...') }}");
+                                const message = encodeURIComponent(
+                                    "{{ __('Hello, I come from FineMe and would like to make an appointment...') }}");
 
                                 const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-                                const whatsappUrl = isMobile
-                                    ? "https://api.whatsapp.com/send/?phone=" + phoneNumber + "&text=" + message
-                                    : `https://web.whatsapp.com/send/?phone=${phoneNumber}&text=${message}`;
+                                const whatsappUrl = isMobile ?
+                                    "https://api.whatsapp.com/send/?phone=" + phoneNumber + "&text=" + message :
+                                    `https://web.whatsapp.com/send/?phone=${phoneNumber}&text=${message}`;
 
                                 // Increase WhatsApp click count
                                 fetch('/increase-whatsapp-count', {
@@ -496,16 +499,20 @@
                                 window.open(whatsappUrl, "_blank");
                             }
                             // For desktop
+
+
                             function openWhatsAppChatForPartner() {
 
-                                const phoneNumber ="+"+ "{{ $mobileNumber }}";
-                                const message = "{{__('Hello, I come from FineMe and would like to make an appointment...')}}";
+
+
+                                const phoneNumber = "+" + "{{ $mobileNumber }}";
+                                const message = "{{ __('Hello, I come from FineMe and would like to make an appointment...') }}";
                                 // const whatsappUrl = "https://web.whatsapp.com/send/?phone=" + phoneNumber + "&text=" + message;
 
                                 const isMobile = /iPhone|Android|iPad|iPod/i.test(navigator.userAgent);
-                        const whatsappUrl = isMobile ?
-                            "https://api.whatsapp.com/send/?phone=" + phoneNumber + "&text=" + message :
-                            "https://web.whatsapp.com/send/?phone=" + phoneNumber + "&text=" + message;
+                                const whatsappUrl = isMobile ?
+                                    "https://api.whatsapp.com/send/?phone=" + phoneNumber + "&text=" + message :
+                                    "https://web.whatsapp.com/send/?phone=" + phoneNumber + "&text=" + message;
 
 
                                 fetch('/increase-whatsapp-count', {
@@ -541,7 +548,8 @@
                     <div class="d-flex d-sm-none align-items-center btnAlignment justify-content-center gap-1">
                         @if ($partnerData && $mobileNumber)
                             <!-- Show the WhatsApp button for mobile if partner data exists and whatsappNumber is available -->
-                            <a href="javascript:void(0);" class="whatsapp-inline" onclick="openWhatsAppChatForPartnerMobile()">
+                            <a href="javascript:void(0);" class="whatsapp-inline"
+                                onclick="openWhatsAppChatForPartnerMobile()">
                                 <img src="{{ asset('frontend/PartnersPage/whats-app-mobile.svg') }}" alt="whatsapp">
                             </a>
                         @endif
@@ -1285,8 +1293,7 @@
 
                                 <a href="{{ url('salon/' . $partner->slug) }}" class="text-decoration-none">
                                     <img src="{{ $partner->cover_photo ?? $image_path }}" alt="{{ $image }}"
-                                        class="mb-2 card-img"
-                                        style="">
+                                        class="mb-2 card-img" style="">
                                 </a>
 
                                 <div class="p-2">
@@ -1316,36 +1323,41 @@
             </div>
         </div>
 
-<style>
-    .barber-scroll-wrapper {
-        position: relative;
-    }
-    .barber-scroll-container {
-        overflow-x: auto !important;
-        overflow-y: hidden;
-        white-space: nowrap;
-        scrollbar-color: #bbb #f5f5f5;
-        scrollbar-width: thin;
-        padding-bottom: 8px; /* Space for scrollbar */
-    }
-    /* Always show scrollbar for Webkit browsers (Chrome, Safari, Edge) */
-    .barber-scroll-container::-webkit-scrollbar {
-        height: 8px;
-        background: #f5f5f5;
-        display: block;
-    }
-    .barber-scroll-container::-webkit-scrollbar-thumb {
-        background: #bbb;
-        border-radius: 4px;
-    }
-    /* Optional: Make sure cards don't wrap */
-    .barber-cardsa {
-        display: inline-block;
-        vertical-align: top;
-        min-width: 220px;
-        max-width: 240px;
-    }
-</style>
+        <style>
+            .barber-scroll-wrapper {
+                position: relative;
+            }
+
+            .barber-scroll-container {
+                overflow-x: auto !important;
+                overflow-y: hidden;
+                white-space: nowrap;
+                scrollbar-color: #bbb #f5f5f5;
+                scrollbar-width: thin;
+                padding-bottom: 8px;
+                /* Space for scrollbar */
+            }
+
+            /* Always show scrollbar for Webkit browsers (Chrome, Safari, Edge) */
+            .barber-scroll-container::-webkit-scrollbar {
+                height: 8px;
+                background: #f5f5f5;
+                display: block;
+            }
+
+            .barber-scroll-container::-webkit-scrollbar-thumb {
+                background: #bbb;
+                border-radius: 4px;
+            }
+
+            /* Optional: Make sure cards don't wrap */
+            .barber-cardsa {
+                display: inline-block;
+                vertical-align: top;
+                min-width: 220px;
+                max-width: 240px;
+            }
+        </style>
         {{-- CART BAR ON BOTTOM WHEN SERVICE IS SELECTED  --}}
         {{-- <div
             class="justify-content-center position-fixed bottom-0 book_btn_section w-100 z-index-1 {{ count($cart_items) > 0 && $logged_userid !== null && $productsUserId !== $logged_userid ? 'book_btn_section_show' : '' }}">
@@ -1444,43 +1456,44 @@
 
             });
         </script> --}}
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-    const cartItems = @json($cart_items);
-    const phoneNumber = "+"+"{{ $mobileNumber }}".replace(/\D/g, ''); // make sure the phone number contains only digits
+        <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                const cartItems = @json($cart_items);
+                const phoneNumber = "+" + "{{ $mobileNumber }}".replace(/\D/g,
+                ''); // make sure the phone number contains only digits
 
-    document.querySelectorAll('.whatsapp-btn').forEach(btn => {
-        btn.addEventListener('click', function () {
-            let message = "{{__('Hello, I come from FineMe and would like to book the following services:')}}\n";
+                document.querySelectorAll('.whatsapp-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        let message =
+                            "{{ __('Hello, I come from FineMe and would like to book the following services:') }}\n";
 
-            if (!cartItems || cartItems.length === 0) {
-                message += "{{__('No services selected.')}}";
-            } else {
-                cartItems.forEach(item => {
-                    const itemName = item.name || "{{__('Untitled')}}";
-                    const itemPrice = item.price || 0;
-                    message += `- ${itemName} (${itemPrice}€)\n`;
-                });
-            }
+                        if (!cartItems || cartItems.length === 0) {
+                            message += "{{ __('No services selected.') }}";
+                        } else {
+                            cartItems.forEach(item => {
+                                const itemName = item.name || "{{ __('Untitled') }}";
+                                const itemPrice = item.price || 0;
+                                message += `- ${itemName} (${itemPrice}€)\n`;
+                            });
+                        }
 
-            const encodedMessage = encodeURIComponent(message);
+                        const encodedMessage = encodeURIComponent(message);
 
-            // WhatsApp API URL (to work with both web and desktop apps)
-            // const whatsappUrl = `https://web.whatsapp.com/send/?phone=${phoneNumber}&text=${encodedMessage}&type=phone_number&app_absent=0`;
+                        // WhatsApp API URL (to work with both web and desktop apps)
+                        // const whatsappUrl = `https://web.whatsapp.com/send/?phone=${phoneNumber}&text=${encodedMessage}&type=phone_number&app_absent=0`;
 
 
-             const isMobile = /iPhone|Android|iPad|iPod/i.test(navigator.userAgent);
+                        const isMobile = /iPhone|Android|iPad|iPod/i.test(navigator.userAgent);
                         const whatsappUrl = isMobile ?
                             `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodedMessage}&type=phone_number&app_absent=0` :
                             `https://web.whatsapp.com/send?phone=${phoneNumber}&text=${encodedMessage}&type=phone_number&app_absent=0`;
 
-            // Open in new tab (works on both web and app)
-            window.open(whatsappUrl, "_blank");
-        });
-    });
-});
-
-</script>
+                        // Open in new tab (works on both web and app)
+                        window.open(whatsappUrl, "_blank");
+                    });
+                });
+            });
+        </script>
 
 
     </div>

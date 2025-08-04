@@ -40,6 +40,58 @@ if (!function_exists('getUpdatedLocale')) {
     }
 }
 
+if (!function_exists('detectNumberType')) {
+
+function detectNumberType($raw)
+{
+
+    static $META = [
+        'DE' => ['cc' => '49', 'mobile' => ['1']],
+        'FR' => ['cc' => '33', 'mobile' => ['6','7']],
+        'NL' => ['cc' => '31', 'mobile' => ['6']],
+        'CH' => ['cc' => '41', 'mobile' => ['7']],
+    ];
+
+    if (0 === strpos($raw, '+')) {
+        $digits = substr($raw, 1);
+    } elseif (0 === strpos($raw, '00')) {
+        $digits = substr($raw, 2);
+    } else {
+        $digits = preg_replace('/\D+/', '', $raw);
+    }
+
+    foreach ($META as $iso => $cfg) {
+        if (0 !== strpos($digits, $cfg['cc'])) {
+            continue;
+        }
+        $national = substr($digits, strlen($cfg['cc']));
+        if ($national === '' || !ctype_digit($national)) {
+            return null;
+        }
+        $first = $national[0];
+        if (in_array($first, $cfg['mobile'], true)) {
+            return ['country' => $iso, 'type' => 'mobile'];
+        }
+
+        // Landlines in DE start with 2‑9, not with 1;
+        // FR landlines start with 1‑5; NL start with 1‑5 or 7; CH mostly 2‑5 or 2‑9, etc.
+        if (ctype_digit($first) && $first >= '2' && $first <= '5' ||
+            ($iso === 'NL' && $first === '7') ||
+            ($iso === 'CH' && $first >= '2' && $first <= '6')) {
+            return ['country' => $iso, 'type' => 'landline'];
+        }
+        return ['country' => $iso, 'type' => 'other'];
+    }
+
+    return null;  // unsupported country
+}
+
+}
+
+
+
+
+
 
 function getStatusClass($status){
     if($status == 'pending'){
