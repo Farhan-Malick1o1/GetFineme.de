@@ -561,7 +561,7 @@ $extraSlugRoutes = [
 // Redirects
 foreach ($slugsToRedirect as $slug) {
     Route::get($slug, function () use ($slug) {
-        $shortLocale = substr(config('app.locale', 'de-DE'), 0, 2);
+        $shortLocale = substr(Session::get('locale', config('app.locale', 'de')), 0, 2);
         $locale = mapCountryToLocale($shortLocale);
         return redirect("/{$locale}/{$slug}");
     });
@@ -569,7 +569,8 @@ foreach ($slugsToRedirect as $slug) {
 
 foreach ($extraSlugRoutes as $slug => $controllerMethod) {
     Route::get($slug, function () use ($slug) {
-        $shortLocale = substr(config('app.locale', 'de-DE'), 0, 2);
+
+        $shortLocale = substr(Session::get('locale', config('app.locale', 'de')), 0, 2);
         $locale = mapCountryToLocale($shortLocale);
         return redirect("/{$locale}/{$slug}");
     });
@@ -595,7 +596,7 @@ Route::get('{locale}/', [FrontendController::class, 'index'])
     ->name('home');
 
 Route::get('/', function () {
-    $shortLocale = substr(config('app.locale', 'de'), 0, 2);
+    $shortLocale = substr(Session::get('locale', config('app.locale', 'de')), 0, 2);
     $locale = mapCountryToLocale($shortLocale);
     return redirect("/{$locale}/");
 })->name('home.redirect');

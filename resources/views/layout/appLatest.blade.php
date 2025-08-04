@@ -1,5 +1,7 @@
 @php
     $local = \App::getLocale();
+    $shortLocale = Session::get('locale', config('app.locale', 'de'));
+
     $locale = \App::getLocale();
     $language = App\Models\Language::where('code', $local)->first();
     $language_id = $language ? $language->id : 1; // fallback to 1 or default
@@ -36,7 +38,7 @@
 @endphp
 
 <!DOCTYPE html>
-<html lang="{{ $local }}">
+<html lang="{{ $shortLocale }}">
 
 <head>
 
@@ -488,7 +490,7 @@
                             @if (request()->is(getUpdatedLocale($locale) .'/partner/register'))
                                 <li class="nav-item">
                                     <a class="nav-link text-dark" href="#"
-                                        onclick="redirectToPricing()">Preise</a>
+                                        onclick="redirectToPricing()">@lang('Prices')</a>
                                 </li>
                             @endif
                         </ul>

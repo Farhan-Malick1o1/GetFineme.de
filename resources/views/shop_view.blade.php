@@ -479,7 +479,7 @@
 
                                 const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
                                 const whatsappUrl = isMobile
-                                    ? `https://wa.me/${phoneNumber.replace('+', '')}?text=${message}`
+                                    ? "https://api.whatsapp.com/send/?phone=" + phoneNumber + "&text=" + message
                                     : `https://web.whatsapp.com/send/?phone=${phoneNumber}&text=${message}`;
 
                                 // Increase WhatsApp click count
@@ -500,7 +500,13 @@
 
                                 const phoneNumber ="+"+ "{{ $mobileNumber }}";
                                 const message = "{{__('Hello, I come from FineMe and would like to make an appointment...')}}";
-                                const whatsappUrl = "https://web.whatsapp.com/send/?phone=" + phoneNumber + "&text=" + message;
+                                // const whatsappUrl = "https://web.whatsapp.com/send/?phone=" + phoneNumber + "&text=" + message;
+
+                                const isMobile = /iPhone|Android|iPad|iPod/i.test(navigator.userAgent);
+                        const whatsappUrl = isMobile ?
+                            "https://api.whatsapp.com/send/?phone=" + phoneNumber + "&text=" + message :
+                            "https://web.whatsapp.com/send/?phone=" + phoneNumber + "&text=" + message;
+
 
                                 fetch('/increase-whatsapp-count', {
                                     method: 'POST',
@@ -1106,7 +1112,7 @@
                         $cart_items = json_decode(session()->get('cart_items'));
                         if (is_array($cart_items) && count($cart_items) > 0) {
                             foreach ($cart_items as $cart_item) {
-                                $total_price += $cart_item->price;
+                                $total_price += (float) $cart_item->price;
                             }
                         }
                     }
@@ -1460,7 +1466,13 @@ document.addEventListener("DOMContentLoaded", function () {
             const encodedMessage = encodeURIComponent(message);
 
             // WhatsApp API URL (to work with both web and desktop apps)
-            const whatsappUrl = `https://web.whatsapp.com/send/?phone=${phoneNumber}&text=${encodedMessage}&type=phone_number&app_absent=0`;
+            // const whatsappUrl = `https://web.whatsapp.com/send/?phone=${phoneNumber}&text=${encodedMessage}&type=phone_number&app_absent=0`;
+
+
+             const isMobile = /iPhone|Android|iPad|iPod/i.test(navigator.userAgent);
+                        const whatsappUrl = isMobile ?
+                            `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodedMessage}&type=phone_number&app_absent=0` :
+                            `https://web.whatsapp.com/send?phone=${phoneNumber}&text=${encodedMessage}&type=phone_number&app_absent=0`;
 
             // Open in new tab (works on both web and app)
             window.open(whatsappUrl, "_blank");

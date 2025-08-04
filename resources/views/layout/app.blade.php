@@ -2,7 +2,7 @@
 
      $segments = request()->segments(); // returns an array of URL segments
      $lastSegment = end($segments); // gets the last segment
-
+$shortLocale = Session::get('locale', config('app.locale', 'de'));
     $local = \App::getLocale();
  $locale = \App::getLocale();
     $language = App\Models\Language::where('code', $local)->first();
@@ -35,7 +35,7 @@
 @endphp
 
 <!DOCTYPE html>
-<html lang="{{ $local }}">
+<html lang="{{ $shortLocale }}">
 
 <head>
 

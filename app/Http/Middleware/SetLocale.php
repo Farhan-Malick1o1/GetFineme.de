@@ -17,15 +17,15 @@ class SetLocale
             'nl-NL'  => 'nl_NL.UTF-8',
             'fr-CH'  => 'fr_CH.UTF-8',
         ];
-    
+
         $locale = $request->get('locale', session('locale', 'de'));
-    
+
         app()->setLocale($locale);
-    
+
         // ✅ CORRECT usage
         setlocale(LC_TIME, $supportedLocales[$locale] ?? 'de_DE.UTF-8');
-    
+
         return $next($request);
     }
-    
+
 }

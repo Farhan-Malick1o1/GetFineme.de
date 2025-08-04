@@ -7,7 +7,9 @@ use App\Models\Language;
 //use ReCaptcha\ReCaptcha;
 use App\Models\ThemeManagement;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\View;
+use Illuminate\Support\Facades\Session;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -34,7 +36,9 @@ class AppServiceProvider extends ServiceProvider
             'recaptcha',
             'App\\Validators\\ReCaptcha@validate'
         );*/
-
+        if (Session::has('locale')) {
+        App::setLocale(Session::get('locale'));
+             }
         /*Validator::extend('recaptcha', function ($attribute, $value, $parameters, $validator) {
             $recaptcha = new ReCaptcha(config('services.recaptcha.secret'));
             $response = $recaptcha->verify($value, $_SERVER['REMOTE_ADDR']);
