@@ -348,17 +348,36 @@
 
                         <!--begin::Input group-->
                         @if (isset($partner->user->mobile))
-                            <div class="row mb-6">
-                                <!--begin::Label-->
-                                <label class="col-lg-4 fw-bold text-muted">@lang('Mobile') </label>
-                                <!--end::Label-->
-                                <!--begin::Col-->
-                                <div class="col-lg-8 d-flex align-items-center">
-                                    <span class="fw-bolder fs-6 text-gray-800 me-2">{{ $partner->user->mobile }}</span>
-                                </div>
-                                <!--end::Col-->
-                            </div>
-                        @endif
+    @php
+        $mobile = preg_replace('/[\s\-\(\)]/', '', trim($partner->user->mobile));
+
+        if (\Illuminate\Support\Str::startsWith($mobile, '+')) {
+            $normalizedMobile = $mobile;
+        } else {
+            $prefix = \Illuminate\Support\Str::startsWith($mobile, '0') ? substr($mobile, 1) : $mobile;
+
+            if (preg_match('/^(15|16|17)[0-9]{7,9}$/', $prefix)) {
+                $normalizedMobile = '+49' . $prefix;
+            } elseif (preg_match('/^(6|7|1|5)[0-9]{7,9}$/', $prefix)) {
+                $normalizedMobile = '+43' . $prefix;
+            } elseif (preg_match('/^(6|1)[0-9]{7,8}$/', $prefix)) {
+                $normalizedMobile = '+31' . $prefix;
+            } elseif (preg_match('/^(6|7|1)[0-9]{8}$/', $prefix)) {
+                $normalizedMobile = '+33' . $prefix;
+            } else {
+                $normalizedMobile = $mobile;
+            }
+        }
+    @endphp
+
+    <div class="row mb-6">
+        <label class="col-lg-4 fw-bold text-muted">@lang('Mobile')</label>
+        <div class="col-lg-8 d-flex align-items-center">
+            <span class="fw-bolder fs-6 text-gray-800 me-2">{{ $normalizedMobile }}</span>
+        </div>
+    </div>
+@endif
+
                         <!--end::Input group-->
 
                         <!--begin::Input group-->
