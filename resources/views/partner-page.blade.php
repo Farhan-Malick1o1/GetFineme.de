@@ -509,10 +509,10 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                                 <span class="text-white">{{ __('Play video') }}</span>
                             </a>
                         </div>
-                        <iframe height="315" src="https://www.youtube.com/watch?v=FqJ6l8VIH5o"
-                            class="video_iframe" title="YouTube video player" frameborder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            allowfullscreen></iframe>
+                       <iframe height="315" src="https://www.youtube.com/embed/FqJ6l8VIH5o"
+    class="video_iframe" title="YouTube video player" frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowfullscreen></iframe>
                     </div>
                 </div>
             </div>
