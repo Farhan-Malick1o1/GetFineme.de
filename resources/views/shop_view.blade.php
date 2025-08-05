@@ -243,21 +243,21 @@
                 }
 
                 /* .carousel-item.active {
-                                                transition: opacity 1s ease-in-out !important;
-                                            } */
+                                                        transition: opacity 1s ease-in-out !important;
+                                                    } */
                 /* .custom-carousel .carousel-indicators button {
-                                        width: 7px;
-                                        height: 7px;
-                                        border-radius: 50%;
-                                        background-color: transparent;
-                                        border: 1px solid white;
-                                        opacity: 1;
-                                        margin: 0 5px;
-                                    }
+                                                width: 7px;
+                                                height: 7px;
+                                                border-radius: 50%;
+                                                background-color: transparent;
+                                                border: 1px solid white;
+                                                opacity: 1;
+                                                margin: 0 5px;
+                                            }
 
-                                    .custom-carousel .carousel-indicators .active {
-                                        background-color: white;
-                                    } */
+                                            .custom-carousel .carousel-indicators .active {
+                                                background-color: white;
+                                            } */
                 .custom-carousel .carousel-indicators {
                     bottom: 10px;
                     /* or adjust spacing from image bottom */
@@ -445,32 +445,36 @@
 
                     $whatsappLink = '';
                     $isMobile = false;
-                    $isLandline = false;
                     $mobileNumber = '';
-                    $rawPhone = null;
-
-                    // 1. Get phone number from partner or fallback to user
+                    $cleanPhone = '';
                     $rawPhone = $partner->phone_number ?? ($partner->user->mobile ?? null);
 
                     if (!empty($rawPhone)) {
-                        // Clean number
+                        // Step 1: Clean number (remove spaces, dashes, parentheses)
                         $cleanPhone = preg_replace('/[\s\-()]/', '', $rawPhone);
 
-                        // Normalize
+                        // Step 2: Normalize to international format
                         if (preg_match('/^0\d+$/', $cleanPhone)) {
+                            // Starts with 0 => assume local German, replace with +49
                             $cleanPhone = '+49' . substr($cleanPhone, 1);
-                        } elseif (!Str::startsWith($cleanPhone, '+')) {
-                            $cleanPhone = '+' . $cleanPhone;
-                        }
+                        } elseif (preg_match('/^1\d{6,}$/', $cleanPhone)) {
+                            // Starts with 1 (e.g. 152...), assume it's German mobile without prefix
+        $cleanPhone = '+49' . $cleanPhone;
+    } elseif (!Str::startsWith($cleanPhone, '+')) {
+        // Everything else, just prefix +
+        $cleanPhone = '+' . $cleanPhone;
+    }
 
-                        $mobileNumber = ltrim($cleanPhone, '+');
+    // Step 3: JS-safe number
+    $mobileNumber = ltrim($cleanPhone, '+');
 
-                        $message = __('Hello, I come from FineMe and would like to make an appointment...');
-                        $whatsappLink =
-                            'https://web.whatsapp.com/send/?phone=' . $mobileNumber . '&text=' . urlencode($message);
+    // Step 4: Create WhatsApp link
+    $message = __('Hello, I come from FineMe and would like to make an appointment...');
+    $whatsappLink =
+        "https://web.whatsapp.com/send/?phone={$mobileNumber}&text=" . urlencode($message);
 
-                        // Detect mobile number (Germany)
-                        $isMobile = preg_match('/^\+49(1[5-7]|16|17|71)\d{7,9}$/', $cleanPhone);
+    // Step 5: Match German mobile formats
+    $isMobile = preg_match('/^\+49(1[5-7]|16|17|71)\d{7,9}$/', $cleanPhone);
                     }
                 @endphp
 
@@ -483,7 +487,7 @@
                             </a>
                         @endif
 
-                        @if (!empty($rawPhone))
+                        @if (!empty($cleanPhone))
                             <a href="tel:{{ str_replace('+', '', $cleanPhone) }}"
                                 onclick="increaseCallCount('{{ $partner->user_id }}')">
                                 <img src="{{ asset('frontend/PartnersPage/phone-btn.svg') }}" alt="phone">
@@ -500,14 +504,13 @@
                             </a>
                         @endif
 
-                        @if (!empty($rawPhone))
+                        @if (!empty($cleanPhone))
                             <a href="tel:{{ str_replace('+', '', $cleanPhone) }}"
                                 onclick="increaseCallCount('{{ $partner->user_id }}')">
                                 <img src="{{ asset('frontend/PartnersPage/phone-btn-mobile.svg') }}" alt="phone">
                             </a>
                         @endif
                     </div>
-
                     <hr class="d-sm-none mb-5">
                 </div>
 
@@ -553,6 +556,7 @@
                         });
                     }
                 </script>
+
 
 
 
@@ -1036,15 +1040,18 @@
                                         <div class="accordion-item subcategory-group"
                                             data-category-id="{{ $sub_cat->new_category_id }}" style="display: none;">
                                             <h2 class="accordion-header" id="headingNew{{ $sub_cat->id }}">
-                                                <button class="accordion-button px-1 fs-sm fw-medium accordion-subcategory"
+                                                <button
+                                                    class="accordion-button collapsed px-1 fs-sm fw-medium accordion-subcategory"
                                                     type="button" data-toggle="collapse"
-                                                    data-target="#collapseNew{{ $sub_cat->id }}" aria-expanded="false"
-                                                    aria-controls="collapseNew{{ $sub_cat->id }}"
-                                                    data-sub-cat-id="{{ $sub_cat->id }}"
-                                                    data-parent-super-category="{{ $sub_cat->category_name }}"
-                                                    data-sub-cat-name="{{ $sub_cat->sub_category }}">
-                                                    {{ $sub_cat->sub_category }}
+                                                    data-target="#collapse-{{ Str::slug($p_cat) }}-{{ $index }}"
+                                                    aria-expanded="false"
+                                                    aria-controls="collapse-{{ Str::slug($p_cat) }}-{{ $index }}"
+                                                    data-sub-cat-id="{{ $sub_cat }}"
+                                                    data-parent-super-category="{{ $p_cat }}"
+                                                    data-sub-cat-name="{{ $sub_cat }}">
+                                                    {{ $sub_cat }}
                                                 </button>
+
                                             </h2>
                                             <div id="collapseNew{{ $sub_cat->id }}" class="accordion-collapse collapse"
                                                 aria-labelledby="headingNew{{ $sub_cat->id }}"
@@ -1063,29 +1070,53 @@
                             </div>
                         </div>
 
+                        <style>
+                            .accordion-button {
+                                transition: transform 0.2s ease-in-out !important;
+                                transform: rotate(0deg) !important;
+                                /* default: down arrow */
+                            }
+
+                            .accordion-button:not(.collapsed)::after {
+                                color: #000 !important;
+                                /* when open: up arrow */
+                                transform: rotate(-360deg) !important;
+                                /* when open: up arrow */
+                            }
+                        </style>
+
                         {{-- Old sub categories --}}
-                        @foreach ($sub_categories as $index => $cat)
-                            <div class="accordion-item">
-                                <h2 class="accordion-header" id="heading{{ $index }}">
-                                    <button class="accordion-button px-1 fs-sm fw-medium accordion-subcategory"
-                                        type="button" data-toggle="collapse" data-target="#collapse{{ $index }}"
-                                        aria-expanded="true" aria-controls="collapse{{ $index }}">
-                                        {{ $cat->name }}
-                                        {{-- ({{ $cat->services_count }}) --}}
-                                    </button>
-                                </h2>
-                                <div id="collapse{{ $index }}" class="accordion-collapse collapse"
-                                    aria-labelledby="heading{{ $index }}" data-parent="#serviceAccordion"
-                                    data-sub-cat-id="{{ $cat->name }}"
-                                    data-parent-super-category="{{ $cat->super_category }}"> <!-- Important -->
-                                    <!-- Important -->
-                                    <div id="resultDivAccordion-{{ $cat->id }}" class="service-item flex-wrap">
-                                        <!-- Services will be loaded here dynamically -->
+                        {{-- Generated dynamically from $product_categories --}}
+                        @foreach ($product_categories as $p_cat => $sub_cats)
+                            @foreach ($sub_cats as $index => $sub_cat)
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header"
+                                        id="heading-{{ Str::slug($p_cat) }}-{{ $index }}">
+                                        <button class="accordion-button px-1 fs-sm fw-medium accordion-subcategory"
+                                            type="button" data-toggle="collapse"
+                                            data-target="#collapse-{{ Str::slug($p_cat) }}-{{ $index }}"
+                                            aria-expanded="false"
+                                            aria-controls="collapse-{{ Str::slug($p_cat) }}-{{ $index }}"
+                                            data-sub-cat-id="{{ $sub_cat }}"
+                                            data-parent-super-category="{{ $p_cat }}"
+                                            data-sub-cat-name="{{ $sub_cat }}">
+                                            {{ $sub_cat }}
+                                        </button>
+                                    </h2>
+                                    <div id="collapse-{{ Str::slug($p_cat) }}-{{ $index }}"
+                                        class="accordion-collapse collapse"
+                                        aria-labelledby="heading-{{ Str::slug($p_cat) }}-{{ $index }}"
+                                        data-parent="#serviceAccordion" data-sub-cat-id="{{ $sub_cat }}"
+                                        data-parent-super-category="{{ $p_cat }}">
+                                        <div id="resultDivAccordion-{{ Str::slug($p_cat) }}-{{ $index }}"
+                                            class="service-item flex-wrap">
+                                            <!-- Services will be loaded here dynamically -->
+                                        </div>
                                     </div>
                                 </div>
-
-                            </div>
+                            @endforeach
                         @endforeach
+
                     </div>
                 </div>
 

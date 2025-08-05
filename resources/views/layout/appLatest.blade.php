@@ -1123,76 +1123,17 @@
 
     <script src="{{ asset('js/app.js') }}" defer></script>
 
-    <script>
-        var Tawk_API = Tawk_API || {},
-            Tawk_LoadStart = new Date();
-
-
-        (function() {
-            var s1 = document.createElement("script"),
-                s0 = document.getElementsByTagName("script")[0];
-            s1.async = true;
-            s1.src = 'https://embed.tawk.to/6408aaa331ebfa0fe7f1698b/1gr0tl4er';
-            s1.charset = 'UTF-8';
-            s1.setAttribute('crossorigin', '*');
-            s0.parentNode.insertBefore(s1, s0);
-        })();
-
-
-        window.Tawk_API = window.Tawk_API || {};
-        window.Tawk_LoadStart = new Date();
-
-
-        function showTawkWidget() {
-            Tawk_API.setAttributes({
-                name: '{{ @Auth::user()->name }}',
-                email: '{{ @Auth::user()->email }}',
-                phone: '{{ @Auth::user()->mobile }}',
-                hash: '{{ @Auth::user()->email }}',
-            }, function(error) {});
-
-            Tawk_API.maximize();
-        }
-
-
-        document.querySelector('.tawk-toggle').addEventListener('click', function() {
-            showTawkWidget();
-        });
-
-
-        var hideWidgetOnLoad = function() {
-            if (Tawk_API.hideWidget) {
-                Tawk_API.hideWidget();
-            }
-        };
-
-
-        function setPosition(xOffset, yOffset) {
-            if (Tawk_API.setPosition) {
-                Tawk_API.setPosition({
-                    xOffset: xOffset,
-                    yOffset: yOffset
-                });
-            }
-        }
-
-
-        var checkWidgetVisibility = function() {
-            if (Tawk_API && typeof Tawk_API.hideWidget === 'function') {
-                hideWidgetOnLoad();
-            } else {
-                setTimeout(checkWidgetVisibility, 100);
-            }
-        };
-
-
-        Tawk_API.onLoad = function() {
-            setPosition(20, 50);
-            console.log("Widget loaded and position set");
-        };
-
-        checkWidgetVisibility();
-    </script>
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6341b18b37898912e96d904f/1gr0teer2';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
 
 </body>
 
