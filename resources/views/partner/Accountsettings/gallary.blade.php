@@ -12,9 +12,9 @@
                     </div>
                     <div class="card-toolbar flex-row-fluid justify-content-end gap-5"
                         data-select2-id="select2-data-123-0tix">
-                        <a href="{{ route('instagram.login') }}" class="btn btn-sm btn-dark me-3">
+                        {{-- <a href="{{ route('instagram.login') }}" class="btn btn-sm btn-dark me-3">
                             @lang('Import image from instagram')
-                        </a>
+                        </a> --}}
                         <a href="javascript:;" class="btn btn-sm btn-dark me-3" onclick="addNew()">@lang('Add Portfolio')</a>
                     </div>
                 </div>
