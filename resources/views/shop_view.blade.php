@@ -31,8 +31,6 @@
     $mobileNumber = $partnerData->mobile ?? null;
     $countryCode = $partnerData->country_code ?? 'DE'; // Default to Germany
 
-
-
     // Country code mapping (expand as needed)
     $countryDialCodes = [
         'DE' => '49',
@@ -245,21 +243,21 @@
                 }
 
                 /* .carousel-item.active {
-                                        transition: opacity 1s ease-in-out !important;
-                                    } */
+                                                transition: opacity 1s ease-in-out !important;
+                                            } */
                 /* .custom-carousel .carousel-indicators button {
-                                width: 7px;
-                                height: 7px;
-                                border-radius: 50%;
-                                background-color: transparent;
-                                border: 1px solid white;
-                                opacity: 1;
-                                margin: 0 5px;
-                            }
+                                        width: 7px;
+                                        height: 7px;
+                                        border-radius: 50%;
+                                        background-color: transparent;
+                                        border: 1px solid white;
+                                        opacity: 1;
+                                        margin: 0 5px;
+                                    }
 
-                            .custom-carousel .carousel-indicators .active {
-                                background-color: white;
-                            } */
+                                    .custom-carousel .carousel-indicators .active {
+                                        background-color: white;
+                                    } */
                 .custom-carousel .carousel-indicators {
                     bottom: 10px;
                     /* or adjust spacing from image bottom */
@@ -442,129 +440,125 @@
 
                     </div>
                 </div>
+                @php
+                    use Illuminate\Support\Str;
+
+                    $whatsappLink = '';
+                    $isMobile = false;
+                    $isLandline = false;
+                    $mobileNumber = '';
+                    $rawPhone = null;
+
+                    // 1. Get phone number from partner or fallback to user
+                    $rawPhone = $partner->phone_number ?? ($partner->user->mobile ?? null);
+
+                    if (!empty($rawPhone)) {
+                        // Clean number
+                        $cleanPhone = preg_replace('/[\s\-()]/', '', $rawPhone);
+
+                        // Normalize
+                        if (preg_match('/^0\d+$/', $cleanPhone)) {
+                            $cleanPhone = '+49' . substr($cleanPhone, 1);
+                        } elseif (!Str::startsWith($cleanPhone, '+')) {
+                            $cleanPhone = '+' . $cleanPhone;
+                        }
+
+                        $mobileNumber = ltrim($cleanPhone, '+');
+
+                        $message = __('Hello, I come from FineMe and would like to make an appointment...');
+                        $whatsappLink =
+                            'https://web.whatsapp.com/send/?phone=' . $mobileNumber . '&text=' . urlencode($message);
+
+                        // Detect mobile number (Germany)
+                        $isMobile = preg_match('/^\+49(1[5-7]|16|17|71)\d{7,9}$/', $cleanPhone);
+                    }
+                @endphp
+
                 <div class="col-md-4">
-                    {{-- Desktop section --}}
+                    {{-- Desktop --}}
                     <div class="d-none d-sm-flex align-items-center justify-content-center justify-content-md-end gap-1">
-                        @if ($partnerData && $mobileNumber)
-                            <!-- Show the WhatsApp button if partner data exists and whatsappNumber is available -->
+                        @if ($mobileNumber && $isMobile)
                             <a href="javascript:void(0);" class="whatsapp-inline" onclick="openWhatsAppChatForPartner()">
                                 <img src="{{ asset('frontend/PartnersPage/whats-app-btn.svg') }}" alt="whatsapp">
                             </a>
                         @endif
 
-                        @php
-                            // Check if partner's phone number matches the German mobile number format
-$isGermanMobile =
-    isset($partner->phone_number) &&
-    preg_match('/^\+49(1[5-7]|71)\d{7,9}$/', $partner->phone_number);
-$isLandline =
-    isset($partner->phone_number) &&
-    preg_match(
-        '/^\+49(2[0-9]{1,4}|3[0-9]{1,4}|4[0-9]{1,4}|5[0-9]{1,4}|6[0-9]{1,4}|7[0-9]{1,4}|8[0-9]{1,4}|9[0-9]{1,4})[0-9]{6,8}$/',
-                                    $partner->phone_number,
-                                );
-                        @endphp
-
-                        @if (isset($isGermanMobile))
-                            <!-- Only show the call button if partner's phone number exists -->
-                            <a href="tel:{{ str_replace('+', '', $partner->phone_number) }}"
+                        @if (!empty($rawPhone))
+                            <a href="tel:{{ str_replace('+', '', $cleanPhone) }}"
                                 onclick="increaseCallCount('{{ $partner->user_id }}')">
                                 <img src="{{ asset('frontend/PartnersPage/phone-btn.svg') }}" alt="phone">
                             </a>
                         @endif
-
-                        <script>
-                            // For Mobile
-                            function openWhatsAppChatForPartnerMobile() {
-                                const phoneNumber = "+" + "{{ $mobileNumber }}";
-                                const message = encodeURIComponent(
-                                    "{{ __('Hello, I come from FineMe and would like to make an appointment...') }}");
-
-                                const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-                                const whatsappUrl = isMobile ?
-                                    "https://api.whatsapp.com/send/?phone=" + phoneNumber + "&text=" + message :
-                                    `https://web.whatsapp.com/send/?phone=${phoneNumber}&text=${message}`;
-
-                                // Increase WhatsApp click count
-                                fetch('/increase-whatsapp-count', {
-                                    method: 'POST',
-                                    headers: {
-                                        'Content-Type': 'application/json',
-                                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                                    },
-                                    body: JSON.stringify({
-                                        partner_id: '{{ $partner->user_id }}'
-                                    })
-                                });
-                                window.open(whatsappUrl, "_blank");
-                            }
-                            // For desktop
-
-
-                            function openWhatsAppChatForPartner() {
-
-
-
-                                const phoneNumber = "+" + "{{ $mobileNumber }}";
-                                const message = "{{ __('Hello, I come from FineMe and would like to make an appointment...') }}";
-                                // const whatsappUrl = "https://web.whatsapp.com/send/?phone=" + phoneNumber + "&text=" + message;
-
-                                const isMobile = /iPhone|Android|iPad|iPod/i.test(navigator.userAgent);
-                                const whatsappUrl = isMobile ?
-                                    "https://api.whatsapp.com/send/?phone=" + phoneNumber + "&text=" + message :
-                                    "https://web.whatsapp.com/send/?phone=" + phoneNumber + "&text=" + message;
-
-
-                                fetch('/increase-whatsapp-count', {
-                                    method: 'POST',
-                                    headers: {
-                                        'Content-Type': 'application/json',
-                                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                                    },
-                                    body: JSON.stringify({
-                                        partner_id: '{{ $partner->user_id }}'
-                                    })
-                                });
-
-                                window.open(whatsappUrl, "_blank");
-                            }
-
-                            function increaseCallCount(partnerId) {
-                                fetch('/increase-call-count', {
-                                    method: 'POST',
-                                    headers: {
-                                        'Content-Type': 'application/json',
-                                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                                    },
-                                    body: JSON.stringify({
-                                        partner_id: partnerId
-                                    })
-                                });
-                            }
-                        </script>
                     </div>
 
-                    {{-- Mobile section --}}
+                    {{-- Mobile --}}
                     <div class="d-flex d-sm-none align-items-center btnAlignment justify-content-center gap-1">
-                        @if ($partnerData && $mobileNumber)
-                            <!-- Show the WhatsApp button for mobile if partner data exists and whatsappNumber is available -->
+                        @if ($mobileNumber && $isMobile)
                             <a href="javascript:void(0);" class="whatsapp-inline"
                                 onclick="openWhatsAppChatForPartnerMobile()">
                                 <img src="{{ asset('frontend/PartnersPage/whats-app-mobile.svg') }}" alt="whatsapp">
                             </a>
                         @endif
 
-                        @if (isset($isGermanMobile))
-                            <!-- Only show the call button for mobile if partner's phone number exists -->
-                            <a href="tel:{{ str_replace('+', '', $partner->phone_number) }}"
+                        @if (!empty($rawPhone))
+                            <a href="tel:{{ str_replace('+', '', $cleanPhone) }}"
                                 onclick="increaseCallCount('{{ $partner->user_id }}')">
                                 <img src="{{ asset('frontend/PartnersPage/phone-btn-mobile.svg') }}" alt="phone">
                             </a>
                         @endif
-
                     </div>
+
                     <hr class="d-sm-none mb-5">
                 </div>
+
+                <script>
+                    function openWhatsAppChatForPartner() {
+                        const phoneNumber = "+" + "{{ $mobileNumber }}";
+                        const message = "{{ __('Hello, I come from FineMe and would like to make an appointment...') }}";
+                        const encodedMessage = encodeURIComponent(message);
+                        const isMobile = /iPhone|Android|iPad|iPod/i.test(navigator.userAgent);
+
+                        const url = isMobile ?
+                            `https://api.whatsapp.com/send/?phone=${phoneNumber}&text=${encodedMessage}` :
+                            `https://web.whatsapp.com/send/?phone=${phoneNumber}&text=${encodedMessage}`;
+
+                        fetch('/increase-whatsapp-count', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                            },
+                            body: JSON.stringify({
+                                partner_id: '{{ $partner->user_id }}'
+                            })
+                        });
+
+                        window.open(url, '_blank');
+                    }
+
+                    function openWhatsAppChatForPartnerMobile() {
+                        openWhatsAppChatForPartner();
+                    }
+
+                    function increaseCallCount(partnerId) {
+                        fetch('/increase-call-count', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                            },
+                            body: JSON.stringify({
+                                partner_id: partnerId
+                            })
+                        });
+                    }
+                </script>
+
+
+
+
+
+
 
                 {{-- <div class="col-md-8 mt-3 d-sm-block d-none">
                     <img src="{{ asset('frontend/PartnersPage/pimage1.svg') }}" alt="gal-1" width="100%"
@@ -724,14 +718,15 @@ $isLandline =
                             <span class="badge rounded-filter active AllServices" onclick="filterSubcategories('')">
                                 @lang('All')
                             </span>
-                            @foreach ($product_categories as $product_cat)
-                                @if ($product_cat->p_cat)
+                            @foreach ($product_categories as $p_cat => $subcategories)
+                                @if ($p_cat)
                                     <span class="badge rounded-filter position-relative progress-field"
-                                        onclick="filterSubcategories('{{ $product_cat->p_cat }}')">
-                                        {{ $product_cat->p_cat }}
+                                        onclick="filterSubcategories('{{ $p_cat }}')">
+                                        {{ $p_cat }}
                                     </span>
                                 @endif
                             @endforeach
+
                             {{-- @foreach ($Cat as $cat)
                                 <span class="badge rounded-filter new-category-badge"
                                     onclick="filterNewSubcategories('{{ $cat->category_name }}', '{{ $cat->id }}', this)"
@@ -837,19 +832,23 @@ $isLandline =
                             <div id="old-filter-section">
                                 <div class="nav flex-column flex-md-column flex-row flex-nowrap sidebar-tabs"
                                     id="v-pills-tab-old" role="tablist" aria-orientation="vertical">
-                                    @foreach ($product_categories as $product_cat)
-                                        @if ($product_cat->sub_cat)
+                                    @foreach ($product_categories as $p_cat => $sub_cats)
+                                        {{-- <h5>{{ $p_cat }}</h5> --}}
+                                        @foreach ($sub_cats as $index => $sub_cat)
                                             <button class="progress-field fw-normal nav-link subcategory-item fs-sm"
-                                                id="v-pills-{{ $loop->index }}-tab" data-toggle="pill"
-                                                data-target="#v-pills-{{ $loop->index }}" type="button" role="tab"
-                                                aria-controls="v-pills-{{ $loop->index }}"
+                                                id="v-pills-{{ $loop->parent->index }}-{{ $index }}-tab"
+                                                data-toggle="pill"
+                                                data-target="#v-pills-{{ $loop->parent->index }}-{{ $index }}"
+                                                type="button" role="tab"
+                                                aria-controls="v-pills-{{ $loop->parent->index }}-{{ $index }}"
                                                 aria-selected="{{ $loop->first ? 'true' : 'false' }}"
-                                                data-parent-super-category="{{ $product_cat->p_cat }}"
-                                                data-sub-cat-name="{{ $product_cat->sub_cat }}">
-                                                {{ $product_cat->sub_cat }}
+                                                data-parent-super-category="{{ $p_cat }}"
+                                                data-sub-cat-name="{{ $sub_cat }}">
+                                                {{ $sub_cat }}
                                             </button>
-                                        @endif
+                                        @endforeach
                                     @endforeach
+
                                 </div>
                             </div>
 
@@ -1460,7 +1459,7 @@ $isLandline =
             document.addEventListener("DOMContentLoaded", function() {
                 const cartItems = @json($cart_items);
                 const phoneNumber = "+" + "{{ $mobileNumber }}".replace(/\D/g,
-                ''); // make sure the phone number contains only digits
+                    ''); // make sure the phone number contains only digits
 
                 document.querySelectorAll('.whatsapp-btn').forEach(btn => {
                     btn.addEventListener('click', function() {

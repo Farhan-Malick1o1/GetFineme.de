@@ -55,7 +55,9 @@
                             8:30-18:00
                         </span>
                     </div>
-                    <h3 style="font-weight: 500;">{{ \Illuminate\Support\Str::title($partner->username ?? '') }} <span class="fs-sm fw-medium" style="font-size: 17px !important">({{ $partner->main_category_name ?? '' }})</span></h3>
+                    <h3 style="font-weight: 500;">{{ \Illuminate\Support\Str::title($partner->username ?? '') }} <span
+                            class="fs-sm fw-medium"
+                            style="font-size: 17px !important">({{ $partner->main_category_name ?? '' }})</span></h3>
                     <span class="fw-medium fs-xs suggest-badge"> <button type="button" data-toggle="modal"
                             data-target="#suggestionModal" style="background: transparent;border: none;">Änderungen
                             vorschlagen / löschen</button></span>
@@ -73,35 +75,41 @@
                 </div>
                 @php
                     $whatsappLink = '';
-                    $isGermanMobile = '';
-                    $isLandline = '';
+                    $isGermanMobile = false;
+                    $isLandline = false;
 
                     if ($partner && !empty($partner->phone_number)) {
-                        // Mobile number check (Germany)
+                        // ✅ Step 1: Sanitize phone number (remove spaces, dashes, etc.)
+                        $rawPhone = $partner->phone_number;
+                        $phoneNumber = preg_replace('/[\s\-()]/', '', $rawPhone);
 
+                        // ✅ Step 2: WhatsApp link
                         $message = __('Hello, I come from FineMe and would like to make an appointment...');
-
-                        // WhatsApp Link
                         $whatsappLink =
                             'https://web.whatsapp.com/send/?phone=' .
-                            str_replace('+', '', $partner->phone_number) .
+                            str_replace('+', '', $phoneNumber) .
                             '&text=' .
                             urlencode($message);
 
-                        // Mobile number check (Germany)
-                        $isGermanMobile =
-                            isset($partner->phone_number) &&
-                            preg_match('/^\+49(1[5-7]|71)\d{7,9}$/', $partner->phone_number);
+                        // ✅ Step 3: Detect if it's a mobile number (Germany only in this check)
+                        $isGermanMobile = preg_match('/^\+49(1[5-7]|71)\d{7,9}$/', $phoneNumber);
 
-                        // Landline number check (Germany)
+                        // ✅ Step 4: Landline detection for DE, AT, NL, FR
                         $isLandline =
-                            isset($partner->phone_number) &&
+                            // Germany landline (area codes 2–9)
+                            preg_match('/^\+49(2|3|4|5|6|7|8|9)[0-9]{3,5}[0-9]{5,7}$/', $phoneNumber) ||
+                            // Austria landline
                             preg_match(
-                                '/^\+49(2[0-9]{1,4}|3[0-9]{1,4}|4[0-9]{1,4}|5[0-9]{1,4}|6[0-9]{1,4}|7[0-9]{1,4}|8[0-9]{1,4}|9[0-9]{1,4})[0-9]{6,8}$/',
-                                $partner->phone_number,
-                            );
+                                '/^\+43(1|2[0-9]|3[0-9]|4[0-9]|5[0-9]|6[0-9]|7[0-9])[0-9]{5,8}$/',
+                                $phoneNumber,
+                            ) ||
+                            // Netherlands landline (starts with 1–5 + 8 digits)
+                            preg_match('/^\+31[1-5][0-9]{8}$/', $phoneNumber) ||
+                            // France landline (starts with 1–5 + 8 digits)
+                            preg_match('/^\+33[1-5][0-9]{8}$/', $phoneNumber);
                     }
                 @endphp
+
                 <style>
                     /* Default: Show desktop images and hide mobile images */
                     .desktop-img {
@@ -129,25 +137,36 @@
                         }
                     }
                 </style>
-             @if (!empty($partner->phone_number))
-    <div class="d-flex align-items-center justify-content-center gap-2 mt-3">
-        <a style="text-decoration: none" href="javascript:void(0);"
-            onclick="openWhatsAppChatForNonPartner()" class="whatsapp-link">
-            <img src="{{ asset('frontend/PartnersPage/non-part-whtsapp-btn.svg') }}" class="btnSize desktop-img" alt="whatsapp">
-            <img src="{{ asset('frontend/PartnersPage/non-part-whtsapp-btn-mob.svg') }}" class="btnSize mobile-img" alt="whatsapp">
-        </a>
-        <a style="text-decoration: none" href="tel:{{ str_replace('+', '', $partner->phone_number) }}"
-            onclick="increaseCallCountforNonPartner('{{ $partner->id }}')">
-            <img src="{{ asset('frontend/PartnersPage/non-part-phone-btn.svg') }}" class="btnSize desktop-img" alt="phone">
-            <img src="{{ asset('frontend/PartnersPage/non-part-phone-btn-mob.svg') }}" class="btnSize mobile-img" alt="phone">
-        </a>
-    </div>
-@endif
+                @if (!empty($partner->phone_number))
+                    <div class="d-flex align-items-center justify-content-center gap-2 mt-3">
+                        @if (!$isLandline)
+                            {{-- WhatsApp Button (only if not landline) --}}
+                            <a style="text-decoration: none" href="javascript:void(0);"
+                                onclick="openWhatsAppChatForNonPartner()" class="whatsapp-link">
+                                <img src="{{ asset('frontend/PartnersPage/non-part-whtsapp-btn.svg') }}"
+                                    class="btnSize desktop-img" alt="whatsapp">
+                                <img src="{{ asset('frontend/PartnersPage/non-part-whtsapp-btn-mob.svg') }}"
+                                    class="btnSize mobile-img" alt="whatsapp">
+                            </a>
+                        @endif
+
+                        {{-- Phone Call Button (always shown if number exists) --}}
+                        <a style="text-decoration: none" href="tel:{{ str_replace('+', '', $partner->phone_number) }}"
+                            onclick="increaseCallCountforNonPartner('{{ $partner->id }}')">
+                            <img src="{{ asset('frontend/PartnersPage/non-part-phone-btn.svg') }}"
+                                class="btnSize desktop-img" alt="phone">
+                            <img src="{{ asset('frontend/PartnersPage/non-part-phone-btn-mob.svg') }}"
+                                class="btnSize mobile-img" alt="phone">
+                        </a>
+                    </div>
+                @endif
+
+
 
 
                 <script>
                     function openWhatsAppChatForNonPartner() {
-                        const phoneNumber = "{{ $partner->phone_number ?? '' }}";
+                        const phoneNumber = "{{ $partner->phone_number ?? '' }}".replace(/\s+/g, '');
                         const message = "{{ __('Hello, I come from FineMe and would like to make an appointment...') }}";
                         const encodedMessage = encodeURIComponent(message);
 
@@ -168,10 +187,8 @@
                             })
                         }).catch(error => console.error('WhatsApp count error:', error));
 
-                        // Open WhatsApp in new tab or app
                         window.open(whatsappUrl, '_blank');
                     }
-
 
                     function increaseCallCountforNonPartner(partnerId) {
                         fetch('/increase-call-count-non-partner', {
@@ -186,6 +203,7 @@
                         }).catch(error => console.error('Call count error:', error));
                     }
                 </script>
+
             </div>
             <!-- Mobile section  -->
             @if ($partner->description != null || $partner->description != '')
@@ -341,7 +359,7 @@
                                 $locale = app()->getLocale();
                             @endphp
 
-                            <a href="{{ url(getUpdatedLocale($locale) .'/salon-non-partners/' . $nearbyPartner->slug) }}"
+                            <a href="{{ url(getUpdatedLocale($locale) . '/salon-non-partners/' . $nearbyPartner->slug) }}"
                                 class="text-decoration-none">
                                 <!-- If cover_photo exists, use that, otherwise use the random image -->
                                 {{-- <img src="{{ $nearbyPartner->image_url ?? asset('/frontend/PartnersPage/' . $random_image) }}" --}}
