@@ -96,9 +96,10 @@
             text-align: left;
             color: #000;
         }
-html {
-  scroll-behavior: smooth;
-}
+
+        html {
+            scroll-behavior: smooth;
+        }
 
         .tag {
             display: flex;
@@ -333,8 +334,8 @@ html {
                             </div>
                             <style>
                                 /* .custom-input-group {
-                                                                                width: fit-content;
-                                                                            } */
+                                                                                    width: fit-content;
+                                                                                } */
 
                                 #langSelect {
                                     border: none;
@@ -750,9 +751,11 @@ html {
                 </div>
                 <div class="col-md-8 promo-content">
                     <h2 class="">
-                        {{ __('Are you a hairdresser or barber?') }}<br>{{ __('Then get discovered – and customers will message you directly via WhatsApp.') }}</h2>
+                        {{ __('Are you a hairdresser or barber?') }}<br>{{ __('Then get discovered – and customers will message you directly via WhatsApp.') }}
+                    </h2>
                     <p class="promoTextSize">
-                        {{ __('FineMe brings you real inquiries – no calendar, no app, no hassle.More visibility, more bookings, sent directly to your phone.') }}</p>
+                        {{ __('FineMe brings you real inquiries – no calendar, no app, no hassle.More visibility, more bookings, sent directly to your phone.') }}
+                    </p>
                     <a href="{{ url('partner/register') }}" class="btn btn-light">{{ __('Register now') }}</a>
                 </div>
             </div>
@@ -760,7 +763,7 @@ html {
     </div>
     <style>
         .promo-image {
-            top:-52px !important;
+            top: -52px !important;
         }
     </style>
     <script>
@@ -897,7 +900,8 @@ html {
 
                         <!-- Book Now Button -->
                         <div class="button text-center">
-                            <a id="dynamic-btn" href="#searchTopic" class="btn btn-primary mt-4">{{ __('Book Now') }}</a>
+                            <a id="dynamic-btn" href="#searchTopic"
+                                class="btn btn-primary mt-4">{{ __('Book Now') }}</a>
                         </div>
                     </div>
 
@@ -989,14 +993,46 @@ html {
     <div class="container-fluid bg-white text-center py-5">
         <div class="container conFluid bg-primary AppHolen">
             <div class="row">
-                <div class="col-md-6">
+                <div class="col-md-5">
                     <div class="col-12 colHeading">
                         <span class="HolenText">
-                            {{ __('Get Our') }} <span
-                                class="highlighted-textUnsere text-white">{{ __('App Today') }}</span>
+                            {{ __('Du brauchst keine App. Du brauchst') }} <span
+                                class="highlighted-textUnsere text-white" style="line-height: 1.2 !important;">{{ __('nur WhatsApp.') }}</span>
                         </span>
                     </div>
-                    @foreach ($app_section as $app_data)
+                    <div>
+                        <p
+                            style="font-size: 19px;
+                            font-family: 'Poppins';
+                            line-height: normal;
+                            text-align: left;
+                            padding-left: 40px;
+                            position: relative;
+                        ">
+                            Bei FineMe buchst du deine Termine ganz einfach, wie du willst - direkt per WhatsApp. Ohne
+                            Anmeldung. Ohne Download. Ohne Stress.</p>
+                    </div>
+                    <div class="linkBtn">
+                        <a href="#" target="_blank" class="btn btn-primary bg-dark" >
+                            <span style="font-size:19px;font-weight : 500;">jetzt Dienstleister finden</span>
+                        </a>
+                    </div>
+                    <style>
+                        .HolenText{
+                            line-height: 1.2 !important;
+                        }
+                        .linkBtn {
+                            margin-top: 20px;
+                            margin-bottom: 40px;
+                             font-family: 'Poppins';
+                            line-height: normal;
+                            text-align: left;
+                            padding-left: 30px;
+                            
+                        }
+
+                    </style>
+                    {{-- @foreach ($app_section as $app_data)
                         <div class="app_link_img">
                             <a href="{{ $app_data->android_app_url }}" target="_blank">
                                 <img class="mb-2" height="50px"
@@ -1007,11 +1043,19 @@ html {
                                     src="{{ asset('/frontend/images/mobile_app/ios.png') }}" alt="">
                             </a>
                         </div>
-                    @endforeach
+                    @endforeach --}}
                 </div>
                 <div class="col-md-6 mobileImageInHolen">
-                    <img src="{{ asset('frontend/header/holenapp.svg') }}" alt="" class="animate-image">
+                    <img src="{{ asset('frontend/header/holenappNewimg.png') }}" alt="" class="animate-image">
                 </div>
+                <style>
+                    .animate-image {
+                       max-height: 600px !important;
+                    }
+                    .mobileImageInHolen{
+                        height: auto !important;
+                    }
+                </style>
             </div>
         </div>
     </div>
@@ -1138,55 +1182,57 @@ html {
 @push('script')
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            var baseUrl = "{{ url('mobiler-friseur') }}";
-            var categoryName = "mobiler-friseur"; // Set the category name
+                var baseUrl = "{{ url('mobiler-friseur') }}";
+                var categoryName = "mobiler-friseur"; // Set the category name
 
-            if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(function(position) {
-                    var lat = position.coords.latitude;
-                    var lon = position.coords.longitude;
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(function(position) {
+                            var lat = position.coords.latitude;
+                            var lon = position.coords.longitude;
 
-                    // Reverse geocoding to get city name from latitude and longitude
-                    var geocodingUrl =
-                        `https://maps.googleapis.com/maps/api/geocode/json?latlng=${lat},${lon}&key=YOUR_API_KEY`;
+                            // Reverse geocoding to get city name from latitude and longitude
+                            var geocodingUrl =
+                                `https://maps.googleapis.com/maps/api/geocode/json?latlng=${lat},${lon}&key=YOUR_API_KEY`;
 
-                    fetch(geocodingUrl)
-                        .then(response => response.json())
-                        .then(data => {
-                            var city = "default-city"; // Default city name
-                            var results = data.results;
+                            fetch(geocodingUrl)
+                                .then(response => response.json())
+                                .then(data => {
+                                    var city = "default-city"; // Default city name
+                                    var results = data.results;
 
-                            if (results.length > 0) {
-                                // Find the city in the address components
-                                for (var i = 0; i < results[0].address_components.length; i++) {
-                                    var component = results[0].address_components[i];
-                                    if (component.types.includes("locality")) {
-                                        city = component.long_name;
-                                        break;
+                                    if (results.length > 0) {
+                                        // Find the city in the address components
+                                        for (var i = 0; i < results[0].address_components.length; i++) {
+                                            var component = results[0].address_components[i];
+                                            if (component.types.includes("locality")) {
+                                                city = component.long_name;
+                                                break;
+                                            }
+                                        }
                                     }
-                                }
-                            }
 
-                            // Construct the URL with category, current city, and user's location
-                            var url =
-                                `${baseUrl}/${categoryName}/${encodeURIComponent(city)}/${lat}/${lon}`;
+                                    // Construct the URL with category, current city, and user's location
+                                    var url =
+                                        `${baseUrl}/${categoryName}/${encodeURIComponent(city)}/${lat}/${lon}`;
 
-                            // Update the button's href attribute
-                            // var btn = document.getElementById('dynamic-btn');
-                            // btn.href = url;
-                            // btn.addEventListener('click', function(e) {
-                            //     e.preventDefault();
-                            //     window.location.href = url;
-                            });
+                                    // Update the button's href attribute
+                                    // var btn = document.getElementById('dynamic-btn');
+                                    // btn.href = url;
+                                    // btn.addEventListener('click', function(e) {
+                                    //     e.preventDefault();
+                                    //     window.location.href = url;
+                                });
                         })
                         .catch(error => console.error('Error getting city', error));
 
-                }, function(error) {
+                },
+                function(error) {
                     console.error('Error getting location', error);
                 });
-            } else {
-                console.error('Geolocation not supported by this browser.');
-            }
+        }
+        else {
+            console.error('Geolocation not supported by this browser.');
+        }
         });
     </script>
 
@@ -1327,268 +1373,272 @@ html {
             });
         }
 
-//         function initAutocomplete() {
-//             const center = {
-//                 lat: 50.064192,
-//                 lng: -130.605469
-//             };
-//             // Create a bounding box with sides ~10km away from the center point
-//             const defaultBounds = {
-//                 north: center.lat + 0.1,
-//                 south: center.lat - 0.1,
-//                 east: center.lng + 0.1,
-//                 west: center.lng - 0.1,
-//             };
+        //         function initAutocomplete() {
+        //             const center = {
+        //                 lat: 50.064192,
+        //                 lng: -130.605469
+        //             };
+        //             // Create a bounding box with sides ~10km away from the center point
+        //             const defaultBounds = {
+        //                 north: center.lat + 0.1,
+        //                 south: center.lat - 0.1,
+        //                 east: center.lng + 0.1,
+        //                 west: center.lng - 0.1,
+        //             };
 
-//             const input = document.getElementById("SearchGoogleLocation");
+        //             const input = document.getElementById("SearchGoogleLocation");
 
-//             const options = {
-//                 bounds: defaultBounds,
-//                 componentRestrictions: {
-//                     country: "de"
-//                 },
-//                 fields: ["address_components", "geometry"],
-//                 strictBounds: false,
-//                 types: ["establishment"],
-//             };
+        //             const options = {
+        //                 bounds: defaultBounds,
+        //                 componentRestrictions: {
+        //                     country: "de"
+        //                 },
+        //                 fields: ["address_components", "geometry"],
+        //                 strictBounds: false,
+        //                 types: ["establishment"],
+        //             };
 
-//             const autocomplete = new google.maps.places.Autocomplete(input, options);
+        //             const autocomplete = new google.maps.places.Autocomplete(input, options);
 
-//             // // Create the search box and link it to the UI element.
-//             const searchBox = new google.maps.places.SearchBox(input);
-//             //console.log("586" + searchBox);
-//             searchBox.addListener("places_changed", () => {
-//                 const places = searchBox.getPlaces();
-//                 if (places.length == 0) {
-//                     return;
-//                 }
+        //             // // Create the search box and link it to the UI element.
+        //             const searchBox = new google.maps.places.SearchBox(input);
+        //             //console.log("586" + searchBox);
+        //             searchBox.addListener("places_changed", () => {
+        //                 const places = searchBox.getPlaces();
+        //                 if (places.length == 0) {
+        //                     return;
+        //                 }
 
-//                 places.forEach((place) => {
-//                     if (!place.geometry || !place.geometry.location) {
-//                         console.log("Returned place contains no geometry");
-//                         return;
-//                     }
-//                     //our action
+        //                 places.forEach((place) => {
+        //                     if (!place.geometry || !place.geometry.location) {
+        //                         console.log("Returned place contains no geometry");
+        //                         return;
+        //                     }
+        //                     //our action
 
-//                     $('input[name="longitude"]').val(place.geometry.location.lng())
-//                     $('input[name="latitude"]').val(place.geometry.location.lat())
+        //                     $('input[name="longitude"]').val(place.geometry.location.lng())
+        //                     $('input[name="latitude"]').val(place.geometry.location.lat())
 
-//                     // Extract city from address components
-//                     let city = null;
+        //                     // Extract city from address components
+        //                     let city = null;
 
-//                  place.address_components.forEach((component) => {
-//     const types = component.types;
+        //                  place.address_components.forEach((component) => {
+        //     const types = component.types;
 
-//     // Country
-//     if (types.includes('country')) {
-//         countryCode = component.short_name;
-//         countryName = component.long_name;
-//         $('#country_code').val(countryCode);
-//         $('#country_name').val(countryName);
-//     }
+        //     // Country
+        //     if (types.includes('country')) {
+        //         countryCode = component.short_name;
+        //         countryName = component.long_name;
+        //         $('#country_code').val(countryCode);
+        //         $('#country_name').val(countryName);
+        //     }
 
-//     // City (use first match priority: locality > postal_town > admin_area_1)
-//     if (!city && types.includes('locality')) {
-//         city = component.long_name;
-//     } else if (!city && types.includes('postal_town')) {
-//         city = component.long_name;
-//     } else if (!city && types.includes('administrative_area_level_1')) {
-//         city = component.long_name;
-//     }
-// });
-//                     if (city) {
-//                         $('input[name="city"]').val(city);
-//                     }
-//                     updateFormUrl();
-//                     $('.submitBtn').removeClass('disabled')
-//                 });
-//             });
-//         }
-// function initAutocomplete() {
-//     const center = {
-//         lat: 50.064192,
-//         lng: -130.605469
-//     };
+        //     // City (use first match priority: locality > postal_town > admin_area_1)
+        //     if (!city && types.includes('locality')) {
+        //         city = component.long_name;
+        //     } else if (!city && types.includes('postal_town')) {
+        //         city = component.long_name;
+        //     } else if (!city && types.includes('administrative_area_level_1')) {
+        //         city = component.long_name;
+        //     }
+        // });
+        //                     if (city) {
+        //                         $('input[name="city"]').val(city);
+        //                     }
+        //                     updateFormUrl();
+        //                     $('.submitBtn').removeClass('disabled')
+        //                 });
+        //             });
+        //         }
+        // function initAutocomplete() {
+        //     const center = {
+        //         lat: 50.064192,
+        //         lng: -130.605469
+        //     };
 
-//     const defaultBounds = {
-//         north: center.lat + 0.1,
-//         south: center.lat - 0.1,
-//         east: center.lng + 0.1,
-//         west: center.lng - 0.1,
-//     };
+        //     const defaultBounds = {
+        //         north: center.lat + 0.1,
+        //         south: center.lat - 0.1,
+        //         east: center.lng + 0.1,
+        //         west: center.lng - 0.1,
+        //     };
 
-//     const input = document.getElementById("SearchGoogleLocation");
+        //     const input = document.getElementById("SearchGoogleLocation");
 
-//     const options = {
-//         bounds: defaultBounds,
-//         componentRestrictions: { country: "de" }, // restrict to Germany
-//         fields: ["address_components", "geometry"],
-//         strictBounds: false,
-//         types: ["establishment"] // can be "geocode" or "address" if needed
-//     };
+        //     const options = {
+        //         bounds: defaultBounds,
+        //         componentRestrictions: { country: "de" }, // restrict to Germany
+        //         fields: ["address_components", "geometry"],
+        //         strictBounds: false,
+        //         types: ["establishment"] // can be "geocode" or "address" if needed
+        //     };
 
-//     const autocomplete = new google.maps.places.Autocomplete(input, options);
+        //     const autocomplete = new google.maps.places.Autocomplete(input, options);
 
-//     // Optional: Also attach a SearchBox listener
-//     const searchBox = new google.maps.places.SearchBox(input);
+        //     // Optional: Also attach a SearchBox listener
+        //     const searchBox = new google.maps.places.SearchBox(input);
 
-//     searchBox.addListener("places_changed", () => {
-//         const places = searchBox.getPlaces();
-//         if (!places || places.length === 0) return;
+        //     searchBox.addListener("places_changed", () => {
+        //         const places = searchBox.getPlaces();
+        //         if (!places || places.length === 0) return;
 
-//         const place = places[0];
-//         if (!place.geometry || !place.geometry.location) {
-//             console.warn("Returned place contains no geometry");
-//             return;
-//         }
+        //         const place = places[0];
+        //         if (!place.geometry || !place.geometry.location) {
+        //             console.warn("Returned place contains no geometry");
+        //             return;
+        //         }
 
-//         // Set lat/lng
-//         const lat = place.geometry.location.lat();
-//         const lng = place.geometry.location.lng();
-//         $('input[name="latitude"]').val(lat);
-//         $('input[name="longitude"]').val(lng);
-//         $('#lat').val(lat);
-//         $('#long').val(lng);
+        //         // Set lat/lng
+        //         const lat = place.geometry.location.lat();
+        //         const lng = place.geometry.location.lng();
+        //         $('input[name="latitude"]').val(lat);
+        //         $('input[name="longitude"]').val(lng);
+        //         $('#lat').val(lat);
+        //         $('#long').val(lng);
 
-//         // Extract address components
-//         let city = '';
-//         let countryCode = '';
-//         let countryName = '';
+        //         // Extract address components
+        //         let city = '';
+        //         let countryCode = '';
+        //         let countryName = '';
 
-//         if (place.address_components) {
-//             place.address_components.forEach(component => {
-//                 const types = component.types;
+        //         if (place.address_components) {
+        //             place.address_components.forEach(component => {
+        //                 const types = component.types;
 
-//                 if (!city && types.includes("locality")) {
-//                     city = component.long_name;
-//                 } else if (!city && types.includes("postal_town")) {
-//                     city = component.long_name;
-//                 } else if (!city && types.includes("administrative_area_level_1")) {
-//                     city = component.long_name;
-//                 }
+        //                 if (!city && types.includes("locality")) {
+        //                     city = component.long_name;
+        //                 } else if (!city && types.includes("postal_town")) {
+        //                     city = component.long_name;
+        //                 } else if (!city && types.includes("administrative_area_level_1")) {
+        //                     city = component.long_name;
+        //                 }
 
-//                 if (types.includes("country")) {
-//                     countryCode = component.short_name;
-//                     countryName = component.long_name;
-//                 }
-//             });
-//         }
+        //                 if (types.includes("country")) {
+        //                     countryCode = component.short_name;
+        //                     countryName = component.long_name;
+        //                 }
+        //             });
+        //         }
 
-//         if (city) {
-//             $('#city').val(city.toLowerCase());
-//         }
+        //         if (city) {
+        //             $('#city').val(city.toLowerCase());
+        //         }
 
-//         if (countryCode) $('#country_code').val(countryCode);
-//         if (countryName) $('#country_name').val(countryName);
+        //         if (countryCode) $('#country_code').val(countryCode);
+        //         if (countryName) $('#country_name').val(countryName);
 
-//         updateFormUrl(); // trigger URL logic
-//         $('.submitBtn').removeClass('disabled');
-//     });
-// }
-function initAutocomplete() {
-    const center = {
-        lat: 50.064192,
-        lng: -130.605469
-    };
+        //         updateFormUrl(); // trigger URL logic
+        //         $('.submitBtn').removeClass('disabled');
+        //     });
+        // }
+        function initAutocomplete() {
+            const center = {
+                lat: 50.064192,
+                lng: -130.605469
+            };
 
-    const defaultBounds = {
-        north: center.lat + 0.1,
-        south: center.lat - 0.1,
-        east: center.lng + 0.1,
-        west: center.lng - 0.1,
-    };
+            const defaultBounds = {
+                north: center.lat + 0.1,
+                south: center.lat - 0.1,
+                east: center.lng + 0.1,
+                west: center.lng - 0.1,
+            };
 
-    const input = document.getElementById("SearchGoogleLocation");
+            const input = document.getElementById("SearchGoogleLocation");
 
-    const options = {
-        bounds: defaultBounds,
-        componentRestrictions: { country: "de" }, // restrict to Germany
-        fields: ["address_components", "geometry"],
-        strictBounds: false,
-        types: ["establishment"]
-    };
+            const options = {
+                bounds: defaultBounds,
+                componentRestrictions: {
+                    country: "de"
+                }, // restrict to Germany
+                fields: ["address_components", "geometry"],
+                strictBounds: false,
+                types: ["establishment"]
+            };
 
-    const autocomplete = new google.maps.places.Autocomplete(input, options);
+            const autocomplete = new google.maps.places.Autocomplete(input, options);
 
-    // Optional: Also attach a SearchBox listener
-    const searchBox = new google.maps.places.SearchBox(input);
+            // Optional: Also attach a SearchBox listener
+            const searchBox = new google.maps.places.SearchBox(input);
 
-    searchBox.addListener("places_changed", () => {
-        const places = searchBox.getPlaces();
-        if (!places || places.length === 0) return;
+            searchBox.addListener("places_changed", () => {
+                const places = searchBox.getPlaces();
+                if (!places || places.length === 0) return;
 
-        const place = places[0];
-        if (!place.geometry || !place.geometry.location) {
-            console.warn("Returned place contains no geometry");
-            return;
-        }
-
-        // Set lat/lng
-        const lat = place.geometry.location.lat();
-        const lng = place.geometry.location.lng();
-        $('input[name="latitude"]').val(lat);
-        $('input[name="longitude"]').val(lng);
-        $('#lat').val(lat);
-        $('#long').val(lng);
-
-        // Do reverse geocoding
-        const latlng = new google.maps.LatLng(lat, lng);
-        const geocoder = new google.maps.Geocoder();
-
-        geocoder.geocode({ 'latLng': latlng }, (results, status) => {
-            if (status === google.maps.GeocoderStatus.OK && results[0]) {
-                const address = results[0].formatted_address;
-                const addressComponents = results[0].address_components;
-
-                let city = '';
-                let countryCode = '';
-                let countryName = '';
-
-                if (addressComponents) {
-                    addressComponents.forEach(component => {
-                        const types = component.types;
-
-                        if (!city && types.includes("locality")) {
-                            city = component.long_name;
-                        } else if (!city && types.includes("postal_town")) {
-                            city = component.long_name;
-                        } else if (!city && types.includes("administrative_area_level_1")) {
-                            city = component.long_name;
-                        }
-
-                        if (types.includes("country")) {
-                            countryCode = component.short_name;
-                            countryName = component.long_name;
-                        }
-                    });
+                const place = places[0];
+                if (!place.geometry || !place.geometry.location) {
+                    console.warn("Returned place contains no geometry");
+                    return;
                 }
 
-                if (city) $('#city').val(city.toLowerCase());
-                if (countryCode) $('#country_code').val(countryCode);
-                if (countryName) $('#country_name').val(countryName);
+                // Set lat/lng
+                const lat = place.geometry.location.lat();
+                const lng = place.geometry.location.lng();
+                $('input[name="latitude"]').val(lat);
+                $('input[name="longitude"]').val(lng);
+                $('#lat').val(lat);
+                $('#long').val(lng);
 
-                // ✅ Final combined address object
-                const searchgoogleLocation = {
-                    fullAddress: address,
-                    city: city,
-                    countryCode: countryCode,
-                    countryName: countryName,
-                    latitude: lat,
-                    longitude: lng
-                };
+                // Do reverse geocoding
+                const latlng = new google.maps.LatLng(lat, lng);
+                const geocoder = new google.maps.Geocoder();
 
-                // Optional: store it globally or send it somewhere
-                console.log("SearchGoogleLocation", searchgoogleLocation);
+                geocoder.geocode({
+                    'latLng': latlng
+                }, (results, status) => {
+                    if (status === google.maps.GeocoderStatus.OK && results[0]) {
+                        const address = results[0].formatted_address;
+                        const addressComponents = results[0].address_components;
 
-                // Continue your logic
-                updateFormUrl(); // trigger URL logic
-                $('.submitBtn').removeClass('disabled');
-            } else {
-                console.error("Geocoder failed due to: " + status);
-            }
-        });
-    });
-}
+                        let city = '';
+                        let countryCode = '';
+                        let countryName = '';
+
+                        if (addressComponents) {
+                            addressComponents.forEach(component => {
+                                const types = component.types;
+
+                                if (!city && types.includes("locality")) {
+                                    city = component.long_name;
+                                } else if (!city && types.includes("postal_town")) {
+                                    city = component.long_name;
+                                } else if (!city && types.includes("administrative_area_level_1")) {
+                                    city = component.long_name;
+                                }
+
+                                if (types.includes("country")) {
+                                    countryCode = component.short_name;
+                                    countryName = component.long_name;
+                                }
+                            });
+                        }
+
+                        if (city) $('#city').val(city.toLowerCase());
+                        if (countryCode) $('#country_code').val(countryCode);
+                        if (countryName) $('#country_name').val(countryName);
+
+                        // ✅ Final combined address object
+                        const searchgoogleLocation = {
+                            fullAddress: address,
+                            city: city,
+                            countryCode: countryCode,
+                            countryName: countryName,
+                            latitude: lat,
+                            longitude: lng
+                        };
+
+                        // Optional: store it globally or send it somewhere
+                        console.log("SearchGoogleLocation", searchgoogleLocation);
+
+                        // Continue your logic
+                        updateFormUrl(); // trigger URL logic
+                        $('.submitBtn').removeClass('disabled');
+                    } else {
+                        console.error("Geocoder failed due to: " + status);
+                    }
+                });
+            });
+        }
 
         function currentLocation() {
             if (navigator.geolocation) {
@@ -1624,21 +1674,21 @@ function initAutocomplete() {
                     let countryName = '';
 
                     results[0].address_components.forEach(component => {
-                                        const types = component.types;
+                        const types = component.types;
 
-                      if (types.includes('country')) {
-                    countryCode = component.short_name;
-                    countryName = component.long_name;
-                }
+                        if (types.includes('country')) {
+                            countryCode = component.short_name;
+                            countryName = component.long_name;
+                        }
 
 
-                if (!city && types.includes('locality')) {
-                    city = component.long_name;
-                } else if (!city && types.includes('postal_town')) {
-                    city = component.long_name;
-                } else if (!city && types.includes('administrative_area_level_1')) {
-                    city = component.long_name;
-                }
+                        if (!city && types.includes('locality')) {
+                            city = component.long_name;
+                        } else if (!city && types.includes('postal_town')) {
+                            city = component.long_name;
+                        } else if (!city && types.includes('administrative_area_level_1')) {
+                            city = component.long_name;
+                        }
                     });
 
 
@@ -1693,7 +1743,7 @@ function initAutocomplete() {
                         categoryName = categoryName.toLowerCase();
                     }
 
-                     $('#SearchGoogleLocation').val(address);
+                    $('#SearchGoogleLocation').val(address);
 
                     updateFormUrl();
 
@@ -1746,9 +1796,10 @@ function initAutocomplete() {
                 }
             });
             const lat = $('#lat').val();
-const long = $('#long').val();
+            const long = $('#long').val();
 
-const url = `/${locale}/${encodeURIComponent(catSlug)}/${encodeURIComponent(city)}?latitude=${lat}&longitude=${long}`;
+            const url =
+                `/${locale}/${encodeURIComponent(catSlug)}/${encodeURIComponent(city)}?latitude=${lat}&longitude=${long}`;
 
             // const url = `/${locale}/${encodeURIComponent(catSlug)}/${encodeURIComponent(city)}`;
             $('#searchForm').attr('action', url);
@@ -1848,8 +1899,8 @@ const long = $('#long').val();
                 // fallback: convert spaces to dash
                 catSlug = catInput.replace(/\s+/g, '-');
             }
-             const lat = $('#lat').val();
-const long = $('#long').val();
+            const lat = $('#lat').val();
+            const long = $('#long').val();
 
             const finalUrl =
                 `/${selectedLocale}/${encodeURIComponent(catSlug)}/${encodeURIComponent(cityInput)}?latitude=${lat}&longitude=${long}`;
