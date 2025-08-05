@@ -162,25 +162,25 @@
                 <input type="hidden" name="user_id" id="user_id">
 
                 <div class="modal-header">
-                    <h5 class="modal-title" id="editTimeModalLabel">Edit Time</h5>
+                    <h5 class="modal-title" id="editTimeModalLabel">@lang('Edit Time')</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
 
                 <div class="modal-body">
                     <div class="mb-3">
-                        <label for="open_time">Open Time</label>
+                        <label for="open_time">@lang('Open Time')</label>
                         <input type="time" class="form-control" id="modal_open_time" name="open_time">
                     </div>
                     <div class="mb-3">
-                        <label for="close_time">Close Time</label>
+                        <label for="close_time">@lang('Close Time')</label>
                         <input type="time" class="form-control" id="modal_close_time" name="close_time">
                     </div>
                 </div>
              <input type="hidden" name="day" id="modal_day">
 
                 <div class="modal-footer">
-                    <button type="submit" class="btn btn-primary">Save</button>
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">@lang('Save')</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@lang('Cancel')</button>
                 </div>
             </form>
         </div>

@@ -288,12 +288,12 @@ html {
         <div class="row">
             <div class="col-lg-7">
                 <h2 class="bannerText">
-                    {{ __('Your beauty appointment') }}<br>
-                    <span class="dash">–</span> {{ __('Whenever and wherever it suits you!') }}
+                    {{ __('Your beauty appointment') }}.<br>
+                    <span class="dash">–</span> {{ __('Simply via WhatsApp.') }}
                 </h2>
 
                 <h3 class="bannerText2">
-                    {{ __('In the salon or comfortably at your home.') }}
+                    {{ __('Just you and your favorite studio – directly connected through WhatsApp.') }}
                     <br>
                     <form method="post" id="searchForm" action="#" autocomplete="off" class="">
                         @csrf
@@ -514,7 +514,7 @@ html {
         <div class="container">
             <div class="row">
                 <div class="col-12 colHeading text-left">
-                    <span class="highlighted-text">{{ __('How it works!') }}</span>
+                    <span class="highlighted-text">{{ __('This is how easy FineMe works!') }}</span>
                 </div>
             </div>
             <div class="row mt-5">
@@ -550,10 +550,10 @@ html {
                             <img src="{{ asset('frontend/header/compo3.svg') }}" class="img1" alt="banner">
                         </div>
                         <div class="feature-title">
-                            {{ __('Get your personalized appointment.') }}
+                            {{ __('Send a WhatsApp message & schedule an appointment:') }}
                         </div>
                         <div class="feature-description">
-                            {{ __('Book now. Pay online or on-site and enjoy your personal beauty appointment.') }}
+                            {{ __('You message the studio directly via WhatsApp – no forms, no app. Simply real, simply fast.') }}
                         </div>
                     </div>
                 </div>
@@ -750,9 +750,9 @@ html {
                 </div>
                 <div class="col-md-8 promo-content">
                     <h2 class="">
-                        {{ __('Are you a beauty expert?') }}<br>{{ __('Discover online appointment booking!') }}</h2>
+                        {{ __('Are you a hairdresser or barber?') }}<br>{{ __('Then get discovered – and customers will message you directly via WhatsApp.') }}</h2>
                     <p class="promoTextSize">
-                        {{ __('Become part of FineMe and gain new customers – all through a simple app!') }}</p>
+                        {{ __('FineMe brings you real inquiries – no calendar, no app, no hassle.More visibility, more bookings, sent directly to your phone.') }}</p>
                     <a href="{{ url('partner/register') }}" class="btn btn-light">{{ __('Register now') }}</a>
                 </div>
             </div>

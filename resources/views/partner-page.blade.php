@@ -1638,7 +1638,7 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
             <img src="{{ asset('frontend/images/partnership/questionMark.svg') }}" class="questionImage"
                 alt="" />
             <b>
-                <h1 class="question-text">Du hast andere Fragen? <br><a href="" class="text-dark">
+                <h1 class="question-text">Du hast andere Fragen? <br><a href="{{ url(getUpdatedLocale(app()->getLocale()) . '/faq-contact') }}" class="text-dark">
                         Kontaktiere uns</a>, wir helfen.</h1>
             </b>
         </div>
