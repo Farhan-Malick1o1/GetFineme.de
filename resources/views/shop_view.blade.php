@@ -1035,37 +1035,38 @@
                         {{-- new sub categories  --}}
                         <div id="new-filter-section" style="display: none;">
                             <div class="accordion" id="newAccordionSection">
-                                @foreach ($SubCat as $categorySubCats)
-                                    @foreach ($categorySubCats as $index => $sub_cat)
-                                        <div class="accordion-item subcategory-group"
-                                            data-category-id="{{ $sub_cat->new_category_id }}" style="display: none;">
-                                            <h2 class="accordion-header" id="headingNew{{ $sub_cat->id }}">
-                                                <button
-                                                    class="accordion-button collapsed px-1 fs-sm fw-medium accordion-subcategory"
-                                                    type="button" data-toggle="collapse"
-                                                    data-target="#collapse-{{ Str::slug($p_cat) }}-{{ $index }}"
-                                                    aria-expanded="false"
-                                                    aria-controls="collapse-{{ Str::slug($p_cat) }}-{{ $index }}"
-                                                    data-sub-cat-id="{{ $sub_cat }}"
-                                                    data-parent-super-category="{{ $p_cat }}"
-                                                    data-sub-cat-name="{{ $sub_cat }}">
-                                                    {{ $sub_cat }}
-                                                </button>
+                               @foreach ($categorySubCats as $index => $sub_cat)
+                             
+    @if (!empty($sub_cat->sub_cat))
+        <!-- Render accordion only if sub_category is not empty -->
+        <div class="accordion-item subcategory-group"
+            data-category-id="{{ $sub_cat->new_category_id }}" style="display: none;">
+            <h2 class="accordion-header" id="headingNew{{ $sub_cat->id }}">
+                <button
+                    class="accordion-button collapsed px-1 fs-sm fw-medium accordion-subcategory"
+                    type="button" data-toggle="collapse"
+                    data-target="#collapseNew{{ $sub_cat->id }}"
+                    aria-expanded="false"
+                    aria-controls="collapseNew{{ $sub_cat->id }}"
+                    data-sub-cat-id="{{ $sub_cat->id }}"
+                    data-parent-super-category="{{ $sub_cat->category_name }}"
+                    data-sub-cat-name="{{ $sub_cat->sub_category }}">
+                    {{ $sub_cat->sub_category }}
+                </button>
+            </h2>
+            <div id="collapseNew{{ $sub_cat->id }}" class="accordion-collapse collapse"
+                aria-labelledby="headingNew{{ $sub_cat->id }}"
+                data-parent="#newAccordionSection"
+                data-sub-cat-id="{{ $sub_cat->sub_category }}"
+                data-parent-super-category="{{ $sub_cat->category_name }}">
+                <div id="resultDivAccordion-{{ $sub_cat->id }}" class="service-item flex-wrap">
+                    <!-- Services will be loaded here dynamically -->
+                </div>
+            </div>
+        </div>
+    @endif
+@endforeach
 
-                                            </h2>
-                                            <div id="collapseNew{{ $sub_cat->id }}" class="accordion-collapse collapse"
-                                                aria-labelledby="headingNew{{ $sub_cat->id }}"
-                                                data-parent="#newAccordionSection"
-                                                data-sub-cat-id="{{ $sub_cat->sub_category }}"
-                                                data-parent-super-category="{{ $sub_cat->category_name }}">
-                                                <div id="resultDivAccordion-{{ $sub_cat->id }}"
-                                                    class="service-item flex-wrap">
-                                                    <!-- Services will be loaded here dynamically -->
-                                                </div>
-                                            </div>
-                                        </div>
-                                    @endforeach
-                                @endforeach
 
                             </div>
                         </div>
