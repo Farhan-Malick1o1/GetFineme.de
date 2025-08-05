@@ -594,8 +594,58 @@
                                 }
                             </script>
                             @if (Auth::check())
+                            @php
+                                        $locale = app()->getLocale();
+                                        $languages = [
+                                            'en' => ['name' => 'English', 'flag' => 'gb'],
+                                            'de' => ['name' => 'Deutsch', 'flag' => 'de'],
+                                            'fr' => ['name' => 'Français', 'flag' => 'fr'],
+                                            'nl' => ['name' => 'Nederlands', 'flag' => 'nl'],
+                                        ];
+                                        $current = $languages[$locale] ?? [
+                                            'name' => strtoupper($locale),
+                                            'flag' => 'us',
+                                        ];
+                                    @endphp
+                              <div class="language-switcher-wrapper">
+                                        <div class="current-language CL-after-login" style="margin-right: 50px;" onclick="toggleLanguageDropdown()">
+                                            <img src="https://flagcdn.com/24x18/{{ $current['flag'] }}.png"
+                                                alt="{{ $current['name'] }}">
+                                            {{ $current['name'] }}
+                                        </div>
+
+                                        <div class="language-dropdown" id="languageDropdown">
+                                            <div class="language-grid">
+                                                <a href="{{ url('/change-language/en') }}"
+                                                    {{ app()->getLocale() == 'en' ? 'selected' : '' }}><img
+                                                        src="https://flagcdn.com/24x18/gb.png"> English</a>
+                                                <a href="{{ url('/change-language/de') }}"
+                                                    {{ app()->getLocale() == 'de' ? 'selected' : '' }}><img
+                                                        src="https://flagcdn.com/24x18/de.png"> Deutsch</a>
+                                                {{-- <a href="{{ url('/change-language/fr') }}" {{ app()->getLocale() == 'fr' ? 'selected' : '' }}><img src="https://flagcdn.com/24x18/fr.png"> Français</a> --}}
+                                                <a href="{{ url('/change-language/nl') }}"
+                                                    {{ app()->getLocale() == 'nl' ? 'selected' : '' }}><img
+                                                        src="https://flagcdn.com/24x18/nl.png"> Nederlands</a>
+                                                <a href="{{ url('/change-language/fr') }}"
+                                                {{ app()->getLocale() == 'fr' ? 'selected' : '' }}>
+                                                <img src="https://flagcdn.com/24x18/fr.png"> Français
+                                            </a>
+
+                                            </div>
+                                        </div>
+                                    </div>
                                 <a class="btn btn-primary mr-3  d-lg-block text-capitalize"
                                     href="{{ url(Auth::user()->role_name . '/dashboard') }}">@lang('My Profile')</a>
+                                    <style>
+                                        @media (max-width: 768px) {
+                                            .CL-after-login {
+                                                width: 255px;
+                                                margin: 10px 0px 10px 85px !important;
+                                                padding: 0px 70px;
+                                                font-size: 14px;
+                                            }
+                                        }
+                                    </style>
                             @else
                                 <a class="btn btn d-none d-lg-block text-capitalize text-dark"
                                     style="text-transform: unset;" href="{{ url('/login') }}">@lang('login')</a>

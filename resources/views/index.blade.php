@@ -762,7 +762,6 @@ html {
         .promo-image {
             top:-52px !important;
         }
-
     </style>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
