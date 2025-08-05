@@ -107,7 +107,7 @@
                                             </td>
                                             <td class="p-sm-3">
                                                 <button type="button"
-                                                    class="btn btn-sm btn-outline-primary editable-time"
+                                                    class="btn btn-sm btn btn-success editable-time"
                                                     data-bs-toggle="modal" data-bs-target="#editTimeModal"
                                                     data-day="{{ $item->day }}"
                                                     data-open="{{ \Carbon\Carbon::parse($item->open_time)->format('H:i') }}"
