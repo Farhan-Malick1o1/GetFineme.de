@@ -101,7 +101,9 @@ class FrontendController extends Controller
    public function shop_view(Request $request, $slug, $username, $categoryname = null, $cityname = null)
 {
     // Fetch the partner using the slug
+
     $partner = Partner::with('user')->where('slug', $username)->first();
+$categoryIds = explode(',', $partner->category_id); // ['8', '2']
 
     if (!$partner) {
         abort(404);
@@ -134,21 +136,59 @@ class FrontendController extends Controller
 
     // Nearby salons within 50km
     $nearby_salons = Partner::select(['partners.*', 'users.id', 'users.username'])
-        ->join('users', 'users.id', 'partners.user_id')
-        ->where('users.id', '!=', $user->id)
-        ->where('users.status', 1)
-        ->where('partners.isPublished', 1)
-        ->where('users.is_verified_partner', 1)
-        ->when($lat && $lng, function ($query) use ($lat, $lng) {
-            $query->addSelect(DB::raw("(6371000 * acos(
-                cos(radians($lat)) * cos(radians(latitude)) * cos(radians(longitude) - radians($lng)) +
-                sin(radians($lat)) * sin(radians(latitude))
-            )) AS distance"))
-            ->orderBy('distance')
-            ->having('distance', '<=', 50);
+    ->join('users', 'users.id', 'partners.user_id')
+    ->where('users.id', '!=', $user->id)
+    ->where('users.status', 1)
+    ->where('partners.isPublished', 1)
+    ->where('users.is_verified_partner', 1)
+    ->where(function ($q) use ($categoryIds) {
+        foreach ($categoryIds as $catId) {
+            $q->orWhereRaw("FIND_IN_SET(?, partners.category_id)", [$catId]);
+        }
+    })
+    ->when($lat && $lng, function ($query) use ($lat, $lng) {
+        $query->addSelect(DB::raw("(6371000 * acos(
+            cos(radians($lat)) * cos(radians(latitude)) * cos(radians(longitude) - radians($lng)) +
+            sin(radians($lat)) * sin(radians(latitude))
+        )) AS distance"))
+        ->orderBy('distance')
+        ->having('distance', '<=', 50000); // 50 km in meters
+    })
+    ->limit(10)
+    ->get()
+    ->map(function ($partner) {
+            $partner->link = 'salon/' . $partner->slug;
+            return $partner;
+        });
+
+
+        if ($lat && $lng ) {
+    $nearbySeoPartners = SeoNonRegisterPartners::select('*','image_url as cover_photo')
+         ->where('is_verified_partner', 1)
+        ->where(function ($q) use ($categoryIds) {
+            foreach ($categoryIds as $catId) {
+                $q->orWhereRaw("FIND_IN_SET(?, main_category_id)", [$catId]);
+            }
         })
+        ->addSelect(DB::raw("(6371000 * acos(
+            cos(radians($lat)) * cos(radians(latitude)) * cos(radians(longitude) - radians($lng)) +
+            sin(radians($lat)) * sin(radians(latitude))
+        )) AS distance"))
+        ->orderBy('distance')
+        ->having('distance', '<=', 50000)
         ->limit(10)
-        ->get();
+        ->get()
+        ->map(function ($partner) {
+            $partner->link = 'salon-non-partners/' . $partner->slug;
+            return $partner;
+        });
+}
+
+$allNearbyPartners = $nearby_salons->merge($nearbySeoPartners);
+$sortedPartners = $allNearbyPartners->sortBy('distance')->values();
+
+// dd($sortedPartners);
+        // dd($nearby_salons);
 
     // Fetch product categories grouped by parent (p_cat) with subcategories
     $product_categories = Product::where('user_id', $user->id)
@@ -235,7 +275,7 @@ class FrontendController extends Controller
         'selected_parent_category' => $selected_parent_category,
         'partnerData' => $partnerData,
         'user' => $user,
-        'nearby_salons' => $nearby_salons,
+        'nearby_salons' => $sortedPartners,
         'parent_categories' => $parent_categories,
         'sub_categories' => $sub_categories,
         'schedule_data' => $schedule_data,
@@ -322,9 +362,48 @@ class FrontendController extends Controller
                         asset('/frontend/PartnersPage/image3.png')
                     ];
                     $nearbyPartner->random_image = $images[array_rand($images)];
+                     $nearbyPartner->link = '/salon-non-partners/' . $nearbyPartner->slug;
                     return $nearbyPartner;
                 });
         }
+
+//       if ($partner && $partner->latitude && $partner->longitude) {
+//     $onlyPartners = DB::table('partners')
+//         ->join('users', 'partners.user_id', '=', 'users.id')
+//         ->select(
+//             'partners.*',
+//             'partners.shop_name as username',
+//             'users.image as user_image',
+//             DB::raw("
+//                 (6371 * acos(
+//                     cos(radians(?)) * cos(radians(partners.latitude)) *
+//                     cos(radians(partners.longitude) - radians(?)) +
+//                     sin(radians(?)) * sin(radians(partners.latitude))
+//                 )) AS distance
+//             ")
+//         )
+//         ->whereNotNull('partners.latitude')
+//         ->whereNotNull('partners.longitude')
+//         ->where('partners.id', '!=', $partner->id)
+//         ->when($cat_id, function ($query) use ($cat_id) {
+//             $query->where('partners.category_id', $cat_id);
+//         })
+//         ->groupBy(
+//             'partners.id', 'partners.shop_name', 'partners.username', 'partners.address',
+//             'partners.latitude', 'partners.longitude', 'users.image'
+//         )
+//         ->orderBy('distance')
+//         ->limit(6)
+//         ->addBinding([$partner->latitude, $partner->longitude, $partner->latitude], 'select')
+//         ->get()
+//         ->map(function ($onlyPartner) {
+//             $onlyPartner->image_url = asset('uploads/users/' . $onlyPartner->user_image);
+//             $onlyPartner->link = '/salon/' . $onlyPartner->slug;
+//             return $onlyPartner;
+//         });
+// }
+
+// dd($onlyPartners);
 
 
         // City aur Title set karna
@@ -336,6 +415,7 @@ class FrontendController extends Controller
 
         // Category ko handle karna
         if ($categoryname !== null && $categoryname !== "all") {
+
             $searchCategory = ($categoryname == "mobiler-friseur" || $categoryname == "Mobiler Friseur") ? "Mobiler Friseur" : Str::ucfirst($categoryname);
             $partner_category = PartnerCategory::where('name', $searchCategory)->first();
             if ($partner_category) {

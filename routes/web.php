@@ -302,6 +302,7 @@ Route::put('update-user-sub-category', 'PartnerController@updateUserSubCategory'
     Route::get('/plans', 'PartnerController@plans')->name('partner.plans');
     Route::post('/cancel-active-plan', 'PartnerController@partner_manual_plan_cancellation')->name('partner.cancel_active_plan');
     Route::post('/auto-plan-subscriptions', 'PartnerController@partner_auto_subscriptions')->name('partner.auto_subscriptions');
+     Route::post('/schedule/update-time', 'PartnerController@updateTime')->name('partner.schedule.update-time');
 
     //Save Off Days
     Route::post('/off-days', 'DashboardController@save_off_days')->name('partner.off-days');

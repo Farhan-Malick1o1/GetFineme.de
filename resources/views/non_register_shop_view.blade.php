@@ -344,7 +344,7 @@
         </div>
 
         <div class="mt-3 p-2">
-            <h4 class="fw-semibold fs-18 mb-3">Weitere {{ $partner->main_category_name }} Dienstleister in der Nähe</h4>
+            <h4 class="fw-semibold fs-18 mb-3">{{__'More'}}  {{ $partner->main_category_name }} {{__'service providers nearby'}}</h4>
             <div class="barber-scroll-wrapper">
                 <div class="barber-scroll-container d-flex gap-2 overflow-auto pb-2">
                     @forelse($nearbyPartners as $nearbyPartner)

@@ -502,14 +502,14 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                 <div class="col-lg-12 mt-5">
                     <div class="video_container">
                         <div class="video_overlay">
-                            <a href="https://www.youtube.com/embed/LN50gIQlpu8?si=IpXl0DvWGz0Q-l7u" target="_blank"
+                            <a href="https://www.youtube.com/watch?v=FqJ6l8VIH5o" target="_blank"
                                 class="play_button">
                                 <img src="{{ asset('frontend/images/partnership/arrow-up-left.png') }}"
                                     class="play_buttonArrow" alt="">
                                 <span class="text-white">{{ __('Play video') }}</span>
                             </a>
                         </div>
-                        <iframe height="315" src="https://www.youtube.com/embed/LN50gIQlpu8?si=IpXl0DvWGz0Q-l7u"
+                        <iframe height="315" src="https://www.youtube.com/watch?v=FqJ6l8VIH5o"
                             class="video_iframe" title="YouTube video player" frameborder="0"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                             allowfullscreen></iframe>

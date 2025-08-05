@@ -235,7 +235,6 @@ class PartnerController extends Controller
     // Fetch user schedule
     $data = Schedule::where('user_id', Auth::user()->id)->first();
     $data = json_decode($data->json_data);
-
     // Fetch portfolio data
     $portfolio_data = PortfolioImage::where('user_id', Auth::user()->id)->orderBy('image_order', 'asc')->get();
     $last_order_data = PortfolioImage::where('user_id', Auth::user()->id)->orderBy('image_order', 'desc')->first();
@@ -2053,6 +2052,39 @@ try {
 
         }
     }
+public function updateTime(Request $request)
+{
+    $request->validate([
+        'user_id' => 'required|exists:users,id',
+        'day' => 'required|string',
+        'open_time' => 'required|date_format:H:i',
+        'close_time' => 'required|date_format:H:i',
+    ]);
+
+
+
+    $schedule = Schedule::where('user_id', $request->user_id)->first();
+    if (!$schedule) {
+        return response()->json(['success' => false, 'message' => 'Schedule not found']);
+    }
+
+    $jsonData = json_decode($schedule->json_data, true);
+
+    foreach ($jsonData as &$dayData) {
+        if (strtolower($dayData['day']) === strtolower($request->day)) {
+            $dayData['open_time'] = $request->open_time;
+            $dayData['close_time'] = $request->close_time;
+            break;
+        }
+    }
+
+    $schedule->json_data = json_encode($jsonData);
+    $schedule->save();
+
+    return response()->json(['success' => true]);
+}
+
+
 }
 
 

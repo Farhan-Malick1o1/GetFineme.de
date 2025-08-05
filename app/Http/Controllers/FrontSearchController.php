@@ -177,7 +177,7 @@ class FrontSearchController extends Controller
             if ($normalized_cat_slug == "mobiler-friseur" || $normalized_cat_slug == "mobiler friseur" || $normalized_cat_slug == "Mobiler Friseur") {
                 $searchCategory = "Mobiler Friseur";
 
-            } 
+            }
 
             else {
                 $searchCategory = Str::ucfirst($normalized_cat_slug);

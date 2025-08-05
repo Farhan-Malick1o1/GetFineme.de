@@ -243,21 +243,21 @@
                 }
 
                 /* .carousel-item.active {
-                                                        transition: opacity 1s ease-in-out !important;
-                                                    } */
+                                                                transition: opacity 1s ease-in-out !important;
+                                                            } */
                 /* .custom-carousel .carousel-indicators button {
-                                                width: 7px;
-                                                height: 7px;
-                                                border-radius: 50%;
-                                                background-color: transparent;
-                                                border: 1px solid white;
-                                                opacity: 1;
-                                                margin: 0 5px;
-                                            }
+                                                        width: 7px;
+                                                        height: 7px;
+                                                        border-radius: 50%;
+                                                        background-color: transparent;
+                                                        border: 1px solid white;
+                                                        opacity: 1;
+                                                        margin: 0 5px;
+                                                    }
 
-                                            .custom-carousel .carousel-indicators .active {
-                                                background-color: white;
-                                            } */
+                                                    .custom-carousel .carousel-indicators .active {
+                                                        background-color: white;
+                                                    } */
                 .custom-carousel .carousel-indicators {
                     bottom: 10px;
                     /* or adjust spacing from image bottom */
@@ -1035,37 +1035,36 @@
                         {{-- new sub categories  --}}
                         <div id="new-filter-section" style="display: none;">
                             <div class="accordion" id="newAccordionSection">
-                               @foreach ($categorySubCats as $index => $sub_cat)
-                             
-    @if (!empty($sub_cat->sub_cat))
-        <!-- Render accordion only if sub_category is not empty -->
-        <div class="accordion-item subcategory-group"
-            data-category-id="{{ $sub_cat->new_category_id }}" style="display: none;">
-            <h2 class="accordion-header" id="headingNew{{ $sub_cat->id }}">
-                <button
-                    class="accordion-button collapsed px-1 fs-sm fw-medium accordion-subcategory"
-                    type="button" data-toggle="collapse"
-                    data-target="#collapseNew{{ $sub_cat->id }}"
-                    aria-expanded="false"
-                    aria-controls="collapseNew{{ $sub_cat->id }}"
-                    data-sub-cat-id="{{ $sub_cat->id }}"
-                    data-parent-super-category="{{ $sub_cat->category_name }}"
-                    data-sub-cat-name="{{ $sub_cat->sub_category }}">
-                    {{ $sub_cat->sub_category }}
-                </button>
-            </h2>
-            <div id="collapseNew{{ $sub_cat->id }}" class="accordion-collapse collapse"
-                aria-labelledby="headingNew{{ $sub_cat->id }}"
-                data-parent="#newAccordionSection"
-                data-sub-cat-id="{{ $sub_cat->sub_category }}"
-                data-parent-super-category="{{ $sub_cat->category_name }}">
-                <div id="resultDivAccordion-{{ $sub_cat->id }}" class="service-item flex-wrap">
-                    <!-- Services will be loaded here dynamically -->
-                </div>
-            </div>
-        </div>
-    @endif
-@endforeach
+                                @foreach ($categorySubCats as $index => $sub_cat)
+                                    @if (!empty($sub_cat->sub_cat))
+                                        <!-- Render accordion only if sub_category is not empty -->
+                                        <div class="accordion-item subcategory-group"
+                                            data-category-id="{{ $sub_cat->new_category_id }}" style="display: none;">
+                                            <h2 class="accordion-header" id="headingNew{{ $sub_cat->id }}">
+                                                <button
+                                                    class="accordion-button collapsed px-1 fs-sm fw-medium accordion-subcategory"
+                                                    type="button" data-toggle="collapse"
+                                                    data-target="#collapseNew{{ $sub_cat->id }}" aria-expanded="false"
+                                                    aria-controls="collapseNew{{ $sub_cat->id }}"
+                                                    data-sub-cat-id="{{ $sub_cat->id }}"
+                                                    data-parent-super-category="{{ $sub_cat->category_name }}"
+                                                    data-sub-cat-name="{{ $sub_cat->sub_category }}">
+                                                    {{ $sub_cat->sub_category }}
+                                                </button>
+                                            </h2>
+                                            <div id="collapseNew{{ $sub_cat->id }}" class="accordion-collapse collapse"
+                                                aria-labelledby="headingNew{{ $sub_cat->id }}"
+                                                data-parent="#newAccordionSection"
+                                                data-sub-cat-id="{{ $sub_cat->sub_category }}"
+                                                data-parent-super-category="{{ $sub_cat->category_name }}">
+                                                <div id="resultDivAccordion-{{ $sub_cat->id }}"
+                                                    class="service-item flex-wrap">
+                                                    <!-- Services will be loaded here dynamically -->
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @endif
+                                @endforeach
 
 
                             </div>
@@ -1260,70 +1259,22 @@
             </div>
             <!-- Cards sections start here -->
             <div class="mobile_padding">
-                <h4 class="fw-semibold main-heading m-0">Weitere {{ $categoryName ?? 'Dienstleister' }} in der Nähe</h4>
+                <h4 class="fw-semibold main-heading m-0">{{ __('More') }} {{ $categoryName ?? 'Dienstleister' }} in
+                    der Nähe</h4>
                 <div class="barber-scroll-wrapper mt-3">
                     <div class="barber-scroll-container d-flex gap-2 overflow-auto pb-2">
                         @forelse($nearby_salons as $partner)
                             @php
-                                if (isset($partner['user_id'])) {
-                                    $user_id = $partner['user_id'];
-                                } elseif (isset($partner->user_id)) {
-                                    $user_id = $partner->user_id;
-                                }
-
-                                $image = '';
 
                                 $image_path = asset('assets/logo/fineme_default_logo.png');
-                                $today = date('l', strtotime(Carbon\Carbon::today()));
-                                if (!isset($seo_partner) || (isset($seo_partner) && $seo_partner != 1)) {
-                                    $cover_photo = '';
-                                    if (isset($partner['cover_photo'])) {
-                                        $cover_photo = $partner['cover_photo'];
-                                    } elseif (isset($partner->cover_photo)) {
-                                        $cover_photo = $partner->cover_photo;
-                                    }
-
-                                    //findout the category
-                                    if (isset($cover_photo) && $cover_photo !== null) {
-                                        $path = $cover_photo;
-                                        $photo_path = base_path() . '/public/' . $path;
-                                        //remove domain because of api added domain with path
-                                        $photo_path = str_replace(url('/'), '', $photo_path);
-                                        if (file_exists($photo_path)) {
-                                            $image_path = asset($path);
-                                        }
-                                    } elseif (isset($user->avatar) && $user->avatar !== null) {
-                                        $path = $user->avatar;
-                                        $photo_path = base_path() . '/public/' . $path;
-                                        //remove domain because of api added domain with path
-                                        $photo_path = str_replace(url('/'), '', $photo_path);
-                                        if (file_exists($photo_path)) {
-                                            $image_path = asset($path);
-                                        }
-                                    }
-
-                                    if ($image_path == 'https://fineme.de/' || $image_path == 'https://fineme.de') {
-                                        $image_path = asset('assets/logo/fineme_default_logo.png');
-                                    }
-                                } else {
-                                    $user = App\Models\SeoNonRegisterPartners::find($user_id);
-                                    $distance_m = $partner_distance;
-                                    //$distance_m = 1;
-                                    if ($distance_m && $distance_m != null) {
-                                        $distance_km = round($distance_m / 1000, 2);
-                                    }
-                                    if (isset($partner['slug'])) {
-                                        $slug = $partner['slug'];
-                                    } elseif (isset($partner->slug)) {
-                                        $slug = $partner->slug;
-                                    }
-                                }
 
                             @endphp
+
                             <div class="barber-cardsa bg-white rounded shadow-sm ml-2">
 
-                                <a href="{{ url('salon/' . $partner->slug) }}" class="text-decoration-none">
-                                    <img src="{{ $partner->cover_photo ?? $image_path }}" alt="{{ $image }}"
+                                <a href="{{ url(getupdatedLocale(session('locale') ?? app()->getLocale()) . '/' . $partner->link) }}"
+                                    class="text-decoration-none">
+                                    <img src="{{ $partner->cover_photo ?? $image_path }}" alt="{{ $image->image }}"
                                         class="mb-2 card-img" style="">
                                 </a>
 
