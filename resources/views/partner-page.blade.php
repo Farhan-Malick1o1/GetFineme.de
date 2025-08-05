@@ -356,49 +356,49 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                             <div class="d-flex">
                                 <i class="fa-crown fas fs-6 p-1 text-primary"></i>
                                 <h6 class="pl-1 pb-2 text-light" style="font-size:18px">
-                                    {{ __('More clients through the online booking system') }}
+                                    {{ __('More customer inquiries directly via WhatsApp') }}
                                 </h6>
                             </div>
 
                             <div class="d-flex">
                                 <i class="fa-crown fas fs-6 p-1 text-primary"></i>
                                 <h6 class="pl-1 pb-2 text-light" style="font-size:18px">
-                                    {{ __('Become more visible with AI marketing') }}
+                                    {{ __('Increase visibility through AI marketing') }}
                                 </h6>
                             </div>
 
                             <div class="d-flex">
                                 <i class="fa-crown fas fs-6 p-1 text-primary"></i>
                                 <h6 class="pl-1 pb-2 text-light" style="font-size:18px">
-                                    {{ __('Your own mini-website') }}
+                                    {{ __('Stay flexible – reply when it suits you') }}
                                 </h6>
                             </div>
 
                             <div class="d-flex">
                                 <i class="fa-crown fas fs-6 p-1 text-primary"></i>
                                 <h6 class="pl-1 pb-2 text-light" style="font-size:18px">
-                                    {{ __('24/7 customer service – always available') }}
+                                    {{ __('Personal contact builds trust') }}
                                 </h6>
                             </div>
 
                             <div class="d-flex">
                                 <i class="fa-crown fas fs-6 p-1 text-primary"></i>
                                 <h6 class="pl-1 pb-2 text-light" style="font-size:18px">
-                                    {{ __('Earn from cancellations and travel fees') }}
+                                    {{ __('Automated WhatsApp reminders') }}
                                 </h6>
                             </div>
 
                             <div class="d-flex">
                                 <i class="fa-crown fas fs-6 p-1 text-primary"></i>
                                 <h6 class="pl-1 pb-2 text-light" style="font-size:18px">
-                                    {{ __('Attract quality-conscious customers') }}
+                                    {{ __('Less downtime & fewer no-shows') }}
                                 </h6>
                             </div>
 
                             <div class="d-flex">
                                 <i class="fa-crown fas fs-6 p-1 text-primary"></i>
                                 <h6 class="pl-1 pb-2 text-light" style="font-size:18px">
-                                    {{ __('Appointment call reminder service for your clients!') }}
+                                    {{ __('Your profile at the top in your city') }}
                                 </h6>
                             </div>
                         </div>
@@ -406,18 +406,18 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                         <hr class="bg-light">
                         <div class="row" style="margin-top: auto">
                             <div class="col-md-4">
-                                <h2 class="tenPlus">10.000+</h2>
+                                <h2 class="tenPlus">50.000+</h2>
                             </div>
                             <div class="col-md-8">
                                 <div class="row pl-3" style="margin-top: 15px;">
                                     <div class="col-12 text-white">
-                                        {{ __('Beauty experts already trust') }}
+                                        {{ __('Hairdressers & barbers are already using FineMe.') }}
                                     </div>
                                 </div>
                                 <div class="row pl-3">
-                                    <div class="col-12 text-white">
+                                    {{-- <div class="col-12 text-white">
                                         {{ __('our platform!') }}
-                                    </div>
+                                    </div> --}}
                                 </div>
                             </div>
                         </div>
@@ -915,8 +915,8 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                             </div>
                             <div class="col-10">
                                 <i class="bi bi-exclamation-triangle"></i>
-                                <b style="font-size: 21px;">{{ __('Missed growth opportunities') }}</b>
-                                <p class="descriptionOhne">{{ __('Difficult to acquire and retain new clients.') }}</p>
+                                <b style="font-size: 21px;">{{ __('No growth') }}</b>
+                                <p class="descriptionOhne">{{ __('Gaining and retaining new customers is a struggle.') }}</p>
                             </div>
                         </div>
                     </li>
@@ -927,8 +927,8 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                             </div>
                             <div class="col-10">
                                 <i class="bi bi-tools"></i>
-                                <b style="font-size: 18px;">{{ __('Manual management') }}</b>
-                                <p class="descriptionOhne">{{ __('Time-consuming appointment and resource management.') }}</p>
+                                <b style="font-size: 18px;">{{ __('Time-consuming manual processes') }}</b>
+                                <p class="descriptionOhne">{{ __('Planning and communication take up valuable resources.') }}</p>
                             </div>
                         </div>
                     </li>
@@ -939,8 +939,8 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                             </div>
                             <div class="col-10">
                                 <i class="bi bi-link"></i>
-                                <b style="font-size: 21px;">{{ __('Outdated tools') }}</b>
-                                <p class="descriptionOhne">{{ __('No modern solutions to meet customer needs effectively.') }}</p>
+                                <b style="font-size: 21px;">{{ __('Outdated systems') }}</b>
+                                <p class="descriptionOhne">{{ __('Old-fashioned tools limit your potential.') }}</p>
                             </div>
                         </div>
                     </li>
@@ -951,8 +951,8 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                             </div>
                             <div class="col-10">
                                 <i class="bi bi-slash-circle"></i>
-                                <b style="font-size: 21px;">{{ __('Inefficiency') }}</b>
-                                <p class="descriptionOhne">{{ __('No automation or optimization, everything is manual.') }}</p>
+                                <b style="font-size: 21px;">{{ __('Everything is manual') }}</b>
+                                <p class="descriptionOhne">{{ __('No automation, no relief.') }}</p>
                             </div>
                         </div>
                     </li>
@@ -963,8 +963,32 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                             </div>
                             <div class="col-10">
                                 <i class="bi bi-x-octagon"></i>
-                                <b style="font-size: 21px;">{{ __('Low sustainability') }}</b>
-                                <p class="descriptionOhne">{{ __('Focus on non-eco-friendly processes and practices.') }}</p>
+                                <b style="font-size: 21px;">{{ __('Poor utilization') }}</b>
+                                <p class="descriptionOhne">{{ __('Too few inquiries, too much downtime.') }}</p>
+                            </div>
+                        </div>
+                    </li>
+                     <li class="list-group-item">
+                        <div class="row">
+                            <div class="col-2">
+                                <img src="{{ asset('frontend/images/partnership/Frame-3.svg') }}" alt="">
+                            </div>
+                            <div class="col-10">
+                                <i class="bi bi-x-octagon"></i>
+                                <b style="font-size: 21px;">{{ __('Low visibility') }}</b>
+                                <p class="descriptionOhne">{{ __('You’re not being found online.') }}</p>
+                            </div>
+                        </div>
+                    </li>
+                      <li class="list-group-item">
+                        <div class="row">
+                            <div class="col-2">
+                                <img src="{{ asset('frontend/images/partnership/Frame-3.svg') }}" alt="">
+                            </div>
+                            <div class="col-10">
+                                <i class="bi bi-x-octagon"></i>
+                                <b style="font-size: 21px;">{{ __('Not eco-friendly') }}</b>
+                                <p class="descriptionOhne">{{ __('Paper, travel, wasted time – not sustainable.') }}</p>
                             </div>
                         </div>
                     </li>
@@ -989,8 +1013,8 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                             </div>
                             <div class="col-10">
                                 <i class="bi bi-people"></i>
-                                <b style="font-size: 21px;">{{ __('Access to more customers') }}</b>
-                                <p class="descriptionOhne">{{ __('The smart platform simplifies bookings and customer management.') }}</p>
+                                <b style="font-size: 21px;">{{ __('More reach – directly via WhatsApp') }}</b>
+                                <p class="descriptionOhne">{{ __('Customers contact you instantly – personal and without detours.') }}</p>
                             </div>
                         </div>
                     </li>
@@ -1001,8 +1025,8 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                             </div>
                             <div class="col-10">
                                 <i class="bi bi-arrow-repeat"></i>
-                                <b style="font-size: 21px;">{{ __('Automated processes') }}</b>
-                                <p class="descriptionOhne">{{ __('Appointments and billing are handled automatically.') }}</p>
+                                <b style="font-size: 21px;">{{ __('Automation saves time') }}</b>
+                                <p class="descriptionOhne">{{ __('Reminders, inquiries, and processes run on their own.') }}</p>
                             </div>
                         </div>
                     </li>
@@ -1013,8 +1037,8 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                             </div>
                             <div class="col-10">
                                 <i class="bi bi-tools"></i>
-                                <b style="font-size: 21px;">{{ __('Comprehensive tools') }}</b>
-                                <p class="descriptionOhne">{{ __('AI-powered tools optimize your workflow and save time.') }}</p>
+                                <b style="font-size: 21px;">{{ __('Modern tools instead of chaos') }}</b>
+                                <p class="descriptionOhne">{{ __('AI, WhatsApp, and real-time communication – all in one place.') }}</p>
                             </div>
                         </div>
                     </li>
@@ -1025,8 +1049,8 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                             </div>
                             <div class="col-10">
                                 <i class="bi bi-arrows-expand"></i>
-                                <b style="font-size: 21px;">{{ __('Maximum flexibility') }}</b>
-                                <p class="descriptionOhne">{{ __('Save time and focus on what really matters - your clients.') }}</p>
+                                <b style="font-size: 21px;">{{ __('Full flexibility') }}</b>
+                                <p class="descriptionOhne">{{ __('Respond when it suits you – no fixed calendar required.') }}</p>
                             </div>
                         </div>
                     </li>
@@ -1037,8 +1061,32 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                             </div>
                             <div class="col-10">
                                 <i class="bi bi-recycle"></i>
-                                <b style="font-size: 21px;">{{ __('Sustainable solutions') }}</b>
-                                <p class="descriptionOhne">{{ __('Digitize your business for more convenience and sustainability.') }}</p>
+                                <b style="font-size: 21px;">{{ __('Maximum utilization') }}</b>
+                                <p class="descriptionOhne">{{ __('Reach exactly the customers who need you right now.') }}</p>
+                            </div>
+                        </div>
+                    </li>
+                      <li class="list-group-item">
+                        <div class="row">
+                            <div class="col-2">
+                                <img src="{{ asset('frontend/images/partnership/Frame-8.svg') }}" alt="">
+                            </div>
+                            <div class="col-10">
+                                <i class="bi bi-recycle"></i>
+                                <b style="font-size: 21px;">{{ __('Strong online presence') }}</b>
+                                <p class="descriptionOhne">{{ __('Your profile is visible, targeted, and shown locally.') }}</p>
+                            </div>
+                        </div>
+                    </li>
+                      <li class="list-group-item">
+                        <div class="row">
+                            <div class="col-2">
+                                <img src="{{ asset('frontend/images/partnership/Frame-8.svg') }}" alt="">
+                            </div>
+                            <div class="col-10">
+                                <i class="bi bi-recycle"></i>
+                                <b style="font-size: 21px;">{{ __('Sustainable & digital') }}</b>
+                                <p class="descriptionOhne">{{ __('No paperwork, no detours – good for you and the environment.') }}</p>
                             </div>
                         </div>
                     </li>
@@ -1177,14 +1225,13 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                                 alt="banner">
                         </div>
                         <div class="feature-title">
-                            Kooperation
+                            @lang('Get started easily')
                         </div>
                         <div class="feature-description ">
-                            Gemeinsam erreichen wir mehr: FineMe übernimmt die gesamte Abwicklung, während
-                            du dich voll und ganz auf deine Kunden fokussieren kannst.
+                            @lang("No technical knowledge, no hassle – you'll be ready to book in just a few minutes.")
                         </div>
                         <div class="feature-footer">
-                            <button class="warum-btn">Registrieren</button>
+                            <button class="warum-btn">@lang('Register')</button>
                         </div>
 
                     </div>
