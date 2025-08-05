@@ -758,6 +758,12 @@ html {
             </div>
         </div>
     </div>
+    <style>
+        .promo-image {
+            top:-52px !important;
+        }
+
+    </style>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const promoImage = document.querySelector('.promo-image');
