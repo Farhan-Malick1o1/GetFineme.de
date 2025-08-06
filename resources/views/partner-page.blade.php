@@ -1612,7 +1612,7 @@
                     var price = parseInt(planPrices[planId]['monthly']);
                     var after_discount_percentage = 100 - discount;
 
-                    //console.log('Discount : ', discount + " Price : "+ price + " After Discount : " + after_discount_percentage);
+
 
                     var total_amount = (price * 100) / after_discount_percentage;
                     //console.log('Total Amount Monthly : ', Math.ceil(total_amount));
