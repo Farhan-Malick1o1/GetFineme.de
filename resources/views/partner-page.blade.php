@@ -1133,11 +1133,7 @@
             <div class="row">
                 <div class="col-md-8  offset-md-2">
                     <p class="description">
-                        @lang("With FineMe, you benefit as a mobile beauty service provider from optimized appointment scheduling
-                                                that increases your bookings by up to 30% and reduces idle time by 20%.
-                                                Your clients enjoy the flexible service, while your productivity increases by 25%.
-                                                FineMe perfectly connects supply and demand, making it easy for you to align your mobile beauty
-                                                business with your clients' needs.")
+                        @lang("With FineMe, you benefit as a mobile beauty service provider from optimized appointment scheduling that increases your bookings by up to 30% and reduces idle time by 20%.Your clients enjoy the flexible service, while your productivity increases by 25%.FineMe perfectly connects supply and demand, making it easy for you to align your mobile beauty business with your clients' needs.")
                     </p>
                 </div>
             </div>
@@ -1348,7 +1344,7 @@
                     <div class="testimonial-box ">
                         {{-- <div class="rating">⭐⭐⭐⭐⭐ 4.8</div> --}}
                         <br>
-                        <p class="testimonial-text :first-letter">@lang("Thanks to FineMe, I can expand my client base as a mobile hairdresser and work more efficiently. The platform makes it easy for me to reach new clients and organize my appointments optimally.")</p>
+                        <p class="testimonial-text :first-letter">@lang('Thanks to FineMe, I can expand my client base as a mobile hairdresser and work more efficiently. The platform makes it easy for me to reach new clients and organize my appointments optimally.')</p>
                         <div class="testimonial-footer">
                             <div class="row">
 
@@ -1368,7 +1364,7 @@
                         {{-- <div class="rating">⭐⭐⭐⭐⭐ 4.8</div> --}}
                         <br>
                         <p class="testimonial-text :first-letter">@lang('I love FineMe! You can book a hairdresser who comes straight to your home. It’s so easy, and you no longer have to deal with stressful salon appointments.')
-</p>
+                        </p>
                         <div class="testimonial-footer">
                             <div class="row">
 
@@ -1437,7 +1433,7 @@
             <b>
                 <h1 class="question-text">@lang('Do you have other questions?') <br><a
                         href="{{ url(getUpdatedLocale(app()->getLocale()) . '/faq-contact') }}" class="text-dark">
-                        @lang('Contact us')</a>, @lang("we’ll help.")</h1>
+                        @lang('Contact us')</a>, @lang('we’ll help.')</h1>
             </b>
         </div>
     </div>
