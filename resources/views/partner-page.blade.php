@@ -7,9 +7,9 @@
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <link href="{{ url('lib/slidercaptcha.css') }}" rel="stylesheet" />
-@if (!Str::contains(request()->getHost(), 'getfineme.com'))
-    <meta name="robots" content="noindex, nofollow">
-@endif
+    @if (!Str::contains(request()->getHost(), 'getfineme.com'))
+        <meta name="robots" content="noindex, nofollow">
+    @endif
     <link href="{{ asset('/frontend/css/partnerPage.css') }}?v={{ getOption('version') }}" rel="stylesheet" />
     <style>
         .brushHighFirstSec {
@@ -200,14 +200,15 @@
         }
     </style>
 
-  @php
-use Stichoza\GoogleTranslate\GoogleTranslate;
+    @php
+        use Stichoza\GoogleTranslate\GoogleTranslate;
 
-    $currentLocale = app()->getLocale();
-    $tr = new GoogleTranslate($currentLocale);
+        $currentLocale = app()->getLocale();
+        $tr = new GoogleTranslate($currentLocale);
 
-    // dd($currentLocale);
-@endphp
+        // dd($currentLocale);
+
+    @endphp
     <section class="">
         <div class="container">
             <div class="row signupcontainer" id="signupSection">
@@ -502,17 +503,16 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                 <div class="col-lg-12 mt-5">
                     <div class="video_container">
                         <div class="video_overlay">
-                            <a href="https://www.youtube.com/watch?v=FqJ6l8VIH5o" target="_blank"
-                                class="play_button">
+                            <a href="https://www.youtube.com/watch?v=FqJ6l8VIH5o" target="_blank" class="play_button">
                                 <img src="{{ asset('frontend/images/partnership/arrow-up-left.png') }}"
                                     class="play_buttonArrow" alt="">
                                 <span class="text-white">{{ __('Play video') }}</span>
                             </a>
                         </div>
-                       <iframe height="315" src="https://www.youtube.com/embed/FqJ6l8VIH5o"
-    class="video_iframe" title="YouTube video player" frameborder="0"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-    allowfullscreen></iframe>
+                        <iframe height="315" src="https://www.youtube.com/embed/FqJ6l8VIH5o" class="video_iframe"
+                            title="YouTube video player" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen></iframe>
                     </div>
                 </div>
             </div>
@@ -645,7 +645,7 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                                 <h2 class="plan-title">{{ $plan->name }}</h2>
                                 <input type="hidden" class="plan_id" value="{{ $plan->id }}">
                                 <p class="plan-description ">
-                                     @if ($plan->name == 'Free')
+                                    @if ($plan->name == 'Free')
                                         {{ __('Perfect for newcomers and bargain hunters - start risk-free and receive your first customer inquiries for free.') }}
                                     @elseif ($plan->name == 'Premium')
                                         {{ __('For professionals who want more - more reach, more inquiries, more revenue.') }}
@@ -708,7 +708,8 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                                         </span>
                                     </div>
 
-                                    <span id="durationText" class="per duration-text">/{{ $tr->translate($plan->duration) }}</span>
+                                    <span id="durationText"
+                                        class="per duration-text">/{{ $tr->translate($plan->duration) }}</span>
                                     <!-- This will change based on selected plan -->
                                 </div>
 
@@ -727,7 +728,7 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                                 </style>
 
                                 <p class="detail"></p>
-                                <button class="cta-button">{{__('Register now')}}</button> <!-- Updated button -->
+                                <button class="cta-button">{{ __('Register now') }}</button> <!-- Updated button -->
                                 <hr>
                                 <ul class="features">
                                     @if (count($description) > 0)
@@ -799,7 +800,7 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                                         '%'; // Update discount to monthly discount
                                 } else {
                                     monthlyDiscountElement.style.display = 'none';
-                                   if (changeDiscountElement) changeDiscountElement.innerText = '';
+                                    if (changeDiscountElement) changeDiscountElement.innerText = '';
                                 }
 
                                 yearlyDiscountElement.style.display = 'none'; // Ensure yearly discount is hidden
@@ -852,253 +853,228 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
     </div>
 
 
-    {{-- Hero Sction --}}
-    {{-- <div class="container-fluid bg-white conFluid">
-        <div class="container conFluid">
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="hero-section">
-                        <!-- Top-left image -->
-                        <img src="{{ asset('frontend/images/partnership/shower.svg') }}" alt="Spray"
-                            class="hero-image image-top-left">
-
-                        <img src="{{ asset('frontend/images/partnership/sci.svg') }}" alt="Scissors"
-                            class="hero-image image-middle">
-
-                        <!-- Bottom-left image -->
-                        <img src="{{ asset('frontend/images/partnership/brush.svg') }}" alt="Brush"
-                            class="hero-image image-bottom-left">
-
-                        <!-- Hero text and button -->
-                        <div class="hero-text">14 Tage Testen <br> Ohne Risiko.</div>
-                        <div class="hero-subtext text-white">Erlebe unsere Software ohne Verpflichtungen. <br> Du
-                            kannst jederzeit kündigen.</div>
-                        <button class="button">Starten Sie Ihr Beauty-Geschäft</button>
-
-
-                        <!-- Bottom-right image -->
-                        <img src="{{ asset('frontend/images/partnership/drayer.svg') }}" alt="Hairdryer"
-                            class="hero-image image-bottom-right">
-
-                        <!-- Optional bottom-right comb -->
-                        <img src="{{ asset('frontend/images/partnership/comb.svg') }}" alt="Comb"
-                            class="hero-image image-bottom-right-brush" style="bottom: 60px;">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div> --}}
     {{-- Comparison Section  --}}
     <div class="container-fluid bg-white conFluid">
         <section class="comparison-section container">
-        <div class="row">
-            <div class="col-12 text-center">
-                <h2 style="font-size: 57px; font-weight: bold; margin-bottom: 20px;">
-                    {{ __('Its time for a change!') }}
-                </h2>
-            </div>
-        </div>
-        <div class="row">
-            <!-- Ohne FineMe Column -->
-            <div class="col-md-6 without-fineme">
-                <div class="row">
-                    <div class="col-12 mb-4">
-                        <img src="{{ asset('frontend/images/partnership/cross.svg') }}" alt="">
-                    </div>
+            <div class="row">
+                <div class="col-12 text-center">
+                    <h2 style="font-size: 57px; font-weight: bold; margin-bottom: 20px;">
+                        {{ __('Its time for a change!') }}
+                    </h2>
                 </div>
-                <h4><i class="icon bi bi-x-circle-fill"></i> <b style="color: #8e8e8e;">{{ __('Without FineMe') }}</b></h4>
-                <ul class="list-group">
-                    <li class="list-group-item">
-                        <div class="row">
-                            <div class="col-2">
-                                <img src="{{ asset('frontend/images/partnership/Frame.svg') }}" alt="">
-                            </div>
-                            <div class="col-10">
-                                <i class="bi bi-exclamation-triangle"></i>
-                                <b style="font-size: 21px;">{{ __('No growth') }}</b>
-                                <p class="descriptionOhne">{{ __('Gaining and retaining new customers is a struggle.') }}</p>
-                            </div>
+            </div>
+            <div class="row">
+                <!-- Ohne FineMe Column -->
+                <div class="col-md-6 without-fineme">
+                    <div class="row">
+                        <div class="col-12 mb-4">
+                            <img src="{{ asset('frontend/images/partnership/cross.svg') }}" alt="">
                         </div>
-                    </li>
-                    <li class="list-group-item">
-                        <div class="row">
-                            <div class="col-2">
-                                <img src="{{ asset('frontend/images/partnership/Frame-4.svg') }}" alt="">
+                    </div>
+                    <h4><i class="icon bi bi-x-circle-fill"></i> <b
+                            style="color: #8e8e8e;">{{ __('Without FineMe') }}</b></h4>
+                    <ul class="list-group">
+                        <li class="list-group-item">
+                            <div class="row">
+                                <div class="col-2">
+                                    <img src="{{ asset('frontend/images/partnership/Frame.svg') }}" alt="">
+                                </div>
+                                <div class="col-10">
+                                    <i class="bi bi-exclamation-triangle"></i>
+                                    <b style="font-size: 21px;">{{ __('No growth') }}</b>
+                                    <p class="descriptionOhne">
+                                        {{ __('Gaining and retaining new customers is a struggle.') }}</p>
+                                </div>
                             </div>
-                            <div class="col-10">
-                                <i class="bi bi-tools"></i>
-                                <b style="font-size: 18px;">{{ __('Time-consuming manual processes') }}</b>
-                                <p class="descriptionOhne">{{ __('Planning and communication take up valuable resources.') }}</p>
+                        </li>
+                        <li class="list-group-item">
+                            <div class="row">
+                                <div class="col-2">
+                                    <img src="{{ asset('frontend/images/partnership/Frame-4.svg') }}" alt="">
+                                </div>
+                                <div class="col-10">
+                                    <i class="bi bi-tools"></i>
+                                    <b style="font-size: 18px;">{{ __('Time-consuming manual processes') }}</b>
+                                    <p class="descriptionOhne">
+                                        {{ __('Planning and communication take up valuable resources.') }}</p>
+                                </div>
                             </div>
+                        </li>
+                        <li class="list-group-item">
+                            <div class="row">
+                                <div class="col-2">
+                                    <img src="{{ asset('frontend/images/partnership/Frame-1.svg') }}" alt="">
+                                </div>
+                                <div class="col-10">
+                                    <i class="bi bi-link"></i>
+                                    <b style="font-size: 21px;">{{ __('Outdated systems') }}</b>
+                                    <p class="descriptionOhne">{{ __('Old-fashioned tools limit your potential.') }}</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="list-group-item">
+                            <div class="row">
+                                <div class="col-2">
+                                    <img src="{{ asset('frontend/images/partnership/Frame-2.svg') }}" alt="">
+                                </div>
+                                <div class="col-10">
+                                    <i class="bi bi-slash-circle"></i>
+                                    <b style="font-size: 21px;">{{ __('Everything is manual') }}</b>
+                                    <p class="descriptionOhne">{{ __('No automation, no relief.') }}</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="list-group-item">
+                            <div class="row">
+                                <div class="col-2">
+                                    <img src="{{ asset('frontend/images/partnership/Frame-3.svg') }}" alt="">
+                                </div>
+                                <div class="col-10">
+                                    <i class="bi bi-x-octagon"></i>
+                                    <b style="font-size: 21px;">{{ __('Poor utilization') }}</b>
+                                    <p class="descriptionOhne">{{ __('Too few inquiries, too much downtime.') }}</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="list-group-item">
+                            <div class="row">
+                                <div class="col-2">
+                                    <img src="{{ asset('frontend/images/partnership/Frame-3.svg') }}" alt="">
+                                </div>
+                                <div class="col-10">
+                                    <i class="bi bi-x-octagon"></i>
+                                    <b style="font-size: 21px;">{{ __('Low visibility') }}</b>
+                                    <p class="descriptionOhne">{{ __('You’re not being found online.') }}</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="list-group-item">
+                            <div class="row">
+                                <div class="col-2">
+                                    <img src="{{ asset('frontend/images/partnership/Frame-3.svg') }}" alt="">
+                                </div>
+                                <div class="col-10">
+                                    <i class="bi bi-x-octagon"></i>
+                                    <b style="font-size: 21px;">{{ __('Not eco-friendly') }}</b>
+                                    <p class="descriptionOhne">{{ __('Paper, travel, wasted time – not sustainable.') }}
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Mit FineMe Column -->
+                <div class="col-md-6 with-fineme">
+                    <div class="row">
+                        <div class="col-12 mb-4">
+                            <img src="{{ asset('frontend/images/partnership/tick.svg') }}" alt="">
                         </div>
-                    </li>
-                    <li class="list-group-item">
-                        <div class="row">
-                            <div class="col-2">
-                                <img src="{{ asset('frontend/images/partnership/Frame-1.svg') }}" alt="">
+                    </div>
+                    <h4 class="text-primary"><i class="icon bi bi-check-circle-fill"></i>
+                        <b style="font-size: 21px;">{{ __('With FineMe') }}</b>
+                    </h4>
+                    <ul class="list-group">
+                        <li class="list-group-item">
+                            <div class="row">
+                                <div class="col-2">
+                                    <img src="{{ asset('frontend/images/partnership/Frame5.svg') }}" alt="">
+                                </div>
+                                <div class="col-10">
+                                    <i class="bi bi-people"></i>
+                                    <b style="font-size: 21px;">{{ __('More reach – directly via WhatsApp') }}</b>
+                                    <p class="descriptionOhne">
+                                        {{ __('Customers contact you instantly – personal and without detours.') }}</p>
+                                </div>
                             </div>
-                            <div class="col-10">
-                                <i class="bi bi-link"></i>
-                                <b style="font-size: 21px;">{{ __('Outdated systems') }}</b>
-                                <p class="descriptionOhne">{{ __('Old-fashioned tools limit your potential.') }}</p>
+                        </li>
+                        <li class="list-group-item">
+                            <div class="row">
+                                <div class="col-2">
+                                    <img src="{{ asset('frontend/images/partnership/Frame-7.svg') }}" alt="">
+                                </div>
+                                <div class="col-10">
+                                    <i class="bi bi-arrow-repeat"></i>
+                                    <b style="font-size: 21px;">{{ __('Automation saves time') }}</b>
+                                    <p class="descriptionOhne">
+                                        {{ __('Reminders, inquiries, and processes run on their own.') }}</p>
+                                </div>
                             </div>
-                        </div>
-                    </li>
-                    <li class="list-group-item">
-                        <div class="row">
-                            <div class="col-2">
-                                <img src="{{ asset('frontend/images/partnership/Frame-2.svg') }}" alt="">
+                        </li>
+                        <li class="list-group-item">
+                            <div class="row">
+                                <div class="col-2">
+                                    <img src="{{ asset('frontend/images/partnership/Frame-6.svg') }}" alt="">
+                                </div>
+                                <div class="col-10">
+                                    <i class="bi bi-tools"></i>
+                                    <b style="font-size: 21px;">{{ __('Modern tools instead of chaos') }}</b>
+                                    <p class="descriptionOhne">
+                                        {{ __('AI, WhatsApp, and real-time communication – all in one place.') }}</p>
+                                </div>
                             </div>
-                            <div class="col-10">
-                                <i class="bi bi-slash-circle"></i>
-                                <b style="font-size: 21px;">{{ __('Everything is manual') }}</b>
-                                <p class="descriptionOhne">{{ __('No automation, no relief.') }}</p>
+                        </li>
+                        <li class="list-group-item">
+                            <div class="row">
+                                <div class="col-2">
+                                    <img src="{{ asset('frontend/images/partnership/Frame-9.svg') }}" alt="">
+                                </div>
+                                <div class="col-10">
+                                    <i class="bi bi-arrows-expand"></i>
+                                    <b style="font-size: 21px;">{{ __('Full flexibility') }}</b>
+                                    <p class="descriptionOhne">
+                                        {{ __('Respond when it suits you – no fixed calendar required.') }}</p>
+                                </div>
                             </div>
-                        </div>
-                    </li>
-                    <li class="list-group-item">
-                        <div class="row">
-                            <div class="col-2">
-                                <img src="{{ asset('frontend/images/partnership/Frame-3.svg') }}" alt="">
+                        </li>
+                        <li class="list-group-item">
+                            <div class="row">
+                                <div class="col-2">
+                                    <img src="{{ asset('frontend/images/partnership/Frame-8.svg') }}" alt="">
+                                </div>
+                                <div class="col-10">
+                                    <i class="bi bi-recycle"></i>
+                                    <b style="font-size: 21px;">{{ __('Maximum utilization') }}</b>
+                                    <p class="descriptionOhne">
+                                        {{ __('Reach exactly the customers who need you right now.') }}</p>
+                                </div>
                             </div>
-                            <div class="col-10">
-                                <i class="bi bi-x-octagon"></i>
-                                <b style="font-size: 21px;">{{ __('Poor utilization') }}</b>
-                                <p class="descriptionOhne">{{ __('Too few inquiries, too much downtime.') }}</p>
+                        </li>
+                        <li class="list-group-item">
+                            <div class="row">
+                                <div class="col-2">
+                                    <img src="{{ asset('frontend/images/partnership/Frame-8.svg') }}" alt="">
+                                </div>
+                                <div class="col-10">
+                                    <i class="bi bi-recycle"></i>
+                                    <b style="font-size: 21px;">{{ __('Strong online presence') }}</b>
+                                    <p class="descriptionOhne">
+                                        {{ __('Your profile is visible, targeted, and shown locally.') }}</p>
+                                </div>
                             </div>
-                        </div>
-                    </li>
-                     <li class="list-group-item">
-                        <div class="row">
-                            <div class="col-2">
-                                <img src="{{ asset('frontend/images/partnership/Frame-3.svg') }}" alt="">
+                        </li>
+                        <li class="list-group-item">
+                            <div class="row">
+                                <div class="col-2">
+                                    <img src="{{ asset('frontend/images/partnership/Frame-8.svg') }}" alt="">
+                                </div>
+                                <div class="col-10">
+                                    <i class="bi bi-recycle"></i>
+                                    <b style="font-size: 21px;">{{ __('Sustainable & digital') }}</b>
+                                    <p class="descriptionOhne">
+                                        {{ __('No paperwork, no detours – good for you and the environment.') }}</p>
+                                </div>
                             </div>
-                            <div class="col-10">
-                                <i class="bi bi-x-octagon"></i>
-                                <b style="font-size: 21px;">{{ __('Low visibility') }}</b>
-                                <p class="descriptionOhne">{{ __('You’re not being found online.') }}</p>
-                            </div>
-                        </div>
-                    </li>
-                      <li class="list-group-item">
-                        <div class="row">
-                            <div class="col-2">
-                                <img src="{{ asset('frontend/images/partnership/Frame-3.svg') }}" alt="">
-                            </div>
-                            <div class="col-10">
-                                <i class="bi bi-x-octagon"></i>
-                                <b style="font-size: 21px;">{{ __('Not eco-friendly') }}</b>
-                                <p class="descriptionOhne">{{ __('Paper, travel, wasted time – not sustainable.') }}</p>
-                            </div>
-                        </div>
-                    </li>
-                </ul>
+                        </li>
+                    </ul>
+                </div>
             </div>
 
-            <!-- Mit FineMe Column -->
-            <div class="col-md-6 with-fineme">
-                <div class="row">
-                    <div class="col-12 mb-4">
-                        <img src="{{ asset('frontend/images/partnership/tick.svg') }}" alt="">
-                    </div>
-                </div>
-                <h4 class="text-primary"><i class="icon bi bi-check-circle-fill"></i>
-                    <b style="font-size: 21px;">{{ __('With FineMe') }}</b>
-                </h4>
-                <ul class="list-group">
-                    <li class="list-group-item">
-                        <div class="row">
-                            <div class="col-2">
-                                <img src="{{ asset('frontend/images/partnership/Frame5.svg') }}" alt="">
-                            </div>
-                            <div class="col-10">
-                                <i class="bi bi-people"></i>
-                                <b style="font-size: 21px;">{{ __('More reach – directly via WhatsApp') }}</b>
-                                <p class="descriptionOhne">{{ __('Customers contact you instantly – personal and without detours.') }}</p>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="list-group-item">
-                        <div class="row">
-                            <div class="col-2">
-                                <img src="{{ asset('frontend/images/partnership/Frame-7.svg') }}" alt="">
-                            </div>
-                            <div class="col-10">
-                                <i class="bi bi-arrow-repeat"></i>
-                                <b style="font-size: 21px;">{{ __('Automation saves time') }}</b>
-                                <p class="descriptionOhne">{{ __('Reminders, inquiries, and processes run on their own.') }}</p>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="list-group-item">
-                        <div class="row">
-                            <div class="col-2">
-                                <img src="{{ asset('frontend/images/partnership/Frame-6.svg') }}" alt="">
-                            </div>
-                            <div class="col-10">
-                                <i class="bi bi-tools"></i>
-                                <b style="font-size: 21px;">{{ __('Modern tools instead of chaos') }}</b>
-                                <p class="descriptionOhne">{{ __('AI, WhatsApp, and real-time communication – all in one place.') }}</p>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="list-group-item">
-                        <div class="row">
-                            <div class="col-2">
-                                <img src="{{ asset('frontend/images/partnership/Frame-9.svg') }}" alt="">
-                            </div>
-                            <div class="col-10">
-                                <i class="bi bi-arrows-expand"></i>
-                                <b style="font-size: 21px;">{{ __('Full flexibility') }}</b>
-                                <p class="descriptionOhne">{{ __('Respond when it suits you – no fixed calendar required.') }}</p>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="list-group-item">
-                        <div class="row">
-                            <div class="col-2">
-                                <img src="{{ asset('frontend/images/partnership/Frame-8.svg') }}" alt="">
-                            </div>
-                            <div class="col-10">
-                                <i class="bi bi-recycle"></i>
-                                <b style="font-size: 21px;">{{ __('Maximum utilization') }}</b>
-                                <p class="descriptionOhne">{{ __('Reach exactly the customers who need you right now.') }}</p>
-                            </div>
-                        </div>
-                    </li>
-                      <li class="list-group-item">
-                        <div class="row">
-                            <div class="col-2">
-                                <img src="{{ asset('frontend/images/partnership/Frame-8.svg') }}" alt="">
-                            </div>
-                            <div class="col-10">
-                                <i class="bi bi-recycle"></i>
-                                <b style="font-size: 21px;">{{ __('Strong online presence') }}</b>
-                                <p class="descriptionOhne">{{ __('Your profile is visible, targeted, and shown locally.') }}</p>
-                            </div>
-                        </div>
-                    </li>
-                      <li class="list-group-item">
-                        <div class="row">
-                            <div class="col-2">
-                                <img src="{{ asset('frontend/images/partnership/Frame-8.svg') }}" alt="">
-                            </div>
-                            <div class="col-10">
-                                <i class="bi bi-recycle"></i>
-                                <b style="font-size: 21px;">{{ __('Sustainable & digital') }}</b>
-                                <p class="descriptionOhne">{{ __('No paperwork, no detours – good for you and the environment.') }}</p>
-                            </div>
-                        </div>
-                    </li>
-                </ul>
+            <!-- Button Section -->
+            <div class="text-center mt-4">
+                <a href="{{ url('partner/register') }}" class="cta-button2">{{ __('Register now') }}</a>
             </div>
-        </div>
-
-        <!-- Button Section -->
-        <div class="text-center mt-4">
-            <a href="{{ url('partner/register') }}" class="cta-button2">{{ __('Register now') }}</a>
-        </div>
-    </section>
+        </section>
     </div>
     {{-- World Section --}}
     <div class="container-fluid bg-white text-center">
@@ -1114,8 +1090,10 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
             </div>
             <div class="row mt-4">
                 <div class="col-md-6 image-wrapper">
-                    <img src="{{ asset('frontend/images/partnership/worldcircle.svg') }}" alt="Earth" class="earth-image">
-                    <img src="{{ asset('frontend/images/partnership/comworld.svg') }}" alt="ComWorld" class="comworld-image">
+                    <img src="{{ asset('frontend/images/partnership/worldcircle.svg') }}" alt="Earth"
+                        class="earth-image">
+                    <img src="{{ asset('frontend/images/partnership/comworld.svg') }}" alt="ComWorld"
+                        class="comworld-image">
                 </div>
 
                 <div class="col-md-6">
@@ -1136,7 +1114,7 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
             <div class="row">
                 <div class="col-md-12 forPostion">
                     <h1 class="forPostion">Mobiler Beauty <span
-                            class="highlighted-textDienstleister">Dienstleister:</span><br>Nachfrage Clever
+                            class="highlighted-textDienstleister">@lang('Service Provider'):</span><br>Nachfrage Clever
                         Treffen</h1>
                 </div>
             </div>
@@ -1155,11 +1133,11 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
             <div class="row">
                 <div class="col-md-8  offset-md-2">
                     <p class="description">
-                        Mit FineMe profitierst du als mobiler Beauty-Dienstleister von einer optimierten Terminplanung, die
-                        deine Buchungen um bis zu 30 % steigert und Leerzeiten um 20 % reduziert.
-                        Deine Kunden genießen den flexiblen Service, während deine Produktivität um 25 % erhöht wird.
-                        FineMe verknüpft Angebot und Nachfrage optimal und macht es dir einfach, dein mobiles
-                        Beauty-Geschäft an den Bedürfnissen deiner Kunden auszurichten.
+                        @lang("With FineMe, you benefit as a mobile beauty service provider from optimized appointment scheduling
+                                                that increases your bookings by up to 30% and reduces idle time by 20%.
+                                                Your clients enjoy the flexible service, while your productivity increases by 25%.
+                                                FineMe perfectly connects supply and demand, making it easy for you to align your mobile beauty
+                                                business with your clients' needs.")
                     </p>
                 </div>
             </div>
@@ -1177,7 +1155,7 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
             <div class="row">
                 <div class="col-12 text-center">
                     <h1 class="quote-title">
-                        Warum mit FineMe <br> zusammenarbeiten?
+                        @lang('Why work with FineMe') <br>
                     </h1>
                 </div>
             </div>
@@ -1189,15 +1167,13 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                                 alt="banner">
                         </div>
                         <div class="feature-title">
-                            Umsatzsteigerung
+                            @lang('Increase in revenue')
                         </div>
                         <div class="feature-description  ">
-                            Mit unserer KI-basierten intelligenten Preisgestaltung helfen wir dir, deinen
-                            Umsatz zu steigern, indem wir deine Buchungen maximieren und deine Auslastung
-                            optimieren.
+                            @lang('With our AI-based intelligent pricing, we help you increase your revenue by maximizing your bookings and optimizing your utilization.')
                         </div>
                         <div class="feature-footer">
-                            <button class="warum-btn">Registrieren</button>
+                            <button class="warum-btn">@lang('Register')</button>
                         </div>
                     </div>
                 </div>
@@ -1207,13 +1183,12 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                             <img src="{{ asset('frontend/images/partnership/hands.svg') }}" class="mb-4"
                                 alt="banner">
                         </div>
-                        <div class="feature-title">Risikofrei</div>
+                        <div class="feature-title">@lang('Risk-free')</div>
                         <div class="feature-description ">
-                            Keine versteckten Gebühren oder Risiken. Konzentriere dich auf dein Geschäft – wir kümmern uns
-                            um den Rest.
+                            @lang('No hidden fees or risks. Focus on your business – we’ll take care of the rest')
                         </div>
                         <div class="feature-footer">
-                            <button class="warum-btn">Registrieren</button>
+                            <button class="warum-btn">@lang('Register')</button>
                         </div>
                     </div>
                 </div>
@@ -1242,46 +1217,7 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
     <div class="container-fluid bg-white">
         <br><br><br>
     </div>
-    {{-- Mobile App --}}
-    {{-- <div class="container-fluid" style="background: rgba(250, 245, 236, 1);">
-        <div class="container" style="padding:4%">
-            <div class="row align-items-center">
-                <!-- Image Section (Show first on mobile) -->
-                <div class="col-md-6 order-1 order-md-2 text-center mb-5 position-relative">
-                    <div class="phone-frame d-flex flex-column align-items-center position-relative">
-                        <!-- Arrows for Desktop View -->
-                        <img src="{{ asset('frontend/images/partnership/leftArrow.svg') }}" alt=""
-                            class="arrow-left d-none d-md-block">
-                        <img src="{{ asset('frontend/images/partnership/rightArrow.svg') }}" alt=""
-                            class="arrow-right d-none d-md-block">
 
-                        <!-- Phone Image -->
-                        <img src="{{ asset('frontend/images/partnership/partnerMobile.svg') }}" alt="Phone Image"
-                            class="img-fluid my-3">
-
-                        <!-- Arrows for Mobile View (Positioned below the phone image) -->
-                        <div class="arrows-mobile d-flex w-100 d-block d-md-none mt-3 justify-content-center">
-                            <img src="{{ asset('frontend/images/partnership/leftArrow.svg') }}" alt=""
-                                class="mr-2" width="10%">
-                            <img src="{{ asset('frontend/images/partnership/rightArrow.svg') }}" alt=""
-                                class="ml-2" width="10%">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Text Section (Show second on mobile) -->
-                <div class="col-md-6 order-2 order-md-1">
-                    <h2 class="highlighted-text mb-5">Alles In Deiner Hand – Jederzeit Und Überall</h2>
-                    <p class="feature-description mb-5"> Verwalte deine Termine, Buchungen und Kundendaten ganz einfach von
-                        unterwegs.
-                        Mit der FineMe-App hast du die volle Kontrolle über dein Geschäft, egal, wo du gerade bist.
-                        Erhalte Benachrichtigungen, plane Termine und bleibe immer mit deinen Kunden in Kontakt – alles mit
-                        einem Fingertipp.</p>
-                    <button class="cta-button2 btn-lg text-white w-50 mb-5">jetzt registrieren</button>
-                </div>
-            </div>
-        </div>
-    </div> --}}
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous">
     </script>
@@ -1358,13 +1294,14 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
 
                 <!-- Text Section (Show second on mobile) -->
                 <div class="col-md-6 order-2 order-md-1">
-                    <h2 class="highlighted-text mb-5">Alles In Deiner Hand – Jederzeit Und Überall</h2>
-                    <p class="feature-description mb-5"> Verwalte deine Termine, Buchungen und Kundendaten ganz einfach von
-                        unterwegs.
-                        Mit der FineMe-App hast du die volle Kontrolle über dein Geschäft, egal, wo du gerade bist.
-                        Erhalte Benachrichtigungen, plane Termine und bleibe immer mit deinen Kunden in Kontakt – alles mit
-                        einem Fingertipp.</p>
-                    <button class="cta-button2 btn-lg text-white w-50 mb-5">jetzt registrieren</button>
+                    <h2 class="highlighted-text mb-5">{{ __('Everything in your hands – anytime and anywhere') }}</h2>
+
+                    <p class="feature-description mb-5">
+                        {{ __('Manage your appointments, bookings, and customer data easily on the go. With the FineMe app, you have full control over your business no matter where you are. Receive notifications, schedule appointments, and stay in touch with your clients – all with a single tap.') }}
+                    </p>
+
+                    <button class="cta-button2 btn-lg text-white w-50 mb-5">{{ __('Register now') }}</button>
+
                 </div>
             </div>
         </div>
@@ -1380,7 +1317,7 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
             </div>
             <div class="row justify-content-center mb-4">
                 <div class="col-md-9">
-                    <h2 class="section-title-uber">Was Kunden Über Uns Sagen</h2>
+                    <h2 class="section-title-uber">@lang('What customers say about us')</h2>
                 </div>
             </div>
         </div>
@@ -1393,24 +1330,10 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                     <div class="testimonial-box">
                         {{-- <div class="rating">⭐⭐⭐⭐⭐ 4.8</div> --}}
                         <br>
-                        <p class="testimonial-text :first-letter">Durch FineMe kann ich als mobiler
-                            Friseur flexibel arbeiten und meine Kunden bequem zu Hause betreuen. Die Funktionen der
-                            Plattform, unterstützt durch künstliche Intelligenz, sind super – sie erleichtern mir die
-                            Terminplanung und helfen, meinen Service noch effizienter zu gestalten.</p>
+                        <p class="testimonial-text :first-letter">@lang("Thanks to FineMe, I can work flexibly as a mobile hairdresser and conveniently serve my clients at home. The platform's features, supported by artificial intelligence, are great – they make scheduling appointments easier and help me make my service even more efficient.")</p>
                         <div class="testimonial-footer">
                             <div class="row">
-                                {{-- <div class="col-md-2 forMobileView">
-                                    <img src="{{ asset('frontend/header/avatar.svg') }}" alt="Avatar"
-                                        class="imgAvatar">
-                                </div>
-                                <div class="col-md-10 forMobileViewtext">
-                                    <div class="row">
-                                        <div class="col-12 testimonial-name">Lukas Schneider</div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-12 testimonial-role">Barber</div>
-                                    </div>
-                                </div> --}}
+
                             </div>
                         </div>
                     </div>
@@ -1425,23 +1348,10 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                     <div class="testimonial-box ">
                         {{-- <div class="rating">⭐⭐⭐⭐⭐ 4.8</div> --}}
                         <br>
-                        <p class="testimonial-text :first-letter">Dank FineMe kann ich als mobiler
-                            Friseur meinen Kundenstamm erweitern und effizienter arbeiten. Die Plattform macht es mir
-                            leicht, neue Kunden zu erreichen und meine Termine optimal zu organisieren</p>
+                        <p class="testimonial-text :first-letter">@lang("Thanks to FineMe, I can expand my client base as a mobile hairdresser and work more efficiently. The platform makes it easy for me to reach new clients and organize my appointments optimally.")</p>
                         <div class="testimonial-footer">
                             <div class="row">
-                                {{-- <div class="col-md-2 forMobileView">
-                                    <img src="{{ asset('frontend/images/testimonial.sveg') }}" alt="Avatar"
-                                        class="imgAvatar">
-                                </div>
-                                <div class="col-md-10 forMobileViewtext">
-                                    <div class="row">
-                                        <div class="col-12 testimonial-name">Lukas Schneider</div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-12 testimonial-role">Barber</div>
-                                    </div>
-                                </div> --}}
+
                             </div>
                         </div>
                     </div>
@@ -1457,23 +1367,11 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                     <div class="testimonial-box">
                         {{-- <div class="rating">⭐⭐⭐⭐⭐ 4.8</div> --}}
                         <br>
-                        <p class="testimonial-text :first-letter">Ich liebe FineMe! Du kannst einen
-                            Friseur buchen, der direkt zu dir nach Hause kommt. Es ist so einfach, und du musst dich nicht
-                            mehr mit stressigen Salonterminen herumschlagen.</p>
+                        <p class="testimonial-text :first-letter">@lang('I love FineMe! You can book a hairdresser who comes straight to your home. It’s so easy, and you no longer have to deal with stressful salon appointments.')
+</p>
                         <div class="testimonial-footer">
                             <div class="row">
-                                {{-- <div class="col-md-2 forMobileView">
-                                    <img src="{{ asset('frontend/images/testimonial.sveg') }}" alt="Avatar"
-                                        class="imgAvatar">
-                                </div>
-                                <div class="col-md-10 forMobileViewtext">
-                                    <div class="row">
-                                        <div class="col-12 testimonial-name">Lukas Schneider</div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-12 testimonial-role">Barber</div>
-                                    </div>
-                                </div> --}}
+
                             </div>
                         </div>
                     </div>
@@ -1495,7 +1393,7 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                     <img src="{{ asset('frontend/images/partnership/faq.svg') }}" class="faq" alt="">
                 </div>
             </div>
-            <h2 class="text-dark fragen mb-4">FAQ - Häufig gestellte Fragen</h2>
+            <h2 class="text-dark fragen mb-4">@lang('FAQ – Frequently Asked Questions')</h2>
 
             <!-- FAQ Accordion -->
             <div class="accordion bg-white" id="faqAccordion">
@@ -1526,156 +1424,8 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                     </div>
                 @endforeach
 
-                {{-- <!-- Question 2 -->
-                <div class="card">
-                    <div class="card-header bg-white" id="headingTwo">
-                        <h2 class="mb-0">
-                            <button class="btn btn-link collapsed" type="button" data-toggle="collapse"
-                                data-target="#collapseTwo" aria-expanded="true" aria-controls="collapseTwo">
-                                <span class="fragenFont">
-                                    Kann ich eine Buchung stornieren und in welchem Zeitrahmen?
-
-                                </span>
-                            </button>
-                        </h2>
-                    </div>
-
-                    <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#faqAccordion">
-                        <div class="card-body cardBody text-start">
-                            <span class="ml-5 fragenFont">
-                                Stornierungen sind bis zu 24 Stunden vor dem Termin möglich.
-
-                            </span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Question 3 -->
-                <div class="card">
-                    <div class="card-header bg-white" id="headingThree">
-                        <h2 class="mb-0">
-                            <button class="btn btn-link collapsed" type="button" data-toggle="collapse"
-                                data-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
-                                <span class="fragenFont">
-                                    Muss ich ein Kundenkonto anlegen, um Termine buchen zu können?
-
-                                </span>
-                            </button>
-                        </h2>
-                    </div>
-
-                    <div id="collapseThree" class="collapse" aria-labelledby="headingThree" data-parent="#faqAccordion">
-                        <div class="card-body cardBody text-start">
-                            <span class="ml-5 fragenFont">
-                                Ja, ein Kundenkonto ist erforderlich, um Termine buchen zu können.
-
-                            </span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Question 4 -->
-                <div class="card">
-                    <div class="card-header bg-white" id="headingFour">
-                        <h2 class="mb-0">
-                            <button class="btn btn-link collapsed" type="button" data-toggle="collapse"
-                                data-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
-                                <span class="fragenFont">
-                                    Welche Kosten fallen an, gibt es versteckte Gebühren?
-
-                                </span>
-                            </button>
-                        </h2>
-                    </div>
-
-                    <div id="collapseFour" class="collapse" aria-labelledby="headingFour" data-parent="#faqAccordion">
-                        <div class="card-body cardBody text-start">
-                            <span class="ml-5 fragenFont">
-                                Es gibt keine versteckten Gebühren. Alle Kosten werden transparent angezeigt.
-                            </span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Question 5 -->
-                <div class="card">
-                    <div class="card-header bg-white" id="headingFive">
-                        <h2 class="mb-0">
-                            <button class="btn btn-link collapsed" type="button" data-toggle="collapse"
-                                data-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
-                                <span class="fragenFont"> Welche Zahlungsarten gibt es?</span>
-
-                            </button>
-                        </h2>
-                    </div>
-
-                    <div id="collapseFive" class="collapse" aria-labelledby="headingFive" data-parent="#faqAccordion">
-                        <div class="card-body cardBody text-start">
-                            <span class="ml-5 fragenFont">Akzeptierte Zahlungsarten sind Kreditkarte, PayPal und
-                                Lastschrift.</span>
-
-                        </div>
-                    </div>
-                </div>
-                <!-- Question 6 -->
-                <div class="card">
-                    <div class="card-header bg-white" id="headingSix">
-                        <h2 class="mb-0">
-                            <button class="btn btn-link collapsed" type="button" data-toggle="collapse"
-                                data-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
-                                <span class="fragenFont"> Wie kann ich bisherige Buchungen einsehen?</span>
-
-                            </button>
-                        </h2>
-                    </div>
-
-                    <div id="collapseSix" class="collapse" aria-labelledby="headingSix" data-parent="#faqAccordion">
-                        <div class="card-body cardBody text-start">
-                            <span class="ml-5 fragenFont">Wie kann ich bisherige Buchungen einsehen?</span>
-
-                        </div>
-                    </div>
-                </div>
-                <!-- Question 7 -->
-                <div class="card">
-                    <div class="card-header bg-white" id="headingSeven">
-                        <h2 class="mb-0">
-                            <button class="btn btn-link collapsed" type="button" data-toggle="collapse"
-                                data-target="#collapseSeven" aria-expanded="false" aria-controls="collapseSeven">
-                                <span class="fragenFont">Wie kann ich euch erreichen?</span>
-
-                            </button>
-                        </h2>
-                    </div>
-
-                    <div id="collapseSeven" class="collapse" aria-labelledby="headingSeven" data-parent="#faqAccordion">
-                        <div class="card-body cardBody text-start">
-                            <span class="ml-5 fragenFont"> Wie kann ich euch erreichen?</span>
-
-                        </div>
-                    </div>
-                </div>
-                <!-- Question 8 -->
-                <div class="card">
-                    <div class="card-header bg-white" id="heading8">
-                        <h2 class="mb-0">
-                            <button class="btn btn-link collapsed" type="button" data-toggle="collapse"
-                                data-target="#collapse8" aria-expanded="false" aria-controls="collapse8">
-                                <span class="fragenFont"> Wie kann ich mich registrieren?</span>
-
-                            </button>
-                        </h2>
-                    </div>
-
-                    <div id="collapse8" class="collapse" aria-labelledby="heading8" data-parent="#faqAccordion">
-                        <div class="card-body cardBody text-start">
-                            <span class="ml-5 fragenFont">Wie kann ich mich registrieren?</span>
-
-                        </div>
-                    </div>
-                </div> --}}
             </div>
-            <!-- End of FAQ Accordion -->
+
 
         </div>
     </div>
@@ -1685,8 +1435,9 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
             <img src="{{ asset('frontend/images/partnership/questionMark.svg') }}" class="questionImage"
                 alt="" />
             <b>
-                <h1 class="question-text">Du hast andere Fragen? <br><a href="{{ url(getUpdatedLocale(app()->getLocale()) . '/faq-contact') }}" class="text-dark">
-                        Kontaktiere uns</a>, wir helfen.</h1>
+                <h1 class="question-text">@lang('Do you have other questions?') <br><a
+                        href="{{ url(getUpdatedLocale(app()->getLocale()) . '/faq-contact') }}" class="text-dark">
+                        @lang('Contact us')</a>, @lang("we’ll help.")</h1>
             </b>
         </div>
     </div>
@@ -1777,25 +1528,6 @@ use Stichoza\GoogleTranslate\GoogleTranslate;
                     isValid = false;
                 }
 
-                // if (fields.password.value !== fields.password_confirmation.value) {
-                //     document.querySelector('.password_confirmation-error').textContent =
-                //         'Passwörter stimmen nicht überein';
-                //     document.querySelector('.password_confirmation-error').style.display = 'block';
-                //     isValid = false;
-                // }
-
-                // if (!fields.agree.checked) {
-                //     document.querySelector('.agree-error').textContent =
-                //         'Sie müssen die Bedingungen akzeptieren';
-                //     document.querySelector('.agree-error').style.display = 'block';
-                //     isValid = false;
-                // }
-
-                // if (!fields.agree_comply.checked) {
-                //     document.querySelector('.agree_comply-error').textContent = 'Sie müssen den Vorschriften zustimmen';
-                //     document.querySelector('.agree_comply-error').style.display = 'block';
-                //     isValid = false;
-                // }
 
                 if (!isValid) {
                     // Hide loader and re-enable the submit button
