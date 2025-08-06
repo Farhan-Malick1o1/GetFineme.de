@@ -347,6 +347,7 @@
   "Withdrawal Method": "Opnamemethode",
   "Withdrawals": "Opnameverzoeken voor partners",
   "Customer Name": "Klantnaam",
+   "Customer FAQs": "Klanten FAQs",
   "Back": "Terug",
   "Enter meta key,Separated by comma": "Voer meta sleutel in, gescheiden door komma",
   "Meta key": "Meta sleutel",
@@ -1413,7 +1414,31 @@
   "book": "boeken",
   "service": "dienst",
   "services": "diensten",
-  "Partner-FAQs": "Partner-FAQs"
+  "Partner FAQs": "Partner FAQs",
+  "Simply via WhatsApp.": "Simpel via WhatsApp.",
+   "Just you and your favorite studio – directly connected through WhatsApp.": "Alleen jij en je favoriete studio – direct verbonden via WhatsApp.",
+   "Popular": "Populair",
+     "This is how easy FineMe works!": "Zo eenvoudig werkt FineMe!",
+       "Send a WhatsApp message & schedule an appointment:": "Stuur een WhatsApp-bericht en plan een afspraak:",
+    "You message the studio directly via WhatsApp – no forms, no app. Simply real, simply fast": "Je stuurt het salon direct een bericht via WhatsApp – geen formulieren, geen app. Gewoon echt, gewoon snel.",
+  "Are you a hairdresser or barber?": "Ben je kapper of barbier?",
+  "Then get discovered – and customers will message you directly via WhatsApp.": "Laat je dan ontdekken – klanten sturen je direct een bericht via WhatsApp.",
+  "FineMe brings you real inquiries – no calendar, no app, no hassle.More visibility, more bookings, sent directly to your phone.": "FineMe brengt je echte aanvragen – geen agenda, geen app, geen gedoe. Meer zichtbaarheid, meer boekingen, direct op je telefoon.",
+  "Find a service provider now": "Vind nu een dienstverlener",
+  "With FineMe, you book your appointments easily, just the way you like – directly via WhatsApp. No registration. No download. No stress.": "Met FineMe boek je je afspraken eenvoudig, precies zoals jij het wilt – direct via WhatsApp. Geen registratie. Geen download. Geen stress.",
+  "You don't need an app. You need":"Je hebt geen app nodig. Je hebt nodig",
+  "only WhatsApp.":"gewoon WhatsApp."
+
+
+
+
+
+
+
+
+
+
+
 
 
 

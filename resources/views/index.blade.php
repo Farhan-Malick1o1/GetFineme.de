@@ -322,15 +322,7 @@
                                 <span class="input-icon">
                                     <i class="fas fa-map-marker-alt langMark"></i>
                                 </span>
-                                {{-- <select id="langSelect" class="form-control">
-                                    <option disabled {{ old('langSelect') ? '' : 'selected' }} value="">
-                                        {{ __('Wähle') }}</option>
-                                    @foreach ($language as $lang)
-                                        <option value="{{ $lang->code }}" {{ $lang->code == 'de-DE' ? 'selected' : '' }}>
-                                            {{ $lang->title }} ({{ $lang->code }})
-                                        </option>
-                                    @endforeach
-                                </select> --}}
+
                             </div>
                             <style>
                                 /* .custom-input-group {
@@ -374,11 +366,7 @@
                                 <strong>@lang('Recent Search')</strong>
 
                                 <ul class="p-0">
-                                    {{-- @foreach ($categories as $category[4])
-                                            <li data-id="{{ $category[4]->id }}" data-name="{{ $category[4]->name }}">
-                                                {{ $category[4]->name }} <i class="far fa-circle float-end"></i>
-                                            </li>
-                                        @endforeach --}}
+
                                     @php
                                         $allowedCategories = ['Barbier', 'Friseure', 'Mobiler Friseur'];
                                     @endphp
@@ -412,19 +400,8 @@
                         <!-- Static Popular Categories -->
                         <br>
                         <div class="tag-container">
-                            <div class="mt-1 pop">Popular</div>
-                            {{-- @php
-                                // Swap the first and second categories
-                                $temp = $categories[0];
-                                $categories[0] = $categories[5];
-                                $categories[5] = $temp;
-                            @endphp --}}
+                            <div class="mt-1 pop">@lang('Popular')</div>
 
-                            {{-- @foreach ($categories as $category)
-                                <div class="tag" data-id="{{ $category->id }}" data-name="{{ $category->name }}">
-                                    {{ $category->name }}
-                                </div>
-                            @endforeach --}}
                             @php
                                 $allowedCategories = ['Barbier', 'Friseure', 'Mobiler Friseur'];
                             @endphp
@@ -482,16 +459,7 @@
                 <br>
             </div>
 
-            {{-- <div class="col-lg-9">
-                <p class="bannerText2 ">Entwickelt in Europa, Deutschland<img
-                        src="{{ asset('frontend/header/germany.png') }}" width="46px" alt="">
-                    {{ __('und von Kunden
-                                                                                                    geliebt ❤️ Weltweit von über
-                                                                                                    10000 Beauty-Salons und mobilen Beauty Dienstleistern vertraut.') }}
-                </p>
-                <br>
 
-            </div> --}}
         </div>
         <div class="row">
             <div class="col-12">
@@ -996,8 +964,8 @@
                 <div class="col-md-5">
                     <div class="col-12 colHeading">
                         <span class="HolenText">
-                            {{ __('Du brauchst keine App. Du brauchst') }} <span
-                                class="highlighted-textUnsere text-white" style="line-height: 1.2 !important;">{{ __('nur WhatsApp.') }}</span>
+                            {{ __("You don't need an app. You need") }} <span
+                                class="highlighted-textUnsere text-white" style="line-height: 1.2 !important;">{{ __('only WhatsApp.') }}</span>
                         </span>
                     </div>
                     <div>
@@ -1009,12 +977,11 @@
                             padding-left: 40px;
                             position: relative;
                         ">
-                            Bei FineMe buchst du deine Termine ganz einfach, wie du willst - direkt per WhatsApp. Ohne
-                            Anmeldung. Ohne Download. Ohne Stress.</p>
+                            @lang('With FineMe, you book your appointments easily, just the way you like – directly via WhatsApp. No registration. No download. No stress')</p>
                     </div>
                     <div class="linkBtn">
-                        <a href="#" target="_blank" class="btn btn-primary bg-dark" >
-                            <span style="font-size:19px;font-weight : 500;">jetzt Dienstleister finden</span>
+                        <a href="{{url('/register')}}" target="_blank" class="btn btn-primary bg-dark" >
+                            <span style="font-size:19px;font-weight : 500;">@lang('Find a service provider now')</span>
                         </a>
                     </div>
                     <style>
@@ -1028,22 +995,11 @@
                             line-height: normal;
                             text-align: left;
                             padding-left: 30px;
-                            
+
                         }
 
                     </style>
-                    {{-- @foreach ($app_section as $app_data)
-                        <div class="app_link_img">
-                            <a href="{{ $app_data->android_app_url }}" target="_blank">
-                                <img class="mb-2" height="50px"
-                                    src="{{ asset('/frontend/images/mobile_app/android.png') }}" alt="">
-                            </a>
-                            <a href="{{ $app_data->ios_app_url }}" target="_blank">
-                                <img class="mb-2" height="50px"
-                                    src="{{ asset('/frontend/images/mobile_app/ios.png') }}" alt="">
-                            </a>
-                        </div>
-                    @endforeach --}}
+
                 </div>
                 <div class="col-md-6 mobileImageInHolen">
                     <img src="{{ asset('frontend/header/holenappNewimg.png') }}" alt="" class="animate-image">
@@ -1215,12 +1171,7 @@
                                     var url =
                                         `${baseUrl}/${categoryName}/${encodeURIComponent(city)}/${lat}/${lon}`;
 
-                                    // Update the button's href attribute
-                                    // var btn = document.getElementById('dynamic-btn');
-                                    // btn.href = url;
-                                    // btn.addEventListener('click', function(e) {
-                                    //     e.preventDefault();
-                                    //     window.location.href = url;
+
                                 });
                         })
                         .catch(error => console.error('Error getting city', error));
@@ -1236,9 +1187,9 @@
         });
     </script>
 
-    {{-- <script src='https://www.google.com/recaptcha/api.js'></script> --}}
+
     <script src="https://www.google.com/recaptcha/api.js?render={{ env('NOCAPTCHA_SITEKEY') }}" async defer></script>
-    {{-- HomePage MobileImage Animation --}}
+
     <script>
         document.addEventListener("DOMContentLoaded", function() {
             const image = document.querySelector(".animate-image");
@@ -1373,164 +1324,6 @@
             });
         }
 
-        //         function initAutocomplete() {
-        //             const center = {
-        //                 lat: 50.064192,
-        //                 lng: -130.605469
-        //             };
-        //             // Create a bounding box with sides ~10km away from the center point
-        //             const defaultBounds = {
-        //                 north: center.lat + 0.1,
-        //                 south: center.lat - 0.1,
-        //                 east: center.lng + 0.1,
-        //                 west: center.lng - 0.1,
-        //             };
-
-        //             const input = document.getElementById("SearchGoogleLocation");
-
-        //             const options = {
-        //                 bounds: defaultBounds,
-        //                 componentRestrictions: {
-        //                     country: "de"
-        //                 },
-        //                 fields: ["address_components", "geometry"],
-        //                 strictBounds: false,
-        //                 types: ["establishment"],
-        //             };
-
-        //             const autocomplete = new google.maps.places.Autocomplete(input, options);
-
-        //             // // Create the search box and link it to the UI element.
-        //             const searchBox = new google.maps.places.SearchBox(input);
-        //             //console.log("586" + searchBox);
-        //             searchBox.addListener("places_changed", () => {
-        //                 const places = searchBox.getPlaces();
-        //                 if (places.length == 0) {
-        //                     return;
-        //                 }
-
-        //                 places.forEach((place) => {
-        //                     if (!place.geometry || !place.geometry.location) {
-        //                         console.log("Returned place contains no geometry");
-        //                         return;
-        //                     }
-        //                     //our action
-
-        //                     $('input[name="longitude"]').val(place.geometry.location.lng())
-        //                     $('input[name="latitude"]').val(place.geometry.location.lat())
-
-        //                     // Extract city from address components
-        //                     let city = null;
-
-        //                  place.address_components.forEach((component) => {
-        //     const types = component.types;
-
-        //     // Country
-        //     if (types.includes('country')) {
-        //         countryCode = component.short_name;
-        //         countryName = component.long_name;
-        //         $('#country_code').val(countryCode);
-        //         $('#country_name').val(countryName);
-        //     }
-
-        //     // City (use first match priority: locality > postal_town > admin_area_1)
-        //     if (!city && types.includes('locality')) {
-        //         city = component.long_name;
-        //     } else if (!city && types.includes('postal_town')) {
-        //         city = component.long_name;
-        //     } else if (!city && types.includes('administrative_area_level_1')) {
-        //         city = component.long_name;
-        //     }
-        // });
-        //                     if (city) {
-        //                         $('input[name="city"]').val(city);
-        //                     }
-        //                     updateFormUrl();
-        //                     $('.submitBtn').removeClass('disabled')
-        //                 });
-        //             });
-        //         }
-        // function initAutocomplete() {
-        //     const center = {
-        //         lat: 50.064192,
-        //         lng: -130.605469
-        //     };
-
-        //     const defaultBounds = {
-        //         north: center.lat + 0.1,
-        //         south: center.lat - 0.1,
-        //         east: center.lng + 0.1,
-        //         west: center.lng - 0.1,
-        //     };
-
-        //     const input = document.getElementById("SearchGoogleLocation");
-
-        //     const options = {
-        //         bounds: defaultBounds,
-        //         componentRestrictions: { country: "de" }, // restrict to Germany
-        //         fields: ["address_components", "geometry"],
-        //         strictBounds: false,
-        //         types: ["establishment"] // can be "geocode" or "address" if needed
-        //     };
-
-        //     const autocomplete = new google.maps.places.Autocomplete(input, options);
-
-        //     // Optional: Also attach a SearchBox listener
-        //     const searchBox = new google.maps.places.SearchBox(input);
-
-        //     searchBox.addListener("places_changed", () => {
-        //         const places = searchBox.getPlaces();
-        //         if (!places || places.length === 0) return;
-
-        //         const place = places[0];
-        //         if (!place.geometry || !place.geometry.location) {
-        //             console.warn("Returned place contains no geometry");
-        //             return;
-        //         }
-
-        //         // Set lat/lng
-        //         const lat = place.geometry.location.lat();
-        //         const lng = place.geometry.location.lng();
-        //         $('input[name="latitude"]').val(lat);
-        //         $('input[name="longitude"]').val(lng);
-        //         $('#lat').val(lat);
-        //         $('#long').val(lng);
-
-        //         // Extract address components
-        //         let city = '';
-        //         let countryCode = '';
-        //         let countryName = '';
-
-        //         if (place.address_components) {
-        //             place.address_components.forEach(component => {
-        //                 const types = component.types;
-
-        //                 if (!city && types.includes("locality")) {
-        //                     city = component.long_name;
-        //                 } else if (!city && types.includes("postal_town")) {
-        //                     city = component.long_name;
-        //                 } else if (!city && types.includes("administrative_area_level_1")) {
-        //                     city = component.long_name;
-        //                 }
-
-        //                 if (types.includes("country")) {
-        //                     countryCode = component.short_name;
-        //                     countryName = component.long_name;
-        //                 }
-        //             });
-        //         }
-
-        //         if (city) {
-        //             $('#city').val(city.toLowerCase());
-        //         }
-
-        //         if (countryCode) $('#country_code').val(countryCode);
-        //         if (countryName) $('#country_name').val(countryName);
-
-        //         updateFormUrl(); // trigger URL logic
-        //         $('.submitBtn').removeClass('disabled');
-        //     });
-        // }
         function initAutocomplete() {
             const center = {
                 lat: 50.064192,
@@ -1751,36 +1544,7 @@
                 }
             });
         }
-        // Construct SEO-friendly URL
-        // function updateFormUrl() {
-        //     var catName = $('input[name="topic"]').val();
-        //     if (catName == "" || catName == null || catName == "undefined") {
-        //         catName = $('#searchTopic').val().toLowerCase();
-        //     }
 
-        //     if (catName == "Mobiler Friseur" || catName == "mobiler friseur") {
-        //         catName = "mobiler-friseur";
-        //     }
-
-        //     var city = $('input[name="city"]').val();
-        //     if (city == "" || city == null || city == "undefined") {
-        //         city = $('#city').val();
-        //     }
-
-        //     catName = catName.toLowerCase();
-        //     if (catName == "" || catName == null || catName == "undefined") {
-        //         catName = "all";
-        //     }
-        //     city = city.toLowerCase();
-        //     if (city == "" || city == null || city == "undefined") {
-        //         city = "all";
-        //     }
-        //     var url = '/';
-        //     url += encodeURIComponent(catName) + '/' + encodeURIComponent(city);
-        //     var formUrl = '{{ url('/') }}' + url;
-        //     $('#searchForm').attr('action', formUrl);
-
-        // }
         function updateFormUrl() {
             const categoryInput = $('input[name="topic"]').val().trim().toLowerCase();
             const city = $('input[name="city"]').val().toLowerCase() || 'berlin';
@@ -1807,36 +1571,7 @@
 
         }
     </script>
-    {{-- <script>
-        document.getElementById('searchForm').addEventListener('submit', function(e) {
-            e.preventDefault();
 
-            const catNameRaw = document.getElementById('searchTopic').value.trim().toLowerCase();
-            const cityRaw = document.getElementById('city').value.trim().toLowerCase();
-            const lang = document.getElementById('langSelect').value;
- const lat = $('#lat').val();
-const long = $('#long').val();
-            if (!catNameRaw) {
-                alert('Bitte wähle eine Kategorie.');
-                return;
-            }
-
-            // Optional fallback for allowed static categories
-            let catSlug = catNameRaw;
-            if (catSlug === "friseure" || catSlug === "barbier") {
-                // use as-is
-            } else {
-                // fallback: convert spaces to dash
-                catSlug = catSlug.replace(/\s+/g, '-');
-            }
-
-            let city = cityRaw || 'all';
-
-            const url = `/${lang}/${catSlug}/${encodeURIComponent(city)}?latitude=${lat}&longitude=${long}`;
-
-            window.location.href = url;
-        });
-    </script> --}}
     <script>
         document.getElementById('searchForm').addEventListener('submit', function(e) {
             e.preventDefault();

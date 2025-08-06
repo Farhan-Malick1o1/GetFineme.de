@@ -1023,11 +1023,11 @@ $shortLocale = Session::get('locale', config('app.locale', 'de'));
                                 <ul class="footer-navbar-nav list-unstyled mb-0">
                                     <li class="mb-3 footer-nav-item">
                                         <a class="footer-nav-link"
-                                            href="{{ url('/partner-faq-contact') }}">@lang('Partner-FAQs')</a>
+                                            href="{{ url('/partner-faq-contact') }}">@lang('Partner FAQs')</a>
                                     </li>
                                     <li class="mb-3 footer-nav-item">
                                         <a class="footer-nav-link"
-                                            href="{{ url('/customer-faq-contact') }}">@lang('Kunden-FAQs')</a>
+                                            href="{{ url('/customer-faq-contact') }}">@lang('Customer FAQs')</a>
                                     </li>
                                     @if (!Auth::check())
                                         <li class="mb-3 footer-nav-item">

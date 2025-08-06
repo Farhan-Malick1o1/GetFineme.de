@@ -315,8 +315,8 @@
   "Customers": "Kunden",
   "Partners": "Partner",
   "partner": "partner",
-  "Partner-FAQs": "Partner-FAQs",
-  "Customer-FAQs": "Kunden-FAQs",
+  "Partner FAQs": "Partner FAQs",
+  "Customer FAQs": "Kunden FAQs",
   "Prices": "Preise",
   "FAQs": "FAQs",
   "what": "Was",
@@ -1630,5 +1630,33 @@
   "Save time and focus on what really matters - your clients.": "Spare Zeit und konzentriere dich auf das Wesentliche – deine Kunden.",
   "Thanks to intelligent route optimization for mobile experts, unnecessary trips are avoided. FineMe makes it easy to run your business sustainably – whether mobile or stationary.": "Dank intelligenter Routenoptimierung für mobile Experten werden unnötige Fahrten vermieden. FineMe erleichtert den nachhaltigen Betrieb deines Unternehmens – ob mobil oder stationär.",
   "More": "Weitere",
-  "service providers nearby": "Dienstleister in der Nähe"
+  "service providers nearby": "Dienstleister in der Nähe",
+  "Simply via WhatsApp.": "Einfach über WhatsApp.",
+   "Just you and your favorite studio – directly connected through WhatsApp.": "Nur du und dein Lieblingsstudio – direkt verbunden über WhatsApp.",
+    "Popular": "Beliebt",
+    "This is how easy FineMe works!": "So einfach funktioniert FineMe!",
+      "Send a WhatsApp message & schedule an appointment:": "Schreib eine WhatsApp-Nachricht und vereinbare einen Termin:",
+    "You message the studio directly via WhatsApp – no forms, no app. Simply real, simply fast": "Du schreibst das Studio direkt per WhatsApp – keine Formulare, keine App. Einfach echt, einfach schnell.",
+  "Thanks to FineMe I finally found the perfect mobile hairdresser! No more stress, just book online and she comes to my home. So easy and convenient – I highly recommend it!": "Dank FineMe habe ich endlich die perfekte mobile Friseurin gefunden! Kein Stress mehr – einfach online buchen und sie kommt zu mir nach Hause. So einfach und bequem – ich kann es nur empfehlen!",
+  "FineMe has revolutionized my everyday life. I can book my hair appointment quickly and easily – exactly according to my schedule. A professional service that fits perfectly into my work life!": "FineMe hat meinen Alltag revolutioniert. Ich kann meinen Friseurtermin schnell und einfach buchen – genau nach meinem Zeitplan. Ein professioneller Service, der perfekt in mein Berufsleben passt!",
+  "Are you a hairdresser or barber?": "Bist du Friseur oder Barbier?",
+  "Then get discovered – and customers will message you directly via WhatsApp.": "Lass dich entdecken – Kunden schreiben dir direkt über WhatsApp.",
+  "FineMe brings you real inquiries – no calendar, no app, no hassle.More visibility, more bookings, sent directly to your phone.": "FineMe bringt dir echte Anfragen – ohne Kalender, ohne App, ohne Aufwand. Mehr Sichtbarkeit, mehr Buchungen, direkt auf dein Handy.",
+  "FineMe works digitally and paperless – for you and the planet.": "FineMe arbeitet digital und papierlos – für dich und den Planeten.",
+  "Find a service provider now": "Jetzt Dienstleister finden",
+  "With FineMe, you book your appointments easily, just the way you like – directly via WhatsApp. No registration. No download. No stress.": "Bei FineMe buchst du deine Termine ganz einfach, wie du willst – direkt per WhatsApp. Ohne Anmeldung. Ohne Download. Ohne Stress.",
+  "You don't need an app. You need":"Du brauchst keine App. Du brauchst",
+  "only WhatsApp.":"nur WhatsApp"
+
+
+
+
+
+
+
+
+
+
+
+
 }
