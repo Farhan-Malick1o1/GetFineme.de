@@ -57,10 +57,13 @@ return [
     ],
 
     // âœ… Use 'some' to avoid "This cache store does not support tagging"
-    'cache' => 'some',
+    // 'cache' => 'some',
+    'cache' => 'file',
+
 
     // ðŸ§  Note: cache tags only work with Redis and some other drivers
-    'cache_tags' => ['torann-geoip-location'],
+    // 'cache_tags' => ['torann-geoip-location'],
+    'cache_tags' => null,
 
     'cache_expires' => 30, // minutes
 
